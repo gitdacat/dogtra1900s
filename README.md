@@ -1,1 +1,15 @@
 # dogtra1900s
+
+Starting notes for reverse-engineering the radio protocol of a Dogtra 1900S, with the later possibility of controlling the collar from a computer. The 1900S bit timing, tone spacing, and frame format are not known yet.
+
+The work is meant to stay low budget and low power. Parts should be available from JLCPCB or PCBWay and orderable pre-assembled. The range of interest is about 10 metres.
+
+## Folders
+
+- [`docs/`](docs/) — project documents. The user requirements collected so far are in [`docs/requirements.md`](docs/requirements.md).
+- [`firmware/`](firmware/) — firmware. Nothing is implemented yet.
+- [`hardware/`](hardware/) — hardware design files. Nothing is designed yet.
+
+## Requirements
+
+See [docs/requirements.md](docs/requirements.md). That document separates confirmed facts, design choices that were discussed but not frozen, and open questions.
