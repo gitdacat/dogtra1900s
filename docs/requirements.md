@@ -7,6 +7,7 @@ It is split into:
 - **Confirmed facts** — known about the product, the radio, and related public work
 - **Requirements** — what the project must do or satisfy
 - **Design choices discussed but not frozen** — options that were talked through and are not decided
+- **Out of scope for the first design** — items discussed earlier that the first hardware/PCB design does not need
 - **Open questions** — still unknown or undecided
 
 The 1900S bit timing, tone spacing, and frame format are not known. Nothing in this document should be read as a decode of the 1900S protocol.
@@ -69,12 +70,20 @@ The following public work is a hint only. It is not assumed to match the 1900S.
 - Transmit shall happen only after the receive decode is solid, with low power and the collar nearby.
 - A stimulation command shall not be put on a dog while testing.
 
+### First step
+
+- The first step is hardware/PCB that is flexible enough for later protocol work.
+- The first hardware/PCB design does not need an I2C display or an I2C digit keypad.
+
 ### Hardware capability
 
 - The ESP32-C3 shall not be treated as a 27 MHz radio. Reception and transmission at 27.195 MHz need a separate RF path.
 - Receive shall come first.
+- The hardware shall stay useful if the first guess about the keying is wrong.
+- Discriminator audio and RSSI shall be exposed so FSK tones or an on-off envelope can be decoded in software.
 - The hardware shall be able to decode either FSK tones or an on-off envelope in software, so a wrong first guess about the keying does not make the board useless.
 - The receiver filter bandwidth shall pass at least the roughly 8.27 kHz transmitted signal.
+- Later transmit shall remain possible on the same board.
 - Transmit shall stay unused until captures are decoded.
 
 ## Design choices discussed but not frozen
@@ -121,14 +130,9 @@ These items were discussed. They are not frozen design decisions, and they are n
 - If bits are shorter than about 0.4 ms, preset two tones and switch between them with one short write or a GPIO switch.
 - These timing notes are about Si5351 control. They do not establish the 1900S bit length.
 
-### Optional I2C peripherals
+## Out of scope for the first design
 
-- Optional I2C display, such as an SSD1306 at `0x3C`. The Si5351 is typically `0x60`.
-- A full 128x64 frame is about 1 KB and about 25 ms at 400 kHz, so the display should not be refreshed while transmitting bits.
-- Optional I2C digit keypad on the same bus.
-- Keypad scans and display updates should pause while transmitting.
-- A keypad interrupt pin can avoid constant polling.
-- Address clashes with `0x3C` and `0x60` should be avoided.
+- An I2C display and an I2C digit keypad were discussed earlier. They are out of scope for the first hardware/PCB design.
 
 ## Open questions
 
