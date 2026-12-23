@@ -6,6 +6,21 @@ Each board is a 27.195 MHz RF section with a labeled 2.54 mm header for the owne
 
 The ESP32-C3 radio is 2.4 GHz only. It does not receive or transmit 27.195 MHz.
 
+## Board size and stackup
+
+Each board is 75 mm × 100 mm, which is half the area of the original 150 mm × 100 mm outline. The printed 27 MHz loop stays 28 mm × 18 mm.
+
+The boards are 4 copper layers and 1.6 mm thick, matching the JLCPCB `JLC04161H-7628` stackup and the regular PCBWay 4-layer 1.6 mm stackup:
+
+| Layer | Name | Copper | Role |
+| --- | --- | --- | --- |
+| L1 | F.Cu | 1 oz | Top signal |
+| L2 | In1.Cu | 0.5 oz or 1 oz | Ground plane, named GND |
+| L3 | In2.Cu | 0.5 oz or 1 oz | Ground plane, named GND2 |
+| L4 | B.Cu | 1 oz | Bottom signal |
+
+Ground is poured on all four copper layers. The keepout under the printed loop and the printed tuning traces is on F.Cu, In1.Cu, In2.Cu, and B.Cu, so the inner planes do not sit under the antenna.
+
 ## Variants
 
 Three boards are in this order because the receive architecture is still uncertain. Differences that a jumper, a DNP footprint, or a loose spare part can cover were kept on one board.
@@ -68,7 +83,7 @@ The envelope pin is an amplitude indication. It is not a calibrated RSSI meter.
 - `FSK_SEL` switches CLK1/CLK2 through a 74LVC1G3157, so a short bit does not have to wait for an I2C frequency write.
 - `TX_EN` enables the transmit path. Default is receive. Transmit stays unused until captures are decoded.
 - Shared antenna through a 74LVC1G3157 so transmit does not feed straight into the receiver.
-- Printed 27 MHz loop, kept at the same size after the board outline was reduced. Ground is kept out under the loop and under the printed tuning traces on both sides.
+- Printed 27 MHz loop, kept at the same size after the board outline was reduced. Ground is kept out under the loop and under the printed tuning traces on all four copper layers.
 - Trimmer CV1, 7 to 50 pF, in parallel with the loading capacitors. C36 100 pF and C37 220 pF are unfitted pads for a larger load.
 - Printed tuning traces JP2, JP3, and JP4, open by default. Bridge one jumper to add that section.
 - Hand-solder pad J2 for a wire antenna.
@@ -115,11 +130,11 @@ KiCad 9.0.9.
 
 | Variant | ERC | DRC |
 | --- | --- | --- |
-| A | 0 errors, 0 warnings | 0 errors, 0 warnings, 4 unconnected ground islands |
-| B | 0 errors, 0 warnings | 0 errors, 0 warnings, 3 unconnected ground islands |
-| C | 0 errors, 0 warnings | 0 errors, 0 warnings, 4 unconnected ground islands |
+| A | 0 errors, 0 warnings | 0 violations, 0 unconnected items |
+| B | 0 errors, 0 warnings | 0 violations, 1 unconnected item |
+| C | 0 errors, 0 warnings | 0 violations, 2 unconnected items |
 
-The unconnected items are small front-copper ground islands around U2 pin 8, U3 pin 2, U8 pin 2, and U11 pin 2. Those pads do not yet have a clearance-clean via or track to the main ground pour.
+Variant A has every ground pad connected. Variant B still has U2 pin 8 open. Variant C still has U2 pin 8 and U8 pin 2 open. Those pads sit between neighboring pins, and a via beside them hits a nearby track or the back-layer copper.
 
 The earlier silkscreen-over-mask warnings came from footprint outline rectangles on the antenna, filters, and quadrature inductor. Those outlines are now on the fabrication layer, so the warnings are gone.
 

@@ -1209,156 +1209,158 @@ def load_fp(fp_id: str):
 
 
 def layout_for(title: str) -> dict[str, tuple[float, float, float]]:
-    """Explicit placement on a 106 x 71 mm board, half the original area."""
+    """Explicit placement on a 75 x 100 mm board, millimetres."""
     common = {
-        "J1": (5.0, 16.0, 0),
-        "J3": (6.0, 56.0, 0),
-        "C1": (12.0, 56.0, 0),
-        "C2": (16.0, 56.0, 0),
-        "U3": (20.0, 58.0, 0),
-        "C3": (12.0, 60.0, 0),
-        "C8": (24.0, 60.0, 0),
-        "JP1": (28.0, 56.0, 0),
-        "FB2": (33.0, 60.0, 0),
-        "C9": (37.0, 60.0, 0),
-        "C10": (33.0, 62.0, 0),
-        "C4": (16.0, 16.0, 0),
-        "C5": (16.0, 20.0, 0),
-        "FB1": (20.0, 16.0, 0),
-        "C6": (24.0, 16.0, 0),
-        "C7": (24.0, 20.0, 0),
-        "R5": (16.0, 26.0, 0),
-        "R6": (16.0, 29.0, 0),
-        "R7": (20.0, 26.0, 0),
-        "R8": (20.0, 29.0, 0),
+        "J1": (5.0, 12.0, 0),
+        "J3": (5.0, 46.0, 0),
+        "C1": (12.0, 46.0, 0),
+        "C2": (17.0, 46.0, 0),
+        "U3": (14.0, 52.0, 0),
+        "C3": (12.0, 56.0, 0),
+        "C8": (20.0, 56.0, 0),
+        "JP1": (26.0, 50.0, 0),
+        "FB2": (26.0, 56.0, 0),
+        "C9": (36.0, 52.0, 0),
+        "C10": (32.0, 52.0, 0),
+        "C4": (16.0, 14.0, 0),
+        "C5": (16.0, 18.0, 0),
+        "FB1": (21.0, 14.0, 0),
+        "C6": (26.0, 14.0, 0),
+        "C7": (26.0, 18.0, 0),
+        "R5": (16.0, 24.0, 0),
+        "R6": (16.0, 28.0, 0),
+        "R7": (21.0, 24.0, 0),
+        "R8": (21.0, 28.0, 0),
         "D1": (16.0, 34.0, 0),
-        "R9": (20.0, 34.0, 0),
-        "U2": (40.0, 18.0, 0),
-        "C11": (35.0, 14.0, 0),
-        "C12": (45.0, 14.0, 0),
-        "Y1": (40.0, 24.0, 0),
-        "C13": (35.0, 24.0, 90),
-        "C14": (45.0, 24.0, 90),
-        "U5": (52.0, 18.0, 0),
-        "C15": (52.0, 14.0, 0),
-        "R10": (57.0, 18.0, 0),
-        "U6": (62.0, 18.0, 0),
-        "C16": (62.0, 14.0, 0),
-        "U7": (58.0, 26.0, 0),
-        "C17": (58.0, 30.0, 0),
-        "R11": (64.0, 26.0, 0),
-        "AE1": (88.0, 36.0, 0),
-        "C18": (74.0, 18.0, 0),
-        "C19": (78.0, 18.0, 0),
-        "C36": (82.0, 18.0, 0),
-        "C37": (86.0, 18.0, 0),
-        "CV1": (92.0, 18.0, 0),
-        "L1": (70.0, 18.0, 0),
-        "J2": (100.0, 18.0, 0),
-        "JP2": (74.0, 12.0, 0),
-        "JP3": (84.0, 12.0, 0),
-        "JP4": (94.0, 12.0, 0),
-        "TP10": (100.0, 12.0, 0),
+        "R9": (21.0, 34.0, 0),
+        "U2": (40.0, 22.0, 0),
+        "C11": (34.0, 16.0, 0),
+        "C12": (46.0, 16.0, 0),
+        "Y1": (40.0, 30.0, 0),
+        "C13": (34.0, 30.0, 90),
+        "C14": (46.0, 30.0, 90),
+        "U5": (56.0, 20.0, 0),
+        "C15": (56.0, 14.0, 0),
+        "R10": (62.0, 20.0, 0),
+        "U6": (68.0, 20.0, 0),
+        "C16": (68.0, 14.0, 0),
+        "U7": (58.0, 30.0, 0),
+        "C17": (58.0, 36.0, 0),
+        "R11": (64.0, 30.0, 0),
+        "AE1": (50.0, 80.0, 0),
+        "C18": (40.0, 64.0, 0),
+        "C19": (45.0, 64.0, 0),
+        "C36": (50.0, 64.0, 0),
+        "C37": (55.0, 64.0, 0),
+        "CV1": (62.0, 64.0, 0),
+        "L1": (35.0, 64.0, 0),
+        "J2": (70.0, 64.0, 0),
+        "JP2": (40.0, 12.0, 0),
+        "JP3": (50.0, 12.0, 0),
+        "JP4": (60.0, 12.0, 0),
+        "TP10": (68.0, 12.0, 0),
         "R31": (28.0, 8.0, 0),
         "C38": (33.0, 8.0, 0),
-        "U9": (39.0, 8.0, 0),
-        "R32": (45.0, 8.0, 0),
-        "L3": (50.0, 8.0, 0),
-        "C39": (55.0, 8.0, 0),
-        "C40": (45.0, 12.0, 0),
-        "C34": (74.0, 50.0, 0),
-        "R33": (78.0, 50.0, 0),
-        "C41": (82.0, 50.0, 0),
-        "U10": (88.0, 50.0, 0),
-        "R34": (94.0, 50.0, 0),
-        "L4": (74.0, 55.0, 0),
-        "C42": (78.0, 55.0, 0),
-        "R35": (82.0, 55.0, 0),
-        "D3": (87.0, 55.0, 0),
-        "C30": (92.0, 55.0, 0),
-        "R19": (74.0, 60.0, 0),
-        "U11": (80.0, 60.0, 0),
-        "R36": (86.0, 60.0, 0),
-        "R37": (90.0, 60.0, 0),
-        "R20": (74.0, 65.0, 0),
-        "R30": (78.0, 65.0, 0),
-        "C31": (82.0, 65.0, 0),
-        "C43": (86.0, 65.0, 0),
-        "TP1": (10.0, 66.0, 0),
-        "TP2": (15.0, 66.0, 0),
-        "TP3": (20.0, 66.0, 0),
-        "TP4": (25.0, 66.0, 0),
-        "TP5": (30.0, 66.0, 0),
-        "TP6": (35.0, 66.0, 0),
-        "TP7": (40.0, 66.0, 0),
-        "TP8": (45.0, 66.0, 0),
-        "TP9": (50.0, 66.0, 0),
+        "U9": (28.0, 40.0, 0),
+        "R32": (34.0, 40.0, 0),
+        "L3": (38.0, 34.0, 0),
+        "C39": (44.0, 34.0, 0),
+        "C40": (28.0, 32.0, 0),
+        "C34": (8.0, 64.0, 0),
+        "R33": (13.0, 64.0, 0),
+        "C41": (18.0, 64.0, 0),
+        "U10": (24.0, 64.0, 0),
+        "R34": (30.0, 64.0, 0),
+        "L4": (8.0, 70.0, 0),
+        "C42": (13.0, 70.0, 0),
+        "R35": (18.0, 70.0, 0),
+        "D3": (24.0, 70.0, 0),
+        "C30": (29.0, 70.0, 0),
+        "R19": (8.0, 76.0, 0),
+        "U11": (15.0, 76.0, 0),
+        "R36": (22.0, 76.0, 0),
+        "R37": (27.0, 76.0, 0),
+        "R20": (8.0, 82.0, 0),
+        "R30": (13.0, 82.0, 0),
+        "C31": (18.0, 82.0, 0),
+        "C43": (23.0, 82.0, 0),
+        "TP1": (8.0, 94.0, 0),
+        "TP2": (14.0, 94.0, 0),
+        "TP3": (20.0, 94.0, 0),
+        "TP4": (26.0, 94.0, 0),
+        "TP5": (32.0, 94.0, 0),
+        "TP6": (38.0, 94.0, 0),
+        "TP7": (44.0, 94.0, 0),
+        "TP8": (50.0, 94.0, 0),
+        "TP9": (56.0, 94.0, 0),
     }
     if title.startswith("C "):
         common.update({
-            "C20": (28.0, 40.0, 0),
-            "L2": (33.0, 40.0, 0),
-            "C21": (38.0, 40.0, 0),
-            "R12": (28.0, 45.0, 0),
-            "D2": (34.0, 45.0, 0),
-            "C22": (40.0, 45.0, 0),
-            "R13": (45.0, 45.0, 0),
-            "C23": (50.0, 45.0, 0),
-            "R14": (28.0, 50.0, 0),
-            "R15": (33.0, 50.0, 0),
-            "U8": (40.0, 51.0, 0),
-            "C24": (46.0, 51.0, 0),
-            "R18": (52.0, 51.0, 0),
-            "C27": (56.0, 45.0, 0),
-            "R21": (56.0, 40.0, 0),
-            "R22": (43.0, 40.0, 0),
-            "R23": (48.0, 40.0, 0),
-            "R24": (56.0, 50.0, 0),
-            "R26": (52.0, 56.0, 0),
-            "R27": (57.0, 56.0, 0),
-            "R38": (24.0, 52.0, 0),
-            "R39": (33.0, 56.0, 0),
+            "C20": (28.0, 44.0, 0),
+            "L2": (34.0, 44.0, 0),
+            "C21": (40.0, 44.0, 0),
+            "R12": (28.0, 48.0, 0),
+            "D2": (34.0, 48.0, 0),
+            "C22": (40.0, 48.0, 0),
+            "R13": (46.0, 48.0, 0),
+            "C23": (52.0, 48.0, 0),
+            "R14": (58.0, 44.0, 0),
+            "R15": (64.0, 44.0, 0),
+            "U8": (58.0, 50.0, 0),
+            "C24": (66.0, 50.0, 0),
+            "R18": (70.0, 48.0, 0),
+            "C27": (52.0, 44.0, 0),
+            "R21": (70.0, 44.0, 0),
+            "R22": (46.0, 44.0, 0),
+            "R23": (46.0, 40.0, 0),
+            "R24": (70.0, 50.0, 0),
+            "R26": (58.0, 56.0, 0),
+            "R27": (64.0, 56.0, 0),
+            "R38": (40.0, 56.0, 0),
+            "R39": (46.0, 56.0, 0),
         })
         return common
     common.update({
-        "U4": (36.0, 40.0, 0),
-        "C20": (28.0, 38.0, 0),
-        "C21": (28.0, 42.0, 0),
-        "C22": (28.0, 46.0, 0),
-        "C23": (42.0, 34.0, 0),
-        "R12": (28.0, 34.0, 0),
-        "C24": (33.0, 34.0, 0),
-        "FL1": (48.0, 40.0, 0),
-        "R13": (46.0, 34.0, 0),
-        "R14": (52.0, 34.0, 0),
-        "R15": (54.0, 40.0, 0),
-        "L2": (46.0, 47.0, 0),
-        "C25": (52.0, 47.0, 0),
-        "C26": (57.0, 47.0, 0),
-        "C27": (28.0, 51.0, 0),
-        "R16": (33.0, 51.0, 0),
-        "R17": (38.0, 51.0, 0),
-        "R18": (24.0, 52.0, 0),
-        "C28": (33.0, 56.0, 0),
-        "U8": (40.0, 57.0, 0),
-        "C29": (46.0, 57.0, 0),
-        "R21": (52.0, 52.0, 0),
-        "R22": (57.0, 52.0, 0),
-        "R23": (42.0, 62.0, 0),
-        "C32": (47.0, 62.0, 0),
-        "R24": (52.0, 62.0, 0),
-        "C33": (57.0, 62.0, 0),
-        "R25": (62.0, 62.0, 0),
-        "R26": (62.0, 57.0, 0),
-        "R27": (67.0, 57.0, 0),
-        "R28": (58.0, 66.0, 0),
-        "R29": (63.0, 66.0, 0),
-        "C35": (68.0, 66.0, 0),
+        "U4": (42.0, 46.0, 0),
+        "C20": (32.0, 42.0, 0),
+        "C21": (32.0, 46.0, 0),
+        "C22": (32.0, 50.0, 0),
+        "C23": (50.0, 40.0, 0),
+        "R12": (32.0, 36.0, 0),
+        "C24": (38.0, 36.0, 0),
+        "FL1": (54.0, 46.0, 0),
+        "R13": (52.0, 36.0, 0),
+        "R14": (58.0, 40.0, 0),
+        "R15": (62.0, 46.0, 0),
+        "L2": (52.0, 54.0, 0),
+        "C25": (58.0, 54.0, 0),
+        "C26": (64.0, 54.0, 0),
+        "C27": (32.0, 56.0, 0),
+        "R16": (38.0, 56.0, 0),
+        "R17": (44.0, 56.0, 0),
+        "R18": (32.0, 60.0, 0),
+        "C28": (38.0, 60.0, 0),
+        "U8": (46.0, 60.0, 0),
+        "C29": (54.0, 60.0, 0),
+        "R21": (60.0, 60.0, 0),
+        "R22": (66.0, 60.0, 0),
+        "R23": (38.0, 68.0, 0),
+        "C32": (44.0, 68.0, 0),
+        "R24": (50.0, 68.0, 0),
+        "C33": (56.0, 68.0, 0),
+        "R25": (62.0, 68.0, 0),
+        "R26": (68.0, 54.0, 0),
+        "R27": (68.0, 58.0, 0),
+        "R28": (20.0, 88.0, 0),
+        "R29": (26.0, 88.0, 0),
+        "C35": (68.0, 86.0, 0),
     })
     if title.startswith("A "):
-        common["FL3"] = (62.0, 47.0, 0)
-        common["JP5"] = (68.0, 50.0, 0)
-        common["FL1"] = (48.0, 40.0, 0)
+        common["FL3"] = (68.0, 46.0, 0)
+        common["JP5"] = (68.0, 40.0, 0)
+        common["FL1"] = (54.0, 46.0, 0)
+    if title.startswith("B "):
+        common["FL2"] = (68.0, 46.0, 0)
     return common
 
 
@@ -1391,7 +1393,12 @@ def draw_loop_antenna(board) -> None:
 
 def build_pcb(sch: Schematic, path: Path, title: str) -> None:
     board = pcbnew.BOARD()
-    board.SetCopperLayerCount(2)
+    board.SetCopperLayerCount(4)
+    board.SetLayerName(pcbnew.In1_Cu, "GND")
+    board.SetLayerName(pcbnew.In2_Cu, "GND2")
+    board.SetLayerType(pcbnew.In1_Cu, pcbnew.LT_POWER)
+    board.SetLayerType(pcbnew.In2_Cu, pcbnew.LT_POWER)
+    board.GetDesignSettings().SetBoardThickness(pcbnew.FromMM(1.6))
     settings = board.GetDesignSettings()
     settings.m_TrackMinWidth = pcbnew.FromMM(0.15)
     settings.m_MinClearance = pcbnew.FromMM(0.15)
@@ -1445,14 +1452,15 @@ def build_pcb(sch: Schematic, path: Path, title: str) -> None:
                 pad.SetNet(get_net(part.pins[num]))
 
     # Mounting holes
-    for i, (x, y) in enumerate(((4.0, 4.0), (102.0, 4.0), (4.0, 67.0), (102.0, 67.0)), start=1):
+    for i, (x, y) in enumerate(((3.5, 3.5), (71.5, 3.5), (3.5, 96.5), (71.5, 96.5)), start=1):
         fp = load_fp("MountingHole:MountingHole_2.2mm_M2")
         fp.SetReference(f"H{i}")
         fp.SetValue("M2")
         fp.SetPosition(pcbnew.VECTOR2I(pcbnew.FromMM(x), pcbnew.FromMM(y)))
+        fp.Reference().SetLayer(pcbnew.F_Fab)
         board.Add(fp)
 
-    # Board outline 120 x 70 mm
+    # Board outline 75 x 100 mm
     def edge(x1, y1, x2, y2):
         seg = pcbnew.PCB_SHAPE(board)
         seg.SetShape(pcbnew.SHAPE_T_SEGMENT)
@@ -1462,16 +1470,16 @@ def build_pcb(sch: Schematic, path: Path, title: str) -> None:
         seg.SetWidth(pcbnew.FromMM(0.1))
         board.Add(seg)
 
-    edge(0, 0, 106, 0)
-    edge(106, 0, 106, 71)
-    edge(106, 71, 0, 71)
-    edge(0, 71, 0, 0)
+    edge(0, 0, 75, 0)
+    edge(75, 0, 75, 100)
+    edge(75, 100, 0, 100)
+    edge(0, 100, 0, 0)
 
     # Title
     txt = pcbnew.PCB_TEXT(board)
     txt.SetText(title)
     txt.SetLayer(pcbnew.F_SilkS)
-    txt.SetPosition(pcbnew.VECTOR2I(pcbnew.FromMM(53), pcbnew.FromMM(68.5)))
+    txt.SetPosition(pcbnew.VECTOR2I(pcbnew.FromMM(28), pcbnew.FromMM(97.5)))
     txt.SetTextSize(pcbnew.VECTOR2I(pcbnew.FromMM(1.2), pcbnew.FromMM(1.2)))
     board.Add(txt)
     add_header_labels(board)
@@ -1499,6 +1507,8 @@ def build_pcb(sch: Schematic, path: Path, title: str) -> None:
     stitch_remaining_gnd_islands(routed)
     fill_zones(routed)
     finish_open_signal_pads(routed)
+    fill_zones(routed)
+    stitch_gnd_pads_to_planes(routed)
     fill_zones(routed)
     pcbnew.SaveBoard(str(path), routed)
 
@@ -1656,7 +1666,7 @@ def _dist_point_seg(px, py, x1, y1, x2, y2) -> float:
 
 
 def _copper_clear(board, x, y, ignore_net="GND") -> bool:
-    if not (3.0 < x < 103.0 and 3.0 < y < 68.0):
+    if not (3.0 < x < 72.0 and 3.0 < y < 97.0):
         return False
     via_radius = 0.3
     via_drill_r = 0.15
@@ -1799,7 +1809,7 @@ def _track_clear(board, x1, y1, x2, y2, ignore_net="GND") -> bool:
         # The first millimetre leaves the source pad and may sit beside a neighbour.
         if math.hypot(x - x1, y - y1) < 1.0:
             continue
-        if not (1.0 < x < 105.0 and 1.0 < y < 70.0):
+        if not (1.0 < x < 74.0 and 1.0 < y < 99.0):
             return False
         for fp in board.GetFootprints():
             for pad in fp.Pads():
@@ -1973,6 +1983,42 @@ def purge_tight_gnd_vias(board) -> None:
         board.Delete(track)
 
 
+def stitch_gnd_pads_to_planes(board) -> None:
+    """Give every SMD ground pad a via into the inner ground planes."""
+    gnd = board.FindNet("GND")
+    if gnd is None:
+        return
+    existing = []
+    for track in board.GetTracks():
+        if track.GetClass() == "PCB_VIA" and track.GetNetname() == "GND":
+            existing.append((pcbnew.ToMM(track.GetPosition().x), pcbnew.ToMM(track.GetPosition().y)))
+    for fp in board.GetFootprints():
+        for pad in fp.Pads():
+            if pad.GetNetname() != "GND" or pad.GetAttribute() == pcbnew.PAD_ATTRIB_PTH:
+                continue
+            x, y = pad_pos(pad)
+            if any(math.hypot(x - vx, y - vy) < 1.8 for vx, vy in existing):
+                continue
+            placed = False
+            for radius in (1.15, 1.45, 1.8, 2.2, 2.6):
+                for dx, dy in (
+                    (radius, 0), (-radius, 0), (0, radius), (0, -radius),
+                    (radius, radius), (-radius, radius), (radius, -radius), (-radius, -radius),
+                ):
+                    vx, vy = x + dx, y + dy
+                    if not _copper_clear(board, vx, vy):
+                        continue
+                    if not _track_clear(board, x, y, vx, vy):
+                        continue
+                    add_via(board, vx, vy, gnd)
+                    add_track(board, x, y, vx, vy, gnd, pcbnew.F_Cu, 0.2)
+                    existing.append((vx, vy))
+                    placed = True
+                    break
+                if placed:
+                    break
+
+
 def finish_open_signal_pads(board) -> None:
     """Connect a signal pad the autorouter left open, using a clear elbow."""
     pads_by_net = defaultdict(list)
@@ -2070,7 +2116,7 @@ def stitch_gnd_safe(board) -> None:
             occupied.append((min(x1, x2) - 0.5, min(y1, y2) - 0.5, max(x1, x2) + 0.5, max(y1, y2) + 0.5))
 
     def clear(x, y):
-        if not (3.0 < x < 103.0 and 3.0 < y < 68.0):
+        if not (3.0 < x < 72.0 and 3.0 < y < 97.0):
             return False
         for x1, y1, x2, y2 in occupied:
             if x1 <= x <= x2 and y1 <= y <= y2:
@@ -2118,8 +2164,8 @@ def stitch_gnd(board) -> None:
 def route_board(board):
     """Two-layer maze router. GND is left to the copper pour plus local vias."""
     grid = 0.25
-    width_mm = 105.0
-    height_mm = 70.0
+    width_mm = 74.0
+    height_mm = 99.0
     nx = int(width_mm / grid) + 1
     ny = int(height_mm / grid) + 1
 
@@ -2278,10 +2324,10 @@ def draw_tuning_traces(board) -> None:
                 nets.setdefault(pad.GetNetname(), pad.GetNet())
     # Open-ended loading traces along the top edge. Jumpers add one section at a time.
     segments = (
-        ("ANT", 72.0, 8.0, 80.0, 8.0),
-        ("TUNE_A", 82.0, 8.0, 90.0, 8.0),
-        ("TUNE_B", 92.0, 8.0, 98.0, 8.0),
-        ("TUNE_C", 100.0, 8.0, 102.0, 8.0),
+        ("ANT", 38.0, 5.5, 46.0, 5.5),
+        ("TUNE_A", 48.0, 5.5, 56.0, 5.5),
+        ("TUNE_B", 58.0, 5.5, 64.0, 5.5),
+        ("TUNE_C", 66.0, 5.5, 69.0, 5.5),
     )
     for name, x1, y1, x2, y2 in segments:
         if name in nets:
@@ -2298,6 +2344,8 @@ def add_keepout(board, x1, y1, x2, y2) -> None:
     zone.SetDoNotAllowFootprints(False)
     layers = pcbnew.LSET()
     layers.AddLayer(pcbnew.F_Cu)
+    layers.AddLayer(pcbnew.In1_Cu)
+    layers.AddLayer(pcbnew.In2_Cu)
     layers.AddLayer(pcbnew.B_Cu)
     zone.SetLayerSet(layers)
     outline = zone.Outline()
@@ -2309,12 +2357,12 @@ def add_keepout(board, x1, y1, x2, y2) -> None:
 
 def add_antenna_keepouts(board) -> None:
     # Clear ground under the printed loop and the tuning traces on both sides.
-    add_keepout(board, 72.5, 25.5, 103.5, 46.5)
-    add_keepout(board, 70.0, 5.5, 102.0, 11.0)
+    add_keepout(board, 34.5, 69.5, 65.5, 90.5)
+    add_keepout(board, 36.0, 3.5, 70.5, 10.5)
 
 
 def add_gnd_zone(board):
-    for layer in (pcbnew.F_Cu, pcbnew.B_Cu):
+    for layer in (pcbnew.F_Cu, pcbnew.In1_Cu, pcbnew.In2_Cu, pcbnew.B_Cu):
         zone = pcbnew.ZONE(board)
         zone.SetLayer(layer)
         zone.SetNet(board.FindNet("GND"))
@@ -2323,7 +2371,7 @@ def add_gnd_zone(board):
         zone.SetPadConnection(pcbnew.ZONE_CONNECTION_FULL)
         outline = zone.Outline()
         outline.NewOutline()
-        for x, y in ((0.6, 0.6), (105.4, 0.6), (105.4, 70.4), (0.6, 70.4)):
+        for x, y in ((0.6, 0.6), (74.4, 0.6), (74.4, 99.4), (0.6, 99.4)):
             outline.Append(pcbnew.FromMM(x), pcbnew.FromMM(y))
         board.Add(zone)
 
@@ -2351,7 +2399,7 @@ def export_fab(pcb_path: Path, outdir: Path) -> None:
     outdir.mkdir(parents=True, exist_ok=True)
     subprocess.check_call(
         [KICAD_CLI, "pcb", "export", "gerbers", "-o", str(outdir), "--layers",
-         "F.Cu,B.Cu,F.Paste,B.Paste,F.SilkS,B.SilkS,F.Mask,B.Mask,Edge.Cuts",
+         "F.Cu,In1.Cu,In2.Cu,B.Cu,F.Paste,B.Paste,F.SilkS,B.SilkS,F.Mask,B.Mask,Edge.Cuts",
          str(pcb_path)]
     )
     subprocess.check_call(
