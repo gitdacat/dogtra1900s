@@ -32,7 +32,7 @@ HEADER_PINS = {
     "3": "I2C_SDA",
     "4": "I2C_SCL",
     "5": "ADC_AUDIO",
-    "6": "ADC_RSSI",
+    "6": "ADC_ENV",
     "7": "FSK_SEL",
     "8": "TX_EN",
     "9": "RX_MUTE",
@@ -46,7 +46,7 @@ HEADER_LABELS = [
     "SDA",
     "SCL",
     "AUDIO",
-    "RSSI",
+    "ENV",
     "FSK",
     "TXEN",
     "MUTE",
@@ -705,7 +705,7 @@ def add_common(sch: Schematic, variant: str) -> None:
         ("TP3", "SDA", "I2C_SDA", (16.0, 62.0, 0)),
         ("TP4", "SCL", "I2C_SCL", (20.0, 62.0, 0)),
         ("TP5", "AUDIO", "ADC_AUDIO", (24.0, 62.0, 0)),
-        ("TP6", "RSSI", "ADC_RSSI", (28.0, 62.0, 0)),
+        ("TP6", "ENV", "ADC_ENV", (28.0, 62.0, 0)),
         ("TP7", "TXEN", "TX_EN", (32.0, 90.0, 0)),
         ("TP8", "FSK", "FSK_SEL", (38.0, 90.0, 0)),
         ("TP9", "MUTE", "RX_MUTE", (44.0, 90.0, 0)),
@@ -751,6 +751,9 @@ def add_mc3361_if(sch: Schematic, if_khz: int) -> None:
             pcb=(88.0, 42.0, 0),
         )
     )
+    # Pin 13 is scan control, a squelch-state output. It is not RSSI, and its
+    # high level is about 0.5 V below the supply, so it is left unconnected.
+    sch.nc(sch.parts[-1], "13")
     sch.add(cpart("C20", "100nF", 132.08, 187.96, "+3V3_RF", "GND", (82.0, 42.0, 0)))
     sch.add(cpart("C21", "100nF", 132.08, 198.12, "MC_DEC1", "GND", (82.0, 46.0, 0)))
     sch.add(cpart("C22", "100nF", 132.08, 208.28, "MC_DEC2", "GND", (82.0, 50.0, 0)))
@@ -849,12 +852,17 @@ def add_mc3361_if(sch: Schematic, if_khz: int) -> None:
         sch.add(cpart("C25", "47pF", 243.84, 223.52, "QUAD", "GND", (100.0, 50.0, 0)))
         sch.add(cpart("C26", "33pF", 264.16, 223.52, "QUAD", "GND", (104.0, 50.0, 0), dnp=True))
 
-    # Audio AC-couple and bias into ADC range. RSSI from scan/meter pin.
-    sch.add(cpart("C27", "100nF", 193.04, 233.68, "AUDIO_RAW", "AUDIO_AC", (94.0, 42.0, 0)))
-    sch.add(rpart("R16", "10k", 213.36, 233.68, "AUDIO_AC", "AUDIO_BIAS", (94.0, 46.0, 0)))
-    sch.add(rpart("R17", "10k", 233.68, 233.68, "+3V3", "AUDIO_BIAS", (94.0, 50.0, 0)))
-    sch.add(rpart("R18", "10k", 254.0, 233.68, "AUDIO_BIAS", "GND", (98.0, 42.0, 0)))
-    sch.add(cpart("C28", "10nF", 274.32, 233.68, "AUDIO_BIAS", "GND", (98.0, 46.0, 0)))
+    # Filter amp is the MC3361 audio low-pass: pin 9 -> pin 10, output on pin 11.
+    sch.add(cpart("C33", "1nF", 193.04, 233.68, "AUDIO_RAW", "FILT_IN", (94.0, 54.0, 0)))
+    sch.add(rpart("R24", "68k", 213.36, 233.68, "FILT_OUT", "FILT_IN", (94.0, 58.0, 90)))
+    sch.add(rpart("R25", "0R", 233.68, 233.68, "FILT_OUT", "AUDIO_FILT", (102.0, 54.0, 0)))
+    # Default audio tap is the filtered discriminator output. R25 is populated.
+    sch.add(cpart("C27", "100nF", 254.0, 233.68, "AUDIO_FILT", "AUDIO_AC", (94.0, 42.0, 0)))
+    sch.add(rpart("R16", "10k", 274.32, 233.68, "AUDIO_AC", "AUDIO_BIAS", (94.0, 46.0, 0)))
+    # Bias at 1.10 V so a 1.4 Vpp discriminator swing stays inside the 0 to 2.5 V ADC range.
+    sch.add(rpart("R17", "20k", 294.64, 233.68, "+3V3", "AUDIO_BIAS", (94.0, 50.0, 0)))
+    sch.add(rpart("R18", "10k", 314.96, 233.68, "AUDIO_BIAS", "GND", (98.0, 42.0, 0)))
+    sch.add(cpart("C28", "10nF", 335.28, 233.68, "AUDIO_BIAS", "GND", (98.0, 46.0, 0)))
     sch.add(
         Part(
             "U8",
@@ -870,22 +878,38 @@ def add_mc3361_if(sch: Schematic, if_khz: int) -> None:
         )
     )
     sch.add(cpart("C29", "100nF", 325.12, 198.12, "+3V3", "GND", (108.0, 36.0, 0)))
-    sch.add(rpart("R19", "47k", 193.04, 248.92, "SCAN", "RSSI_RAW", (100.0, 42.0, 0)))
-    sch.add(cpart("C30", "10nF", 213.36, 248.92, "RSSI_RAW", "GND", (104.0, 42.0, 0)))
-    sch.add(rpart("R20", "10k", 233.68, 248.92, "RSSI_RAW", "ADC_RSSI", (108.0, 46.0, 0)))
-    sch.add(cpart("C31", "10nF", 254.0, 248.92, "ADC_RSSI", "GND", (112.0, 46.0, 0)))
     sch.add(rpart("R21", "100k", 274.32, 248.92, "SQUELCH", "GND", (112.0, 42.0, 0)))
     sch.add(rpart("R22", "10k", 294.64, 248.92, "RX_MUTE", "MUTE", (112.0, 38.0, 0)))
-    # Spare ADC sees the raw discriminator audio before the buffer, useful if the op-amp clips.
-    sch.add(rpart("R23", "10k", 314.96, 248.92, "AUDIO_RAW", "ADC_SPARE", (116.0, 42.0, 0)))
-    sch.add(cpart("C32", "10nF", 335.28, 248.92, "ADC_SPARE", "GND", (116.0, 46.0, 0)))
-    # FILT amp used as extra audio low-pass as in the MC3361 application note.
-    sch.add(rpart("R24", "68k", 193.04, 264.16, "FILT_OUT", "FILT_IN", (94.0, 54.0, 90)))
-    sch.add(cpart("C33", "1nF", 213.36, 264.16, "FILT_OUT", "AUDIO_RAW", (98.0, 54.0, 0)))
-    sch.add(rpart("R25", "0R", 233.68, 264.16, "FILT_OUT", "AUDIO_RAW", (102.0, 54.0, 0), dnp=True))
-    # Q ADC unused on the superhet variants; bias to mid-rail so the pin is not floating.
-    sch.add(rpart("R26", "10k", 254.0, 264.16, "+3V3", "ADC_Q", (116.0, 52.0, 0)))
-    sch.add(rpart("R27", "10k", 274.32, 264.16, "ADC_Q", "GND", (116.0, 56.0, 0)))
+    # Spare ADC is the raw pin-9 audio, AC-coupled and biased to 1.10 V.
+    sch.add(cpart("C32", "100nF", 314.96, 248.92, "AUDIO_RAW", "SPARE_AC", (116.0, 42.0, 0)))
+    sch.add(rpart("R23", "10k", 335.28, 248.92, "SPARE_AC", "ADC_SPARE", (116.0, 46.0, 0)))
+    sch.add(rpart("R28", "20k", 193.04, 264.16, "+3V3", "ADC_SPARE", (70.0, 86.0, 0)))
+    sch.add(rpart("R29", "10k", 213.36, 264.16, "ADC_SPARE", "GND", (76.0, 86.0, 0)))
+    sch.add(cpart("C35", "10nF", 233.68, 264.16, "ADC_SPARE", "GND", (82.0, 86.0, 0)))
+    # MC3361B has no RSSI pin. Envelope-detect RX_IN and divide it into the ADC range.
+    sch.add(
+        Part(
+            "D3",
+            "Diode:BAT54S",
+            "BAT54S",
+            "Package_TO_SOT_SMD:SOT-23",
+            254.0,
+            264.16,
+            {"1": "ENV_RF", "2": "ENV_RAW", "3": "ENV_RAW"},
+            "C47546",
+            "BAT54S,215",
+            pcb=(116.0, 80.0, 0),
+        )
+    )
+    sch.add(cpart("C34", "1nF", 254.0, 294.64, "RX_IN", "ENV_RF", (110.0, 80.0, 0)))
+    sch.add(cpart("C30", "1nF", 274.32, 294.64, "ENV_RAW", "GND", (116.0, 86.0, 0)))
+    sch.add(rpart("R19", "47k", 294.64, 294.64, "ENV_RAW", "GND", (122.0, 80.0, 0)))
+    sch.add(rpart("R20", "10k", 314.96, 294.64, "ENV_RAW", "ADC_ENV", (122.0, 86.0, 0)))
+    sch.add(rpart("R30", "20k", 335.28, 294.64, "ADC_ENV", "GND", (128.0, 80.0, 0)))
+    sch.add(cpart("C31", "10nF", 355.6, 294.64, "ADC_ENV", "GND", (128.0, 86.0, 0)))
+    # Q ADC unused on the superhet variants; bias to 1.10 V so the pin is not floating.
+    sch.add(rpart("R26", "20k", 254.0, 320.04, "+3V3", "ADC_Q", (100.0, 86.0, 0)))
+    sch.add(rpart("R27", "10k", 274.32, 320.04, "ADC_Q", "GND", (106.0, 86.0, 0)))
 
 
 def add_direct_conversion(sch: Schematic) -> None:
@@ -894,37 +918,31 @@ def add_direct_conversion(sch: Schematic) -> None:
     sch.add(lpart("L2", "1uH", 152.4, 198.12, "RX_IN", "GND", (86.0, 46.0, 0), lcsc="C395005"))
     sch.add(cpart("C21", "1nF", 172.72, 198.12, "RX_IN", "MIX_RF", (90.0, 42.0, 0)))
     sch.add(rpart("R12", "1k", 193.04, 187.96, "LO_RX", "MIX_LO", (90.0, 46.0, 0)))
+    # Sum RF and LO into the detector anode. BAT54S: pin 1 anode, pin 3 cathode.
+    sch.add(rpart("R22", "1k", 213.36, 187.96, "MIX_RF", "MIX_SUM", (84.0, 46.0, 0)))
+    sch.add(rpart("R23", "1k", 233.68, 187.96, "MIX_LO", "MIX_SUM", (90.0, 50.0, 0)))
     sch.add(
         Part(
             "D2",
             "Diode:BAT54S",
             "BAT54S",
             "Package_TO_SOT_SMD:SOT-23",
-            213.36,
+            254.0,
             198.12,
-            {},
+            {"1": "MIX_SUM", "2": "AUDIO_RAW", "3": "AUDIO_RAW"},
             "C47546",
             "BAT54S,215",
             pcb=(96.0, 42.0, 0),
         )
     )
-    # BAT54S pinout is parsed; connect after we know pins.
-    d2 = sch.parts[-1]
-    pins = CACHE.get("Diode:BAT54S").pins
-    # Typical BAT54S: pin 1 anode1, pin 2 anode2/cathode, pin 3 cathode. Connect by number.
-    # Use a conservative mapping: 1 -> MIX_RF, 2 -> AUDIO_RAW, 3 -> MIX_LO if present.
-    numbers = sorted(pins, key=lambda n: int(n) if n.isdigit() else 99)
-    mapping = {}
-    nets = ["MIX_RF", "AUDIO_RAW", "MIX_LO"]
-    for i, num in enumerate(numbers):
-        mapping[num] = nets[i] if i < len(nets) else "GND"
-    d2.pins = mapping
 
-    sch.add(cpart("C22", "1nF", 233.68, 198.12, "AUDIO_RAW", "GND", (96.0, 48.0, 0)))
-    sch.add(rpart("R13", "10k", 254.0, 198.12, "AUDIO_RAW", "AUDIO_AC", (100.0, 42.0, 0)))
-    sch.add(cpart("C23", "100nF", 274.32, 198.12, "AUDIO_AC", "AUDIO_BIAS", (100.0, 46.0, 0)))
-    sch.add(rpart("R14", "10k", 294.64, 187.96, "+3V3", "AUDIO_BIAS", (100.0, 50.0, 0)))
-    sch.add(rpart("R15", "10k", 294.64, 208.28, "AUDIO_BIAS", "GND", (104.0, 42.0, 0)))
+    sch.add(cpart("C22", "1nF", 274.32, 198.12, "AUDIO_RAW", "GND", (96.0, 48.0, 0)))
+    sch.add(rpart("R13", "10k", 294.64, 198.12, "AUDIO_RAW", "GND", (100.0, 42.0, 0)))
+    sch.add(cpart("C23", "100nF", 314.96, 198.12, "AUDIO_RAW", "AUDIO_AC", (100.0, 46.0, 0)))
+    sch.add(rpart("R24", "10k", 335.28, 198.12, "AUDIO_AC", "AUDIO_BIAS", (104.0, 46.0, 0)))
+    # 1.10 V bias and the series resistor keep the detector swing inside 0 to 2.5 V.
+    sch.add(rpart("R14", "20k", 193.04, 213.36, "+3V3", "AUDIO_BIAS", (100.0, 50.0, 0)))
+    sch.add(rpart("R15", "10k", 213.36, 213.36, "AUDIO_BIAS", "GND", (104.0, 42.0, 0)))
     sch.add(
         Part(
             "U8",
@@ -956,19 +974,22 @@ def add_direct_conversion(sch: Schematic) -> None:
             pcb=(96.0, 52.0, 0),
         )
     )
-    d3 = sch.parts[-1]
-    numbers = sorted(CACHE.get("Diode:BAT54S").pins, key=lambda n: int(n) if n.isdigit() else 99)
-    d3.pins = {numbers[0]: "RX_IN", numbers[1]: "ENV_RAW", numbers[2]: "GND"} if len(numbers) >= 3 else {"1": "RX_IN", "2": "ENV_RAW"}
+    # BAT54S pin 1 is the anode and pin 3 is the cathode. Pin 2 is tied to the cathode.
+    sch.parts[-1].pins = {"1": "RX_IN", "2": "ENV_RAW", "3": "ENV_RAW"}
     sch.add(cpart("C25", "1nF", 233.68, 223.52, "ENV_RAW", "GND", (100.0, 52.0, 0)))
     sch.add(rpart("R16", "47k", 254.0, 223.52, "ENV_RAW", "GND", (104.0, 52.0, 0)))
-    sch.add(rpart("R17", "10k", 274.32, 223.52, "ENV_RAW", "ADC_RSSI", (108.0, 52.0, 0)))
-    sch.add(cpart("C26", "10nF", 294.64, 223.52, "ADC_RSSI", "GND", (112.0, 52.0, 0)))
-    sch.add(rpart("R18", "10k", 314.96, 223.52, "AUDIO_RAW", "ADC_SPARE", (112.0, 46.0, 0)))
-    sch.add(cpart("C27", "10nF", 335.28, 223.52, "ADC_SPARE", "GND", (116.0, 46.0, 0)))
-    # Q channel unused on this variant; bias to mid-rail so the ADC pin is not floating.
-    sch.add(rpart("R19", "10k", 213.36, 243.84, "+3V3", "ADC_Q", (116.0, 52.0, 0)))
-    sch.add(rpart("R20", "10k", 233.68, 243.84, "ADC_Q", "GND", (116.0, 56.0, 0)))
-    sch.add(rpart("R21", "10k", 254.0, 243.84, "RX_MUTE", "GND", (90.0, 52.0, 0)))
+    sch.add(rpart("R17", "10k", 274.32, 223.52, "ENV_RAW", "ADC_ENV", (108.0, 52.0, 0)))
+    # 20k to ground limits a 3.3 V envelope to 2.2 V at the header.
+    sch.add(rpart("R25", "20k", 294.64, 223.52, "ADC_ENV", "GND", (112.0, 56.0, 0)))
+    sch.add(cpart("C26", "10nF", 314.96, 223.52, "ADC_ENV", "GND", (112.0, 52.0, 0)))
+    sch.add(cpart("C27", "100nF", 335.28, 223.52, "AUDIO_RAW", "SPARE_AC", (116.0, 46.0, 0)))
+    sch.add(rpart("R18", "10k", 193.04, 243.84, "SPARE_AC", "ADC_SPARE", (116.0, 50.0, 0)))
+    sch.add(rpart("R26", "20k", 213.36, 243.84, "+3V3", "ADC_SPARE", (116.0, 58.0, 0)))
+    sch.add(rpart("R27", "10k", 233.68, 243.84, "ADC_SPARE", "GND", (122.0, 58.0, 0)))
+    # Q channel unused on this variant; bias to 1.10 V so the ADC pin is not floating.
+    sch.add(rpart("R19", "20k", 254.0, 243.84, "+3V3", "ADC_Q", (116.0, 64.0, 0)))
+    sch.add(rpart("R20", "10k", 274.32, 243.84, "ADC_Q", "GND", (122.0, 64.0, 0)))
+    sch.add(rpart("R21", "10k", 294.64, 243.84, "RX_MUTE", "GND", (90.0, 52.0, 0)))
 
 
 def build_schematic(variant: str) -> Schematic:
@@ -1091,6 +1112,12 @@ def layout_for(title: str) -> dict[str, tuple[float, float, float]]:
             "R19": (78.0, 82.0, 0),
             "R20": (84.0, 82.0, 0),
             "R21": (90.0, 82.0, 0),
+            "R22": (96.0, 46.0, 0),
+            "R23": (102.0, 46.0, 0),
+            "R24": (110.0, 58.0, 0),
+            "R25": (122.0, 74.0, 0),
+            "R26": (96.0, 82.0, 0),
+            "R27": (102.0, 82.0, 0),
         })
         return common
     common.update({
@@ -1129,6 +1156,12 @@ def layout_for(title: str) -> dict[str, tuple[float, float, float]]:
         "R25": (94.0, 80.0, 0),
         "R26": (100.0, 80.0, 0),
         "R27": (106.0, 80.0, 0),
+        "R28": (70.0, 86.0, 0),
+        "R29": (76.0, 86.0, 0),
+        "C35": (82.0, 86.0, 0),
+        "D3": (116.0, 80.0, 0),
+        "C34": (110.0, 80.0, 0),
+        "R30": (122.0, 80.0, 0),
     })
     if title.startswith("A "):
         common["FL3"] = (108.0, 88.0, 0)
@@ -1249,8 +1282,11 @@ def build_pcb(sch: Schematic, path: Path, title: str) -> None:
     routed = pcbnew.LoadBoard(str(path))
     remove_dangling_tracks(routed)
     fill_zones(routed)
+    remove_illegal_gnd_vias(routed)
     stitch_gnd_islands(routed)
     stitch_gnd_planes(routed)
+    fill_zones(routed)
+    stitch_isolated_gnd_pads(routed)
     fill_zones(routed)
     join_gnd_islands(routed)
     fill_zones(routed)
@@ -1403,8 +1439,11 @@ def _copper_clear(board, x, y, ignore_net="GND") -> bool:
             bb = pad.GetBoundingBox()
             pad_r = max(pcbnew.ToMM(bb.GetWidth()), pcbnew.ToMM(bb.GetHeight())) / 2
             if pad.GetAttribute() == pcbnew.PAD_ATTRIB_PTH:
-                drill_r = pcbnew.ToMM(pad.GetDrillSize().x) / 2
-                if math.hypot(px - x, py - y) < via_drill_r + hole_clearance + drill_r + 0.15:
+                drill_r = pcbnew.ToMM(pad.GetDrillSize().x) / 2.0
+                pad_r = max(pcbnew.ToMM(pad.GetSize().x), pcbnew.ToMM(pad.GetSize().y)) / 2.0
+                if math.hypot(px - x, py - y) < via_radius + hole_clearance + pad_r + 0.2:
+                    return False
+                if math.hypot(px - x, py - y) < via_drill_r + hole_clearance + drill_r + 0.4:
                     return False
             if pad.GetNetname() == ignore_net:
                 continue
@@ -1436,6 +1475,19 @@ def _point_in_outline(outline, x, y) -> bool:
     return outline.PointInside(pcbnew.VECTOR2I(pcbnew.FromMM(x), pcbnew.FromMM(y)))
 
 
+def remove_illegal_gnd_vias(board) -> None:
+    """Drop GND vias that sit too close to a pad hole or another via."""
+    for track in list(board.GetTracks()):
+        if track.GetClass() != "PCB_VIA" or track.GetNetname() != "GND":
+            continue
+        x = pcbnew.ToMM(track.GetPosition().x)
+        y = pcbnew.ToMM(track.GetPosition().y)
+        board.Delete(track)
+        if _copper_clear(board, x, y):
+            gen_net = board.FindNet("GND")
+            add_via(board, x, y, gen_net)
+
+
 def stitch_gnd_islands(board) -> None:
     """Place a GND via in each filled pour island that is large enough."""
     gnd = board.FindNet("GND")
@@ -1463,7 +1515,10 @@ def stitch_gnd_islands(board) -> None:
             while yy <= y2 and not placed:
                 xx = x1
                 while xx <= x2 and not placed:
-                    if _point_in_outline(outline, xx, yy) and _copper_clear(board, xx, yy):
+                    back = next((z for z in board.Zones() if z.GetNetname() == "GND" and z.GetLayer() == pcbnew.B_Cu), None)
+                    back_main = _main_outline(back)
+                    on_back = back_main is not None and _point_in_outline(back_main, xx, yy)
+                    if _point_in_outline(outline, xx, yy) and on_back and _copper_clear(board, xx, yy):
                         add_via(board, xx, yy, gnd)
                         placed = True
                     xx += step
@@ -1512,6 +1567,9 @@ def _track_clear(board, x1, y1, x2, y2, ignore_net="GND") -> bool:
         t = i / steps
         x = x1 + (x2 - x1) * t
         y = y1 + (y2 - y1) * t
+        # The first millimetre leaves the source pad and may sit beside a neighbour.
+        if math.hypot(x - x1, y - y1) < 1.0:
+            continue
         if not (1.0 < x < 149.0 and 1.0 < y < 99.0):
             return False
         for fp in board.GetFootprints():
@@ -1539,6 +1597,39 @@ def _track_clear(board, x1, y1, x2, y2, ignore_net="GND") -> bool:
     return True
 
 
+def stitch_isolated_gnd_pads(board) -> None:
+    """Drop a GND via beside each SMD GND pad that the front pour did not join."""
+    gnd = board.FindNet("GND")
+    front = next((z for z in board.Zones() if z.GetNetname() == "GND" and z.GetLayer() == pcbnew.F_Cu), None)
+    back = next((z for z in board.Zones() if z.GetNetname() == "GND" and z.GetLayer() == pcbnew.B_Cu), None)
+    main = _main_outline(front)
+    back_main = _main_outline(back)
+    if gnd is None or main is None or back_main is None:
+        return
+    for fp in board.GetFootprints():
+        for pad in fp.Pads():
+            if pad.GetNetname() != "GND" or pad.GetAttribute() == pcbnew.PAD_ATTRIB_PTH:
+                continue
+            x, y = pad_pos(pad)
+            if _point_in_outline(main, x, y):
+                continue
+            placed = False
+            for dx, dy in ((1.3, 0), (-1.3, 0), (0, 1.3), (0, -1.3), (1.3, 1.3), (-1.3, 1.3), (1.3, -1.3), (-1.3, -1.3)):
+                vx, vy = x + dx, y + dy
+                if not _copper_clear(board, vx, vy):
+                    continue
+                if not _point_in_outline(back_main, vx, vy):
+                    continue
+                if not _track_clear(board, x, y, vx, vy):
+                    continue
+                add_via(board, vx, vy, gnd)
+                add_track(board, x, y, vx, vy, gnd, pcbnew.F_Cu, 0.25)
+                placed = True
+                break
+            if placed:
+                continue
+
+
 def join_gnd_islands(board) -> None:
     """Tie isolated GND pads and pour islands back to the main ground pour."""
     gnd = board.FindNet("GND")
@@ -1546,6 +1637,22 @@ def join_gnd_islands(board) -> None:
     back = next((z for z in board.Zones() if z.GetNetname() == "GND" and z.GetLayer() == pcbnew.B_Cu), None)
     if gnd is None or front is None:
         return
+
+    def main_points_near(outline, x, y):
+        found = []
+        for radius in (4.0, 8.0, 16.0, 30.0):
+            yy = y - radius
+            while yy <= y + radius:
+                xx = x - radius
+                while xx <= x + radius:
+                    if _point_in_outline(outline, xx, yy):
+                        found.append((math.hypot(xx - x, yy - y), xx, yy))
+                    xx += 1.0
+                yy += 1.0
+            if len(found) >= 8:
+                break
+        found.sort()
+        return [(xx, yy) for _, xx, yy in found[:40]]
 
     def nearest_main_point(outline, x, y):
         best = None
@@ -1576,18 +1683,27 @@ def join_gnd_islands(board) -> None:
             x, y = pad_pos(pad)
             if _point_in_outline(main, x, y):
                 continue
-            target = nearest_main_point(main, x, y)
-            if target is None:
+            targets = main_points_near(main, x, y)
+            joined = False
+            for tx, ty in targets:
+                if math.hypot(tx - x, ty - y) < 0.4:
+                    continue
+                if _track_clear(board, x, y, tx, ty):
+                    add_track(board, x, y, tx, ty, gnd, pcbnew.F_Cu, 0.3)
+                    joined = True
+                    break
+                if _track_clear(board, x, y, tx, y) and _track_clear(board, tx, y, tx, ty):
+                    add_track(board, x, y, tx, y, gnd, pcbnew.F_Cu, 0.3)
+                    add_track(board, tx, y, tx, ty, gnd, pcbnew.F_Cu, 0.3)
+                    joined = True
+                    break
+                if _track_clear(board, x, y, x, ty) and _track_clear(board, x, ty, tx, ty):
+                    add_track(board, x, y, x, ty, gnd, pcbnew.F_Cu, 0.3)
+                    add_track(board, x, ty, tx, ty, gnd, pcbnew.F_Cu, 0.3)
+                    joined = True
+                    break
+            if not joined:
                 continue
-            tx, ty = target
-            if _track_clear(board, x, y, tx, ty):
-                add_track(board, x, y, tx, ty, gnd, pcbnew.F_Cu, 0.3)
-            elif _track_clear(board, x, y, tx, y) and _track_clear(board, tx, y, tx, ty):
-                add_track(board, x, y, tx, y, gnd, pcbnew.F_Cu, 0.3)
-                add_track(board, tx, y, tx, ty, gnd, pcbnew.F_Cu, 0.3)
-            elif _track_clear(board, x, y, x, ty) and _track_clear(board, x, ty, tx, ty):
-                add_track(board, x, y, x, ty, gnd, pcbnew.F_Cu, 0.3)
-                add_track(board, x, ty, tx, ty, gnd, pcbnew.F_Cu, 0.3)
 
     # Join a split back pour to the front main pour with one via.
     if back is not None and back.IsFilled():

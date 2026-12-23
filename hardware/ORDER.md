@@ -24,8 +24,8 @@ Separate designs cost more in setup and assembly fees than one design. That is t
 
 | Design | Files | Default populated receive parts |
 | --- | --- | --- |
-| A, 455 kHz superhet | `variant-a-455/` | MC3361 C7302, 17.5 kHz filter C55862935, 680 µH C724310 |
-| B, 10.7 MHz superhet | `variant-b-10m7/` | MC3361 C7302, 180 kHz filter C19191232, 4.7 µH C2921054 |
+| A, 455 kHz superhet | `variant-a-455/` | MC3361 C7302, 17.5 kHz filter C55862935, 680 µH C724310, envelope detector BAT54S C47546 |
+| B, 10.7 MHz superhet | `variant-b-10m7/` | MC3361 C7302, 180 kHz filter C19191232, 4.7 µH C2921054, envelope detector BAT54S C47546 |
 | C, direct conversion | `variant-c-dc/` | BAT54S C47546, MCP6001 C116490, 1 µH C395005 |
 
 Common assembled parts on every board:
@@ -37,6 +37,7 @@ Common assembled parts on every board:
 | 25 MHz crystal | X322525MMB4SI | C70582 | 10 pF load. |
 | RF switch | SN74LVC1G3157DBVR | C10426 | Three per board. |
 | Op-amp | MCP6001T-I/OT | C116490 | Audio bias buffer. |
+| Envelope diode, A and B | BAT54S | C47546 | One per superhet board. Variant C already uses two. |
 | Power LED | KT-0603R | C2286 | Shows that the header 3.3 V is present. |
 
 Removed from the previous boards, and not ordered: ESP32-C3-WROOM-02-N4 C2934560, USB-C C165948, ME6211 C82942, RESET/BOOT buttons C318884, and the USB, regulator, and module-support passives.

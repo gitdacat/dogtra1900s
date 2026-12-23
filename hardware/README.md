@@ -37,15 +37,28 @@ The pinout is the same on variants A, B, and C. Pin 1 is the square pad, marked 
 | 3 | SDA | `I2C_SDA` | I2C data to the Si5351, 4.7 kOhm pull-up on this board |
 | 4 | SCL | `I2C_SCL` | I2C clock to the Si5351, 4.7 kOhm pull-up on this board |
 | 5 | AUDIO | `ADC_AUDIO` | Buffered discriminator or detector output |
-| 6 | RSSI | `ADC_RSSI` | RSSI on A and B, envelope on C |
+| 6 | ENV | `ADC_ENV` | Envelope / amplitude detector, divided into the ADC range |
 | 7 | FSK | `FSK_SEL` | Selects transmit tone 0 or tone 1, pulled up |
 | 8 | TXEN | `TX_EN` | Enables the transmit path, pulled down so the default is receive |
 | 9 | MUTE | `RX_MUTE` | MC3361 mute on A and B. On C the pin is pulled to ground and is not a radio control |
 | 10 | SPARE | `ADC_SPARE` | Raw discriminator or detector audio before the buffer |
-| 11 | Q | `ADC_Q` | Spare ADC, biased to mid-rail |
+| 11 | Q | `ADC_Q` | Spare ADC, biased at 1.10 V |
 | 12 | GND | `GND` | Ground |
 
-Wire these signals to 3.3 V GPIOs on the external board. The audio, RSSI, spare, and Q pins are biased for an ADC input.
+Wire these signals to 3.3 V GPIOs on the external board. AUDIO, ENV, SPARE, and Q are analog outputs for a 3.3 V ESP32-C3 ADC. The ADC effective range used here is 0 to 2.5 V, and none of these pins is driven above 3.3 V.
+
+## Analog levels at the header
+
+MC3361B pin 13 is Scan Control, not RSSI. The datasheet gives scan low as 0 to 0.4 V and scan high as at least 3.0 V, typically 3.5 V at VCC 4.0 V. At 3.3 V the same pin rises to about 0.5 V below the supply. That output is left unconnected. A divider would have made the voltage safer, but it still would not have been signal strength.
+
+| Pin | A and B | C |
+| --- | --- | --- |
+| AUDIO | Filtered discriminator audio, AC-coupled and biased at 1.10 V. Typical filtered audio is 800 mVpp, so the header sits near 0.70 to 1.50 V. | Product-detector audio, AC-coupled, attenuated, and biased at 1.10 V. The series resistor keeps a large detector swing inside 0 to 2.5 V. |
+| ENV | BAT54S envelope detector on RX_IN, then 10 kOhm / 20 kOhm divider. No signal is near 0 V. A 3.3 V envelope reaches 2.20 V. | Same divider on the envelope detector. |
+| SPARE | Raw pin-9 audio, AC-coupled and biased at 1.10 V. Typical pin-9 audio is 1.4 Vpp, so the header sits near 0.40 to 1.80 V. | Detector audio, AC-coupled, attenuated, and biased at 1.10 V. |
+| Q | Unused, biased at 1.10 V by 20 kOhm / 10 kOhm. | Unused, biased at 1.10 V. |
+
+The envelope pin is an amplitude indication. It is not a calibrated RSSI meter.
 
 ## What is common
 
@@ -54,8 +67,8 @@ Wire these signals to 3.3 V GPIOs on the external board. The audio, RSSI, spare,
 - `TX_EN` enables the transmit path. Default is receive. Transmit stays unused until captures are decoded.
 - Shared antenna through a 74LVC1G3157 so transmit does not feed straight into the receiver.
 - Printed 27 MHz loop, loading-capacitor pads, and a hand-solder pad for a short wire fallback.
-- Discriminator or detector audio and RSSI or envelope, AC-coupled and biased into the ADC range.
-- Test pads: 3V3, GND, SDA, SCL, AUDIO, RSSI, TXEN, FSK, MUTE.
+- Discriminator or detector audio, a raw audio spare, and an envelope detector, all conditioned for the ESP32-C3 ADC range.
+- Test pads: 3V3, GND, SDA, SCL, AUDIO, ENV, TXEN, FSK, MUTE.
 - A power LED on the 3.3 V rail.
 
 ## Default stuffing and DNP parts
@@ -64,7 +77,8 @@ Populated by default:
 
 - Variant A: FL1 = HCCF2-455.000-LTCAUL, 17.5 kHz, C55862935. L2 = 680 µH quadrature inductor.
 - Variant B: FL1 = HCCF3-10.700-LTCVS3L, 180 kHz, C19191232. L2 = 4.7 µH quadrature inductor.
-- Variant C: no MC3361 and no ceramic IF filter.
+- Variant A and B: BAT54S envelope detector D3 on the receive input.
+- Variant C: no MC3361 and no ceramic IF filter. D2 and D3 are BAT54S, with pin 1 as the anode and pin 3 as the cathode.
 
 Unpopulated by default:
 
@@ -95,11 +109,11 @@ KiCad 9.0.9.
 
 | Variant | ERC | DRC |
 | --- | --- | --- |
-| A | 0 errors, 0 warnings | 0 errors, 0 unconnected items; 4 silkscreen-over-mask warnings |
-| B | 0 errors, 0 warnings | 0 errors, 0 unconnected items; 1 silkscreen-over-mask warning |
-| C | 0 errors, 0 warnings | 0 errors, 0 unconnected items; 1 silkscreen-over-mask warning |
+| A | 0 errors, 0 warnings | 0 errors, 0 warnings, 0 unconnected items |
+| B | 0 errors, 0 warnings | 0 errors, 0 warnings, 0 unconnected items |
+| C | 0 errors, 0 warnings | 0 errors, 0 warnings, 0 unconnected items |
 
-The silkscreen warnings are footprint outlines clipped by solder mask on the antenna and, on variant A, on the filter and quadrature-inductor outlines. They do not change copper or the circuit. The earlier unconnected GND pour islands are gone, and the dangling `LO_RX` track on variant B is gone.
+The earlier silkscreen-over-mask warnings came from footprint outline rectangles on the antenna, filters, and quadrature inductor. Those outlines are now on the fabrication layer, so the warnings are gone.
 
 Reports: `variant-*/erc.rpt` and `variant-*/drc.rpt`.
 
