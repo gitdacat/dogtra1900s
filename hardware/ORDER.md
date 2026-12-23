@@ -14,7 +14,7 @@ These boards do not include an ESP32 module or a USB-C connector. The owner's ex
 3. Put all three orders in one payment / one shipment if the cart allows it. If the site ships each order separately, place them together on the same day and ask for combined shipping.
 4. Do not panel the three boards. The layouts and outlines are the same size, but the copper and parts differ, so a panel would mix designs.
 5. Quantity: 5 assembled boards of each variant. That is the usual JLCPCB assembly minimum and gives a spare of each receive architecture.
-6. PCB: 2 layers, 1.6 mm, 150 mm × 100 mm. Confirm the CPL Y sign when uploading. The KiCad position file uses KiCad's Y convention; JLCPCB's KiCad CPL option is the matching choice.
+6. PCB: 2 layers, 1.6 mm, 106 mm × 71 mm. That is half the area of the previous 150 mm × 100 mm outline. Confirm the CPL Y sign when uploading. The KiCad position file uses KiCad's Y convention; JLCPCB's KiCad CPL option is the matching choice.
 7. Mark DNP lines as do-not-place. Leave those footprints empty.
 8. J1 is a through-hole 1x12 header. If the assembly quote does not place through-hole parts, leave J1 off the assembly and solder it after delivery. The loose headers below cover that case.
 
@@ -38,9 +38,14 @@ Common assembled parts on every board:
 | RF switch | SN74LVC1G3157DBVR | C10426 | Three per board. |
 | Op-amp | MCP6001T-I/OT | C116490 | Audio bias buffer. |
 | Envelope diode, A and B | BAT54S | C47546 | One per superhet board. Variant C already uses two. |
-| Power LED | KT-0603R | C2286 | Shows that the header 3.3 V is present. |
+| Power LED | KT-0603R | C2286 | Shows that the 3.3 V rail is present. Pad 1 is the cathode. |
+| 5 V input header | HC-PZ254-11.5L-1x2PZ, 1x2, 2.54 mm | C27985187 | J3. Through-hole. Hand-solder if assembly does not place it. |
+| 3.3 V regulator | ME6211C33M5G-N | C82942 | U3. Used only when JP1 selects the local regulator. |
+| Envelope amplifier | GALI-21+ | C3193259 | U10 on every board. |
+| Antenna trimmer | TZB4R500AB10R00, 7-50 pF | C125363 | CV1. Re-check stock before paying. |
+| 0 ohm jumper | 0603 0 ohm | C21189 | R31 transmit bypass, and the unfitted envelope fallbacks. |
 
-Removed from the previous boards, and not ordered: ESP32-C3-WROOM-02-N4 C2934560, USB-C C165948, ME6211 C82942, RESET/BOOT buttons C318884, and the USB, regulator, and module-support passives.
+Removed from the previous boards, and not ordered: ESP32-C3-WROOM-02-N4 C2934560, USB-C C165948, RESET/BOOT buttons C318884, and the USB and module-support passives.
 
 ## Loose parts in the same shipment
 
@@ -48,7 +53,13 @@ Buy these from LCSC, or from JLCPCB as a parts order if that option is available
 
 | Part | LCSC | Qty | Why |
 | --- | --- | --- | --- |
-| ZX-PZ2.54-1-12PZZ, 1x12 2.54 mm header | C7501268 | 6 | One header per assembled board if J1 is not placed, plus spares. Skip this line if the assembly order already places J1 on every board. |
+| ZX-PZ2.54-1-12PZZ, 1x12 2.54 mm header | C7501268 | 18 | Five boards of each of three variants is 15 boards. 18 covers every board if J1 is not placed, plus spares. |
+| HC-PZ254-11.5L-1x2PZ, 1x2 2.54 mm header | C27985187 | 18 | J3, if the 5 V fallback header is not placed by assembly. |
+| ME6211C33M5G-N | C82942 | 5 | Spare local regulators. |
+| GALI-21+ | C3193259 | 6 | Spare envelope amplifiers, plus the unfitted transmit amplifiers. |
+| TZB4R500AB10R00 trimmer | C125363 | 5 | Spare antenna trimmers. |
+| 0603 0 ohm | C21189 | 20 | Filter bypass, transmit bypass, and envelope fallbacks. |
+| 100 pF, 220 pF, 330 pF 0603 | C14858, C1604, C2991685 | 10 each | Larger antenna loads for the small loop. |
 | HCCF2-455.000-LTCAUL, 17.5 kHz | C55862935 | 5 | Spare for variant A |
 | HCCF2-455.000-LTWCDL, 10 kHz | C42392417 | 2 | Narrower fallback if 17.5 kHz is too wide. 10 kHz is close to the 8.27 kHz signal, so use it only after measuring. |
 | LTC455BW, about 30 kHz | C6585890 | 3 | Wider 455 kHz filter. Out of stock at LCSC when checked; buy only if stock has returned. Different package from FL1, hand-fit. |
@@ -66,6 +77,7 @@ Buy these from LCSC, or from JLCPCB as a parts order if that option is available
 | SI5351A-B-GTR | C504891 | 2 | Spare clock generators |
 | Female jumper wires, 2.54 mm | — | 12 | Connect J1 to the owner's ESP32-C3 board. Not an LCSC PCB part. |
 | Short wire, about 20 to 40 cm | — | 3 | Wire-antenna fallback. Not an LCSC PCB part. |
+| Wire, about 1 m | — | 3 | Longer wire-antenna fallback. Not an LCSC PCB part. |
 
 ## Parts checked and not ordered for assembly
 
@@ -78,7 +90,7 @@ Buy these from LCSC, or from JLCPCB as a parts order if that option is available
 | SN74CBT3253 | C424399 | 5 V part | Not used on the 3.3 V board |
 | ESP32-C3-WROOM-02-N4 | C2934560 | Previously used | Removed. The owner is using an external ESP32-C3 board. |
 | TYPE-C-31-M-12 | C165948 | Previously used | Removed with the onboard module. |
-| ME6211C33M5G-N | C82942 | Previously used | Removed. The header is fed 3.3 V directly. |
+| ME6211C33M5G-N | C82942 | Used again | Restored as the selectable 5 V fallback. Default power is still header 3.3 V. |
 
 ## Hand-soldered or hand-fitted items
 
