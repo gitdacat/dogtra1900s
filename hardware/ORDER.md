@@ -14,7 +14,7 @@ These boards do not include an ESP32 module or a USB-C connector. The owner's ex
 3. Put all three orders in one payment / one shipment if the cart allows it. If the site ships each order separately, place them together on the same day and ask for combined shipping.
 4. Do not panel the three boards. The layouts and outlines are the same size, but the copper and parts differ, so a panel would mix designs.
 5. Quantity: 5 assembled boards of each variant. That is the usual JLCPCB assembly minimum and gives a spare of each receive architecture.
-6. PCB: 2 layers, 1.6 mm, 106 mm × 71 mm. That is half the area of the previous 150 mm × 100 mm outline. Confirm the CPL Y sign when uploading. The KiCad position file uses KiCad's Y convention; JLCPCB's KiCad CPL option is the matching choice.
+6. PCB: 4 layers, 1.6 mm, 75 mm × 100 mm. That is half the area of the original 150 mm × 100 mm outline. Use the JLCPCB `JLC04161H-7628` stackup, or the PCBWay regular 4-layer 1.6 mm stackup: L1 top signal, L2 ground, L3 ground, L4 bottom signal. Upload the inner-layer Gerbers `*-GND.g1` and `*-GND2.g2` with the outer layers. Confirm the CPL Y sign when uploading. The KiCad position file uses KiCad's Y convention; JLCPCB's KiCad CPL option is the matching choice.
 7. Mark DNP lines as do-not-place. Leave those footprints empty.
 8. J1 is a through-hole 1x12 header. If the assembly quote does not place through-hole parts, leave J1 off the assembly and solder it after delivery. The loose headers below cover that case.
 
