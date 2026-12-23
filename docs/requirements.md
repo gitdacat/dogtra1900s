@@ -17,7 +17,8 @@ The 1900S bit timing, tone spacing, and frame format are not known. Nothing in t
 ### Product and radio
 
 - The target device is a Dogtra 1900S.
-- FCC ID: `SWN-1900S`.
+- FCC ID recorded earlier: `SWN-1900S`.
+- The remote in hand is labelled FCC ID `SWN-ARCHANDSFREE`.
 - The radio uses one channel at 27.195 MHz.
 - The FCC test report lists modulation FSK, emission type F1D, 20 dB bandwidth about 8.27 kHz, and 99% bandwidth about 7.709 kHz.
 - The 20 dB bandwidth is the width of the transmitted signal. It is not a range figure.
@@ -43,6 +44,11 @@ The following public work is a hint only. It is not assumed to match the 1900S.
 ### Owner offer
 
 - The owner offered photos of the opened remote. Chip markings may be masked.
+- On 23 Dec 2026 the owner opened the transmitter and photographed the PCB. The physical remote is labelled FCC ID `SWN-ARCHANDSFREE` (ARC Handsfree). An earlier note used FCC ID `SWN-1900S`. Both are 27.195 MHz.
+- The ARC Handsfree test report lists modulation "FM" and a 20 dB bandwidth of 262 kHz. That bandwidth was measured with 100 kHz resolution bandwidth, so 262 kHz is treated as unreliable.
+- Teardown markings, with uncertainty kept: crystal X1 marked ZQM07021 and E27.19M, the 27.19 MHz transmitter crystal; second metal can X2 beside the MCU marked 400.B, likely a 4.00 MHz MCU clock; large QFP marked only HF and 0628, unidentified; leaded right-side IC marked Z3HI / 2049 / 595, unconfirmed; small square QFN near the connector marked S6S, G70Z or G6PZ, 21H01, unidentified; large black power package too worn to name; board silk ARC_Tx+HF with a 1608 date code.
+- The RF section uses air-core coils and a trimmer around the antenna, consistent with a discrete crystal-controlled transmitter rather than an integrated radio chip.
+- None of the unidentified chips changes the receive-first plan.
 
 ## Requirements
 
@@ -142,3 +148,18 @@ These items were discussed. They are not frozen design decisions, and they are n
 - Which discriminator part will be used?
 - Will the opened-remote photos show usable chip markings, given that markings may be masked?
 - Which of the discussed hardware options, if any, will be frozen for a later design?
+
+## PCB decision, 23 Dec 2026
+
+The owner asked for the PCB only, not firmware, and for one order that contains everything needed. Two or three board variants are acceptable if that avoids a second shipment.
+
+The hardware files are in [`hardware/`](../hardware/). The decision recorded there is:
+
+- Three self-contained boards, not one board wired to the owner's existing ESP32-C3 module.
+- Variant A: MC3361, 455 kHz IF, 17.5 kHz filter.
+- Variant B: MC3361, 10.7 MHz IF, 180 kHz filter.
+- Variant C: direct-conversion detector, with no MC3361 and no ceramic IF filter.
+- Differences that jumpers, DNP footprints, or loose spare parts can cover stay on the same board.
+- UA31136 was not given its own board because LCSC C127028 was out of stock and the package does not match MC3361.
+
+This section records the PCB decision. It does not decode the 1900S protocol.
