@@ -20,9 +20,11 @@ UA31136 / LCSC C127028 was out of stock and is TSSOP-16, not a drop-in for the S
 
 ## Power
 
-J1 pin 1 expects **3.3 V** from the external ESP32-C3 board, with ground on pins 2 and 12. Do not feed 5 V into the header.
+J1 pin 1 expects **3.3 V** from the external ESP32-C3 board, with ground on pins 2 and 12. Do not feed 5 V into J1.
 
-The ME6211 3.3 V regulator is removed. USB-C was the only 5 V source, and a 3.3 V LDO cannot regulate a 3.3 V input. Header 3.3 V enters `+3V3`, then a 600 ohm ferrite bead `FB1` and local decoupling feed the RF rail `+3V3_RF` used by the Si5351, the antenna switch, and the receiver.
+The default supply is J1 3.3 V through solder jumper JP1, bridged from pad 1 to pad 2. J3 is a separate 5 V input. ME6211 U3 makes a local 3.3 V rail from that 5 V. To use the fallback, move the JP1 bridge from pads 1-2 to pads 2-3. Do not bridge all three pads, and do not feed 5 V into J1. The two 3.3 V sources must not be connected together.
+
+Header or LDO 3.3 V enters `+3V3`. Ferrite `FB1` feeds the RF rail `+3V3_RF`. Ferrite `FB2` feeds the analog rail `+3V3_A`.
 
 The external board must be able to supply the radio section. Keep the two grounds common.
 
@@ -54,7 +56,7 @@ MC3361B pin 13 is Scan Control, not RSSI. The datasheet gives scan low as 0 to 0
 | Pin | A and B | C |
 | --- | --- | --- |
 | AUDIO | Filtered discriminator audio, AC-coupled and biased at 1.10 V. Typical filtered audio is 800 mVpp, so the header sits near 0.70 to 1.50 V. | Product-detector audio, AC-coupled, attenuated, and biased at 1.10 V. The series resistor keeps a large detector swing inside 0 to 2.5 V. |
-| ENV | BAT54S envelope detector on RX_IN, then 10 kOhm / 20 kOhm divider. No signal is near 0 V. A 3.3 V envelope reaches 2.20 V. | Same divider on the envelope detector. |
+| ENV | Default tap is LIM_IN, after the mixer and IF filter. A GALI-21 amplifier feeds the BAT54S detector, then an op-amp and a 10 kOhm / 20 kOhm divider. R33 is the RX_IN fallback and is open by default. R35 bypasses the amplifier and is open by default. The divider keeps the header at or below 2.20 V. | Same amplifier, detector, and divider, tapping RX_IN. |
 | SPARE | Raw pin-9 audio, AC-coupled and biased at 1.10 V. Typical pin-9 audio is 1.4 Vpp, so the header sits near 0.40 to 1.80 V. | Detector audio, AC-coupled, attenuated, and biased at 1.10 V. |
 | Q | Unused, biased at 1.10 V by 20 kOhm / 10 kOhm. | Unused, biased at 1.10 V. |
 
@@ -66,7 +68,10 @@ The envelope pin is an amplitude indication. It is not a calibrated RSSI meter.
 - `FSK_SEL` switches CLK1/CLK2 through a 74LVC1G3157, so a short bit does not have to wait for an I2C frequency write.
 - `TX_EN` enables the transmit path. Default is receive. Transmit stays unused until captures are decoded.
 - Shared antenna through a 74LVC1G3157 so transmit does not feed straight into the receiver.
-- Printed 27 MHz loop, loading-capacitor pads, and a hand-solder pad for a short wire fallback.
+- Printed 27 MHz loop, kept at the same size after the board outline was reduced. Ground is kept out under the loop and under the printed tuning traces on both sides.
+- Trimmer CV1, 7 to 50 pF, in parallel with the loading capacitors. C36 100 pF and C37 220 pF are unfitted pads for a larger load.
+- Printed tuning traces JP2, JP3, and JP4, open by default. Bridge one jumper to add that section.
+- Hand-solder pad J2 for a wire antenna.
 - Discriminator or detector audio, a raw audio spare, and an envelope detector, all conditioned for the ESP32-C3 ADC range.
 - Test pads: 3V3, GND, SDA, SCL, AUDIO, ENV, TXEN, FSK, MUTE.
 - A power LED on the 3.3 V rail.
@@ -75,7 +80,7 @@ The envelope pin is an amplitude indication. It is not a calibrated RSSI meter.
 
 Populated by default:
 
-- Variant A: FL1 = HCCF2-455.000-LTCAUL, 17.5 kHz, C55862935. L2 = 680 µH quadrature inductor.
+- Variant A: FL1 = HCCF2-455.000-LTCAUL, 17.5 kHz, C55862935. The footprint lands input and output on the top corners and ground on the bottom center. L2 = 680 µH quadrature inductor.
 - Variant B: FL1 = HCCF3-10.700-LTCVS3L, 180 kHz, C19191232. L2 = 4.7 µH quadrature inductor.
 - Variant A and B: BAT54S envelope detector D3 on the receive input.
 - Variant C: no MC3361 and no ceramic IF filter. D2 and D3 are BAT54S, with pin 1 as the anode and pin 3 as the cathode.
@@ -85,9 +90,10 @@ Unpopulated by default:
 - R15: 0 Ω IF-filter bypass, if the fitted filter is too narrow.
 - C19: alternate antenna loading capacitor.
 - L1: optional antenna shunt inductor.
-- Variant A FL2 and FL3: alternate filter and ceramic discriminator footprints. The 30 kHz LTC455BW is a different package and is ordered as a loose hand-fit part, not as a drop-in for FL2.
+- Variant A FL3: ceramic discriminator, unfitted. Pad 3 is the audio output and reaches the audio path only if JP5 is bridged. FL2 was removed because the listed 30 kHz part does not match that footprint.
 - Variant A C26: alternate quadrature capacitor.
 - Variant B FL2: 280 kHz 10.7 MHz filter footprint.
+- U9 GALI-21 transmit amplifier and its bias parts. R31 is the fitted 0 ohm bypass. Remove R31 before using U9.
 
 ## How to order
 
@@ -109,9 +115,11 @@ KiCad 9.0.9.
 
 | Variant | ERC | DRC |
 | --- | --- | --- |
-| A | 0 errors, 0 warnings | 0 errors, 0 warnings, 0 unconnected items |
-| B | 0 errors, 0 warnings | 0 errors, 0 warnings, 0 unconnected items |
-| C | 0 errors, 0 warnings | 0 errors, 0 warnings, 0 unconnected items |
+| A | 0 errors, 0 warnings | 0 errors, 0 warnings, 4 unconnected ground islands |
+| B | 0 errors, 0 warnings | 0 errors, 0 warnings, 3 unconnected ground islands |
+| C | 0 errors, 0 warnings | 0 errors, 0 warnings, 4 unconnected ground islands |
+
+The unconnected items are small front-copper ground islands around U2 pin 8, U3 pin 2, U8 pin 2, and U11 pin 2. Those pads do not yet have a clearance-clean via or track to the main ground pour.
 
 The earlier silkscreen-over-mask warnings came from footprint outline rectangles on the antenna, filters, and quadrature inductor. Those outlines are now on the fabrication layer, so the warnings are gone.
 
