@@ -155,7 +155,7 @@ The owner asked for the PCB only, not firmware, and for one order that contains 
 
 The hardware files are in [`hardware/`](../hardware/). The decision recorded there is:
 
-- Three self-contained boards, not one board wired to the owner's existing ESP32-C3 module.
+- Three boards that connect to the owner's external ESP32-C3 board through a labeled 2.54 mm header. The boards have no onboard ESP32 module and no USB-C connector. The header expects 3.3 V.
 - Variant A: MC3361, 455 kHz IF, 17.5 kHz filter.
 - Variant B: MC3361, 10.7 MHz IF, 180 kHz filter.
 - Variant C: direct-conversion detector, with no MC3361 and no ceramic IF filter.

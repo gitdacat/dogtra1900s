@@ -2,6 +2,8 @@
 
 One checkout, three assembled designs, plus loose fallback parts. Prices are not listed here because they change. Confirm stock on the order day.
 
+These boards do not include an ESP32 module or a USB-C connector. The owner's external ESP32-C3 board supplies 3.3 V through header J1.
+
 ## Ordering approach
 
 1. Create three JLCPCB orders, one per variant folder.
@@ -14,6 +16,7 @@ One checkout, three assembled designs, plus loose fallback parts. Prices are not
 5. Quantity: 5 assembled boards of each variant. That is the usual JLCPCB assembly minimum and gives a spare of each receive architecture.
 6. PCB: 2 layers, 1.6 mm, 150 mm × 100 mm. Confirm the CPL Y sign when uploading. The KiCad position file uses KiCad's Y convention; JLCPCB's KiCad CPL option is the matching choice.
 7. Mark DNP lines as do-not-place. Leave those footprints empty.
+8. J1 is a through-hole 1x12 header. If the assembly quote does not place through-hole parts, leave J1 off the assembly and solder it after delivery. The loose headers below cover that case.
 
 Separate designs cost more in setup and assembly fees than one design. That is the cost of not waiting on a second shipment if the first receive guess is wrong. A single flexible board would be cheaper, but the three receive paths are different circuits, not stuffing options.
 
@@ -29,14 +32,14 @@ Common assembled parts on every board:
 
 | Function | Part | LCSC | Notes |
 | --- | --- | --- | --- |
-| MCU module | ESP32-C3-WROOM-02-N4 | C2934560 | In stock when checked. Self-contained; the owner's existing C3 board is not required. |
-| Clock generator | SI5351A-B-GTR | C504891 | In stock. Same MSOP-10 as SI5351A-B-GT C529366, which was the earlier lead and had mixed stock. |
+| ESP32-C3 header | ZX-PZ2.54-1-12PZZ, 1x12, 2.54 mm | C7501268 | Through-hole. Hand-solder if assembly does not place it. Expects 3.3 V. |
+| Clock generator | SI5351A-B-GTR | C504891 | In stock when checked. Same MSOP-10 as SI5351A-B-GT C529366, which was the earlier lead and had mixed stock. |
 | 25 MHz crystal | X322525MMB4SI | C70582 | 10 pF load. |
-| USB-C | TYPE-C-31-M-12 | C165948 | |
-| 3.3 V LDO | ME6211C33M5G-N | C82942 | |
 | RF switch | SN74LVC1G3157DBVR | C10426 | Three per board. |
 | Op-amp | MCP6001T-I/OT | C116490 | Audio bias buffer. |
-| Buttons | TS-1187A-B-A-B | C318884 | RESET and BOOT. |
+| Power LED | KT-0603R | C2286 | Shows that the header 3.3 V is present. |
+
+Removed from the previous boards, and not ordered: ESP32-C3-WROOM-02-N4 C2934560, USB-C C165948, ME6211 C82942, RESET/BOOT buttons C318884, and the USB, regulator, and module-support passives.
 
 ## Loose parts in the same shipment
 
@@ -44,6 +47,7 @@ Buy these from LCSC, or from JLCPCB as a parts order if that option is available
 
 | Part | LCSC | Qty | Why |
 | --- | --- | --- | --- |
+| ZX-PZ2.54-1-12PZZ, 1x12 2.54 mm header | C7501268 | 6 | One header per assembled board if J1 is not placed, plus spares. Skip this line if the assembly order already places J1 on every board. |
 | HCCF2-455.000-LTCAUL, 17.5 kHz | C55862935 | 5 | Spare for variant A |
 | HCCF2-455.000-LTWCDL, 10 kHz | C42392417 | 2 | Narrower fallback if 17.5 kHz is too wide. 10 kHz is close to the 8.27 kHz signal, so use it only after measuring. |
 | LTC455BW, about 30 kHz | C6585890 | 3 | Wider 455 kHz filter. Out of stock at LCSC when checked; buy only if stock has returned. Different package from FL1, hand-fit. |
@@ -59,6 +63,7 @@ Buy these from LCSC, or from JLCPCB as a parts order if that option is available
 | 27 pF, 33 pF, 47 pF, 68 pF, 100 pF 0603 | C1656, C1663, C1671, C1790, C14858 | 10 each | Antenna and quadrature tweaks |
 | MC3361BPG-S16-R | C7302 | 3 | Spare receiver ICs. Stock was a few hundred when checked. |
 | SI5351A-B-GTR | C504891 | 2 | Spare clock generators |
+| Female jumper wires, 2.54 mm | — | 12 | Connect J1 to the owner's ESP32-C3 board. Not an LCSC PCB part. |
 | Short wire, about 20 to 40 cm | — | 3 | Wire-antenna fallback. Not an LCSC PCB part. |
 
 ## Parts checked and not ordered for assembly
@@ -70,9 +75,14 @@ Buy these from LCSC, or from JLCPCB as a parts order if that option is available
 | SA612A | C1526039 | Needs about 4.5 V; this board is 3.3 V | Not used |
 | SA636 | C729172 | Out of stock / discontinued | Not used |
 | SN74CBT3253 | C424399 | 5 V part | Not used on the 3.3 V board |
+| ESP32-C3-WROOM-02-N4 | C2934560 | Previously used | Removed. The owner is using an external ESP32-C3 board. |
+| TYPE-C-31-M-12 | C165948 | Previously used | Removed with the onboard module. |
+| ME6211C33M5G-N | C82942 | Previously used | Removed. The header is fed 3.3 V directly. |
 
 ## Hand-soldered or hand-fitted items
 
+- Pin header J1, if it is not placed by assembly.
+- Jumper wires from J1 to the external ESP32-C3 board. Pin 1 is 3.3 V. Do not connect 5 V.
 - Wire antenna on pad J2.
 - Any DNP 0 Ω bypass, loading capacitor, or spare filter that does not match the fitted footprint.
 - LTC455BW, if used, because its package is not the FL1 footprint.
@@ -81,7 +91,8 @@ Buy these from LCSC, or from JLCPCB as a parts order if that option is available
 
 Checked 23 Dec 2026 against LCSC / JLCPCB public pages:
 
-- In stock: MC3361 C7302, SI5351A-B-GTR C504891, ESP32-C3-WROOM-02-N4 C2934560, 455 kHz 17.5 kHz filter C55862935, 10.7 MHz 180 kHz filter C19191232, 10.7 MHz 280 kHz filter C42392418.
+- In stock when previously checked: MC3361 C7302, SI5351A-B-GTR C504891, 455 kHz 17.5 kHz filter C55862935, 10.7 MHz 180 kHz filter C19191232, 10.7 MHz 280 kHz filter C42392418.
+- Header C7501268 is a 1x12 2.54 mm through-hole part listed on LCSC. Re-check stock before paying.
 - Out of stock: UA31136 C127028, LTC455BW C6585890, SA636 C729172.
 - C1002 ferrite is a JLCPCB library part and may not have an LCSC retail page.
 

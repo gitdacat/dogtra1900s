@@ -1,14 +1,14 @@
 ** Drc report for dogtra-rx-a455.kicad_pcb **
-** Created on 2026-12-23T14:31:49+0000 **
+** Created on 2026-12-23T17:42:41+0000 **
 ** Report includes: Errors, Warnings, Exclusions **
 
 ** Found 4 DRC violations **
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; warning
-    @(89.7500 mm, 64.0000 mm): Rectangle of L2 on F.Silkscreen
+    @(118.0000 mm, 41.0000 mm): Rectangle of AE1 on F.Silkscreen
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; warning
-    @(118.0000 mm, 41.0000 mm): Rectangle of AE1 on F.Silkscreen
+    @(89.7500 mm, 64.0000 mm): Rectangle of L2 on F.Silkscreen
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; warning
     @(88.7500 mm, 53.0000 mm): Rectangle of FL1 on F.Silkscreen
@@ -16,55 +16,7 @@
     Local override; warning
     @(104.7500 mm, 53.0000 mm): Rectangle of FL2 on F.Silkscreen
 
-** Found 12 unconnected pads **
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(0.6000 mm, 0.6000 mm): Zone [GND] on F.Cu, priority 0
-    @(0.6000 mm, 0.6000 mm): Zone [GND] on F.Cu, priority 0
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(0.6000 mm, 0.6000 mm): Zone [GND] on F.Cu, priority 0
-    @(0.6000 mm, 0.6000 mm): Zone [GND] on F.Cu, priority 0
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(0.6000 mm, 0.6000 mm): Zone [GND] on F.Cu, priority 0
-    @(0.6000 mm, 0.6000 mm): Zone [GND] on F.Cu, priority 0
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(0.6000 mm, 0.6000 mm): Zone [GND] on F.Cu, priority 0
-    @(0.6000 mm, 0.6000 mm): Zone [GND] on F.Cu, priority 0
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(0.6000 mm, 0.6000 mm): Zone [GND] on F.Cu, priority 0
-    @(0.6000 mm, 0.6000 mm): Zone [GND] on F.Cu, priority 0
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(0.6000 mm, 0.6000 mm): Zone [GND] on F.Cu, priority 0
-    @(0.6000 mm, 0.6000 mm): Zone [GND] on F.Cu, priority 0
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(0.6000 mm, 0.6000 mm): Zone [GND] on F.Cu, priority 0
-    @(0.6000 mm, 0.6000 mm): Zone [GND] on F.Cu, priority 0
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(0.6000 mm, 0.6000 mm): Zone [GND] on F.Cu, priority 0
-    @(0.6000 mm, 0.6000 mm): Zone [GND] on F.Cu, priority 0
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(0.6000 mm, 0.6000 mm): Zone [GND] on F.Cu, priority 0
-    @(0.6000 mm, 0.6000 mm): Zone [GND] on F.Cu, priority 0
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(0.6000 mm, 0.6000 mm): Zone [GND] on F.Cu, priority 0
-    @(0.6000 mm, 0.6000 mm): Zone [GND] on F.Cu, priority 0
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(0.6000 mm, 0.6000 mm): Zone [GND] on F.Cu, priority 0
-    @(0.6000 mm, 0.6000 mm): Zone [GND] on F.Cu, priority 0
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(0.6000 mm, 0.6000 mm): Zone [GND] on F.Cu, priority 0
-    @(0.6000 mm, 0.6000 mm): Zone [GND] on F.Cu, priority 0
+** Found 0 unconnected pads **
 
 ** Found 0 Footprint errors **
 
