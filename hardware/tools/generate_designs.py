@@ -22,7 +22,38 @@ SYM_DIR = Path("/usr/share/kicad/symbols")
 FP_DIR = Path("/usr/share/kicad/footprints")
 KICAD_CLI = "kicad-cli"
 
-POWER_NETS = {"GND", "+3V3", "+5V", "+3V3_RF"}
+POWER_NETS = {"GND", "+3V3", "+3V3_RF"}
+
+# Same pinout on every variant so one cable fits all three boards.
+# Pin 1 is the square pad. The header expects 3.3 V, not 5 V.
+HEADER_PINS = {
+    "1": "+3V3",
+    "2": "GND",
+    "3": "I2C_SDA",
+    "4": "I2C_SCL",
+    "5": "ADC_AUDIO",
+    "6": "ADC_RSSI",
+    "7": "FSK_SEL",
+    "8": "TX_EN",
+    "9": "RX_MUTE",
+    "10": "ADC_SPARE",
+    "11": "ADC_Q",
+    "12": "GND",
+}
+HEADER_LABELS = [
+    "3V3",
+    "GND",
+    "SDA",
+    "SCL",
+    "AUDIO",
+    "RSSI",
+    "FSK",
+    "TXEN",
+    "MUTE",
+    "SPARE",
+    "Q",
+    "GND",
+]
 
 
 def uid() -> str:
@@ -214,7 +245,7 @@ class Schematic:
             if part.lib_id not in seen:
                 used.append(part.lib_id)
                 seen.add(part.lib_id)
-        for pwr in ("power:GND", "power:+3V3", "power:+5V", "dogtra:+3V3_RF", "power:PWR_FLAG"):
+        for pwr in ("power:GND", "power:+3V3", "dogtra:+3V3_RF", "power:PWR_FLAG"):
             if pwr not in seen:
                 used.append(pwr)
                 seen.add(pwr)
@@ -280,7 +311,6 @@ class Schematic:
             lib = {
                 "GND": "power:GND",
                 "+3V3": "power:+3V3",
-                "+5V": "power:+5V",
                 "+3V3_RF": "dogtra:+3V3_RF",
             }[net]
             ref = f"#PWR{self.pwr_i:03d}"
@@ -361,15 +391,12 @@ class Schematic:
                 add_label(net, lx, ly, label_rot)
 
         # Power island: one symbol and one flag per rail, well away from parts.
-        for i, net in enumerate(("+5V", "+3V3", "+3V3_RF", "GND")):
+        for i, net in enumerate(("+3V3", "+3V3_RF", "GND")):
             x, y = 25.4, 330.2 + i * 12.7
             add_power(net, x, y)
             add_label(net, x + 7.62, y, 0)
             add_wire(x, y, x + 7.62, y)
-            # +3V3 is already driven by the LDO output. A flag on that rail
-            # is a second power-output and trips ERC.
-            if net == "+3V3":
-                continue
+            # The header and the ferrite are passive, so every rail needs a flag.
             ref = f"#FLG{i+1:02d}"
             fx = x + 20.32
             lines += [
@@ -491,183 +518,63 @@ def lpart(ref, value, x, y, a, b, pcb, lcsc="", fp=L0603, dnp=False):
 
 
 def add_common(sch: Schematic, variant: str) -> None:
-    # USB-C, LDO, ESP32, Si5351, T/R, TX mux, antenna, buttons.
+    # External ESP32-C3 header, 3.3 V entry, Si5351, T/R, TX mux, antenna.
     sch.texts.append((f"{variant}  |  27.195 MHz Dogtra capture board  |  receive first", 25.4, 12.7))
-
-    usb = sch.add(
-        Part(
-            "J1",
-            "Connector:USB_C_Receptacle_USB2.0_16P",
-            "TYPE-C-31-M-12",
-            "Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12",
-            40.64,
-            50.8,
-            {
-                "A1": "GND",
-                "A12": "GND",
-                "B1": "GND",
-                "B12": "GND",
-                "S1": "GND",
-                "A4": "+5V",
-                "A9": "+5V",
-                "B4": "+5V",
-                "B9": "+5V",
-                "A5": "USB_CC1",
-                "B5": "USB_CC2",
-                "A6": "USB_DP",
-                "B6": "USB_DP",
-                "A7": "USB_DM",
-                "B7": "USB_DM",
-            },
-            "C165948",
-            "TYPE-C-31-M-12",
-            pcb=(8.5, 35.0, 90),
-        )
-    )
-    sch.nc(usb, "A8")
-    sch.nc(usb, "B8")
-
-    sch.add(rpart("R1", "5.1k", 71.12, 40.64, "USB_CC1", "GND", (16.0, 28.0, 0)))
-    sch.add(rpart("R2", "5.1k", 71.12, 48.26, "USB_CC2", "GND", (16.0, 32.0, 0)))
-    sch.add(cpart("C1", "10uF0805", 71.12, 58.42, "+5V", "GND", (16.0, 40.0, 0), fp=C0805, lcsc="C15850"))
-    sch.add(cpart("C2", "100nF", 71.12, 66.04, "+5V", "GND", (16.0, 44.0, 0)))
+    sch.texts.append(("J1 expects 3.3 V from the external ESP32-C3 board. Do not feed 5 V.", 25.4, 17.78))
 
     sch.add(
         Part(
-            "U3",
-            "Regulator_Linear:ME6211C33M5",
-            "ME6211C33M5G-N",
-            "Package_TO_SOT_SMD:SOT-23-5",
-            96.52,
-            50.8,
-            {"1": "+5V", "2": "GND", "3": "+5V", "5": "+3V3"},
-            "C82942",
-            "ME6211C33M5G-N",
-            pcb=(24.0, 40.0, 0),
+            "J1",
+            "Connector_Generic:Conn_01x12",
+            "ESP32-C3 3V3",
+            "Connector_PinHeader_2.54mm:PinHeader_1x12_P2.54mm_Vertical",
+            40.64,
+            71.12,
+            dict(HEADER_PINS),
+            "C7501268",
+            "ZX-PZ2.54-1-12PZZ",
+            pcb=(8.0, 30.0, 0),
         )
     )
-    sch.nc(sch.parts[-1], "4")
-    sch.add(cpart("C3", "1uF", 116.84, 45.72, "+5V", "GND", (24.0, 34.0, 0)))
-    sch.add(cpart("C4", "10uF", 116.84, 55.88, "+3V3", "GND", (30.0, 40.0, 0)))
-    sch.add(cpart("C5", "100nF", 116.84, 63.5, "+3V3", "GND", (30.0, 44.0, 0)))
+    # Header 3.3 V is the only supply. ME6211 is omitted because USB 5 V is gone
+    # and a 3.3 V LDO cannot regulate a 3.3 V input.
+    sch.add(cpart("C4", "10uF", 71.12, 40.64, "+3V3", "GND", (16.0, 28.0, 0)))
+    sch.add(cpart("C5", "100nF", 71.12, 50.8, "+3V3", "GND", (16.0, 32.0, 0)))
     sch.add(
         Part(
             "FB1",
             "Device:FerriteBead",
             "600R@100MHz",
             FB0603,
-            137.16,
-            50.8,
+            96.52,
+            45.72,
             {"1": "+3V3", "2": "+3V3_RF"},
             "C1002",
             "GZ1608D601TF",
-            pcb=(36.0, 40.0, 0),
+            pcb=(22.0, 28.0, 0),
         )
     )
-    sch.add(cpart("C6", "10uF", 157.48, 45.72, "+3V3_RF", "GND", (42.0, 40.0, 0)))
-    sch.add(cpart("C7", "100nF", 157.48, 55.88, "+3V3_RF", "GND", (42.0, 44.0, 0)))
-
-    mcu = sch.add(
-        Part(
-            "U1",
-            "RF_Module:ESP32-C3-WROOM-02",
-            "ESP32-C3-WROOM-02-N4",
-            "RF_Module:ESP32-C3-WROOM-02",
-            71.12,
-            111.76,
-            {
-                "1": "+3V3",
-                "2": "ESP_EN",
-                "3": "ADC_SPARE",
-                "4": "TX_EN",
-                "5": "I2C_SDA",
-                "6": "I2C_SCL",
-                "7": "FSK_SEL",
-                "8": "ESP_BOOT",
-                "9": "GND",
-                "10": "RX_MUTE",
-                "11": "UART_RX",
-                "12": "UART_TX",
-                "13": "USB_DM",
-                "14": "USB_DP",
-                "15": "ADC_Q",
-                "16": "GPIO2_NC",
-                "17": "ADC_RSSI",
-                "18": "ADC_AUDIO",
-                "19": "GND",
-            },
-            "C2934560",
-            "ESP32-C3-WROOM-02-N4",
-            pcb=(28.0, 18.0, 0),
-        )
-    )
-    sch.add(cpart("C8", "10uF", 40.64, 96.52, "+3V3", "GND", (18.0, 18.0, 0)))
-    sch.add(cpart("C9", "100nF", 40.64, 106.68, "+3V3", "GND", (18.0, 22.0, 0)))
-    sch.add(rpart("R3", "10k", 40.64, 116.84, "+3V3", "ESP_EN", (18.0, 26.0, 0)))
-    sch.add(cpart("C10", "1uF", 40.64, 127.0, "ESP_EN", "GND", (18.0, 30.0, 0)))
-    sch.add(rpart("R4", "10k", 101.6, 96.52, "+3V3", "ESP_BOOT", (40.0, 28.0, 0)))
-    sch.add(rpart("R5", "10k", 101.6, 106.68, "+3V3", "FSK_SEL", (40.0, 32.0, 0)))
-    sch.add(rpart("R6", "10k", 101.6, 116.84, "TX_EN", "GND", (40.0, 36.0, 0)))
-    sch.add(rpart("R7", "4.7k", 101.6, 127.0, "+3V3", "I2C_SDA", (46.0, 28.0, 0)))
-    sch.add(rpart("R8", "4.7k", 121.92, 96.52, "+3V3", "I2C_SCL", (46.0, 32.0, 0)))
-    sch.add(
-        Part(
-            "SW1",
-            "Switch:SW_Push",
-            "RESET",
-            "Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A",
-            40.64,
-            142.24,
-            {"1": "ESP_EN", "2": "GND"},
-            "C318884",
-            "TS-1187A-B-A-B",
-            pcb=(12.0, 52.0, 0),
-        )
-    )
-    sch.add(
-        Part(
-            "SW2",
-            "Switch:SW_Push",
-            "BOOT",
-            "Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A",
-            60.96,
-            142.24,
-            {"1": "ESP_BOOT", "2": "GND"},
-            "C318884",
-            "TS-1187A-B-A-B",
-            pcb=(22.0, 52.0, 0),
-        )
-    )
+    sch.add(cpart("C6", "10uF", 116.84, 40.64, "+3V3_RF", "GND", (28.0, 28.0, 0)))
+    sch.add(cpart("C7", "100nF", 116.84, 50.8, "+3V3_RF", "GND", (28.0, 32.0, 0)))
+    sch.add(rpart("R5", "10k", 71.12, 91.44, "+3V3", "FSK_SEL", (16.0, 40.0, 0)))
+    sch.add(rpart("R6", "10k", 71.12, 101.6, "TX_EN", "GND", (16.0, 44.0, 0)))
+    sch.add(rpart("R7", "4.7k", 91.44, 91.44, "+3V3", "I2C_SDA", (22.0, 40.0, 0)))
+    sch.add(rpart("R8", "4.7k", 91.44, 101.6, "+3V3", "I2C_SCL", (22.0, 44.0, 0)))
     sch.add(
         Part(
             "D1",
             "Device:LED",
             "LED",
             "LED_SMD:LED_0603_1608Metric",
-            81.28,
-            142.24,
+            111.76,
+            91.44,
             {"1": "LED_A", "2": "GND"},
             "C2286",
             "KT-0603R",
-            pcb=(32.0, 52.0, 0),
+            pcb=(16.0, 52.0, 0),
         )
     )
-    sch.add(rpart("R9", "1k", 101.6, 142.24, "+3V3", "LED_A", (36.0, 52.0, 0)))
-
-    # GPIO2 is a strap; leave it unused with a no-connect so it is not pulled.
-    # The generator connects every listed pin; GPIO2_NC is a dummy net with a test pad only.
-    sch.add(
-        Part(
-            "TP_GPIO2",
-            "dogtra:TESTPAD",
-            "GPIO2",
-            "dogtra:TESTPAD_1.5mm",
-            121.92,
-            142.24,
-            {"1": "GPIO2_NC"},
-            pcb=(40.0, 52.0, 0),
-        )
-    )
+    sch.add(rpart("R9", "1k", 132.08, 91.44, "+3V3", "LED_A", (22.0, 52.0, 0)))
 
     sch.add(
         Part(
@@ -799,9 +706,9 @@ def add_common(sch: Schematic, variant: str) -> None:
         ("TP4", "SCL", "I2C_SCL", (20.0, 62.0, 0)),
         ("TP5", "AUDIO", "ADC_AUDIO", (24.0, 62.0, 0)),
         ("TP6", "RSSI", "ADC_RSSI", (28.0, 62.0, 0)),
-        ("TP7", "TXEN", "TX_EN", (32.0, 62.0, 0)),
-        ("TP8", "UARTTX", "UART_TX", (36.0, 62.0, 0)),
-        ("TP9", "UARTRX", "UART_RX", (40.0, 62.0, 0)),
+        ("TP7", "TXEN", "TX_EN", (32.0, 90.0, 0)),
+        ("TP8", "FSK", "FSK_SEL", (38.0, 90.0, 0)),
+        ("TP9", "MUTE", "RX_MUTE", (44.0, 90.0, 0)),
     ]
     x = 40.64
     for ref, val, net, pcb in pads:
@@ -1091,7 +998,7 @@ def write_project(dirpath: Path, name: str) -> None:
     (dirpath / f"{name}.kicad_pro").write_text(json.dumps(pro, indent=2))
     # Local library tables
     libs = [
-        "power", "Device", "Connector", "Switch", "Regulator_Linear", "RF_Module",
+        "power", "Device", "Connector", "Connector_Generic", "Switch", "Regulator_Linear", "RF_Module",
         "Oscillator", "74xGxx", "Amplifier_Operational", "Diode",
     ]
     rows = ['(sym_lib_table', '  (lib (name "dogtra")(type "KiCad")(uri "${KIPRJMOD}/../lib/dogtra.kicad_sym")(options "")(descr "Dogtra custom"))']
@@ -1119,33 +1026,18 @@ def load_fp(fp_id: str):
 def layout_for(title: str) -> dict[str, tuple[float, float, float]]:
     """Explicit placement on a 150 x 100 mm board, millimetres."""
     common = {
-        "J1": (8.0, 50.0, 90),
-        "R1": (20.0, 42.0, 0),
-        "R2": (20.0, 46.0, 0),
-        "C1": (20.0, 54.0, 0),
-        "C2": (20.0, 58.0, 0),
-        "U3": (28.0, 54.0, 0),
-        "C3": (28.0, 48.0, 0),
-        "C4": (34.0, 54.0, 0),
-        "C5": (34.0, 58.0, 0),
-        "FB1": (40.0, 54.0, 0),
-        "C6": (46.0, 54.0, 0),
-        "C7": (46.0, 58.0, 0),
-        "U1": (36.0, 28.0, 0),
-        "C8": (22.0, 22.0, 0),
-        "C9": (22.0, 26.0, 0),
-        "R3": (22.0, 30.0, 0),
-        "C10": (22.0, 34.0, 0),
-        "R4": (50.0, 22.0, 0),
-        "R5": (50.0, 26.0, 0),
-        "R6": (50.0, 30.0, 0),
-        "R7": (50.0, 34.0, 0),
-        "R8": (50.0, 38.0, 0),
-        "SW1": (16.0, 72.0, 0),
-        "SW2": (28.0, 72.0, 0),
-        "D1": (40.0, 72.0, 0),
-        "R9": (46.0, 72.0, 0),
-        "TP_GPIO2": (52.0, 72.0, 0),
+        "J1": (7.0, 26.0, 0),
+        "C4": (22.0, 24.0, 0),
+        "C5": (22.0, 28.0, 0),
+        "FB1": (28.0, 24.0, 0),
+        "C6": (34.0, 24.0, 0),
+        "C7": (34.0, 28.0, 0),
+        "R5": (22.0, 36.0, 0),
+        "R6": (22.0, 40.0, 0),
+        "R7": (28.0, 36.0, 0),
+        "R8": (28.0, 40.0, 0),
+        "D1": (22.0, 48.0, 0),
+        "R9": (28.0, 48.0, 0),
         "U2": (68.0, 28.0, 0),
         "C11": (62.0, 22.0, 0),
         "C12": (74.0, 22.0, 0),
@@ -1348,16 +1240,54 @@ def build_pcb(sch: Schematic, path: Path, title: str) -> None:
     txt.SetPosition(pcbnew.VECTOR2I(pcbnew.FromMM(75), pcbnew.FromMM(96)))
     txt.SetTextSize(pcbnew.VECTOR2I(pcbnew.FromMM(1.2), pcbnew.FromMM(1.2)))
     board.Add(txt)
+    add_header_labels(board)
 
     draw_loop_antenna(board)
     add_gnd_zone(board)
     pcbnew.SaveBoard(str(path), board)
     autoroute(path)
     routed = pcbnew.LoadBoard(str(path))
-    stitch_gnd_safe(routed)
-    filler = pcbnew.ZONE_FILLER(routed)
-    filler.Fill(routed.Zones())
+    remove_dangling_tracks(routed)
+    fill_zones(routed)
+    stitch_gnd_islands(routed)
+    stitch_gnd_planes(routed)
+    fill_zones(routed)
+    join_gnd_islands(routed)
+    fill_zones(routed)
+    drop_unconnected_gnd_islands(routed)
+    fill_zones(routed)
     pcbnew.SaveBoard(str(path), routed)
+
+
+def add_header_labels(board) -> None:
+    header = None
+    for fp in board.GetFootprints():
+        if fp.GetReference() == "J1":
+            header = fp
+            break
+    if header is None:
+        return
+    x = pcbnew.ToMM(header.GetPosition().x)
+    y = pcbnew.ToMM(header.GetPosition().y)
+    note = pcbnew.PCB_TEXT(board)
+    note.SetText("3V3 IN")
+    note.SetLayer(pcbnew.F_SilkS)
+    note.SetPosition(pcbnew.VECTOR2I(pcbnew.FromMM(x + 4.2), pcbnew.FromMM(y - 2.6)))
+    note.SetTextSize(pcbnew.VECTOR2I(pcbnew.FromMM(0.8), pcbnew.FromMM(0.8)))
+    board.Add(note)
+    for i, label in enumerate(HEADER_LABELS):
+        text = pcbnew.PCB_TEXT(board)
+        text.SetText(label)
+        text.SetLayer(pcbnew.F_SilkS)
+        text.SetPosition(pcbnew.VECTOR2I(pcbnew.FromMM(x + 3.6), pcbnew.FromMM(y + i * 2.54)))
+        text.SetTextSize(pcbnew.VECTOR2I(pcbnew.FromMM(0.8), pcbnew.FromMM(0.8)))
+        text.SetHorizJustify(pcbnew.GR_TEXT_H_ALIGN_LEFT)
+        board.Add(text)
+
+
+def fill_zones(board) -> None:
+    filler = pcbnew.ZONE_FILLER(board)
+    filler.Fill(board.Zones())
 
 
 def pad_pos(pad):
@@ -1402,6 +1332,294 @@ def autoroute(pcb_path: Path) -> None:
     if not pcbnew.ImportSpecctraSES(routed, str(ses)):
         raise RuntimeError(f"SES import failed for {pcb_path}")
     pcbnew.SaveBoard(str(pcb_path), routed)
+
+
+def remove_dangling_tracks(board) -> None:
+    """Delete copper that does not reach another item of the same net."""
+    tol = pcbnew.FromMM(0.05)
+
+    def same(a, b):
+        return abs(a.x - b.x) <= tol and abs(a.y - b.y) <= tol
+
+    changed = True
+    while changed:
+        changed = False
+        tracks = [t for t in board.GetTracks() if t.GetClass() == "PCB_TRACK"]
+        vias = [t for t in board.GetTracks() if t.GetClass() == "PCB_VIA"]
+        pads = [pad for fp in board.GetFootprints() for pad in fp.Pads()]
+        doomed = []
+        for track in tracks:
+            net = track.GetNetname()
+            ends = (track.GetStart(), track.GetEnd())
+            connected = []
+            for end in ends:
+                hit = False
+                for pad in pads:
+                    if pad.GetNetname() == net and pad.HitTest(end, pcbnew.FromMM(0.15)):
+                        hit = True
+                        break
+                if not hit:
+                    for via in vias:
+                        if via.GetNetname() == net and same(via.GetPosition(), end):
+                            hit = True
+                            break
+                if not hit:
+                    for other in tracks:
+                        if other is track or other.GetNetname() != net:
+                            continue
+                        if other.GetLayer() != track.GetLayer() and not (
+                            same(other.GetStart(), end) or same(other.GetEnd(), end)
+                        ):
+                            continue
+                        if same(other.GetStart(), end) or same(other.GetEnd(), end) or other.HitTest(end, pcbnew.FromMM(0.15)):
+                            hit = True
+                            break
+                connected.append(hit)
+            if not all(connected):
+                doomed.append(track)
+        for track in doomed:
+            board.Delete(track)
+            changed = True
+
+
+def _dist_point_seg(px, py, x1, y1, x2, y2) -> float:
+    dx, dy = x2 - x1, y2 - y1
+    if dx == 0 and dy == 0:
+        return math.hypot(px - x1, py - y1)
+    t = max(0.0, min(1.0, ((px - x1) * dx + (py - y1) * dy) / (dx * dx + dy * dy)))
+    return math.hypot(px - (x1 + t * dx), py - (y1 + t * dy))
+
+
+def _copper_clear(board, x, y, ignore_net="GND") -> bool:
+    if not (3.0 < x < 147.0 and 3.0 < y < 97.0):
+        return False
+    via_radius = 0.3
+    via_drill_r = 0.15
+    clearance = 0.2
+    hole_clearance = 0.3
+    for fp in board.GetFootprints():
+        for pad in fp.Pads():
+            px, py = pad_pos(pad)
+            bb = pad.GetBoundingBox()
+            pad_r = max(pcbnew.ToMM(bb.GetWidth()), pcbnew.ToMM(bb.GetHeight())) / 2
+            if pad.GetAttribute() == pcbnew.PAD_ATTRIB_PTH:
+                drill_r = pcbnew.ToMM(pad.GetDrillSize().x) / 2
+                if math.hypot(px - x, py - y) < via_drill_r + hole_clearance + drill_r + 0.15:
+                    return False
+            if pad.GetNetname() == ignore_net:
+                continue
+            if math.hypot(px - x, py - y) < via_radius + clearance + pad_r:
+                return False
+    for track in board.GetTracks():
+        if track.GetClass() == "PCB_VIA":
+            px, py = pcbnew.ToMM(track.GetPosition().x), pcbnew.ToMM(track.GetPosition().y)
+            other_drill_r = pcbnew.ToMM(track.GetDrill()) / 2
+            if math.hypot(px - x, py - y) < via_drill_r + hole_clearance + other_drill_r + 0.2:
+                return False
+            if track.GetNetname() == ignore_net:
+                continue
+            other_r = pcbnew.ToMM(track.GetWidth(pcbnew.F_Cu)) / 2
+            if math.hypot(px - x, py - y) < via_radius + clearance + other_r:
+                return False
+        else:
+            if track.GetNetname() == ignore_net:
+                continue
+            x1, y1 = pcbnew.ToMM(track.GetStart().x), pcbnew.ToMM(track.GetStart().y)
+            x2, y2 = pcbnew.ToMM(track.GetEnd().x), pcbnew.ToMM(track.GetEnd().y)
+            half = pcbnew.ToMM(track.GetWidth()) / 2
+            if _dist_point_seg(x, y, x1, y1, x2, y2) < via_radius + clearance + half:
+                return False
+    return True
+
+
+def _point_in_outline(outline, x, y) -> bool:
+    return outline.PointInside(pcbnew.VECTOR2I(pcbnew.FromMM(x), pcbnew.FromMM(y)))
+
+
+def stitch_gnd_islands(board) -> None:
+    """Place a GND via in each filled pour island that is large enough."""
+    gnd = board.FindNet("GND")
+    if gnd is None:
+        return
+    for zone in board.Zones():
+        if zone.GetNetname() != "GND":
+            continue
+        layer = zone.GetLayer()
+        polys = zone.GetFilledPolysList(layer)
+        if polys is None or polys.OutlineCount() <= 1:
+            continue
+        areas = []
+        for i in range(polys.OutlineCount()):
+            areas.append((abs(polys.Outline(i).Area()), i))
+        areas.sort(reverse=True)
+        for _, index in areas[1:]:
+            outline = polys.Outline(index)
+            box = outline.BBox()
+            x1, y1 = pcbnew.ToMM(box.GetLeft()), pcbnew.ToMM(box.GetTop())
+            x2, y2 = pcbnew.ToMM(box.GetRight()), pcbnew.ToMM(box.GetBottom())
+            placed = False
+            step = 0.4
+            yy = y1
+            while yy <= y2 and not placed:
+                xx = x1
+                while xx <= x2 and not placed:
+                    if _point_in_outline(outline, xx, yy) and _copper_clear(board, xx, yy):
+                        add_via(board, xx, yy, gnd)
+                        placed = True
+                    xx += step
+                yy += step
+
+
+def stitch_gnd_planes(board) -> None:
+    """Add a few GND vias so the front and back pours stay on one net."""
+    gnd = board.FindNet("GND")
+    if gnd is None:
+        return
+    zones = {zone.GetLayer(): zone for zone in board.Zones() if zone.GetNetname() == "GND"}
+    front = zones.get(pcbnew.F_Cu)
+    back = zones.get(pcbnew.B_Cu)
+    if front is None or back is None:
+        return
+    placed = 0
+    for x in range(10, 142, 6):
+        for y in range(10, 92, 6):
+            if placed >= 12:
+                return
+            if not _copper_clear(board, float(x), float(y)):
+                continue
+            front_main = _main_outline(front)
+            back_main = _main_outline(back)
+            if front_main is None or back_main is None:
+                return
+            if _point_in_outline(front_main, float(x), float(y)) and _point_in_outline(back_main, float(x), float(y)):
+                add_via(board, float(x), float(y), gnd)
+                placed += 1
+
+
+def _main_outline(zone):
+    if zone is None or not zone.IsFilled():
+        return None
+    polys = zone.GetFilledPolysList(zone.GetLayer())
+    if polys is None or polys.OutlineCount() == 0:
+        return None
+    best = max(range(polys.OutlineCount()), key=lambda i: abs(polys.Outline(i).Area()))
+    return polys.Outline(best)
+
+
+def _track_clear(board, x1, y1, x2, y2, ignore_net="GND") -> bool:
+    steps = max(2, int(math.hypot(x2 - x1, y2 - y1) / 0.25))
+    for i in range(steps + 1):
+        t = i / steps
+        x = x1 + (x2 - x1) * t
+        y = y1 + (y2 - y1) * t
+        if not (1.0 < x < 149.0 and 1.0 < y < 99.0):
+            return False
+        for fp in board.GetFootprints():
+            for pad in fp.Pads():
+                if pad.GetNetname() == ignore_net:
+                    continue
+                px, py = pad_pos(pad)
+                bb = pad.GetBoundingBox()
+                pad_r = max(pcbnew.ToMM(bb.GetWidth()), pcbnew.ToMM(bb.GetHeight())) / 2
+                if math.hypot(px - x, py - y) < 0.15 + 0.2 + pad_r:
+                    return False
+        for track in board.GetTracks():
+            if track.GetNetname() == ignore_net:
+                continue
+            if track.GetClass() == "PCB_VIA":
+                px, py = pcbnew.ToMM(track.GetPosition().x), pcbnew.ToMM(track.GetPosition().y)
+                if math.hypot(px - x, py - y) < 0.15 + 0.2 + 0.3:
+                    return False
+            elif track.GetLayer() == pcbnew.F_Cu:
+                tx1, ty1 = pcbnew.ToMM(track.GetStart().x), pcbnew.ToMM(track.GetStart().y)
+                tx2, ty2 = pcbnew.ToMM(track.GetEnd().x), pcbnew.ToMM(track.GetEnd().y)
+                half = pcbnew.ToMM(track.GetWidth()) / 2
+                if _dist_point_seg(x, y, tx1, ty1, tx2, ty2) < 0.15 + 0.2 + half:
+                    return False
+    return True
+
+
+def join_gnd_islands(board) -> None:
+    """Tie isolated GND pads and pour islands back to the main ground pour."""
+    gnd = board.FindNet("GND")
+    front = next((z for z in board.Zones() if z.GetNetname() == "GND" and z.GetLayer() == pcbnew.F_Cu), None)
+    back = next((z for z in board.Zones() if z.GetNetname() == "GND" and z.GetLayer() == pcbnew.B_Cu), None)
+    if gnd is None or front is None:
+        return
+
+    def nearest_main_point(outline, x, y):
+        best = None
+        box = outline.BBox()
+        # Search a local window first, then fall back to a coarse scan.
+        for radius in (4.0, 8.0, 16.0, 40.0, 80.0):
+            yy = y - radius
+            while yy <= y + radius:
+                xx = x - radius
+                while xx <= x + radius:
+                    if _point_in_outline(outline, xx, yy):
+                        dist = math.hypot(xx - x, yy - y)
+                        if best is None or dist < best[0]:
+                            best = (dist, xx, yy)
+                    xx += 0.5
+                yy += 0.5
+            if best is not None:
+                return best[1], best[2]
+        return None
+
+    main = _main_outline(front)
+    if main is None:
+        return
+    for fp in board.GetFootprints():
+        for pad in fp.Pads():
+            if pad.GetNetname() != "GND" or pad.GetAttribute() == pcbnew.PAD_ATTRIB_PTH:
+                continue
+            x, y = pad_pos(pad)
+            if _point_in_outline(main, x, y):
+                continue
+            target = nearest_main_point(main, x, y)
+            if target is None:
+                continue
+            tx, ty = target
+            if _track_clear(board, x, y, tx, ty):
+                add_track(board, x, y, tx, ty, gnd, pcbnew.F_Cu, 0.3)
+            elif _track_clear(board, x, y, tx, y) and _track_clear(board, tx, y, tx, ty):
+                add_track(board, x, y, tx, y, gnd, pcbnew.F_Cu, 0.3)
+                add_track(board, tx, y, tx, ty, gnd, pcbnew.F_Cu, 0.3)
+            elif _track_clear(board, x, y, x, ty) and _track_clear(board, x, ty, tx, ty):
+                add_track(board, x, y, x, ty, gnd, pcbnew.F_Cu, 0.3)
+                add_track(board, x, ty, tx, ty, gnd, pcbnew.F_Cu, 0.3)
+
+    # Join a split back pour to the front main pour with one via.
+    if back is not None and back.IsFilled():
+        back_main = _main_outline(back)
+        polys = back.GetFilledPolysList(pcbnew.B_Cu)
+        if back_main is not None and polys is not None and polys.OutlineCount() > 1:
+            areas = sorted(((abs(polys.Outline(i).Area()), i) for i in range(polys.OutlineCount())), reverse=True)
+            for _, index in areas[1:]:
+                outline = polys.Outline(index)
+                box = outline.BBox()
+                placed = False
+                yy = pcbnew.ToMM(box.GetTop())
+                while yy <= pcbnew.ToMM(box.GetBottom()) and not placed:
+                    xx = pcbnew.ToMM(box.GetLeft())
+                    while xx <= pcbnew.ToMM(box.GetRight()) and not placed:
+                        if (
+                            _point_in_outline(outline, xx, yy)
+                            and _point_in_outline(main, xx, yy)
+                            and _copper_clear(board, xx, yy)
+                        ):
+                            add_via(board, xx, yy, gnd)
+                            placed = True
+                        xx += 0.5
+                    yy += 0.5
+
+
+
+def drop_unconnected_gnd_islands(board) -> None:
+    """Remove leftover GND slivers that are too small to stitch."""
+    for zone in board.Zones():
+        if zone.GetNetname() == "GND":
+            zone.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS)
 
 
 def stitch_gnd_safe(board) -> None:
