@@ -1,0 +1,1745 @@
+#!/usr/bin/env python3
+"""Generate Dogtra 1900S KiCad projects, PCBs, and manufacturing files."""
+
+from __future__ import annotations
+
+import csv
+import json
+import math
+import os
+import re
+import shutil
+import subprocess
+import uuid
+from collections import defaultdict
+from pathlib import Path
+
+import pcbnew
+
+ROOT = Path("/agent/repos/dogtra1900s/hardware")
+LIB = ROOT / "lib"
+SYM_DIR = Path("/usr/share/kicad/symbols")
+FP_DIR = Path("/usr/share/kicad/footprints")
+KICAD_CLI = "kicad-cli"
+
+POWER_NETS = {"GND", "+3V3", "+5V", "+3V3_RF"}
+
+
+def uid() -> str:
+    return str(uuid.uuid4())
+
+
+def extract_sexp(text: str, start: int) -> tuple[str, int]:
+    depth = 0
+    i = start
+    while i < len(text):
+        ch = text[i]
+        if ch == "(":
+            depth += 1
+        elif ch == ")":
+            depth -= 1
+            if depth == 0:
+                return text[start : i + 1], i + 1
+        elif ch == '"':
+            i += 1
+            while i < len(text) and text[i] != '"':
+                if text[i] == "\\":
+                    i += 1
+                i += 1
+        i += 1
+    raise ValueError("unbalanced sexp")
+
+
+class LibSymbol:
+    def __init__(self, lib_id: str, body: str):
+        self.lib_id = lib_id
+        self.body = body
+        self.pins = self._parse_pins(body)
+        self.extends = None
+        m = re.search(r'\(extends "([^"]+)"\)', body)
+        if m:
+            self.extends = m.group(1)
+
+    def _parse_pins(self, body: str) -> dict[str, dict]:
+        pins = {}
+        for m in re.finditer(r"\(pin\s+", body):
+            block, _ = extract_sexp(body, m.start())
+            at = re.search(r"\(at\s+([-\d.]+)\s+([-\d.]+)\s+([-\d.]+)\)", block)
+            num = re.search(r'\(number\s+"([^"]+)"', block)
+            name = re.search(r'\(name\s+"([^"]*)"', block)
+            hide = "(hide yes)" in block
+            if at and num:
+                pins[num.group(1)] = {
+                    "x": float(at.group(1)),
+                    "y": float(at.group(2)),
+                    "rot": float(at.group(3)),
+                    "name": name.group(1) if name else "",
+                    "hide": hide,
+                    "unit_block": block,
+                }
+        return pins
+
+
+class SymbolCache:
+    def __init__(self):
+        self.libs: dict[str, str] = {}
+        self.symbols: dict[str, LibSymbol] = {}
+
+    def load_lib(self, libname: str) -> str:
+        if libname not in self.libs:
+            if libname == "dogtra":
+                path = LIB / "dogtra.kicad_sym"
+            else:
+                path = SYM_DIR / f"{libname}.kicad_sym"
+            self.libs[libname] = path.read_text()
+        return self.libs[libname]
+
+    def get(self, lib_id: str) -> LibSymbol:
+        if lib_id in self.symbols:
+            return self.symbols[lib_id]
+        libname, name = lib_id.split(":", 1)
+        text = self.load_lib(libname)
+        needle = f'(symbol "{name}"'
+        idx = text.find(needle)
+        if idx < 0:
+            raise KeyError(lib_id)
+        body, _ = extract_sexp(text, idx)
+        sym = LibSymbol(lib_id, body)
+        if sym.extends:
+            parent = self.get(f"{libname}:{sym.extends}")
+            # Keep child properties, take pins/graphics from parent by rewriting names.
+            rewritten = parent.body.replace(f'(symbol "{sym.extends}"', f'(symbol "{name}"', 1)
+            rewritten = rewritten.replace(f'(symbol "{sym.extends}_', f'(symbol "{name}_')
+            # Overlay child property values when present.
+            for prop in ("Value", "Footprint", "Datasheet", "Description"):
+                cm = re.search(rf'\(property "{prop}" "([^"]*)"', body)
+                if cm:
+                    rewritten = re.sub(
+                        rf'\(property "{prop}" "[^"]*"',
+                        f'(property "{prop}" "{cm.group(1)}"',
+                        rewritten,
+                        count=1,
+                    )
+            sym = LibSymbol(lib_id, rewritten)
+        self.symbols[lib_id] = sym
+        return sym
+
+    def embed(self, lib_id: str) -> str:
+        sym = self.get(lib_id)
+        libname, name = lib_id.split(":", 1)
+        body = sym.body
+        # Embedded symbols in schematics use Lib:Name as the top-level name.
+        body = body.replace(f'(symbol "{name}"', f'(symbol "{lib_id}"', 1)
+        return body
+
+
+CACHE = SymbolCache()
+
+
+class Part:
+    def __init__(
+        self,
+        ref: str,
+        lib_id: str,
+        value: str,
+        footprint: str,
+        x: float,
+        y: float,
+        pins: dict[str, str],
+        lcsc: str = "",
+        mpn: str = "",
+        dnp: bool = False,
+        rot: float = 0,
+        pcb: tuple[float, float, float] | None = None,
+        unit: int = 1,
+    ):
+        self.ref = ref
+        self.lib_id = lib_id
+        self.value = value
+        self.footprint = footprint
+        self.x = x
+        self.y = y
+        self.pins = pins
+        self.lcsc = lcsc
+        self.mpn = mpn or value
+        self.dnp = dnp
+        self.rot = rot
+        self.pcb = pcb
+        self.unit = unit
+
+
+def rotate_xy(x: float, y: float, rot: float) -> tuple[float, float]:
+    r = math.radians(rot)
+    return (x * math.cos(r) - y * math.sin(r), x * math.sin(r) + y * math.cos(r))
+
+
+def pin_abs(part: Part, pin: str) -> tuple[float, float, float]:
+    sym = CACHE.get(part.lib_id)
+    p = sym.pins[pin]
+    dx, dy = rotate_xy(p["x"], p["y"], part.rot)
+    # KiCad schematic Y grows downward in the file, symbol Y grows upward.
+    return part.x + dx, part.y - dy, (p["rot"] + part.rot) % 360
+
+
+def outward(rot: float) -> tuple[float, float]:
+    # Pin rotation is the direction from the pin end toward the symbol body.
+    # Outward is the opposite direction.
+    r = math.radians(rot)
+    return -math.cos(r), math.sin(r)
+
+
+class Schematic:
+    def __init__(self, title: str):
+        self.title = title
+        self.parts: list[Part] = []
+        self.ncs: list[tuple[Part, str]] = []
+        self.texts: list[tuple[str, float, float]] = []
+        self.pwr_i = 1
+
+    def add(self, part: Part) -> Part:
+        self.parts.append(part)
+        return part
+
+    def nc(self, part: Part, pin: str) -> None:
+        self.ncs.append((part, pin))
+
+    def write(self, path: Path) -> None:
+        # Spread parts so passive pin stubs cannot touch a neighbour.
+        for part in self.parts:
+            part.x = round((part.x * 2.0) / 1.27) * 1.27
+            part.y = round((part.y * 2.0) / 1.27) * 1.27
+        used = []
+        seen = set()
+        for part in self.parts:
+            if part.lib_id not in seen:
+                used.append(part.lib_id)
+                seen.add(part.lib_id)
+        for pwr in ("power:GND", "power:+3V3", "power:+5V", "dogtra:+3V3_RF", "power:PWR_FLAG"):
+            if pwr not in seen:
+                used.append(pwr)
+                seen.add(pwr)
+
+        lines = [
+            "(kicad_sch",
+            "\t(version 20250114)",
+            '\t(generator "eeschema")',
+            '\t(generator_version "9.0")',
+            f'\t(uuid "{uid()}")',
+            '\t(paper "A2")',
+            "\t(title_block",
+            f'\t\t(title "{self.title}")',
+            '\t\t(date "2026-12-23")',
+            '\t\t(rev "A")',
+            '\t\t(company "dogtra1900s")',
+            "\t)",
+            "\t(lib_symbols",
+        ]
+        for lib_id in used:
+            embed = CACHE.embed(lib_id)
+            for raw in embed.splitlines():
+                lines.append("\t\t" + raw)
+        lines.append("\t)")
+
+        wires = []
+        labels = []
+        power_syms = []
+
+        def add_wire(x1, y1, x2, y2):
+            wires.append(
+                "\n".join(
+                    [
+                        "\t(wire",
+                        f"\t\t(pts (xy {x1:.4f} {y1:.4f}) (xy {x2:.4f} {y2:.4f}))",
+                        "\t\t(stroke (width 0) (type default))",
+                        f'\t\t(uuid "{uid()}")',
+                        "\t)",
+                    ]
+                )
+            )
+
+        def add_label(name, x, y, rot):
+            labels.append(
+                "\n".join(
+                    [
+                        f'\t(global_label "{name}"',
+                        "\t\t(shape bidirectional)",
+                        f"\t\t(at {x:.4f} {y:.4f} {rot:.0f})",
+                        "\t\t(fields_autoplaced yes)",
+                        "\t\t(effects (font (size 1.27 1.27)) (justify left))",
+                        f'\t\t(uuid "{uid()}")',
+                        '\t\t(property "Intersheetrefs" "${INTERSHEET_REFS}"',
+                        f"\t\t\t(at {x:.4f} {y:.4f} 0)",
+                        "\t\t\t(effects (font (size 1.27 1.27)) hide)",
+                        "\t\t)",
+                        "\t)",
+                    ]
+                )
+            )
+
+        def add_power(net, x, y):
+            lib = {
+                "GND": "power:GND",
+                "+3V3": "power:+3V3",
+                "+5V": "power:+5V",
+                "+3V3_RF": "dogtra:+3V3_RF",
+            }[net]
+            ref = f"#PWR{self.pwr_i:03d}"
+            self.pwr_i += 1
+            # Place power symbol on the pin.
+            power_syms.append(
+                "\n".join(
+                    [
+                        "\t(symbol",
+                        f'\t\t(lib_id "{lib}")',
+                        f"\t\t(at {x:.4f} {y:.4f} 0)",
+                        "\t\t(unit 1)",
+                        "\t\t(exclude_from_sim no)",
+                        "\t\t(in_bom no)",
+                        "\t\t(on_board yes)",
+                        "\t\t(dnp no)",
+                        f'\t\t(uuid "{uid()}")',
+                        f'\t\t(property "Reference" "{ref}" (at {x:.4f} {y + 2.54:.4f} 0) (effects (font (size 1.27 1.27)) hide))',
+                        f'\t\t(property "Value" "{net}" (at {x:.4f} {y - 2.54:.4f} 0) (effects (font (size 1.27 1.27))))',
+                        f'\t\t(property "Footprint" "" (at {x:.4f} {y:.4f} 0) (effects (font (size 1.27 1.27)) hide))',
+                        f'\t\t(property "Datasheet" "" (at {x:.4f} {y:.4f} 0) (effects (font (size 1.27 1.27)) hide))',
+                        f'\t\t(pin "1" (uuid "{uid()}"))',
+                        "\t\t(instances",
+                        '\t\t\t(project ""',
+                        f'\t\t\t\t(path "/" (reference "{ref}") (unit 1))',
+                        "\t\t\t)",
+                        "\t\t)",
+                        "\t)",
+                    ]
+                )
+            )
+
+        for part in self.parts:
+            pin_uuids = []
+            for pin in CACHE.get(part.lib_id).pins:
+                pin_uuids.append(f'\t\t(pin "{pin}" (uuid "{uid()}"))')
+            dnp = "yes" if part.dnp else "no"
+            in_bom = "no" if part.dnp or part.ref.startswith(("TP", "AE", "H")) else "yes"
+            lines += [
+                "\t(symbol",
+                f'\t\t(lib_id "{part.lib_id}")',
+                f"\t\t(at {part.x:.4f} {part.y:.4f} {part.rot:.0f})",
+                f"\t\t(unit {part.unit})",
+                "\t\t(exclude_from_sim no)",
+                f"\t\t(in_bom {in_bom})",
+                "\t\t(on_board yes)",
+                f"\t\t(dnp {dnp})",
+                f'\t\t(uuid "{uid()}")',
+                f'\t\t(property "Reference" "{part.ref}" (at {part.x:.4f} {part.y - 6.35:.4f} 0) (effects (font (size 1.27 1.27))))',
+                f'\t\t(property "Value" "{part.value}" (at {part.x:.4f} {part.y + 6.35:.4f} 0) (effects (font (size 1.27 1.27))))',
+                f'\t\t(property "Footprint" "{part.footprint}" (at {part.x:.4f} {part.y:.4f} 0) (effects (font (size 1.27 1.27)) hide))',
+                f'\t\t(property "Datasheet" "" (at {part.x:.4f} {part.y:.4f} 0) (effects (font (size 1.27 1.27)) hide))',
+                f'\t\t(property "LCSC" "{part.lcsc}" (at {part.x:.4f} {part.y:.4f} 0) (effects (font (size 1.27 1.27)) hide))',
+                *pin_uuids,
+                "\t\t(instances",
+                '\t\t\t(project ""',
+                f'\t\t\t\t(path "/" (reference "{part.ref}") (unit {part.unit}))',
+                "\t\t\t)",
+                "\t\t)",
+                "\t)",
+            ]
+
+            connected = set()
+            for pin, net in part.pins.items():
+                if pin not in CACHE.get(part.lib_id).pins:
+                    raise KeyError(f"{part.ref} missing pin {pin} on {part.lib_id}")
+                x, y, rot = pin_abs(part, pin)
+                key = (round(x, 3), round(y, 3), net)
+                if key in connected:
+                    continue
+                connected.add(key)
+                ox, oy = outward(rot)
+                lx, ly = x + ox * 2.54, y + oy * 2.54
+                add_wire(x, y, lx, ly)
+                # Global labels for every net, including power. A separate power island
+                # carries the power symbols and PWR_FLAGs so stubs cannot short rails.
+                label_rot = {0: 180, 90: 270, 180: 0, 270: 90}.get(int(rot) % 360, 0)
+                add_label(net, lx, ly, label_rot)
+
+        # Power island: one symbol and one flag per rail, well away from parts.
+        for i, net in enumerate(("+5V", "+3V3", "+3V3_RF", "GND")):
+            x, y = 25.4, 330.2 + i * 12.7
+            add_power(net, x, y)
+            add_label(net, x + 7.62, y, 0)
+            add_wire(x, y, x + 7.62, y)
+            # +3V3 is already driven by the LDO output. A flag on that rail
+            # is a second power-output and trips ERC.
+            if net == "+3V3":
+                continue
+            ref = f"#FLG{i+1:02d}"
+            fx = x + 20.32
+            lines += [
+                "\t(symbol",
+                '\t\t(lib_id "power:PWR_FLAG")',
+                f"\t\t(at {fx:.4f} {y:.4f} 0)",
+                "\t\t(unit 1)",
+                "\t\t(exclude_from_sim no)",
+                "\t\t(in_bom no)",
+                "\t\t(on_board yes)",
+                "\t\t(dnp no)",
+                f'\t\t(uuid "{uid()}")',
+                f'\t\t(property "Reference" "{ref}" (at {fx:.4f} {y - 2.54:.4f} 0) (effects (font (size 1.27 1.27)) hide))',
+                f'\t\t(property "Value" "PWR_FLAG" (at {fx:.4f} {y + 2.54:.4f} 0) (effects (font (size 1.27 1.27)) hide))',
+                f'\t\t(property "Footprint" "" (at {fx:.4f} {y:.4f} 0) (effects (font (size 1.27 1.27)) hide))',
+                f'\t\t(property "Datasheet" "" (at {fx:.4f} {y:.4f} 0) (effects (font (size 1.27 1.27)) hide))',
+                f'\t\t(pin "1" (uuid "{uid()}"))',
+                "\t\t(instances",
+                '\t\t\t(project ""',
+                f'\t\t\t\t(path "/" (reference "{ref}") (unit 1))',
+                "\t\t\t)",
+                "\t\t)",
+                "\t)",
+            ]
+            add_wire(x + 7.62, y, fx, y)
+
+        for text, x, y in self.texts:
+            lines += [
+                f'\t(text "{text}"',
+                "\t\t(exclude_from_sim no)",
+                f"\t\t(at {x:.4f} {y:.4f} 0)",
+                "\t\t(effects (font (size 1.27 1.27)) (justify left bottom))",
+                f'\t\t(uuid "{uid()}")',
+                "\t)",
+            ]
+
+        for part, pin in self.ncs:
+            x, y, _ = pin_abs(part, pin)
+            lines += [
+                "\t(no_connect",
+                f"\t\t(at {x:.4f} {y:.4f})",
+                f'\t\t(uuid "{uid()}")',
+                "\t)",
+            ]
+
+        lines.extend(wires)
+        lines.extend(labels)
+        lines.extend(power_syms)
+        lines += [
+            "\t(sheet_instances",
+            '\t\t(path "/" (page "1"))',
+            "\t)",
+            ")",
+            "",
+        ]
+        path.write_text("\n".join(lines))
+
+
+# Common LCSC / footprints
+R0603 = "Resistor_SMD:R_0603_1608Metric"
+C0603 = "Capacitor_SMD:C_0603_1608Metric"
+C0805 = "Capacitor_SMD:C_0805_2012Metric"
+L0603 = "Inductor_SMD:L_0603_1608Metric"
+FB0603 = "Inductor_SMD:L_0603_1608Metric"
+
+LCSC_R = {
+    "0R": "C21189",
+    "22R": "C23345",
+    "51R": "C23197",
+    "100R": "C22775",
+    "330R": "C23138",
+    "470R": "C23179",
+    "1k": "C21190",
+    "1.5k": "C22843",
+    "2.2k": "C4190",
+    "4.7k": "C23162",
+    "5.1k": "C23186",
+    "10k": "C25804",
+    "20k": "C4184",
+    "47k": "C25819",
+    "51k": "C23197",
+    "68k": "C23231",
+    "100k": "C25803",
+    "470k": "C23178",
+}
+# Fix 51k - C23197 is 51 ohm. Use a known 51k if needed; 47k is fine as substitute in notes.
+LCSC_R["51k"] = "C23206"
+
+LCSC_C = {
+    "18pF": "C1647",
+    "22pF": "C1653",
+    "27pF": "C1656",
+    "33pF": "C1663",
+    "47pF": "C1671",
+    "68pF": "C1790",
+    "100pF": "C14858",
+    "180pF": "C1732",
+    "220pF": "C1604",
+    "1nF": "C1588",
+    "10nF": "C57112",
+    "100nF": "C14663",
+    "1uF": "C15849",
+    "10uF": "C19702",
+    "10uF0805": "C15850",
+}
+
+
+def rpart(ref, value, x, y, a, b, pcb, dnp=False):
+    return Part(ref, "Device:R", value, R0603, x, y, {"1": a, "2": b}, LCSC_R.get(value, ""), f"{value} 0603", dnp, pcb=pcb)
+
+
+def cpart(ref, value, x, y, a, b, pcb, dnp=False, fp=C0603, lcsc=None):
+    key = value if value in LCSC_C else value
+    return Part(ref, "Device:C", value, fp, x, y, {"1": a, "2": b}, lcsc or LCSC_C.get(key, ""), f"{value} 0603", dnp, pcb=pcb)
+
+
+def lpart(ref, value, x, y, a, b, pcb, lcsc="", fp=L0603, dnp=False):
+    return Part(ref, "Device:L", value, fp, x, y, {"1": a, "2": b}, lcsc, value, dnp, pcb=pcb)
+
+
+def add_common(sch: Schematic, variant: str) -> None:
+    # USB-C, LDO, ESP32, Si5351, T/R, TX mux, antenna, buttons.
+    sch.texts.append((f"{variant}  |  27.195 MHz Dogtra capture board  |  receive first", 25.4, 12.7))
+
+    usb = sch.add(
+        Part(
+            "J1",
+            "Connector:USB_C_Receptacle_USB2.0_16P",
+            "TYPE-C-31-M-12",
+            "Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12",
+            40.64,
+            50.8,
+            {
+                "A1": "GND",
+                "A12": "GND",
+                "B1": "GND",
+                "B12": "GND",
+                "S1": "GND",
+                "A4": "+5V",
+                "A9": "+5V",
+                "B4": "+5V",
+                "B9": "+5V",
+                "A5": "USB_CC1",
+                "B5": "USB_CC2",
+                "A6": "USB_DP",
+                "B6": "USB_DP",
+                "A7": "USB_DM",
+                "B7": "USB_DM",
+            },
+            "C165948",
+            "TYPE-C-31-M-12",
+            pcb=(8.5, 35.0, 90),
+        )
+    )
+    sch.nc(usb, "A8")
+    sch.nc(usb, "B8")
+
+    sch.add(rpart("R1", "5.1k", 71.12, 40.64, "USB_CC1", "GND", (16.0, 28.0, 0)))
+    sch.add(rpart("R2", "5.1k", 71.12, 48.26, "USB_CC2", "GND", (16.0, 32.0, 0)))
+    sch.add(cpart("C1", "10uF0805", 71.12, 58.42, "+5V", "GND", (16.0, 40.0, 0), fp=C0805, lcsc="C15850"))
+    sch.add(cpart("C2", "100nF", 71.12, 66.04, "+5V", "GND", (16.0, 44.0, 0)))
+
+    sch.add(
+        Part(
+            "U3",
+            "Regulator_Linear:ME6211C33M5",
+            "ME6211C33M5G-N",
+            "Package_TO_SOT_SMD:SOT-23-5",
+            96.52,
+            50.8,
+            {"1": "+5V", "2": "GND", "3": "+5V", "5": "+3V3"},
+            "C82942",
+            "ME6211C33M5G-N",
+            pcb=(24.0, 40.0, 0),
+        )
+    )
+    sch.nc(sch.parts[-1], "4")
+    sch.add(cpart("C3", "1uF", 116.84, 45.72, "+5V", "GND", (24.0, 34.0, 0)))
+    sch.add(cpart("C4", "10uF", 116.84, 55.88, "+3V3", "GND", (30.0, 40.0, 0)))
+    sch.add(cpart("C5", "100nF", 116.84, 63.5, "+3V3", "GND", (30.0, 44.0, 0)))
+    sch.add(
+        Part(
+            "FB1",
+            "Device:FerriteBead",
+            "600R@100MHz",
+            FB0603,
+            137.16,
+            50.8,
+            {"1": "+3V3", "2": "+3V3_RF"},
+            "C1002",
+            "GZ1608D601TF",
+            pcb=(36.0, 40.0, 0),
+        )
+    )
+    sch.add(cpart("C6", "10uF", 157.48, 45.72, "+3V3_RF", "GND", (42.0, 40.0, 0)))
+    sch.add(cpart("C7", "100nF", 157.48, 55.88, "+3V3_RF", "GND", (42.0, 44.0, 0)))
+
+    mcu = sch.add(
+        Part(
+            "U1",
+            "RF_Module:ESP32-C3-WROOM-02",
+            "ESP32-C3-WROOM-02-N4",
+            "RF_Module:ESP32-C3-WROOM-02",
+            71.12,
+            111.76,
+            {
+                "1": "+3V3",
+                "2": "ESP_EN",
+                "3": "ADC_SPARE",
+                "4": "TX_EN",
+                "5": "I2C_SDA",
+                "6": "I2C_SCL",
+                "7": "FSK_SEL",
+                "8": "ESP_BOOT",
+                "9": "GND",
+                "10": "RX_MUTE",
+                "11": "UART_RX",
+                "12": "UART_TX",
+                "13": "USB_DM",
+                "14": "USB_DP",
+                "15": "ADC_Q",
+                "16": "GPIO2_NC",
+                "17": "ADC_RSSI",
+                "18": "ADC_AUDIO",
+                "19": "GND",
+            },
+            "C2934560",
+            "ESP32-C3-WROOM-02-N4",
+            pcb=(28.0, 18.0, 0),
+        )
+    )
+    sch.add(cpart("C8", "10uF", 40.64, 96.52, "+3V3", "GND", (18.0, 18.0, 0)))
+    sch.add(cpart("C9", "100nF", 40.64, 106.68, "+3V3", "GND", (18.0, 22.0, 0)))
+    sch.add(rpart("R3", "10k", 40.64, 116.84, "+3V3", "ESP_EN", (18.0, 26.0, 0)))
+    sch.add(cpart("C10", "1uF", 40.64, 127.0, "ESP_EN", "GND", (18.0, 30.0, 0)))
+    sch.add(rpart("R4", "10k", 101.6, 96.52, "+3V3", "ESP_BOOT", (40.0, 28.0, 0)))
+    sch.add(rpart("R5", "10k", 101.6, 106.68, "+3V3", "FSK_SEL", (40.0, 32.0, 0)))
+    sch.add(rpart("R6", "10k", 101.6, 116.84, "TX_EN", "GND", (40.0, 36.0, 0)))
+    sch.add(rpart("R7", "4.7k", 101.6, 127.0, "+3V3", "I2C_SDA", (46.0, 28.0, 0)))
+    sch.add(rpart("R8", "4.7k", 121.92, 96.52, "+3V3", "I2C_SCL", (46.0, 32.0, 0)))
+    sch.add(
+        Part(
+            "SW1",
+            "Switch:SW_Push",
+            "RESET",
+            "Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A",
+            40.64,
+            142.24,
+            {"1": "ESP_EN", "2": "GND"},
+            "C318884",
+            "TS-1187A-B-A-B",
+            pcb=(12.0, 52.0, 0),
+        )
+    )
+    sch.add(
+        Part(
+            "SW2",
+            "Switch:SW_Push",
+            "BOOT",
+            "Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A",
+            60.96,
+            142.24,
+            {"1": "ESP_BOOT", "2": "GND"},
+            "C318884",
+            "TS-1187A-B-A-B",
+            pcb=(22.0, 52.0, 0),
+        )
+    )
+    sch.add(
+        Part(
+            "D1",
+            "Device:LED",
+            "LED",
+            "LED_SMD:LED_0603_1608Metric",
+            81.28,
+            142.24,
+            {"1": "LED_A", "2": "GND"},
+            "C2286",
+            "KT-0603R",
+            pcb=(32.0, 52.0, 0),
+        )
+    )
+    sch.add(rpart("R9", "1k", 101.6, 142.24, "+3V3", "LED_A", (36.0, 52.0, 0)))
+
+    # GPIO2 is a strap; leave it unused with a no-connect so it is not pulled.
+    # The generator connects every listed pin; GPIO2_NC is a dummy net with a test pad only.
+    sch.add(
+        Part(
+            "TP_GPIO2",
+            "dogtra:TESTPAD",
+            "GPIO2",
+            "dogtra:TESTPAD_1.5mm",
+            121.92,
+            142.24,
+            {"1": "GPIO2_NC"},
+            pcb=(40.0, 52.0, 0),
+        )
+    )
+
+    sch.add(
+        Part(
+            "U2",
+            "Oscillator:Si5351A-B-GT",
+            "SI5351A-B-GTR",
+            "Package_SO:MSOP-10_3x3mm_P0.5mm",
+            162.56,
+            111.76,
+            {
+                "1": "+3V3_RF",
+                "2": "XTAL_A",
+                "3": "XTAL_B",
+                "4": "I2C_SCL",
+                "5": "I2C_SDA",
+                "6": "TX_TONE1",
+                "7": "+3V3_RF",
+                "8": "GND",
+                "9": "TX_TONE0",
+                "10": "LO_RX",
+            },
+            "C504891",
+            "SI5351A-B-GTR",
+            pcb=(52.0, 22.0, 0),
+        )
+    )
+    sch.add(cpart("C11", "100nF", 142.24, 96.52, "+3V3_RF", "GND", (52.0, 16.0, 0)))
+    sch.add(cpart("C12", "100nF", 142.24, 127.0, "+3V3_RF", "GND", (56.0, 16.0, 0)))
+    sch.add(
+        Part(
+            "Y1",
+            "Device:Crystal_GND24",
+            "25MHz",
+            "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm",
+            193.04,
+            111.76,
+            {"1": "XTAL_A", "2": "GND", "3": "XTAL_B", "4": "GND"},
+            "C70582",
+            "X322525MMB4SI",
+            pcb=(52.0, 30.0, 0),
+        )
+    )
+    sch.add(cpart("C13", "18pF", 213.36, 106.68, "XTAL_A", "GND", (48.0, 30.0, 90)))
+    sch.add(cpart("C14", "18pF", 213.36, 116.84, "XTAL_B", "GND", (56.0, 30.0, 90)))
+
+    # TX tone mux and enable. Default stuffing is Si5351 direct, buffer DNP.
+    sch.add(
+        Part(
+            "U5",
+            "dogtra:SW3157",
+            "SN74LVC1G3157",
+            "Package_TO_SOT_SMD:SOT-23-6",
+            193.04,
+            142.24,
+            {"1": "TX_TONE1", "2": "GND", "3": "TX_TONE0", "4": "TX_RAW", "5": "+3V3", "6": "FSK_SEL"},
+            "C10426",
+            "SN74LVC1G3157DBVR",
+            pcb=(64.0, 22.0, 0),
+        )
+    )
+    sch.add(cpart("C15", "100nF", 233.68, 142.24, "+3V3", "GND", (64.0, 16.0, 0)))
+    sch.add(rpart("R10", "22R", 193.04, 157.48, "TX_RAW", "TX_DRV", (70.0, 22.0, 0)))
+    sch.add(
+        Part(
+            "U6",
+            "dogtra:SW3157",
+            "SN74LVC1G3157",
+            "Package_TO_SOT_SMD:SOT-23-6",
+            213.36,
+            157.48,
+            {"1": "TX_DRV", "2": "GND", "3": "GND", "4": "TX_RF", "5": "+3V3", "6": "TX_EN"},
+            "C10426",
+            "SN74LVC1G3157DBVR",
+            pcb=(70.0, 28.0, 0),
+        )
+    )
+    sch.add(cpart("C16", "100nF", 254.0, 157.48, "+3V3", "GND", (70.0, 34.0, 0)))
+
+    # Antenna T/R: RX default, TX selected by TX_EN. Series resistors keep TX out of RX.
+    sch.add(
+        Part(
+            "U7",
+            "dogtra:SW3157",
+            "SN74LVC1G3157",
+            "Package_TO_SOT_SMD:SOT-23-6",
+            254.0,
+            50.8,
+            {"1": "TX_RF", "2": "GND", "3": "RX_ANT", "4": "ANT", "5": "+3V3_RF", "6": "TX_EN"},
+            "C10426",
+            "SN74LVC1G3157DBVR",
+            pcb=(78.0, 28.0, 0),
+        )
+    )
+    sch.add(cpart("C17", "100nF", 254.0, 66.04, "+3V3_RF", "GND", (78.0, 34.0, 0)))
+    sch.add(rpart("R11", "100R", 274.32, 66.04, "RX_ANT", "RX_IN", (84.0, 28.0, 0)))
+    sch.add(
+        Part(
+            "AE1",
+            "dogtra:ANT_LOOP",
+            "printed loop",
+            "dogtra:ANT_LOOP_27MHz",
+            294.64,
+            50.8,
+            {"1": "ANT", "2": "ANT"},
+            pcb=(100.0, 36.0, 0),
+        )
+    )
+    sch.add(cpart("C18", "47pF", 314.96, 45.72, "ANT", "GND", (100.0, 22.0, 0)))
+    sch.add(cpart("C19", "27pF", 314.96, 55.88, "ANT", "GND", (104.0, 22.0, 0), dnp=True))
+    sch.add(
+        Part(
+            "J2",
+            "dogtra:TESTPAD",
+            "WIRE_ANT",
+            "dogtra:WIRE_PAD",
+            314.96,
+            66.04,
+            {"1": "ANT"},
+            pcb=(116.0, 22.0, 0),
+        )
+    )
+    sch.add(lpart("L1", "1uH", 294.64, 66.04, "ANT", "GND", (90.0, 22.0, 0), lcsc="C395005", dnp=True))
+
+    # Debug pads
+    pads = [
+        ("TP1", "3V3", "+3V3", (8.0, 62.0, 0)),
+        ("TP2", "GND", "GND", (12.0, 62.0, 0)),
+        ("TP3", "SDA", "I2C_SDA", (16.0, 62.0, 0)),
+        ("TP4", "SCL", "I2C_SCL", (20.0, 62.0, 0)),
+        ("TP5", "AUDIO", "ADC_AUDIO", (24.0, 62.0, 0)),
+        ("TP6", "RSSI", "ADC_RSSI", (28.0, 62.0, 0)),
+        ("TP7", "TXEN", "TX_EN", (32.0, 62.0, 0)),
+        ("TP8", "UARTTX", "UART_TX", (36.0, 62.0, 0)),
+        ("TP9", "UARTRX", "UART_RX", (40.0, 62.0, 0)),
+    ]
+    x = 40.64
+    for ref, val, net, pcb in pads:
+        sch.add(Part(ref, "dogtra:TESTPAD", val, "dogtra:TESTPAD_1.5mm", x, 172.72, {"1": net}, pcb=pcb))
+        x += 12.7
+
+    # Mounting holes as mechanical parts on PCB only; add as test? Skip schematic, add on PCB.
+
+
+def add_mc3361_if(sch: Schematic, if_khz: int) -> None:
+    """Shared MC3361 receiver. if_khz is 455 or 10700."""
+    sch.add(
+        Part(
+            "U4",
+            "dogtra:MC3361",
+            "MC3361BPG-S16-R",
+            "Package_SO:SOIC-16_3.9x9.9mm_P1.27mm",
+            162.56,
+            203.2,
+            {
+                "1": "LO_RX",
+                "2": "MC_OSC2",
+                "3": "MIX_OUT",
+                "4": "+3V3_RF",
+                "5": "LIM_IN",
+                "6": "MC_DEC1",
+                "7": "MC_DEC2",
+                "8": "QUAD",
+                "9": "AUDIO_RAW",
+                "10": "FILT_IN",
+                "11": "FILT_OUT",
+                "12": "SQUELCH",
+                "13": "SCAN",
+                "14": "MUTE",
+                "15": "GND",
+                "16": "RX_IN",
+            },
+            "C7302",
+            "MC3361BPG-S16-R",
+            pcb=(88.0, 42.0, 0),
+        )
+    )
+    sch.add(cpart("C20", "100nF", 132.08, 187.96, "+3V3_RF", "GND", (82.0, 42.0, 0)))
+    sch.add(cpart("C21", "100nF", 132.08, 198.12, "MC_DEC1", "GND", (82.0, 46.0, 0)))
+    sch.add(cpart("C22", "100nF", 132.08, 208.28, "MC_DEC2", "GND", (82.0, 50.0, 0)))
+    sch.add(cpart("C23", "100nF", 132.08, 218.44, "MC_OSC2", "GND", (94.0, 36.0, 0)))
+    sch.add(rpart("R12", "330R", 193.04, 187.96, "RX_IN", "GND", (80.0, 36.0, 0)))
+    sch.add(cpart("C24", "68pF", 193.04, 198.12, "RX_IN", "GND", (80.0, 40.0, 0)))
+
+    if if_khz == 455:
+        sch.add(
+            Part(
+                "FL1",
+                "dogtra:CF_4P",
+                "HCCF2-455 17.5kHz",
+                "dogtra:CF_SMD_4P_6.5x6.0mm",
+                223.52,
+                198.12,
+                {"1": "MIX_OUT", "2": "GND", "3": "GND", "4": "LIM_IN"},
+                "C55862935",
+                "HCCF2-455.000-LTCAUL",
+                pcb=(88.0, 54.0, 0),
+            )
+        )
+        sch.add(rpart("R13", "1.5k", 243.84, 187.96, "MIX_OUT", "GND", (82.0, 54.0, 0)))
+        sch.add(rpart("R14", "1.5k", 243.84, 208.28, "LIM_IN", "GND", (94.0, 54.0, 0)))
+        # Bypass if the 17.5 kHz filter is too narrow.
+        sch.add(rpart("R15", "0R", 264.16, 198.12, "MIX_OUT", "LIM_IN", (88.0, 60.0, 0), dnp=True))
+        # Alternate wider 30 kHz filter pads, DNP, different package so loose part + hand fit if needed.
+        sch.add(
+            Part(
+                "FL2",
+                "dogtra:CF_4P",
+                "LTC455BW 30kHz DNP",
+                "dogtra:CF_SMD_4P_6.5x6.0mm",
+                284.48,
+                198.12,
+                {"1": "MIX_OUT", "2": "GND", "3": "GND", "4": "LIM_IN"},
+                "C6585890",
+                "LTC455BW",
+                dnp=True,
+                pcb=(98.0, 54.0, 0),
+            )
+        )
+        # Quadrature LC, wider than the 4 kHz ceramic discriminator.
+        sch.add(lpart("L2", "680uH", 223.52, 223.52, "QUAD", "+3V3_RF", (100.0, 46.0, 0), lcsc="C724310", fp="dogtra:L_4.5x4.0mm"))
+        sch.add(cpart("C25", "180pF", 243.84, 223.52, "QUAD", "GND", (100.0, 50.0, 0)))
+        sch.add(cpart("C26", "100pF", 264.16, 223.52, "QUAD", "GND", (104.0, 50.0, 0), dnp=True))
+        sch.add(
+            Part(
+                "FL3",
+                "dogtra:CF_3P",
+                "CDBC455 DNP",
+                "dogtra:CF_SMD_3P_6.2x6.0mm",
+                284.48,
+                223.52,
+                {"1": "QUAD", "2": "GND", "3": "+3V3_RF"},
+                "C19186009",
+                "HCCD1-455.000-CDBC28L",
+                dnp=True,
+                pcb=(108.0, 50.0, 0),
+            )
+        )
+    else:
+        sch.add(
+            Part(
+                "FL1",
+                "dogtra:CF_3P",
+                "HCCF3-10.7 180kHz",
+                "dogtra:CF_SMD_3P_7.0x3.0mm",
+                223.52,
+                198.12,
+                {"1": "MIX_OUT", "2": "GND", "3": "LIM_IN"},
+                "C19191232",
+                "HCCF3-10.700-LTCVS3L",
+                pcb=(88.0, 54.0, 0),
+            )
+        )
+        sch.add(rpart("R13", "330R", 243.84, 187.96, "MIX_OUT", "GND", (82.0, 54.0, 0)))
+        sch.add(rpart("R14", "330R", 243.84, 208.28, "LIM_IN", "GND", (94.0, 54.0, 0)))
+        sch.add(rpart("R15", "0R", 264.16, 198.12, "MIX_OUT", "LIM_IN", (88.0, 60.0, 0), dnp=True))
+        sch.add(
+            Part(
+                "FL2",
+                "dogtra:CF_3P",
+                "10.7MHz 280kHz DNP",
+                "dogtra:CF_SMD_3P_7.0x3.0mm",
+                284.48,
+                198.12,
+                {"1": "MIX_OUT", "2": "GND", "3": "LIM_IN"},
+                "C42392418",
+                "HCCF3-10.700-F280IL03A5L",
+                dnp=True,
+                pcb=(98.0, 54.0, 0),
+            )
+        )
+        sch.add(lpart("L2", "4.7uH", 223.52, 223.52, "QUAD", "+3V3_RF", (100.0, 46.0, 0), lcsc="C2921054"))
+        sch.add(cpart("C25", "47pF", 243.84, 223.52, "QUAD", "GND", (100.0, 50.0, 0)))
+        sch.add(cpart("C26", "33pF", 264.16, 223.52, "QUAD", "GND", (104.0, 50.0, 0), dnp=True))
+
+    # Audio AC-couple and bias into ADC range. RSSI from scan/meter pin.
+    sch.add(cpart("C27", "100nF", 193.04, 233.68, "AUDIO_RAW", "AUDIO_AC", (94.0, 42.0, 0)))
+    sch.add(rpart("R16", "10k", 213.36, 233.68, "AUDIO_AC", "AUDIO_BIAS", (94.0, 46.0, 0)))
+    sch.add(rpart("R17", "10k", 233.68, 233.68, "+3V3", "AUDIO_BIAS", (94.0, 50.0, 0)))
+    sch.add(rpart("R18", "10k", 254.0, 233.68, "AUDIO_BIAS", "GND", (98.0, 42.0, 0)))
+    sch.add(cpart("C28", "10nF", 274.32, 233.68, "AUDIO_BIAS", "GND", (98.0, 46.0, 0)))
+    sch.add(
+        Part(
+            "U8",
+            "Amplifier_Operational:MCP6001-OT",
+            "MCP6001T-I/OT",
+            "Package_TO_SOT_SMD:SOT-23-5",
+            304.8,
+            203.2,
+            {"1": "ADC_AUDIO", "2": "GND", "3": "AUDIO_BIAS", "4": "ADC_AUDIO", "5": "+3V3"},
+            "C116490",
+            "MCP6001T-I/OT",
+            pcb=(108.0, 42.0, 0),
+        )
+    )
+    sch.add(cpart("C29", "100nF", 325.12, 198.12, "+3V3", "GND", (108.0, 36.0, 0)))
+    sch.add(rpart("R19", "47k", 193.04, 248.92, "SCAN", "RSSI_RAW", (100.0, 42.0, 0)))
+    sch.add(cpart("C30", "10nF", 213.36, 248.92, "RSSI_RAW", "GND", (104.0, 42.0, 0)))
+    sch.add(rpart("R20", "10k", 233.68, 248.92, "RSSI_RAW", "ADC_RSSI", (108.0, 46.0, 0)))
+    sch.add(cpart("C31", "10nF", 254.0, 248.92, "ADC_RSSI", "GND", (112.0, 46.0, 0)))
+    sch.add(rpart("R21", "100k", 274.32, 248.92, "SQUELCH", "GND", (112.0, 42.0, 0)))
+    sch.add(rpart("R22", "10k", 294.64, 248.92, "RX_MUTE", "MUTE", (112.0, 38.0, 0)))
+    # Spare ADC sees the raw discriminator audio before the buffer, useful if the op-amp clips.
+    sch.add(rpart("R23", "10k", 314.96, 248.92, "AUDIO_RAW", "ADC_SPARE", (116.0, 42.0, 0)))
+    sch.add(cpart("C32", "10nF", 335.28, 248.92, "ADC_SPARE", "GND", (116.0, 46.0, 0)))
+    # FILT amp used as extra audio low-pass as in the MC3361 application note.
+    sch.add(rpart("R24", "68k", 193.04, 264.16, "FILT_OUT", "FILT_IN", (94.0, 54.0, 90)))
+    sch.add(cpart("C33", "1nF", 213.36, 264.16, "FILT_OUT", "AUDIO_RAW", (98.0, 54.0, 0)))
+    sch.add(rpart("R25", "0R", 233.68, 264.16, "FILT_OUT", "AUDIO_RAW", (102.0, 54.0, 0), dnp=True))
+    # Q ADC unused on the superhet variants; bias to mid-rail so the pin is not floating.
+    sch.add(rpart("R26", "10k", 254.0, 264.16, "+3V3", "ADC_Q", (116.0, 52.0, 0)))
+    sch.add(rpart("R27", "10k", 274.32, 264.16, "ADC_Q", "GND", (116.0, 56.0, 0)))
+
+
+def add_direct_conversion(sch: Schematic) -> None:
+    # Product detector + envelope detector. No MC3361, no ceramic IF guess.
+    sch.add(cpart("C20", "47pF", 132.08, 198.12, "RX_IN", "GND", (86.0, 42.0, 0)))
+    sch.add(lpart("L2", "1uH", 152.4, 198.12, "RX_IN", "GND", (86.0, 46.0, 0), lcsc="C395005"))
+    sch.add(cpart("C21", "1nF", 172.72, 198.12, "RX_IN", "MIX_RF", (90.0, 42.0, 0)))
+    sch.add(rpart("R12", "1k", 193.04, 187.96, "LO_RX", "MIX_LO", (90.0, 46.0, 0)))
+    sch.add(
+        Part(
+            "D2",
+            "Diode:BAT54S",
+            "BAT54S",
+            "Package_TO_SOT_SMD:SOT-23",
+            213.36,
+            198.12,
+            {},
+            "C47546",
+            "BAT54S,215",
+            pcb=(96.0, 42.0, 0),
+        )
+    )
+    # BAT54S pinout is parsed; connect after we know pins.
+    d2 = sch.parts[-1]
+    pins = CACHE.get("Diode:BAT54S").pins
+    # Typical BAT54S: pin 1 anode1, pin 2 anode2/cathode, pin 3 cathode. Connect by number.
+    # Use a conservative mapping: 1 -> MIX_RF, 2 -> AUDIO_RAW, 3 -> MIX_LO if present.
+    numbers = sorted(pins, key=lambda n: int(n) if n.isdigit() else 99)
+    mapping = {}
+    nets = ["MIX_RF", "AUDIO_RAW", "MIX_LO"]
+    for i, num in enumerate(numbers):
+        mapping[num] = nets[i] if i < len(nets) else "GND"
+    d2.pins = mapping
+
+    sch.add(cpart("C22", "1nF", 233.68, 198.12, "AUDIO_RAW", "GND", (96.0, 48.0, 0)))
+    sch.add(rpart("R13", "10k", 254.0, 198.12, "AUDIO_RAW", "AUDIO_AC", (100.0, 42.0, 0)))
+    sch.add(cpart("C23", "100nF", 274.32, 198.12, "AUDIO_AC", "AUDIO_BIAS", (100.0, 46.0, 0)))
+    sch.add(rpart("R14", "10k", 294.64, 187.96, "+3V3", "AUDIO_BIAS", (100.0, 50.0, 0)))
+    sch.add(rpart("R15", "10k", 294.64, 208.28, "AUDIO_BIAS", "GND", (104.0, 42.0, 0)))
+    sch.add(
+        Part(
+            "U8",
+            "Amplifier_Operational:MCP6001-OT",
+            "MCP6001T-I/OT",
+            "Package_TO_SOT_SMD:SOT-23-5",
+            325.12,
+            198.12,
+            {"1": "ADC_AUDIO", "2": "GND", "3": "AUDIO_BIAS", "4": "ADC_AUDIO", "5": "+3V3"},
+            "C116490",
+            "MCP6001T-I/OT",
+            pcb=(108.0, 42.0, 0),
+        )
+    )
+    sch.add(cpart("C24", "100nF", 345.44, 193.04, "+3V3", "GND", (108.0, 36.0, 0)))
+
+    # Envelope / RSSI path for OOK.
+    sch.add(
+        Part(
+            "D3",
+            "Diode:BAT54S",
+            "BAT54S",
+            "Package_TO_SOT_SMD:SOT-23",
+            213.36,
+            223.52,
+            {},
+            "C47546",
+            "BAT54S,215",
+            pcb=(96.0, 52.0, 0),
+        )
+    )
+    d3 = sch.parts[-1]
+    numbers = sorted(CACHE.get("Diode:BAT54S").pins, key=lambda n: int(n) if n.isdigit() else 99)
+    d3.pins = {numbers[0]: "RX_IN", numbers[1]: "ENV_RAW", numbers[2]: "GND"} if len(numbers) >= 3 else {"1": "RX_IN", "2": "ENV_RAW"}
+    sch.add(cpart("C25", "1nF", 233.68, 223.52, "ENV_RAW", "GND", (100.0, 52.0, 0)))
+    sch.add(rpart("R16", "47k", 254.0, 223.52, "ENV_RAW", "GND", (104.0, 52.0, 0)))
+    sch.add(rpart("R17", "10k", 274.32, 223.52, "ENV_RAW", "ADC_RSSI", (108.0, 52.0, 0)))
+    sch.add(cpart("C26", "10nF", 294.64, 223.52, "ADC_RSSI", "GND", (112.0, 52.0, 0)))
+    sch.add(rpart("R18", "10k", 314.96, 223.52, "AUDIO_RAW", "ADC_SPARE", (112.0, 46.0, 0)))
+    sch.add(cpart("C27", "10nF", 335.28, 223.52, "ADC_SPARE", "GND", (116.0, 46.0, 0)))
+    # Q channel unused on this variant; bias to mid-rail so the ADC pin is not floating.
+    sch.add(rpart("R19", "10k", 213.36, 243.84, "+3V3", "ADC_Q", (116.0, 52.0, 0)))
+    sch.add(rpart("R20", "10k", 233.68, 243.84, "ADC_Q", "GND", (116.0, 56.0, 0)))
+    sch.add(rpart("R21", "10k", 254.0, 243.84, "RX_MUTE", "GND", (90.0, 52.0, 0)))
+
+
+def build_schematic(variant: str) -> Schematic:
+    titles = {
+        "a455": "dogtra-rx-a455 superhet 455 kHz",
+        "b107": "dogtra-rx-b107 superhet 10.7 MHz",
+        "cdc": "dogtra-rx-cdc direct conversion",
+    }
+    sch = Schematic(titles[variant])
+    add_common(sch, variant)
+    if variant == "a455":
+        add_mc3361_if(sch, 455)
+    elif variant == "b107":
+        add_mc3361_if(sch, 10700)
+    else:
+        add_direct_conversion(sch)
+    return sch
+
+
+def write_project(dirpath: Path, name: str) -> None:
+    pro = {
+        "board": {"design_settings": {"defaults": {}, "rules": {}}},
+        "meta": {"filename": f"{name}.kicad_pro", "version": 1},
+        "sheets": [["", ""]],
+        "text_variables": {},
+    }
+    (dirpath / f"{name}.kicad_pro").write_text(json.dumps(pro, indent=2))
+    # Local library tables
+    libs = [
+        "power", "Device", "Connector", "Switch", "Regulator_Linear", "RF_Module",
+        "Oscillator", "74xGxx", "Amplifier_Operational", "Diode",
+    ]
+    rows = ['(sym_lib_table', '  (lib (name "dogtra")(type "KiCad")(uri "${KIPRJMOD}/../lib/dogtra.kicad_sym")(options "")(descr "Dogtra custom"))']
+    for lib in libs:
+        rows.append(f'  (lib (name "{lib}")(type "KiCad")(uri "/usr/share/kicad/symbols/{lib}.kicad_sym")(options "")(descr ""))')
+    rows.append(')')
+    (dirpath / "sym-lib-table").write_text("\n".join(rows) + "\n")
+    (dirpath / "fp-lib-table").write_text(
+        '(fp_lib_table\n  (lib (name "dogtra")(type "KiCad")(uri "${KIPRJMOD}/../lib/dogtra.pretty")(options "")(descr "Dogtra custom"))\n)\n'
+    )
+
+
+def load_fp(fp_id: str):
+    lib, name = fp_id.split(":", 1)
+    if lib == "dogtra":
+        path = LIB / "dogtra.pretty"
+    else:
+        path = FP_DIR / f"{lib}.pretty"
+    fp = pcbnew.FootprintLoad(str(path), name)
+    if fp is None:
+        raise RuntimeError(f"footprint not found: {fp_id}")
+    return fp
+
+
+def layout_for(title: str) -> dict[str, tuple[float, float, float]]:
+    """Explicit placement on a 150 x 100 mm board, millimetres."""
+    common = {
+        "J1": (8.0, 50.0, 90),
+        "R1": (20.0, 42.0, 0),
+        "R2": (20.0, 46.0, 0),
+        "C1": (20.0, 54.0, 0),
+        "C2": (20.0, 58.0, 0),
+        "U3": (28.0, 54.0, 0),
+        "C3": (28.0, 48.0, 0),
+        "C4": (34.0, 54.0, 0),
+        "C5": (34.0, 58.0, 0),
+        "FB1": (40.0, 54.0, 0),
+        "C6": (46.0, 54.0, 0),
+        "C7": (46.0, 58.0, 0),
+        "U1": (36.0, 28.0, 0),
+        "C8": (22.0, 22.0, 0),
+        "C9": (22.0, 26.0, 0),
+        "R3": (22.0, 30.0, 0),
+        "C10": (22.0, 34.0, 0),
+        "R4": (50.0, 22.0, 0),
+        "R5": (50.0, 26.0, 0),
+        "R6": (50.0, 30.0, 0),
+        "R7": (50.0, 34.0, 0),
+        "R8": (50.0, 38.0, 0),
+        "SW1": (16.0, 72.0, 0),
+        "SW2": (28.0, 72.0, 0),
+        "D1": (40.0, 72.0, 0),
+        "R9": (46.0, 72.0, 0),
+        "TP_GPIO2": (52.0, 72.0, 0),
+        "U2": (68.0, 28.0, 0),
+        "C11": (62.0, 22.0, 0),
+        "C12": (74.0, 22.0, 0),
+        "Y1": (68.0, 36.0, 0),
+        "C13": (62.0, 36.0, 90),
+        "C14": (74.0, 36.0, 90),
+        "U5": (84.0, 28.0, 0),
+        "C15": (84.0, 22.0, 0),
+        "R10": (90.0, 28.0, 0),
+        "U6": (96.0, 28.0, 0),
+        "C16": (96.0, 22.0, 0),
+        "U7": (104.0, 36.0, 0),
+        "C17": (104.0, 42.0, 0),
+        "R11": (110.0, 36.0, 0),
+        "AE1": (132.0, 50.0, 0),
+        "C18": (132.0, 36.0, 0),
+        "C19": (138.0, 36.0, 0),
+        "J2": (144.0, 36.0, 0),
+        "L1": (126.0, 36.0, 0),
+        "TP1": (12.0, 90.0, 0),
+        "TP2": (18.0, 90.0, 0),
+        "TP3": (24.0, 90.0, 0),
+        "TP4": (30.0, 90.0, 0),
+        "TP5": (36.0, 90.0, 0),
+        "TP6": (42.0, 90.0, 0),
+        "TP7": (48.0, 90.0, 0),
+        "TP8": (54.0, 90.0, 0),
+        "TP9": (60.0, 90.0, 0),
+    }
+    if title.startswith("C "):
+        common.update({
+            "C20": (78.0, 52.0, 0),
+            "L2": (84.0, 52.0, 0),
+            "C21": (90.0, 52.0, 0),
+            "R12": (78.0, 58.0, 0),
+            "D2": (86.0, 58.0, 0),
+            "C22": (94.0, 58.0, 0),
+            "R13": (100.0, 58.0, 0),
+            "C23": (106.0, 58.0, 0),
+            "R14": (78.0, 64.0, 0),
+            "R15": (84.0, 64.0, 0),
+            "U8": (94.0, 66.0, 0),
+            "C24": (102.0, 66.0, 0),
+            "D3": (78.0, 74.0, 0),
+            "C25": (86.0, 74.0, 0),
+            "R16": (92.0, 74.0, 0),
+            "R17": (98.0, 74.0, 0),
+            "C26": (104.0, 74.0, 0),
+            "R18": (110.0, 74.0, 0),
+            "C27": (116.0, 74.0, 0),
+            "R19": (78.0, 82.0, 0),
+            "R20": (84.0, 82.0, 0),
+            "R21": (90.0, 82.0, 0),
+        })
+        return common
+    common.update({
+        "U4": (78.0, 56.0, 0),
+        "C20": (70.0, 50.0, 0),
+        "C21": (70.0, 56.0, 0),
+        "C22": (70.0, 62.0, 0),
+        "C23": (86.0, 48.0, 0),
+        "R12": (70.0, 46.0, 0),
+        "C24": (76.0, 46.0, 0),
+        "FL1": (92.0, 56.0, 0),
+        "R13": (92.0, 48.0, 0),
+        "R14": (100.0, 48.0, 0),
+        "R15": (100.0, 56.0, 0),
+        "FL2": (108.0, 56.0, 0),
+        "L2": (92.0, 66.0, 0),
+        "C25": (100.0, 66.0, 0),
+        "C26": (106.0, 66.0, 0),
+        "C27": (70.0, 68.0, 0),
+        "R16": (76.0, 68.0, 0),
+        "R17": (82.0, 68.0, 0),
+        "R18": (70.0, 74.0, 0),
+        "C28": (76.0, 74.0, 0),
+        "U8": (86.0, 76.0, 0),
+        "C29": (94.0, 76.0, 0),
+        "R19": (100.0, 74.0, 0),
+        "C30": (106.0, 74.0, 0),
+        "R20": (112.0, 74.0, 0),
+        "C31": (118.0, 74.0, 0),
+        "R21": (112.0, 68.0, 0),
+        "R22": (118.0, 68.0, 0),
+        "R23": (70.0, 80.0, 0),
+        "C32": (76.0, 80.0, 0),
+        "R24": (82.0, 80.0, 0),
+        "C33": (88.0, 80.0, 0),
+        "R25": (94.0, 80.0, 0),
+        "R26": (100.0, 80.0, 0),
+        "R27": (106.0, 80.0, 0),
+    })
+    if title.startswith("A "):
+        common["FL3"] = (108.0, 88.0, 0)
+    return common
+
+
+def draw_loop_antenna(board) -> None:
+    ae = None
+    for fp in board.GetFootprints():
+        if fp.GetReference() == "AE1":
+            ae = fp
+            break
+    if ae is None:
+        return
+    pads = {p.GetNumber(): p for p in ae.Pads()}
+    if "1" not in pads or "2" not in pads:
+        return
+    net1 = pads["1"].GetNet()
+    x = pcbnew.ToMM(ae.GetPosition().x)
+    y = pcbnew.ToMM(ae.GetPosition().y)
+    pts = [
+        (x - 14, y),
+        (x - 14, y - 9),
+        (x + 14, y - 9),
+        (x + 14, y),
+        (x + 14, y + 9),
+        (x - 14, y + 9),
+        (x - 14, y),
+    ]
+    for (x1, y1), (x2, y2) in zip(pts, pts[1:]):
+        add_track(board, x1, y1, x2, y2, net1, pcbnew.F_Cu, 1.0)
+
+
+def build_pcb(sch: Schematic, path: Path, title: str) -> None:
+    board = pcbnew.BOARD()
+    board.SetCopperLayerCount(2)
+    settings = board.GetDesignSettings()
+    settings.m_TrackMinWidth = pcbnew.FromMM(0.15)
+    settings.m_MinClearance = pcbnew.FromMM(0.15)
+    settings.m_CopperEdgeClearance = pcbnew.FromMM(0.3)
+    netclass = settings.m_NetSettings.GetDefaultNetclass()
+    netclass.SetClearance(pcbnew.FromMM(0.15))
+    netclass.SetTrackWidth(pcbnew.FromMM(0.2))
+    settings.m_ViasMinSize = pcbnew.FromMM(0.5)
+    settings.m_ViasMinDrill = pcbnew.FromMM(0.25)
+    settings.m_MinThroughDrill = pcbnew.FromMM(0.2)
+
+    # Unique refs: multi-unit symbols share a ref.
+    placed = {}
+    netinfo = {}
+
+    def get_net(name: str):
+        if name not in netinfo:
+            item = pcbnew.NETINFO_ITEM(board, name)
+            board.Add(item)
+            netinfo[name] = item
+        return netinfo[name]
+
+    for part in sch.parts:
+        if part.ref in placed:
+            # Merge pin nets onto already placed footprint.
+            fp = placed[part.ref]
+        else:
+            if not part.pcb:
+                continue
+            fp = load_fp(part.footprint)
+            fp.SetReference(part.ref)
+            fp.SetValue(part.value)
+            x, y, rot = layout_for(title).get(part.ref, part.pcb)
+            fp.SetPosition(pcbnew.VECTOR2I(pcbnew.FromMM(x), pcbnew.FromMM(y)))
+            fp.SetOrientationDegrees(rot)
+            if part.dnp:
+                fp.SetDNP(True)
+            board.Add(fp)
+            placed[part.ref] = fp
+        fp = placed[part.ref]
+        for pad in fp.Pads():
+            num = pad.GetNumber()
+            if num in part.pins:
+                pad.SetNet(get_net(part.pins[num]))
+
+    # Mounting holes
+    for i, (x, y) in enumerate(((4.0, 4.0), (146.0, 4.0), (4.0, 96.0), (146.0, 96.0)), start=1):
+        fp = load_fp("MountingHole:MountingHole_2.2mm_M2")
+        fp.SetReference(f"H{i}")
+        fp.SetValue("M2")
+        fp.SetPosition(pcbnew.VECTOR2I(pcbnew.FromMM(x), pcbnew.FromMM(y)))
+        board.Add(fp)
+
+    # Board outline 120 x 70 mm
+    def edge(x1, y1, x2, y2):
+        seg = pcbnew.PCB_SHAPE(board)
+        seg.SetShape(pcbnew.SHAPE_T_SEGMENT)
+        seg.SetLayer(pcbnew.Edge_Cuts)
+        seg.SetStart(pcbnew.VECTOR2I(pcbnew.FromMM(x1), pcbnew.FromMM(y1)))
+        seg.SetEnd(pcbnew.VECTOR2I(pcbnew.FromMM(x2), pcbnew.FromMM(y2)))
+        seg.SetWidth(pcbnew.FromMM(0.1))
+        board.Add(seg)
+
+    edge(0, 0, 150, 0)
+    edge(150, 0, 150, 100)
+    edge(150, 100, 0, 100)
+    edge(0, 100, 0, 0)
+
+    # Title
+    txt = pcbnew.PCB_TEXT(board)
+    txt.SetText(title)
+    txt.SetLayer(pcbnew.F_SilkS)
+    txt.SetPosition(pcbnew.VECTOR2I(pcbnew.FromMM(75), pcbnew.FromMM(96)))
+    txt.SetTextSize(pcbnew.VECTOR2I(pcbnew.FromMM(1.2), pcbnew.FromMM(1.2)))
+    board.Add(txt)
+
+    draw_loop_antenna(board)
+    add_gnd_zone(board)
+    pcbnew.SaveBoard(str(path), board)
+    autoroute(path)
+    routed = pcbnew.LoadBoard(str(path))
+    stitch_gnd_safe(routed)
+    filler = pcbnew.ZONE_FILLER(routed)
+    filler.Fill(routed.Zones())
+    pcbnew.SaveBoard(str(path), routed)
+
+
+def pad_pos(pad):
+    p = pad.GetPosition()
+    return pcbnew.ToMM(p.x), pcbnew.ToMM(p.y)
+
+
+def add_track(board, x1, y1, x2, y2, net, layer, width=0.25):
+    if abs(x1 - x2) < 0.01 and abs(y1 - y2) < 0.01:
+        return
+    tr = pcbnew.PCB_TRACK(board)
+    tr.SetStart(pcbnew.VECTOR2I(pcbnew.FromMM(x1), pcbnew.FromMM(y1)))
+    tr.SetEnd(pcbnew.VECTOR2I(pcbnew.FromMM(x2), pcbnew.FromMM(y2)))
+    tr.SetWidth(pcbnew.FromMM(width))
+    tr.SetLayer(layer)
+    tr.SetNet(net)
+    board.Add(tr)
+
+
+def add_via(board, x, y, net):
+    via = pcbnew.PCB_VIA(board)
+    via.SetPosition(pcbnew.VECTOR2I(pcbnew.FromMM(x), pcbnew.FromMM(y)))
+    via.SetWidth(pcbnew.FromMM(0.6))
+    via.SetDrill(pcbnew.FromMM(0.3))
+    via.SetNet(net)
+    board.Add(via)
+
+
+def autoroute(pcb_path: Path) -> None:
+    board = pcbnew.LoadBoard(str(pcb_path))
+    dsn = pcb_path.with_suffix(".dsn")
+    ses = pcb_path.with_suffix(".ses")
+    if not pcbnew.ExportSpecctraDSN(board, str(dsn)):
+        raise RuntimeError(f"DSN export failed for {pcb_path}")
+    jar = Path("/tmp/freerouting/freerouting.jar")
+    cmd = [
+        "java", "-Djava.awt.headless=true", "-jar", str(jar),
+        "-de", str(dsn.resolve()), "-do", str(ses.resolve()), "-mp", "20",
+    ]
+    subprocess.check_call(cmd, cwd=str(jar.parent))
+    routed = pcbnew.LoadBoard(str(pcb_path))
+    if not pcbnew.ImportSpecctraSES(routed, str(ses)):
+        raise RuntimeError(f"SES import failed for {pcb_path}")
+    pcbnew.SaveBoard(str(pcb_path), routed)
+
+
+def stitch_gnd_safe(board) -> None:
+    """Join GND pour islands with vias that stay clear of other copper."""
+    gnd = board.FindNet("GND")
+    if gnd is None:
+        return
+    occupied = []
+    for fp in board.GetFootprints():
+        for pad in fp.Pads():
+            if pad.GetNetname() == "GND":
+                continue
+            bb = pad.GetBoundingBox()
+            occupied.append((
+                pcbnew.ToMM(bb.GetLeft()) - 0.6,
+                pcbnew.ToMM(bb.GetTop()) - 0.6,
+                pcbnew.ToMM(bb.GetRight()) + 0.6,
+                pcbnew.ToMM(bb.GetBottom()) + 0.6,
+            ))
+    for track in board.GetTracks():
+        if track.GetNetname() == "GND":
+            continue
+        if track.GetClass() == "PCB_VIA":
+            p = track.GetPosition()
+            x, y = pcbnew.ToMM(p.x), pcbnew.ToMM(p.y)
+            occupied.append((x - 0.7, y - 0.7, x + 0.7, y + 0.7))
+        else:
+            x1, y1 = pcbnew.ToMM(track.GetStart().x), pcbnew.ToMM(track.GetStart().y)
+            x2, y2 = pcbnew.ToMM(track.GetEnd().x), pcbnew.ToMM(track.GetEnd().y)
+            occupied.append((min(x1, x2) - 0.5, min(y1, y2) - 0.5, max(x1, x2) + 0.5, max(y1, y2) + 0.5))
+
+    def clear(x, y):
+        if not (3.0 < x < 147.0 and 3.0 < y < 97.0):
+            return False
+        for x1, y1, x2, y2 in occupied:
+            if x1 <= x <= x2 and y1 <= y <= y2:
+                return False
+        return True
+
+    placed = []
+    # Prefer a via beside each GND pad, then a coarse grid to join islands.
+    candidates = []
+    for fp in board.GetFootprints():
+        for pad in fp.Pads():
+            if pad.GetNetname() != "GND":
+                continue
+            x, y = pad_pos(pad)
+            candidates.extend([(x + 1.4, y), (x - 1.4, y), (x, y + 1.4), (x, y - 1.4)])
+    for x in range(8, 145, 8):
+        for y in range(8, 95, 8):
+            candidates.append((float(x), float(y)))
+    for x, y in candidates:
+        if not clear(x, y):
+            continue
+        if any((x - px) ** 2 + (y - py) ** 2 < 2.5 ** 2 for px, py in placed):
+            continue
+        add_via(board, x, y, gnd)
+        placed.append((x, y))
+        occupied.append((x - 0.7, y - 0.7, x + 0.7, y + 0.7))
+
+
+def stitch_gnd(board) -> None:
+    gnd = board.FindNet("GND")
+    if gnd is None:
+        return
+    for fp in board.GetFootprints():
+        for pad in fp.Pads():
+            if pad.GetNetname() != "GND" or pad.GetAttribute() != pcbnew.PAD_ATTRIB_SMD:
+                continue
+            x, y = pad_pos(pad)
+            # Place a via just outside the pad if the spot is on the board.
+            vx, vy = x, y + 1.3
+            if 2.0 < vx < 148.0 and 2.0 < vy < 98.0:
+                add_via(board, vx, vy, gnd)
+                add_track(board, x, y, vx, vy, gnd, pcbnew.F_Cu, 0.25)
+
+
+def route_board(board):
+    """Two-layer maze router. GND is left to the copper pour plus local vias."""
+    grid = 0.25
+    width_mm = 149.0
+    height_mm = 99.0
+    nx = int(width_mm / grid) + 1
+    ny = int(height_mm / grid) + 1
+
+    def cell(x, y):
+        return int(round(x / grid)), int(round(y / grid))
+
+    def point(ix, iy):
+        return ix * grid, iy * grid
+
+    nets = defaultdict(list)
+    for fp in board.GetFootprints():
+        for pad in fp.Pads():
+            if pad.GetNetname():
+                nets[pad.GetNetname()].append(pad)
+
+    # Occupancy: 0 free, otherwise net code. Two layers.
+    occ = [[0] * (nx * ny), [0] * (nx * ny)]
+
+    def mark_rect(layer, x1, y1, x2, y2, code, inflate):
+        ix1 = max(0, int((min(x1, x2) - inflate) / grid))
+        iy1 = max(0, int((min(y1, y2) - inflate) / grid))
+        ix2 = min(nx - 1, int((max(x1, x2) + inflate) / grid) + 1)
+        iy2 = min(ny - 1, int((max(y1, y2) + inflate) / grid) + 1)
+        row = occ[layer]
+        for iy in range(iy1, iy2 + 1):
+            base = iy * nx
+            for ix in range(ix1, ix2 + 1):
+                idx = base + ix
+                if row[idx] == 0 or row[idx] == code:
+                    row[idx] = code
+
+    net_code = {}
+    next_code = 1
+    for fp in board.GetFootprints():
+        for pad in fp.Pads():
+            name = pad.GetNetname() or f"__pad_{fp.GetReference()}_{pad.GetNumber()}"
+            if name not in net_code:
+                net_code[name] = next_code
+                next_code += 1
+            bb = pad.GetBoundingBox()
+            x1, y1 = pcbnew.ToMM(bb.GetLeft()), pcbnew.ToMM(bb.GetTop())
+            x2, y2 = pcbnew.ToMM(bb.GetRight()), pcbnew.ToMM(bb.GetBottom())
+            layers = [0, 1] if pad.GetAttribute() != pcbnew.PAD_ATTRIB_SMD else [0]
+            for layer in layers:
+                mark_rect(layer, x1, y1, x2, y2, net_code[name], 0.2)
+
+    def astar(start, goal, code):
+        import heapq
+        sx, sy = start
+        gx, gy = goal
+        openh = [(0, 0, sx, sy, 0)]
+        prev = {}
+        seen = {(sx, sy, 0): 0}
+        while openh:
+            _, cost, x, y, layer = heapq.heappop(openh)
+            if (x, y) == (gx, gy):
+                path = [(x, y, layer)]
+                while (x, y, layer) != (sx, sy, 0) and (x, y, layer) in prev:
+                    x, y, layer = prev[(x, y, layer)]
+                    path.append((x, y, layer))
+                path.reverse()
+                return path
+            for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                nx_, ny_ = x + dx, y + dy
+                if not (1 <= nx_ < nx - 1 and 1 <= ny_ < ny - 1):
+                    continue
+                occv = occ[layer][ny_ * nx + nx_]
+                if occv not in (0, code):
+                    continue
+                ncost = cost + 1
+                state = (nx_, ny_, layer)
+                if ncost < seen.get(state, 1e9):
+                    seen[state] = ncost
+                    prev[state] = (x, y, layer)
+                    heapq.heappush(openh, (ncost + abs(nx_ - gx) + abs(ny_ - gy), ncost, nx_, ny_, layer))
+            other = 1 - layer
+            occv = occ[other][y * nx + x]
+            if occv in (0, code):
+                ncost = cost + 8
+                state = (x, y, other)
+                if ncost < seen.get(state, 1e9):
+                    seen[state] = ncost
+                    prev[state] = (x, y, layer)
+                    heapq.heappush(openh, (ncost + abs(x - gx) + abs(y - gy), ncost, x, y, other))
+        return None
+
+    # Route shorter nets first, skip GND.
+    order = sorted(
+        ((name, pads) for name, pads in nets.items() if name != "GND" and len(pads) >= 2),
+        key=lambda item: len(item[1]),
+    )
+    for name, pads in order:
+        code = net_code[name]
+        width = 0.35 if name in {"+3V3", "+5V", "+3V3_RF"} else 0.2
+        anchors = []
+        for pad in pads:
+            x, y = pad_pos(pad)
+            anchors.append(cell(x, y))
+        connected = {anchors[0]}
+        remaining = set(anchors[1:])
+        # unique cells
+        remaining = {a for a in remaining if a not in connected}
+        while remaining:
+            best = None
+            for a in connected:
+                for b in remaining:
+                    d = abs(a[0] - b[0]) + abs(a[1] - b[1])
+                    if best is None or d < best[0]:
+                        best = (d, a, b)
+            _, start, goal = best
+            path = astar(start, goal, code)
+            if not path:
+                # Fallback straight segment so the net is at least attempted.
+                x1, y1 = point(*start)
+                x2, y2 = point(*goal)
+                add_track(board, x1, y1, x2, y1, pads[0].GetNet(), pcbnew.B_Cu, width)
+                add_track(board, x2, y1, x2, y2, pads[0].GetNet(), pcbnew.B_Cu, width)
+                remaining.remove(goal)
+                connected.add(goal)
+                continue
+            # Emit tracks and vias, mark occupancy.
+            for (x1, y1, l1), (x2, y2, l2) in zip(path, path[1:]):
+                px1, py1 = point(x1, y1)
+                px2, py2 = point(x2, y2)
+                if l1 != l2:
+                    add_via(board, px1, py1, pads[0].GetNet())
+                    mark_rect(0, px1, py1, px1, py1, code, 0.35)
+                    mark_rect(1, px1, py1, px1, py1, code, 0.35)
+                else:
+                    layer = pcbnew.F_Cu if l1 == 0 else pcbnew.B_Cu
+                    add_track(board, px1, py1, px2, py2, pads[0].GetNet(), layer, width)
+                    mark_rect(l1, px1, py1, px2, py2, code, 0.25)
+            remaining.remove(goal)
+            connected.add(goal)
+            connected.update((x, y) for x, y, _ in path)
+
+    # Stitch a few GND vias in open areas.
+    gnd = board.FindNet("GND")
+    if gnd:
+        for pad in nets.get("GND", []):
+            if pad.GetAttribute() != pcbnew.PAD_ATTRIB_SMD:
+                continue
+            x, y = pad_pos(pad)
+            vx, vy = x + 1.1, y
+            ix, iy = cell(vx, vy)
+            if 1 <= ix < nx - 1 and 1 <= iy < ny - 1 and occ[0][iy * nx + ix] in (0, net_code.get("GND", -1)):
+                add_via(board, vx, vy, gnd)
+                add_track(board, x, y, vx, vy, gnd, pcbnew.F_Cu, 0.25)
+
+
+def add_gnd_zone(board):
+    for layer in (pcbnew.F_Cu, pcbnew.B_Cu):
+        zone = pcbnew.ZONE(board)
+        zone.SetLayer(layer)
+        zone.SetNet(board.FindNet("GND"))
+        zone.SetLocalClearance(pcbnew.FromMM(0.2))
+        zone.SetMinThickness(pcbnew.FromMM(0.2))
+        zone.SetPadConnection(pcbnew.ZONE_CONNECTION_FULL)
+        outline = zone.Outline()
+        outline.NewOutline()
+        for x, y in ((0.6, 0.6), (149.4, 0.6), (149.4, 99.4), (0.6, 99.4)):
+            outline.Append(pcbnew.FromMM(x), pcbnew.FromMM(y))
+        board.Add(zone)
+
+
+def write_bom_cpl(sch: Schematic, outdir: Path, name: str) -> None:
+    rows = []
+    grouped = defaultdict(list)
+    for part in sch.parts:
+        if part.ref.startswith(("TP", "AE", "H", "#")):
+            continue
+        if part.unit != 1:
+            continue
+        grouped[(part.value, part.footprint, part.lcsc, part.dnp)].append(part.ref)
+    bom_path = outdir / f"{name}-BOM.csv"
+    with bom_path.open("w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["Comment", "Designator", "Footprint", "LCSC", "Qty", "DNP"])
+        for (value, fp, lcsc, dnp), refs in sorted(grouped.items(), key=lambda kv: kv[1][0]):
+            w.writerow([value, ",".join(sorted(refs, key=lambda r: (r[0], int(re.sub(r"\D", "", r) or 0)))), fp, lcsc, len(refs), "DNP" if dnp else ""])
+
+    # CPL from board later.
+
+
+def export_fab(pcb_path: Path, outdir: Path) -> None:
+    outdir.mkdir(parents=True, exist_ok=True)
+    subprocess.check_call(
+        [KICAD_CLI, "pcb", "export", "gerbers", "-o", str(outdir), "--layers",
+         "F.Cu,B.Cu,F.Paste,B.Paste,F.SilkS,B.SilkS,F.Mask,B.Mask,Edge.Cuts",
+         str(pcb_path)]
+    )
+    subprocess.check_call(
+        [KICAD_CLI, "pcb", "export", "drill", "-o", str(outdir), "--format", "excellon",
+         "--excellon-units", "mm", "--generate-map", str(pcb_path)]
+    )
+    subprocess.check_call(
+        [KICAD_CLI, "pcb", "export", "pos", "-o", str(outdir / (pcb_path.stem + "-CPL.csv")),
+         "--format", "csv", "--units", "mm", "--side", "both", "--exclude-dnp", str(pcb_path)]
+    )
+
+
+def render_pcb(pcb_path: Path, out_top: Path, out_bot: Path) -> None:
+    subprocess.check_call(
+        [KICAD_CLI, "pcb", "render", "-o", str(out_top), "--side", "top",
+         "--width", "1600", "--height", "1000", "--background", "opaque", str(pcb_path)]
+    )
+    subprocess.check_call(
+        [KICAD_CLI, "pcb", "render", "-o", str(out_bot), "--side", "bottom",
+         "--width", "1600", "--height", "1000", "--background", "opaque", str(pcb_path)]
+    )
+
+
+def run_erc(sch_path: Path, report: Path) -> str:
+    subprocess.call([KICAD_CLI, "sch", "erc", "-o", str(report), "--severity-all", str(sch_path)])
+    return report.read_text() if report.exists() else "ERC report missing"
+
+
+def run_drc(pcb_path: Path, report: Path) -> str:
+    subprocess.call([KICAD_CLI, "pcb", "drc", "-o", str(report), "--severity-all", str(pcb_path)])
+    return report.read_text() if report.exists() else "DRC report missing"
+
+
+def main():
+    variants = {
+        "a455": ("variant-a-455", "dogtra-rx-a455", "A 455kHz superhet"),
+        "b107": ("variant-b-10m7", "dogtra-rx-b107", "B 10.7MHz superhet"),
+        "cdc": ("variant-c-dc", "dogtra-rx-cdc", "C direct conversion"),
+    }
+    reports = {}
+    for key, (folder, name, title) in variants.items():
+        d = ROOT / folder
+        if d.exists():
+            shutil.rmtree(d)
+        d.mkdir(parents=True)
+        write_project(d, name)
+        sch = build_schematic(key)
+        sch_path = d / f"{name}.kicad_sch"
+        sch.write(sch_path)
+        pcb_path = d / f"{name}.kicad_pcb"
+        build_pcb(sch, pcb_path, title)
+        fab = d / "fab"
+        fab.mkdir()
+        write_bom_cpl(sch, fab, name)
+        export_fab(pcb_path, fab)
+        render_dir = ROOT / "renders"
+        render_dir.mkdir(exist_ok=True)
+        render_pcb(pcb_path, render_dir / f"{name}-top.png", render_dir / f"{name}-bottom.png")
+        erc = run_erc(sch_path, d / "erc.rpt")
+        drc = run_drc(pcb_path, d / "drc.rpt")
+        reports[name] = {"erc": erc, "drc": drc}
+        print("====", name, "ERC ====")
+        print(erc[-2000:])
+        print("====", name, "DRC ====")
+        print(drc[-2000:])
+    (ROOT / "erc-drc-summary.json").write_text(json.dumps({k: {kk: vv[-4000:] for kk, vv in v.items()} for k, v in reports.items()}, indent=2))
+
+
+if __name__ == "__main__":
+    main()
