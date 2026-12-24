@@ -70,7 +70,7 @@ Edits to the capture boards are made incrementally one module at a time rather t
 1. **Persistent KiCad source of truth:** Each variant's `.kicad_pro`, hierarchical root `.kicad_sch`, variant sub-sheets, and `.kicad_pcb` files in `hardware/variant-*/`—plus shared schematic sub-sheets and PCB module definitions in `hardware/modules/`—are tracked directly in git and edited in place, never deleted and rebuilt with `shutil.rmtree`.
 2. **Shared schematic sub-sheets and PCB module groups:** `hardware/modules/manifest.json` defines the module boundaries, origins, and `locked_rf_nets`. Shared functional blocks (`header_power`, `si5351_clock`, `antenna_rf`, `envelope` across A/B/C; `mc3361_core` and `audio_superhet` across A/B) live in `hardware/modules/*.kicad_sch` and `hardware/modules/pcb/*.json`, mapped to `pcbnew.PCB_GROUP` containers (`mod_*`) on each board. Variant-specific blocks (`if_455`, `if_10m7`, `rx_direct_conv`, `audio_dc`) live in their own variant folders for schematics and in `hardware/modules/pcb/` for PCB module definitions.
 3. **Deliberate, locked RF routing:** RF, antenna loop, tuning, LO, crystal, TX switch/PA, IF filter, and envelope RF nets listed in `locked_rf_nets` stay locked with `SetLocked(True)` inside their owning module `PCB_GROUP` (`mod_<m>`) or in `mod_rf_locked` for inter-module / legacy per-board RF copper. On the initial modularized boards, `hardware/modules/pcb/*.json` stores shared footprint placement and 4-layer keepouts while legacy per-variant RF tracks stay locked in `mod_rf_locked`. Once deliberate shared RF traces are drawn inside a module group `mod_<m>` and locked, `extract-module` captures them in `hardware/modules/pcb/<m>.json` and `apply-module --route-unlocked` propagates them to sibling variants (removing superseded legacy copper on those nets from `mod_rf_locked`). Locked items export to Specctra `.dsn` as `(type fix)` and survive bounded routing untouched.
-4. **Incremental single-module CLI (`hardware/tools/modular_pcb.py`):** Use KiCad's bundled `python3` to inspect, verify, edit, synchronize, route unlocked glue nets (with post-route keepout-aware GND stitching and DRC reporting), and build one variant at a time without modifying other boards:
+4. **Incremental single-module CLI (`hardware/tools/modular_pcb.py`):** Use KiCad's bundled `python3` to inspect, verify, edit, synchronize, route incomplete unlocked glue nets (preserving unaffected unlocked routes and existing GND stitching vias, with post-route keepout-aware GND stitching and DRC reporting), and build one variant at a time without modifying other boards:
 
 ```sh
 # Inspect module PCB_GROUPs and verify every variant matches hardware/modules/pcb/*.json with 0 unlocked RF items
@@ -86,9 +86,11 @@ python3 hardware/tools/modular_pcb.py extract-module --variant a455 --module si5
 python3 hardware/tools/modular_pcb.py apply-module --variant b107 --module si5351_clock --route-unlocked
 python3 hardware/tools/modular_pcb.py apply-module --variant b107 --module antenna_rf --origin 50 80 --route-unlocked --timeout 600
 
-# Enforce locks on all RF nets, or reroute ONLY unlocked non-RF glue nets (with post-SES width clamp & GND pour stitching)
+# Enforce locks on all RF nets, or reroute incomplete unlocked non-RF glue nets
+# (preserves unaffected unlocked routes and existing GND stitching vias)
 python3 hardware/tools/modular_pcb.py lock-rf --variant a455
 python3 hardware/tools/modular_pcb.py route-unlocked --variant a455 --passes 20 --timeout 600
+python3 hardware/tools/modular_pcb.py route-unlocked --variant a455 --module si5351_clock --passes 20 --timeout 600
 
 # Or plug in any external Specctra router instead of Freerouting
 python3 hardware/tools/modular_pcb.py route-unlocked --variant a455 --dsn-only
@@ -104,7 +106,7 @@ python3 hardware/tools/modular_pcb.py build --variant a455
 
 ### Freerouting 2.6+ (or another Specctra router)
 
-Used for bounded Specctra DSN/SES autorouting of unlocked non-RF nets (`modular_pcb.py route-unlocked`, which exports `.dsn` with locked RF copper as `(type fix)`, routes unlocked nets, imports `.ses`, clamps fine-pitch neckdowns to `min_track_width`, and runs keepout-aware GND stitching to `In1.Cu`/`In2.Cu`).
+Used for bounded Specctra DSN/SES autorouting of unlocked non-RF nets (`modular_pcb.py route-unlocked`, which rips only colliding, keepout, or dangling unlocked copper, temporarily locks surviving unlocked routes and GND vias so Specctra SES import keeps them, exports `.dsn` with that preserved copper and locked RF as `(type fix)`, routes remaining opens, imports `.ses`, restores unlocked glue, clamps fine-pitch neckdowns to `min_track_width`, and stitches only new or disconnected GND pour regions to `In1.Cu`/`In2.Cu`).
 
 - **Freerouting `2.6+` is required** when using Freerouting (`freerouting` app/CLI with its bundled JDK 25, or `freerouting.jar` on JDK 25+). Older `2.1.x` releases are unsupported because they ignore `-mp` pass limits and omit SMD GND fanout vias when power planes exist (`route-unlocked` still enforces a hard `--timeout` wall-clock bound and runs post-SES GND stitching as safeguards).
 - `modular_pcb.py` auto-detects `FREEROUTING_BIN`, `/Applications/freerouting.app/Contents/MacOS/freerouting` on macOS (which bundles its own JDK 25), `freerouting` on `PATH`, or `FREEROUTING_JAR`. Use `--dsn-only` / `--import-ses` to drive an alternative Specctra router.

@@ -5,6 +5,8 @@ Edits one variant and one module at a time in place without deleting variant
 folders or regenerating unrelated boards. Uses KiCad 10 PCB_GROUP containers
 and locked (SetLocked(True)) RF tracks/vias so Specctra DSN exports fixed RF
 copper as '(type fix)' and bounded routing touches only unlocked glue nets.
+Unlocked reroutes keep unaffected glue copper and GND stitching vias; only
+colliding, keepout, or dangling unlocked items are ripped before routing.
 """
 
 from __future__ import annotations
@@ -478,6 +480,167 @@ def clamp_min_track_width(board: pcbnew.BOARD) -> int:
     return fixed
 
 
+def _count_gnd_vias(board: pcbnew.BOARD) -> int:
+    return sum(
+        1
+        for item in board.GetTracks()
+        if item.GetClass() == "PCB_VIA" and item.GetNetname() == "GND"
+    )
+
+
+def _count_locked_rf(board: pcbnew.BOARD, rf_nets: set[str]) -> int:
+    return sum(1 for item in board.GetTracks() if item.GetNetname() in rf_nets and item.IsLocked())
+
+
+def _copper_layers_for_item(item: pcbnew.BOARD_ITEM) -> list[int]:
+    if item.GetClass() == "PCB_VIA":
+        return [pcbnew.F_Cu, pcbnew.In1_Cu, pcbnew.In2_Cu, pcbnew.B_Cu]
+    return [item.GetLayer()]
+
+
+def _item_shape(item: pcbnew.BOARD_ITEM, layer: int):
+    if item.GetClass() == "PCB_VIA":
+        return item.GetEffectiveShape(layer)
+    return item.GetEffectiveShape()
+
+
+def _item_hits_keepout(item: pcbnew.BOARD_ITEM, keepouts: list[pcbnew.ZONE]) -> bool:
+    """True when unlocked copper sits in a rule area that forbids that copper."""
+    if item.GetClass() == "PCB_VIA":
+        pos = item.GetPosition()
+        x, y = pcbnew.ToMM(pos.x), pcbnew.ToMM(pos.y)
+        radius = pcbnew.ToMM(item.GetWidth(pcbnew.F_Cu)) / 2.0
+        for kz in keepouts:
+            if not kz.GetDoNotAllowVias():
+                continue
+            if _point_in_poly_bbox_margin(kz, x, y, margin_mm=radius):
+                return True
+        return False
+
+    start, end = item.GetStart(), item.GetEnd()
+    x1, y1 = pcbnew.ToMM(start.x), pcbnew.ToMM(start.y)
+    x2, y2 = pcbnew.ToMM(end.x), pcbnew.ToMM(end.y)
+    half = pcbnew.ToMM(item.GetWidth()) / 2.0
+    steps = max(4, int(math.hypot(x2 - x1, y2 - y1) / 0.20))
+    for kz in keepouts:
+        if not kz.GetDoNotAllowTracks():
+            continue
+        for i in range(steps + 1):
+            t = i / steps
+            if _point_in_poly_bbox_margin(kz, x1 + (x2 - x1) * t, y1 + (y2 - y1) * t, margin_mm=half):
+                return True
+    return False
+
+
+def _unlocked_item_collides(board: pcbnew.BOARD, item: pcbnew.BOARD_ITEM, clearance: int) -> bool:
+    """True when unlocked copper collides with foreign pads, copper, or holes."""
+    net = item.GetNetname()
+    layers = _copper_layers_for_item(item)
+
+    for fp in board.GetFootprints():
+        for pad in fp.Pads():
+            if pad.GetNetname() == net:
+                continue
+            pad_through_hole = pad.GetAttribute() in (
+                pcbnew.PAD_ATTRIB_PTH,
+                pcbnew.PAD_ATTRIB_NPTH,
+            )
+            for layer in layers:
+                if not pad.IsOnLayer(layer) and not (item.GetClass() == "PCB_VIA" and pad_through_hole):
+                    continue
+                try:
+                    pad_shape = pad.GetEffectiveShape(layer if pad.IsOnLayer(layer) else pcbnew.F_Cu)
+                    item_shape = _item_shape(item, layer)
+                except Exception:
+                    continue
+                if pad_shape.Collide(item_shape, clearance):
+                    return True
+            if item.GetClass() == "PCB_VIA" and pad.GetAttribute() in (
+                pcbnew.PAD_ATTRIB_PTH,
+                pcbnew.PAD_ATTRIB_NPTH,
+            ):
+                via_pos = item.GetPosition()
+                pad_pos = pad.GetPosition()
+                hole_clr = pcbnew.FromMM(0.25)
+                via_drill_r = item.GetDrill() / 2.0
+                pad_drill_r = max(pad.GetDrillSize().x, pad.GetDrillSize().y) / 2.0
+                dx = via_pos.x - pad_pos.x
+                dy = via_pos.y - pad_pos.y
+                if dx * dx + dy * dy < (via_drill_r + pad_drill_r + hole_clr) ** 2:
+                    return True
+
+    for other in board.GetTracks():
+        if other is item or other.GetNetname() == net:
+            continue
+        other_layers = set(_copper_layers_for_item(other))
+        for layer in layers:
+            if layer not in other_layers:
+                continue
+            try:
+                if _item_shape(item, layer).Collide(_item_shape(other, layer), clearance):
+                    return True
+            except Exception:
+                continue
+        if item.GetClass() == "PCB_VIA" and other.GetClass() == "PCB_VIA":
+            hole_clr = pcbnew.FromMM(0.25)
+            dx = item.GetPosition().x - other.GetPosition().x
+            dy = item.GetPosition().y - other.GetPosition().y
+            min_d = item.GetDrill() / 2.0 + other.GetDrill() / 2.0 + hole_clr
+            if dx * dx + dy * dy < min_d ** 2:
+                return True
+    return False
+
+
+def rip_invalid_unlocked_copper(board: pcbnew.BOARD) -> int:
+    """Remove unlocked tracks/vias that collide, enter keepouts, or cannot stay.
+
+    Unaffected unlocked glue routes and GND stitching vias are left in place so a
+    single-module reroute does not rebuild the rest of the board.
+    """
+    clearance = max(board.GetDesignSettings().m_MinClearance, pcbnew.FromMM(0.15))
+    keepouts = [z for z in board.Zones() if z.GetIsRuleArea()]
+    removed = 0
+    for item in list(board.GetTracks()):
+        if item.IsLocked():
+            continue
+        if not (_item_hits_keepout(item, keepouts) or _unlocked_item_collides(board, item, clearance)):
+            continue
+        parent = item.GetParentGroup()
+        if parent is not None:
+            parent.RemoveItem(item)
+        board.Delete(item)
+        removed += 1
+    return removed
+
+
+def lock_preserved_unlocked_copper(board: pcbnew.BOARD, rf_nets: set[str]) -> int:
+    """Temporarily lock surviving unlocked copper so Specctra SES import keeps it.
+
+    KiCad deletes unlocked tracks/vias on SES import and restores only locked
+    items, which were exported as '(type fix)' and omitted from the .ses file.
+    """
+    locked = 0
+    for item in board.GetTracks():
+        if item.GetNetname() in rf_nets or item.IsLocked():
+            continue
+        item.SetLocked(True)
+        locked += 1
+    return locked
+
+
+def unlock_non_rf_copper(board: pcbnew.BOARD, rf_nets: set[str]) -> int:
+    """Restore unlocked state on non-RF copper after a Specctra round trip."""
+    unlocked = 0
+    for item in board.GetTracks():
+        if item.GetNetname() in rf_nets:
+            item.SetLocked(True)
+            continue
+        if item.IsLocked():
+            item.SetLocked(False)
+            unlocked += 1
+    return unlocked
+
+
 def remove_dangling_unlocked_tracks(board: pcbnew.BOARD) -> int:
     """Remove unlocked open-ended track stubs without touching locked RF copper."""
     tol = pcbnew.FromMM(0.05)
@@ -543,6 +706,7 @@ def stitch_gnd_to_planes(board: pcbnew.BOARD) -> int:
     Specctra DSN does not carry KiCad pour-island connectivity rules, so some
     routers (including Freerouting 2.1.x) emit zero GND vias when planes exist.
     This pass stays outside all rule-area keepouts and clears all other copper.
+    Existing stitching is left untouched when the board is already fully connected.
     """
     gnd_net = board.FindNet("GND")
     if gnd_net is None:
@@ -562,6 +726,10 @@ def stitch_gnd_to_planes(board: pcbnew.BOARD) -> int:
 
     added = 0
     fill_zones(board)
+    board.BuildConnectivity()
+    # Existing stitching already ties the pours together; do not add vias.
+    if board.GetConnectivity().GetUnconnectedCount(True) == 0:
+        return 0
 
     def gnd_through_points() -> list[tuple[float, float]]:
         pts: list[tuple[float, float]] = []
@@ -1112,7 +1280,7 @@ def cmd_apply_module(
         save_board_safely(pcb_path, board)
 
         if route_unlocked:
-            cmd_route_unlocked(manifest, vkey, passes=passes, timeout=timeout)
+            cmd_route_unlocked(manifest, vkey, passes=passes, timeout=timeout, module=mname)
 
         after_v, after_u, sample_v = run_drc_counts(pcb_path)
         if not allow_drc_errors and (after_v > base_v or after_u > base_u):
@@ -1142,26 +1310,25 @@ def cmd_route_unlocked(
     keep_dsn: bool = False,
     dsn_only: bool = False,
     import_ses: Path | None = None,
+    module: str | None = None,
 ) -> None:
-    """Autoroute ONLY unlocked non-RF nets, preserving locked RF copper and stitching GND pours."""
+    """Autoroute incomplete unlocked nets, preserving locked RF copper and intact glue/GND vias."""
+    if module is not None and module not in manifest["modules"]:
+        raise ValueError(f"Unknown module '{module}'")
     _, _, pcb_path, _ = variant_paths(manifest, vkey)
     board = pcbnew.LoadBoard(str(pcb_path))
     all_rf_nets = set(manifest["locked_rf_nets"])
+    gnd_vias_before = _count_gnd_vias(board)
 
-    # Enforce lock on every RF track/via before removing unlocked glue routes
-    locked_before = 0
-    removed_unlocked = 0
+    # Enforce lock on every RF track/via, then rip only invalid unlocked copper.
     for item in list(board.GetTracks()):
         if item.GetNetname() in all_rf_nets:
             item.SetLocked(True)
-        if item.IsLocked():
-            locked_before += 1
-        else:
-            parent = item.GetParentGroup()
-            if parent is not None:
-                parent.RemoveItem(item)
-            board.Delete(item)
-            removed_unlocked += 1
+    locked_rf_before = _count_locked_rf(board, all_rf_nets)
+    ripped = rip_invalid_unlocked_copper(board)
+    dangling_before = remove_dangling_unlocked_tracks(board)
+    preserved_unlocked = lock_preserved_unlocked_copper(board, all_rf_nets)
+    locked_before = sum(1 for item in board.GetTracks() if item.IsLocked())
 
     with tempfile.TemporaryDirectory() as td:
         tmp_pcb = Path(td) / pcb_path.name
@@ -1184,10 +1351,14 @@ def cmd_route_unlocked(
                 f"Expected locked items to export as '(type fix)' in {dsn_path}, found 0."
             )
 
+        scope = f" module '{module}'" if module else ""
         if dsn_only:
             print(
-                f"[{vkey}] Exported {dsn_path.relative_to(HARDWARE_DIR)} "
-                f"({locked_before} locked RF items as {fix_count} '(type fix)' entries)."
+                f"[{vkey}] Exported {dsn_path.relative_to(HARDWARE_DIR)} after{scope} "
+                f"localized unlocked cleanup ({locked_rf_before} locked RF items, "
+                f"{preserved_unlocked} preserved unlocked items as {fix_count} '(type fix)' entries, "
+                f"ripped {ripped} colliding items, removed {dangling_before} dangling stubs, "
+                f"GND vias {gnd_vias_before})."
             )
             return
 
@@ -1218,21 +1389,29 @@ def cmd_route_unlocked(
         locked_after = sum(1 for item in routed.GetTracks() if item.IsLocked())
         if locked_after != locked_before:
             raise RuntimeError(
-                f"Locked RF copper count changed across autoroute: before={locked_before}, after={locked_after}"
+                f"Locked copper count changed across autoroute: before={locked_before}, after={locked_after}"
+            )
+        locked_rf_after = _count_locked_rf(routed, all_rf_nets)
+        if locked_rf_after != locked_rf_before:
+            raise RuntimeError(
+                f"Locked RF copper count changed across autoroute: before={locked_rf_before}, after={locked_rf_after}"
             )
 
+        unlock_non_rf_copper(routed, all_rf_nets)
         clamped = clamp_min_track_width(routed)
         dangling = remove_dangling_unlocked_tracks(routed)
         stitched = stitch_gnd_to_planes(routed)
         fill_zones(routed)
+        gnd_vias_after = _count_gnd_vias(routed)
         save_board_safely(pcb_path, routed)
 
     drc_v, drc_u, _ = run_drc_counts(pcb_path)
     print(
-        f"[{vkey}] Routed unlocked nets (cleared {removed_unlocked} unlocked items, "
-        f"preserved {locked_after} locked RF items as {fix_count} '(type fix)' entries, "
-        f"clamped {clamped} narrow stubs, removed {dangling} dangling stubs, "
-        f"stitched {stitched} GND vias; DRC: {drc_v} violations, {drc_u} unconnected)."
+        f"[{vkey}] Routed unlocked nets{scope} (ripped {ripped} colliding unlocked items, "
+        f"removed {dangling_before + dangling} dangling stubs, preserved {preserved_unlocked} "
+        f"unlocked items and {locked_rf_after} locked RF items as {fix_count} '(type fix)' entries, "
+        f"clamped {clamped} narrow stubs, stitched {stitched} GND vias, "
+        f"GND vias {gnd_vias_before}->{gnd_vias_after}; DRC: {drc_v} violations, {drc_u} unconnected)."
     )
 
 
@@ -1368,12 +1547,13 @@ def build_parser() -> argparse.ArgumentParser:
     p_app.add_argument("--timeout", type=int, default=600)
     p_app.add_argument("--allow-drc-errors", action="store_true")
 
-    p_rt = sub.add_parser("route-unlocked", help="Autoroute only unlocked non-RF nets on one variant (requires Freerouting 2.6+ or --import-ses)")
+    p_rt = sub.add_parser("route-unlocked", help="Autoroute incomplete unlocked non-RF nets on one variant (requires Freerouting 2.6+ or --import-ses)")
     p_rt.add_argument("--variant", required=True, choices=["a455", "b107", "cdc"])
+    p_rt.add_argument("--module", help="Module whose edit triggered this localized unlocked reroute")
     p_rt.add_argument("--passes", type=int, default=20)
     p_rt.add_argument("--timeout", type=int, default=600)
     p_rt.add_argument("--keep-dsn", action="store_true")
-    p_rt.add_argument("--dsn-only", action="store_true", help="Export DSN with fixed RF copper and stop")
+    p_rt.add_argument("--dsn-only", action="store_true", help="Export DSN with preserved copper as (type fix) and stop")
     p_rt.add_argument("--import-ses", type=Path, help="Import an externally routed SES file instead of running Freerouting")
 
     p_bld = sub.add_parser("build", help="Run ERC, DRC, BOM, Gerbers, drill, CPL, and renders for one variant")
@@ -1420,6 +1600,7 @@ def main(argv: list[str] | None = None) -> int:
             keep_dsn=args.keep_dsn,
             dsn_only=args.dsn_only,
             import_ses=args.import_ses,
+            module=args.module,
         )
     elif args.command == "build":
         cmd_build(manifest, args.variant, render=not args.no_render)
