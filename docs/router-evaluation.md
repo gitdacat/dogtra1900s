@@ -4,18 +4,18 @@ Evaluation of open-source PCB routers for `hardware/tools/modular_pcb.py route-u
 
 ## Scope
 
-`route-unlocked` currently rips every unlocked track and via, exports a Specctra `.dsn` with locked RF copper as `(type fix)`, routes the unlocked nets, imports the `.ses`, clamps tracks below `min_track_width`, and stitches GND pours to the inner planes. Specctra DSN does not carry KiCad copper-pour connectivity rules, which is why that post-SES stitch exists.
+Specctra DSN does not carry KiCad copper-pour connectivity rules, which is why `route-unlocked` still stitches GND pours after SES import. The measurements below use a full unlocked rip-up of variant A: every unlocked track and via was removed, locked RF copper was kept, and each router had to reconnect the open non-RF nets around those locked traces and the 4-layer ground pours. That start state is a harder whole-board unlocked reroute than a localized module edit.
 
-This evaluation asks whether another open-source router handles that incremental unlocked reroute better on a 4-layer board with locked RF copper and ground pours. Circuit topology, part values, locked RF copper, and `modular_pcb.py` were left unchanged.
+This evaluation asks whether another open-source router handles that unlocked reroute better than Freerouting 2.6+. Circuit topology, part values, locked RF copper, and `modular_pcb.py` were left unchanged.
 
 ## Method
 
 - Board: variant A (`hardware/variant-a-455/`), KiCad 10.0.9.
-- Start state: the committed board with all 303 locked RF items kept and 712 unlocked tracks/vias removed, matching the rip-up in `route-unlocked`. After that rip-up the board had 0 DRC violations, 131 unconnected items (31 on GND), and 0 GND vias.
+- Start state: the committed board with all 303 locked RF items kept and 712 unlocked tracks/vias removed. After that rip-up the board had 0 DRC violations, 131 unconnected items (31 on GND), and 0 GND vias.
 - Specctra routers consumed the same KiCad DSN export. Native routers consumed the ripped `.kicad_pcb` plus its `.kicad_pro`.
 - Locked RF copper was compared by net, layer, endpoints, width, drill, and lock flag against the ripped start state.
 - DRC used `kicad-cli pcb drc --severity-all` against the original project rules, after a zone refill. `--refill-zones` was not used to hide unfilled copper; fills were written before the check.
-- Specctra results were measured twice: immediately after SES import, and again after the current `route-unlocked` post-process (width clamp, dangling-stub removal, GND stitch, zone fill).
+- Specctra results were measured twice: immediately after SES import, and again after the post-SES path used by `route-unlocked` at the time of the runs (width clamp, dangling-stub removal, GND stitch, zone fill).
 - Runtime is wall-clock on a 4-core Linux machine. Freerouting used `-mp 20 -mt 3`, matching `route-unlocked`.
 - The committed variant A board is the reference: 0 DRC violations, 0 unconnected items, 135 GND vias.
 
