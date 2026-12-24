@@ -6,9 +6,19 @@ Each board is a 27.195 MHz RF section with a labeled 2.54 mm header for the owne
 
 The ESP32-C3 radio is 2.4 GHz only. It does not receive or transmit 27.195 MHz.
 
+## Folder layout
+
+- [`README.md`](README.md) — board stackup, variants, power, header pinout, circuit overview, stuffing/DNP roles, ERC/DRC status, and fabrication files.
+- [`parts.md`](parts.md) — component selection, alternate candidates, rejected parts, pre-assembly availability notes, and BOM/LCSC discrepancies.
+- `variant-a-455/`, `variant-b-10m7/`, `variant-c-dc/` — KiCad 9 projects, schematics, PCBs, `erc.rpt` / `drc.rpt` reports, and `fab/` manufacturing outputs for each variant.
+- [`lib/`](lib/) — custom KiCad symbol (`dogtra.kicad_sym`) and footprint (`dogtra.pretty/`) libraries shared across variants.
+- [`renders/`](renders/) — top and bottom 3D board renders (`*-top.png`, `*-bottom.png`).
+- [`tools/`](tools/) — PCB generation scripts (`generate_designs.py`; developer environment and CLI setup lives in [`docs/tools.md`](../docs/tools.md)).
+- [`erc-drc-summary.json`](erc-drc-summary.json) — combined ERC/DRC output summary from the last scripted run.
+
 ## Board size and stackup
 
-Each board is 75 mm × 100 mm, which is half the area of the original 150 mm × 100 mm outline. The printed 27 MHz loop stays 28 mm × 18 mm.
+Each board is 75 mm × 100 mm (width × height). The printed 27 MHz loop is 28 mm × 18 mm.
 
 The boards are 4 copper layers and 1.6 mm thick, matching the JLCPCB `JLC04161H-7628` stackup and the regular PCBWay 4-layer 1.6 mm stackup:
 
@@ -23,7 +33,7 @@ Ground is poured on all four copper layers. The keepout under the printed loop a
 
 ## Variants
 
-The capture-board design is finished in a single order. There must never be a reorder. More than one board variant is included so that the one order covers the cases that could fail. The number of variants is not fixed. There can be more or fewer than three. Differences that a jumper, a DNP footprint, or a loose spare part can cover stay on one board.
+The capture-board design is finished in a single order. There must never be a reorder. More than one board variant is included so that the one order covers the cases that could fail. The number of variants is not fixed. There can be more or fewer than three. Differences that a jumper or a DNP footprint can cover stay on one board; receive paths that stuffing options cannot cover need separate circuits. Separate designs cost more in setup and assembly fees than one design, and that extra cost is accepted so the single order covers the cases that could fail.
 
 The current hardware files contain these variants:
 
@@ -64,7 +74,7 @@ The pinout is the same on variants A, B, and C. Pin 1 is the square pad, marked 
 | 11 | Q | `ADC_Q` | Spare ADC, biased at 1.10 V |
 | 12 | GND | `GND` | Ground |
 
-Wire these signals to 3.3 V GPIOs on the external board. AUDIO, ENV, SPARE, and Q are analog outputs for a 3.3 V ESP32-C3 ADC. The ADC effective range used here is 0 to 2.5 V, and none of these pins is driven above 3.3 V.
+Wire these signals to 3.3 V GPIOs on the external board using 2.54 mm jumper wires, matching 3.3 V, ground, and the signal names on the silkscreen. AUDIO, ENV, SPARE, and Q are analog outputs for a 3.3 V ESP32-C3 ADC. The ADC effective range used here is 0 to 2.5 V, and none of these pins is driven above 3.3 V.
 
 ## Analog levels at the header
 
@@ -81,19 +91,23 @@ The envelope pin is an amplitude indication. It is not a calibrated RSSI meter.
 
 ## What is common
 
+Background design notes (Si5351 I2C timing, LO/IF notes, antenna sizing) are in [`docs/design-notes.md`](../docs/design-notes.md).
+
 - Si5351A clock generator. CLK0 is the receive local oscillator. CLK1 and CLK2 are the two later transmit tones.
 - `FSK_SEL` switches CLK1/CLK2 through a 74LVC1G3157, so a short bit does not have to wait for an I2C frequency write.
 - `TX_EN` enables the transmit path. Default is receive. Transmit stays unused until captures are decoded.
 - Shared antenna through a 74LVC1G3157 so transmit does not feed straight into the receiver.
-- Printed 27 MHz loop, kept at the same size after the board outline was reduced. Ground is kept out under the loop and under the printed tuning traces on all four copper layers.
+- Printed 27 MHz loop. Ground is kept out under the loop and under the printed tuning traces on all four copper layers.
 - Trimmer CV1, 7 to 50 pF, in parallel with the loading capacitors. C36 100 pF and C37 220 pF are unfitted pads for a larger load.
 - Printed tuning traces JP2, JP3, and JP4, open by default. Bridge one jumper to add that section.
-- Hand-solder pad J2 for a wire antenna.
+- Hand-solder pad J2 (`WIRE`) for an external wire antenna fallback (for example, a short ~20–40 cm or ~1 m wire if the printed loop is weak).
 - Discriminator or detector audio, a raw audio spare, and an envelope detector, all conditioned for the ESP32-C3 ADC range.
 - Test pads: 3V3, GND, SDA, SCL, AUDIO, ENV, TXEN, FSK, MUTE.
 - A power LED on the 3.3 V rail.
 
 ## Default stuffing and DNP parts
+
+This section tracks circuit-level stuffing and DNP roles by designator. Part selection, alternate MPN/LCSC candidates, rejected parts, availability notes, and BOM/LCSC discrepancies are in [parts.md](parts.md); component datasheets are in [`docs/reference/part-specs/`](../docs/reference/part-specs/README.md).
 
 Populated by default:
 
@@ -104,27 +118,15 @@ Populated by default:
 
 Unpopulated by default:
 
-- R15: 0 Ω IF-filter bypass, if the fitted filter is too narrow.
-- C19: alternate antenna loading capacitor.
+- R15 (Variants A and B): 0 Ω IF-filter bypass, if the fitted filter is too narrow.
+- C19, C36, C37: alternate antenna loading capacitors (27 pF, 100 pF, 220 pF).
 - L1: optional antenna shunt inductor.
-- Variant A FL3: ceramic discriminator, unfitted. Pad 3 is the audio output and reaches the audio path only if JP5 is bridged. FL2 was removed because the listed 30 kHz part does not match that footprint.
-- Variant A C26: alternate quadrature capacitor.
+- R33 (Variants A and B): 0 Ω `RX_IN` envelope-detector fallback tap.
+- R35: 0 Ω envelope-amplifier bypass.
+- Variant A FL3: ceramic discriminator, unfitted. Pad 3 is the audio output and reaches the audio path only if JP5 is bridged.
+- Variants A and B C26: alternate quadrature capacitor (100 pF on A, 33 pF on B).
 - Variant B FL2: 280 kHz 10.7 MHz filter footprint.
-- U9 GALI-21 transmit amplifier and its bias parts. R31 is the fitted 0 ohm bypass. Remove R31 before using U9.
-
-## How to order
-
-See [ORDER.md](ORDER.md). Upload each variant design as a separate JLCPCB PCB + assembly order in one checkout so they ship together. Do not panel them: the variant layouts differ, and a panel would force one outline.
-
-Order the minimum order of each variant. Confirm every LCSC number and stock line on the day of the order. Stock checked for this design is recorded in ORDER.md and can change.
-
-Hand work after delivery:
-
-- Solder the 1x12 pin header J1 if the assembly order does not place through-hole parts.
-- Jumper wires from J1 to the owner's ESP32-C3 board. Match 3.3 V, ground, and the signal names on the silkscreen.
-- Short wire on the WIRE pad if the printed loop is weak.
-- Optional DNP parts listed above.
-- Loose spare filters, crystals, and the out-of-stock alternates listed in ORDER.md.
+- U9 GALI-21 transmit amplifier and its bias/coupling parts (C38, C39, C40, L3, R32). R31 is the fitted 0 ohm bypass. Remove R31 before using U9.
 
 ## ERC and DRC
 
@@ -138,9 +140,15 @@ KiCad 9.0.9.
 
 Variant A has every ground pad connected. Variant B still has U2 pin 8 open. Variant C still has U2 pin 8 and U8 pin 2 open. Those pads sit between neighboring pins, and a via beside them hits a nearby track or the back-layer copper.
 
-The earlier silkscreen-over-mask warnings came from footprint outline rectangles on the antenna, filters, and quadrature inductor. Those outlines are now on the fabrication layer, so the warnings are gone.
-
 Reports: `variant-*/erc.rpt` and `variant-*/drc.rpt`.
+
+## Fabrication files
+
+Each variant folder has a `fab/` directory containing Gerbers (including inner ground layers `*-GND.g1` and `*-GND2.g2`), Excellon drill files, `*-BOM.csv`, and `*-CPL.csv`.
+
+- `*-CPL.csv` excludes DNP parts (`--exclude-dnp`) and uses KiCad's Y-axis sign convention (matching JLCPCB's KiCad CPL option).
+- `*-BOM.csv` still lists unpopulated footprints with `DNP` in the final column; mark those lines as do-not-place when uploading for assembly so those footprints stay empty.
+- Upload each variant as a separate PCB + assembly order in one checkout (do not panel the variants together), ordering the minimum order of each variant.
 
 ## Renders
 
