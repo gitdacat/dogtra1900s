@@ -69,7 +69,7 @@ Edits to the capture boards are made incrementally one module at a time rather t
 
 1. **Persistent KiCad source of truth:** Each variant's `.kicad_pro`, hierarchical root `.kicad_sch`, variant sub-sheets, and `.kicad_pcb` files in `hardware/variant-*/`—plus shared schematic sub-sheets and PCB module definitions in `hardware/modules/`—are tracked directly in git and edited in place, never deleted and rebuilt with `shutil.rmtree`.
 2. **Shared schematic sub-sheets and PCB module groups:** `hardware/modules/manifest.json` defines the module boundaries, origins, and `locked_rf_nets`. Shared functional blocks (`header_power`, `si5351_clock`, `antenna_rf`, `envelope` across A/B/C; `mc3361_core` and `audio_superhet` across A/B) live in `hardware/modules/*.kicad_sch` and `hardware/modules/pcb/*.json`, mapped to `pcbnew.PCB_GROUP` containers (`mod_*`) on each board. Variant-specific blocks (`if_455`, `if_10m7`, `rx_direct_conv`, `audio_dc`) live in their own variant folders for schematics and in `hardware/modules/pcb/` for PCB module definitions.
-3. **Deliberate, locked RF routing:** RF, antenna loop, tuning, LO, crystal, TX switch/PA, IF filter, and envelope RF nets listed in `locked_rf_nets` stay locked with `SetLocked(True)` inside their owning module `PCB_GROUP` (`mod_<m>`) or in `mod_rf_locked` for inter-module / variant-local RF copper. Locked items export to Specctra `.dsn` as `(type fix)` and survive bounded routing untouched.
+3. **Deliberate, locked RF routing:** RF, antenna loop, tuning, LO, crystal, TX switch/PA, IF filter, and envelope RF nets listed in `locked_rf_nets` stay locked with `SetLocked(True)` inside their owning module `PCB_GROUP` (`mod_<m>`) or in `mod_rf_locked` for inter-module / legacy per-board RF copper. On the initial modularized boards, `hardware/modules/pcb/*.json` stores shared footprint placement and 4-layer keepouts while legacy per-variant RF tracks stay locked in `mod_rf_locked`. Once deliberate shared RF traces are drawn inside a module group `mod_<m>` and locked, `extract-module` captures them in `hardware/modules/pcb/<m>.json` and `apply-module --route-unlocked` propagates them to sibling variants (removing superseded legacy copper on those nets from `mod_rf_locked`). Locked items export to Specctra `.dsn` as `(type fix)` and survive bounded routing untouched.
 4. **Incremental single-module CLI (`hardware/tools/modular_pcb.py`):** Use KiCad's bundled `python3` to inspect, verify, edit, synchronize, route unlocked glue nets (with post-route keepout-aware GND stitching and DRC reporting), and build one variant at a time without modifying other boards:
 
 ```sh
@@ -77,10 +77,11 @@ Edits to the capture boards are made incrementally one module at a time rather t
 python3 hardware/tools/modular_pcb.py status
 python3 hardware/tools/modular_pcb.py verify-modules
 
-# After editing a module group on variant A (e.g. in KiCad GUI), extract it into hardware/modules/pcb/
+# After editing a module group on variant A (placement, keepouts, and any deliberate locked RF tracks added to mod_<m>),
+# extract it into hardware/modules/pcb/
 python3 hardware/tools/modular_pcb.py extract-module --variant a455 --module si5351_clock
 
-# Apply that single updated module to variant B in place; pass --route-unlocked whenever placement or module copper changed
+# Apply that single updated module to variant B in place; pass --route-unlocked when placement or module copper changed
 # (apply-module checks DRC automatically and rolls back on regressions unless --allow-drc-errors is set)
 python3 hardware/tools/modular_pcb.py apply-module --variant b107 --module si5351_clock --route-unlocked
 python3 hardware/tools/modular_pcb.py apply-module --variant b107 --module antenna_rf --origin 50 80 --route-unlocked --timeout 180
