@@ -33,6 +33,7 @@ These constraints override conflicting instructions later in this file.
 | `jlcpcb` | PCB assembly — shares the same parts library |
 | `pcbway` | Alternate assembler; still check LCSC/JLCPCB stock when that path is used |
 | `spice` | Uses LCSC parametric data for behavioral SPICE models (no auth needed) |
+| `lcsc-footprint` | Download and check the LCSC/EasyEDA footprint and 3D model |
 
 LCSC is JLCPCB's sister company — they share the same parts library and `Cxxxxx` part numbers. Use LCSC for **production sourcing** (assembled boards from JLCPCB/PCBWay). DigiKey/Mouser are for prototyping. For BOM management and export workflows, see `bom`.
 

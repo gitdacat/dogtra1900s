@@ -23,4 +23,4 @@ The work stays low budget and low power. Parts should be available from JLCPCB o
   - [`hardware/tools/`](hardware/tools/) — PCB generation scripts (separate from environment setup in [`docs/tools.md`](docs/tools.md)).
 - [`firmware/`](firmware/) — firmware. Nothing is implemented yet.
 
-Coding agents should also read [`AGENTS.md`](AGENTS.md).
+Coding agents should also read [`AGENTS.md`](AGENTS.md) and [`.agents/README.md`](.agents/README.md).

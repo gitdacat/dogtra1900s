@@ -12,6 +12,7 @@ Read [`AGENTS.md`](../AGENTS.md) first. These skills do not replace the reposito
 | [`datasheets`](skills/datasheets/SKILL.md) | Read pin and limit data from stored PDFs |
 | [`bom`](skills/bom/SKILL.md) | Check BOM fields, DNP rows, and LCSC coverage |
 | [`lcsc`](skills/lcsc/SKILL.md) | Check LCSC stock, package, and JLCPCB library status |
+| [`lcsc-footprint`](skills/lcsc-footprint/SKILL.md) | Download and check the LCSC/EasyEDA footprint and 3D model for a purchased part |
 | [`jlcpcb`](skills/jlcpcb/SKILL.md) | Check JLCPCB capability and fabrication-file format |
 | [`pcbway`](skills/pcbway/SKILL.md) | Check PCBWay capability and fabrication-file format |
 | [`readable-schematic-layout`](skills/readable-schematic-layout/SKILL.md) | Review readability and prove a presentation-only edit kept the netlist |

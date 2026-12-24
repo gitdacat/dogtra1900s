@@ -88,6 +88,17 @@ Used for bounded Specctra DSN/SES autorouting of unlocked non-RF nets (`pcbnew.E
 
 Optional batch SPICE simulator (`ngspice -b`) for checking RF matching, amplifier biasing, harmonic filtering, and analog ADC conditioning stages before layout changes.
 
+### `easyeda2kicad`
+
+Downloads the LCSC/EasyEDA footprint and 3D model for a purchased part. Use it through [`.agents/skills/lcsc-footprint/SKILL.md`](../.agents/skills/lcsc-footprint/SKILL.md).
+
+```sh
+python3 -m pip install easyeda2kicad
+python3 -m easyeda2kicad --footprint --3d --lcsc_id C1732 --output "$TMPDIR/lcsc-fp/lcsc" --overwrite
+```
+
+Committed BOM footprints are in [`hardware/lib/lcsc.pretty/`](../hardware/lib/lcsc.pretty/README.md). Download fresh copies into `$TMPDIR`. Check the footprint against the datasheet before adopting it. Do not commit downloaded EasyEDA 3D models.
+
 ## Not yet chosen
 
 - **ESP32-C3 firmware toolchain** — `firmware/` has no implementation yet, so no firmware SDK (such as ESP-IDF or PlatformIO/Arduino) is required yet.

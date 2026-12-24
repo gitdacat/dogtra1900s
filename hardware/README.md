@@ -20,7 +20,7 @@ The ESP32-C3 radio is 2.4 GHz only. It does not receive or transmit 27.195 MHz.
 - [`README.md`](README.md) — board stackup, variants, power, header pinout, circuit overview, stuffing/DNP roles, ERC/DRC status, and fabrication files.
 - [`parts.md`](parts.md) — component selection, alternate candidates, rejected parts, pre-assembly availability notes, and BOM/LCSC discrepancies.
 - `variant-a-455/`, `variant-b-10m7/`, `variant-c-dc/` — KiCad 10 projects, schematics, PCBs, `erc.rpt` / `drc.rpt` reports, and `fab/` manufacturing outputs for each variant.
-- [`lib/`](lib/) — custom KiCad symbol (`dogtra.kicad_sym`) and footprint (`dogtra.pretty/`) libraries shared across variants.
+- [`lib/`](lib/) — custom KiCad symbol (`dogtra.kicad_sym`) and footprint (`dogtra.pretty/`) libraries shared across variants, plus downloaded LCSC reference footprints in [`lib/lcsc.pretty/`](lib/lcsc.pretty/README.md).
 - [`renders/`](renders/) — top and bottom 3D board renders (`*-top.png`, `*-bottom.png`).
 - [`tools/`](tools/) — PCB scripts (currently legacy `generate_designs.py`; modular incremental workflow and CLI setup live in [`docs/tools.md`](../docs/tools.md)).
 - [`erc-drc-summary.json`](erc-drc-summary.json) — combined ERC/DRC output summary from the last scripted run.

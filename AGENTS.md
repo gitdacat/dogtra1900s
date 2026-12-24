@@ -28,6 +28,7 @@ The work stays low budget and low power. Parts should be available from JLCPCB o
 - RF connections that need deliberate routing must stay deliberately routed. Do not hand them to a full reroute on each regeneration.
 - Stop design iteration when told to stop.
 - After fixes, review for errors, potential problems, signal integrity, noise, and power, and loop until blocking issues are solved, unless the work is stopped.
+- Use the LCSC/EasyEDA footprint and 3D model for each purchased part. A generic KiCad library footprint is not enough when the LCSC package can differ. Follow [`.agents/skills/lcsc-footprint/SKILL.md`](.agents/skills/lcsc-footprint/SKILL.md). Check the downloaded footprint against the datasheet before adopting it. Keep downloaded EasyEDA 3D models out of git. Printed copper with no purchased part stays a custom `dogtra:` footprint.
 
 ## Read these first
 
@@ -41,6 +42,7 @@ The work stays low budget and low power. Parts should be available from JLCPCB o
 - [hardware/README.md](hardware/README.md) — chosen hardware approach, current capture-board design, folder layout, stuffing/DNP roles, and fabrication files
 - [hardware/parts.md](hardware/parts.md) — part selection, pre-assembly availability, and BOM discrepancy notes
 - [firmware/README.md](firmware/README.md) — firmware status
+- [.agents/README.md](.agents/README.md) — project-local agent skills, including LCSC footprint download and checks
 
 Keep each document focused on the kind of content its name describes: requirements and scope boundaries in `docs/requirements.md`, unfrozen design discussion and open hardware design questions in `docs/design-notes.md`, developer environment setup in `docs/tools.md`, reverse-engineering findings and remote/protocol open questions in `docs/research/`, external filings and datasheets in `docs/reference/`, and capture-board design, libraries, variant files, scripts, and part availability in `hardware/` (see `hardware/README.md` for its internal layout). Treat `docs/design-notes.md` as unfrozen discussion.
 
@@ -71,6 +73,10 @@ java -Djava.awt.headless=true -jar freerouting.jar -de <board>.dsn -do <board>.s
 
 # Optional single SPICE deck check
 ngspice -b <deck>.cir
+
+# Download an LCSC footprint and 3D model into a scratch directory
+python3 -m easyeda2kicad --footprint --3d --lcsc_id C1732 --output "$TMPDIR/lcsc-fp/lcsc" --overwrite
+python3 -I .agents/skills/lcsc-footprint/scripts/summarize_footprint.py "$TMPDIR/lcsc-fp/lcsc.pretty/"*.kicad_mod
 ```
 
 - **Read-only inspection caveat:** Running KiCad 10's `kicad-cli pcb drc --schematic-parity` in place mutates the sibling `.kicad_prl` and creates a `~*.kicad_pro.lck` lockfile. For read-only checks, copy the variant folder into `$TMPDIR` first. Do not save KiCad 10 file-version upgrades into `hardware/` until [#49](https://github.com/gitdacat/dogtra1900s/issues/49) runs.
@@ -79,7 +85,7 @@ ngspice -b <deck>.cir
 
 ### Python scripts (`hardware/tools/`)
 
-- **Imports:** Begin files with `from __future__ import annotations`, followed by alphabetical standard-library imports, a blank line, and `import pcbnew` / local modules. Stick to the Python standard library plus KiCad's bundled `pcbnew` environment unless new dependencies are approved.
+- **Imports:** Begin files with `from __future__ import annotations`, followed by alphabetical standard-library imports, a blank line, and `import pcbnew` / local modules. Stick to the Python standard library plus KiCad's bundled `pcbnew` environment unless new dependencies are approved. `easyeda2kicad` is approved for downloading LCSC footprints and 3D models; do not import it from `hardware/tools/` scripts.
 - **Formatting and types:** Use 4-space indentation, double quotes, and built-in generic type annotations (`dict[str, str]`, `list[Part]`, `tuple[str, int]`, `Path`, `-> None`). Resolve repository paths dynamically via `Path(__file__).resolve().parents[1]` rather than hardcoding machine-specific `/agent/...` or `/Users/...` paths.
 - **Naming:** `snake_case` for functions/variables (`draw_loop_antenna`, `pcb_path`), `PascalCase` for classes (`SymbolCache`, `LibSymbol`), and `UPPER_SNAKE_CASE` for constants (`POWER_NETS`, `HEADER_PINS`).
 - **Error handling and `pcbnew` safety:** Use `subprocess.run(..., check=True)` or `subprocess.check_call(...)` so non-zero `kicad-cli` exits fail loudly instead of silently passing via `subprocess.call`. Raise `ValueError` or `RuntimeError` with actionable context on missing pins, nets, or unbalanced S-expressions. Always snapshot `list(board.GetTracks())` before calling `board.Remove(item)` (mutating SWIG containers mid-iteration invalidates iterators), save staged `.kicad_pcb` edits carefully so `pcbnew.SaveBoard()` does not clobber `.kicad_pro`, and parse `.kicad_pcb` / `.kicad_sch` text with balanced parenthesis parsers rather than token-order regexes (attributes like `(locked yes)` shift token positions).
@@ -87,6 +93,7 @@ ngspice -b <deck>.cir
 ### KiCad files, naming, and BOMs (`hardware/lib/`, `hardware/variant-*/`)
 
 - **Project and library naming:** Variant directories and stems stay paired (`variant-a-455/dogtra-rx-a455`, `variant-b-10m7/dogtra-rx-b107`, `variant-c-dc/dogtra-rx-cdc`). Custom symbols live in `hardware/lib/dogtra.kicad_sym` (`dogtra:<Name>`) and custom footprints in `hardware/lib/dogtra.pretty/<NAME>.kicad_mod` (always include the `dogtra:` library prefix on PCB footprints).
+- **LCSC footprints:** For a purchased part, start from the LCSC/EasyEDA footprint for that LCSC number. Reference downloads live in `hardware/lib/lcsc.pretty/`. Verify a footprint against the datasheet, then store the adopted footprint in `hardware/lib/dogtra.pretty/`. Do not keep a generic KiCad package footprint when the LCSC land pattern differs. Convert older easyeda2kicad `(module ...)` files to KiCad 10 format before placing them on a variant board.
 - **Footprint conventions (`hardware/lib/dogtra.pretty/`):** Use tab-indented KiCad S-expressions, `mm` coordinates, `0.05 mm` stroke on `F.CrtYd`, `0.12 mm` stroke on `F.Fab`, and `1 x 1 mm` (`0.15 mm` thickness) font on `F.SilkS`. Printed copper features without placed parts (`ANT_LOOP_27MHz`, `WIRE_PAD`, test pads, solder jumpers) must carry `(attr smd exclude_from_pos_files exclude_from_bom)`.
 - **Nets, copper, and exports:** Use `UPPER_SNAKE_CASE` signal names (`ADC_AUDIO`, `ADC_ENV`, `LO_RX`, `RX_IN`, `FSK_SEL`, `TX_EN`, `RX_MUTE`) and explicit rail names (`+3V3`, `+3V3_HDR`, `+3V3_RF`, `+3V3_A`, `+5V`, `GND`, `GND2`). Keep units in `mm`, route critical RF/LO/crystal traces with straight/45° segments marked `SetLocked(True)`, keep BOM columns as `Comment,Designator,Footprint,LCSC,Qty,DNP` (skipping `TP*`, `AE*`, `H*`, and power flags), and export CPL files with `--exclude-dnp`.
 
@@ -121,7 +128,7 @@ ngspice -b <deck>.cir
 - Change only the files the current task names.
 - `hardware/tools/generate_designs.py` deletes each variant folder and rebuilds the KiCad projects, PCBs, manufacturing files, and renders. Prefer incremental module edits over running that script.
 - Keep the variants as separate designs.
-- Target JLCPCB or PCBWay pre-assembly; parts are not ordered separately. Check part availability and verify that any substitute matches the footprint. Place an order only when the current task asks for it.
+- Target JLCPCB or PCBWay pre-assembly; parts are not ordered separately. Check part availability and verify that any substitute matches the LCSC footprint of the fitted part. Place an order only when the current task asks for it.
 - Follow [hardware/README.md](hardware/README.md) for stackup, variants, and DNP options, and [hardware/parts.md](hardware/parts.md) for part selection and availability notes.
 
 ## Scope of a change
