@@ -9,6 +9,7 @@ The work stays low budget and low power. Parts should be available from JLCPCB o
 - [`docs/requirements.md`](docs/requirements.md) — functional, signaling, interface, power, manufacturing, scope, and safety requirements.
 - [`docs/design-notes.md`](docs/design-notes.md) — unfrozen design discussion, technical notes, and open design questions.
 - [`docs/tools.md`](docs/tools.md) — developer environment, CLI tool setup, and modular layout/routing workflow (KiCad, Python, Freerouting, Git/GitHub CLI).
+- [`docs/router-evaluation.md`](docs/router-evaluation.md) — comparison of open-source PCB routers for unlocked non-RF reroutes.
 - [`docs/research/`](docs/research/) — reverse-engineering and hardware research findings:
   - [`docs/research/official-remote-hardware/`](docs/research/official-remote-hardware/README.md) — teardown notes, chip markings, FCC comparison, related public work, open questions, and photos of the real remote.
 - [`docs/reference/`](docs/reference/) — external third-party reference documents:

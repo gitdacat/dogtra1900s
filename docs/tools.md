@@ -117,6 +117,8 @@ Used for bounded Specctra DSN/SES autorouting of unlocked non-RF nets (`modular_
 
 - Never hand unlocked RF, crystal, or antenna-matching nets to a full-board autoroute; keep all `locked_rf_nets` copper locked (`SetLocked(True)`) so Specctra exports it as `(type fix)`.
 
+The comparison of Freerouting 2.6.0 with other open-source routers on variant A is in [`docs/router-evaluation.md`](router-evaluation.md). Freerouting 2.6+ remains the default `route-unlocked` router.
+
 ### `ngspice`
 
 Optional batch SPICE simulator (`ngspice -b`) for checking RF matching, amplifier biasing, harmonic filtering, and analog ADC conditioning stages before layout changes.
