@@ -1,16 +1,18 @@
 # Tools
 
-Tools to set up for working on the hardware designs, verification checks, and issue tracking in this repository.
+Tools and incremental layout/routing workflow chosen for working on the hardware designs, verification checks, and issue tracking in this repository.
 
 ## Required
 
-### KiCad 9
+### KiCad 10 (committed files still at KiCad 9)
 
-The schematic, PCB, symbol library, and footprint files in `hardware/` use KiCad 9 (verified with KiCad 9.0.9).
+**KiCad 10** (`10.0.9+`) is the chosen CAD tool for schematic capture, PCB layout, design blocks, library management, ERC/DRC, and fabrication exports.
 
-- **KiCad GUI** (`kicad`, Schematic Editor, PCB Editor) — inspect and make incremental edits to the variant projects (`hardware/variant-*/*.kicad_pro`) and custom libraries (`hardware/lib/`).
-- **`kicad-cli`** — run ERC, DRC, manufacturing exports, and board renders from the command line.
-- **`pcbnew` Python module** — bundled with KiCad for scripted board inspection and targeted edits.
+> **Current repository state:** Committed files under `hardware/variant-*/` and `hardware/lib/` are still in **KiCad 9 (`9.0.9`)** format until the KiCad 10 migration issue ([#49](https://github.com/gitdacat/dogtra1900s/issues/49)) is completed. Saving a KiCad 9 file in KiCad 10 upgrades its file format version one-way, so do not save upgraded `.kicad_sch` or `.kicad_pcb` files until [#49](https://github.com/gitdacat/dogtra1900s/issues/49) runs.
+
+- **KiCad GUI** (`kicad`, Schematic Editor, PCB Editor) — inspect and make incremental edits to the variant projects (`hardware/variant-*/*.kicad_pro`), hierarchical sub-sheets, PCB groups / Design Blocks, and custom libraries (`hardware/lib/`).
+- **`kicad-cli`** — run ERC, DRC (including `--schematic-parity`), manufacturing exports, format upgrades, and board renders from the command line.
+- **`pcbnew` Python module** — bundled with KiCad for headless board inspection, reusable module-group stamping, and targeted surgical edits.
 
 Verify installation:
 
@@ -24,8 +26,8 @@ Common `kicad-cli` checks used on each variant:
 # Electrical rules check (schematic)
 kicad-cli sch erc -o erc.rpt --severity-all <board>.kicad_sch
 
-# Design rules check (PCB)
-kicad-cli pcb drc -o drc.rpt --severity-all <board>.kicad_pcb
+# Design rules check (PCB + schematic parity on saved zone fills)
+kicad-cli pcb drc -o drc.rpt --severity-all --schematic-parity <board>.kicad_pcb
 
 # Top and bottom board renders
 kicad-cli pcb render -o top.png --side top --width 1500 --height 1000 --background opaque <board>.kicad_pcb
@@ -63,16 +65,29 @@ git --version
 gh auth status
 ```
 
-## Optional / legacy script dependency
+## Modular layout and incremental routing workflow
+
+Edits to the capture boards are made incrementally one module at a time rather than regenerating all variants from scratch (modularization of the current flat boards is tracked in [#19](https://github.com/gitdacat/dogtra1900s/issues/19)):
+
+1. **Persistent KiCad source of truth:** Each variant's `.kicad_pro`, `.kicad_sch`, and `.kicad_pcb` files in `hardware/variant-*/` are tracked directly in git and edited in place—never deleted and rebuilt with `shutil.rmtree`.
+2. **Shared schematic sub-sheets and PCB module groups:** Functional blocks shared across variants—power and `J1` header, `Si5351` clock/LO/TX switches, 27.195 MHz loop/T-R switch/tuning, audio and envelope conditioning, and the `MC3361` superhet core shared between Variants A and B—are organized into hierarchical `.kicad_sch` sub-sheets and reusable `pcbnew.PCB_GROUP` / KiCad 10 PCB Design Block modules with relative coordinates, pin-adjacent decoupling capacitors, and pre-placed `GND` vias to `In1.Cu`/`In2.Cu`.
+3. **Deliberate, locked RF routing and 4-layer keepouts:** 27.195 MHz antenna, matching, T/R switch, LO, crystal, and IF filter traces are routed deliberately using straight/45° segments (keeping unfitted DNP pads inline with zero stub length) and locked with `SetLocked(True)` (or inside a locked `PCB_GROUP`). Antenna and tuning rule areas block copper pours, tracks, and vias across all four copper layers (`F.Cu`, `In1.Cu`, `In2.Cu`, `B.Cu`).
+4. **Incremental surgery and bounded autorouting:** Local changes to one module or variant are applied via targeted `pcbnew` patch/surgery scripts under `hardware/tools/` or the KiCad GUI without disturbing locked modules or other variants. When headless Specctra autorouting (`pcbnew.ExportSpecctraDSN` -> Freerouting -> `pcbnew.ImportSpecctraSES`) is used, locked items export as `(type fix)` obstacles and survive intact while Freerouting routes only unlocked low-speed/control glue nets on `F.Cu`/`B.Cu`, keeping `In1.Cu` (`GND`) and `In2.Cu` (`GND2`) as solid ground planes.
+5. **Verification and review gates:** Changes are checked with `kicad-cli sch erc`, `kicad-cli pcb drc --severity-all --schematic-parity` (on saved zone fills), optional batch `ngspice -b` checks on analog/RF stages, and **Grok Build** board reviews.
+
+## Optional tools
 
 ### Java and Freerouting
 
-Needed only when running Specctra DSN/SES autorouting (invoked headlessly via `java -Djava.awt.headless=true -jar freerouting.jar` by `hardware/tools/generate_designs.py`).
+Used for bounded Specctra DSN/SES autorouting of unlocked non-RF nets (`pcbnew.ExportSpecctraDSN` / `pcbnew.ImportSpecctraSES` with Freerouting `2.6+` CLI or `freerouting.jar`; also used by the legacy monolithic `hardware/tools/generate_designs.py` script).
 
-- Install a Java Runtime Environment (JRE) and `freerouting.jar`.
-- Keep sensitive RF routes deliberately routed rather than handing them to a full autoroute.
+- Install a Java Runtime Environment (JRE) and Freerouting (`freerouting` app/CLI or `freerouting.jar`).
+- Never hand unlocked RF, crystal, or antenna-matching nets to a full-board autoroute; lock (`SetLocked(True)`) all deliberate RF and module copper first and block tracks as well as vias/pours inside antenna keepouts.
+
+### `ngspice`
+
+Optional batch SPICE simulator (`ngspice -b`) for checking RF matching, amplifier biasing, harmonic filtering, and analog ADC conditioning stages before layout changes.
 
 ## Not yet chosen
 
-- **Modular layout and incremental routing workflow** — not chosen yet.
 - **ESP32-C3 firmware toolchain** — `firmware/` has no implementation yet, so no firmware SDK (such as ESP-IDF or PlatformIO/Arduino) is required yet.
