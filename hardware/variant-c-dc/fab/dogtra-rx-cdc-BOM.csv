@@ -8,7 +8,7 @@ Comment,Designator,Footprint,LCSC,Qty,DNP
 1uF,C3,Capacitor_SMD:C_0603_1608Metric,C15849,1,
 10nF,C31,Capacitor_SMD:C_0603_1608Metric,C57112,1,
 100pF,C36,Capacitor_SMD:C_0603_1608Metric,C14858,1,DNP
-220pF,C37,Capacitor_SMD:C_0603_1608Metric,C27675,1,DNP
+220pF,C37,Capacitor_SMD:C_0603_1608Metric,,1,DNP
 1nF,"C38,C39",Capacitor_SMD:C_0603_1608Metric,C1588,2,DNP
 10uF,"C4,C6,C8,C9",Capacitor_SMD:C_0603_1608Metric,C19702,4,
 100nF,C40,Capacitor_SMD:C_0603_1608Metric,C14663,1,DNP

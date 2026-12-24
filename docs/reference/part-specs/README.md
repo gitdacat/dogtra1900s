@@ -6,7 +6,7 @@ Most files were taken from the LCSC product datasheet linked to each LCSC number
 
 Where several LCSC numbers share one manufacturer series document, that PDF is stored once.
 
-The PCB designs were not changed. Stored files follow the LCSC number.
+The PCB designs were not changed. A stored file is listed only when the LCSC number, catalog part, and BOM part match. If they do not match, the spec is skipped and marked missing.
 
 The fitted A filter HCCF2-455.000-LTCAUL has a 3-page product specification that names that model. Five other Hangjing filters and the discriminator do not have a stored datasheet that names the exact ordering code. See [Exact-part datasheet not found](#exact-part-datasheet-not-found).
 
@@ -16,13 +16,10 @@ The fitted A filter HCCF2-455.000-LTCAUL has a 3-page product specification that
 | --- | --- | --- | --- | --- |
 | C1002 | 600R@100MHz | Sunlord GZ1608D601TF | fitted A/B/C | [C1002-GZ1608D601TF.pdf](C1002-GZ1608D601TF.pdf) |
 | C1588 | 1nF | Samsung Electro-Mechanics CL10B102KB8NNNC | fitted A/B/C; DNP A/B/C | [samsung-CL-MLCC-catalog.pdf](samsung-CL-MLCC-catalog.pdf) |
-| C27675 | 220pF | Samsung Electro-Mechanics CL10C221JB8NNNC | DNP A/B/C | [samsung-CL-MLCC-catalog.pdf](samsung-CL-MLCC-catalog.pdf) |
 | C1647 | 18pF | Samsung Electro-Mechanics CL10C180JB8NNNC | fitted A/B/C | [samsung-CL-MLCC-catalog.pdf](samsung-CL-MLCC-catalog.pdf) |
 | C1656 | 27pF | Samsung Electro-Mechanics CL10C270JB8NNNC | DNP A/B/C | [samsung-CL-MLCC-catalog.pdf](samsung-CL-MLCC-catalog.pdf) |
 | C1663 | 33pF | Samsung Electro-Mechanics CL10C330JB8NNNC | DNP B | [samsung-CL-MLCC-catalog.pdf](samsung-CL-MLCC-catalog.pdf) |
 | C1671 | 47pF | Samsung Electro-Mechanics CL10C470JB8NNNC | fitted A/B/C | [samsung-CL-MLCC-catalog.pdf](samsung-CL-MLCC-catalog.pdf) |
-| C17096 | 180pF | Samsung Electro-Mechanics CL10C181JB8NNNC | fitted A | [samsung-CL-MLCC-catalog.pdf](samsung-CL-MLCC-catalog.pdf) |
-| C28262 | 68pF | Samsung Electro-Mechanics CL10C680JB8NNNC | fitted A/B | [samsung-CL-MLCC-catalog.pdf](samsung-CL-MLCC-catalog.pdf) |
 | C2286 | LED | Hubei KENTO Elec KT-0603R | fitted A/B/C | [C2286-KT-0603R.pdf](C2286-KT-0603R.pdf) |
 | C4184 | 20k | UNI-ROYAL 0603WAF2002T5E | fitted A/B/C | [uni-royal-0603WAF.pdf](uni-royal-0603WAF.pdf) |
 | C7302 | MC3361BPG-S16-R | UTC MC3361BPG-S16-R | fitted A/B | [C7302-MC3361BPG-S16-R.pdf](C7302-MC3361BPG-S16-R.pdf) |
@@ -63,7 +60,6 @@ The fitted A filter HCCF2-455.000-LTCAUL has a 3-page product specification that
 | C19191232 | HCCF3-10.7 180kHz | HCI HCCF3-10.700-LTCVS3L | fitted B | [C19191232-HCCF3-10.700-LTCVS3L.pdf](C19191232-HCCF3-10.700-LTCVS3L.pdf) |
 | C27985187 | 5V IN | Hong Cheng HC-PZ254-11.5L-1x2PZ | fitted A/B/C | [C27985187-HC-PZ254-11.5L-1x2PZ.pdf](C27985187-HC-PZ254-11.5L-1x2PZ.pdf) |
 | C42392417 | narrower 455 kHz 10 kHz filter | HCI HCCF2-455.000-LTWCDL | alternate | [C42392417-HCCF2-455.000-LTWCDL.pdf](C42392417-HCCF2-455.000-LTWCDL.pdf) |
-| C42392418 | 10.7MHz 280kHz | HCI HCCF3-10.700-F280IL03A5L | not used; package does not match Variant B `FL2` | [hci-10.7MHz-ceramic-filter.pdf](hci-10.7MHz-ceramic-filter.pdf) |
 | C42392419 | alternate 10.7 MHz 150 kHz filter | HCI HCFF3-10.700-F150IL10AL | alternate | [hci-10.7MHz-ceramic-filter.pdf](hci-10.7MHz-ceramic-filter.pdf) |
 | C55862935 | HCCF2-455 17.5kHz | HCI HCCF2-455.000-LTCAUL | fitted A | [C55862935-HCCF2-455.000-LTCAUL.pdf](C55862935-HCCF2-455.000-LTCAUL.pdf) |
 
@@ -89,6 +85,10 @@ LCSC catalog pages list bandwidth and insertion loss for these ordering codes. T
 | --- | --- |
 | J2 wire-antenna pad | PCB copper pad. No purchased part and no manufacturer datasheet. |
 | JP1, JP2, JP3, JP4, JP5 solder jumpers | PCB copper jumpers. No purchased part and no manufacturer datasheet. |
+| DNP `C37` 220 pF, A/B/C | Listed LCSC `C1604` is FH `0603B222K500NT`, 2.2 nF 0603. That catalog spec does not match the BOM part. Matching LCSC number and matching public spec: missing. |
+| Fitted `C25` 180 pF, A | Listed LCSC `C1732` is FH `0805B271K500NT`, 270 pF 0805. That catalog spec does not match the BOM part. Matching LCSC number and matching public spec: missing. |
+| Fitted `C24` 68 pF, A/B | Listed LCSC `C1790` is Samsung `CL21C101JBANNNC`, 100 pF 0805. That catalog spec does not match the BOM part. Matching LCSC number and matching public spec: missing. |
+| DNP `FL2` 10.7 MHz 280 kHz, B | Listed LCSC `C42392418` is HCI `HCCF3-10.700-F280IL03A5L`, SMD-4P 3.5 × 3.1 mm. The `FL2` footprint is 3-pin 7.0 × 3.0 mm. `C51932972` and JLCPCB `C56588728` are not confirmed matches: catalog package, pin count, and bandwidth fields conflict, and the stored HCCF3 series sheet does not name those ordering codes. Matching LCSC number and matching public spec: missing. |
 
 Parts checked and rejected for the design (listed in [hardware/parts.md](../../../hardware/parts.md)) are not stored in this folder.
 

@@ -41,7 +41,7 @@ Alternate MPN/LCSC candidates considered for filter, crystal, and antenna tuning
 | HCCD1-455.000-CDBC28L | `C19186009` | Variant A `FL3` ceramic discriminator (DNP). Listed 4 kHz bandwidth is narrower than 8.27 kHz. |
 | HCFF3-10.700-F150IL10AL (150 kHz) | `C42392419` | Alternate 10.7 MHz filter bandwidth. |
 | X322525MOB4SI (25 MHz, 12 pF) | `C9006` | Alternate crystal load capacitance for the Si5351. |
-| 0603 antenna-load capacitors (100 pF, 220 pF, 330 pF) | `C14858`, `C27675`, `C2991685` | Alternate small-loop loading values. `C37` uses `C27675` (220 pF C0G 0603). |
+| 0603 antenna-load capacitors (100 pF, 330 pF) | `C14858`, `C2991685` | Alternate small-loop loading values. Matching LCSC number for DNP `C37` 220 pF is missing. |
 
 ## Rejected parts
 
@@ -52,22 +52,21 @@ Alternate MPN/LCSC candidates considered for filter, crystal, and antenna tuning
 | SA612A | `C1526039` | Requires ~4.5 V supply; the capture boards are 3.3 V. |
 | SA636 | `C729172` | Out of stock / discontinued. |
 | SN74CBT3253 | `C424399` | 5 V part; unsuitable for a 3.3 V board. |
-| HCCF3-10.700-F280IL03A5L (280 kHz) | `C42392418` | LCSC and JLCPCB list SMD-4P 3.5 × 3.1 mm. Variant B `FL2` is a 3-pin 7.0 × 3.0 mm footprint. |
 
 ## Availability notes
 
-Checked 23 Dec 2026 against LCSC / JLCPCB public pages, with `C27675`, `C17096`, and `C28262` re-checked 24 Dec 2026:
+Checked 23 Dec 2026 against LCSC / JLCPCB public pages:
 
-- **In stock when checked:** `C7302` (MC3361 — stock was a few hundred when checked), `C504891` (SI5351A-B-GTR), `C55862935` (455 kHz 17.5 kHz filter), `C19191232` (10.7 MHz 180 kHz filter), `C27675` (220 pF 0603), `C17096` (180 pF 0603), `C28262` (68 pF 0603).
+- **In stock when checked:** `C7302` (MC3361 — stock was a few hundred when checked), `C504891` (SI5351A-B-GTR), `C55862935` (455 kHz 17.5 kHz filter), `C19191232` (10.7 MHz 180 kHz filter).
 - **Listed on LCSC (stock not confirmed in-stock):** `C7501268` (1x12 through-hole header) and `C125363` (`CV1` trimmer) need stock re-checking.
 - **Out of stock when checked:** `C127028` (UA31136), `C6585890` (LTC455BW), `C729172` (SA636).
 - **JLCPCB library-only part:** `C1002` ferrite bead (`GZ1608D601TF`) has no LCSC retail page.
 
 ## BOM vs LCSC listing discrepancies
 
-Checked 24 Dec 2026 against LCSC and JLCPCB catalog pages. Schematic values and PCB footprints were kept. The BOM LCSC numbers now match those values and footprints:
+Checked 24 Dec 2026 against LCSC and JLCPCB catalog pages. Schematic values and PCB footprints were kept. The previously listed LCSC numbers do not match those parts, so the matching LCSC numbers are marked missing. No equivalent LCSC numbers were substituted.
 
-- DNP `C37` on A/B/C: `220 pF`, `C_0603_1608Metric`, LCSC `C27675` (Samsung `CL10C221JB8NNNC`, 220 pF C0G 0603). Previous number `C1604` is 2.2 nF 0603.
-- Fitted `C25` on A: `180 pF`, `C_0603_1608Metric`, LCSC `C17096` (Samsung `CL10C181JB8NNNC`, 180 pF C0G 0603). Previous number `C1732` is 270 pF 0805.
-- Fitted `C24` on A/B: `68 pF`, `C_0603_1608Metric`, LCSC `C28262` (Samsung `CL10C680JB8NNNC`, 68 pF C0G 0603). Previous number `C1790` is 100 pF 0805.
-- DNP `FL2` on B: footprint `dogtra:CF_SMD_3P_7.0x3.0mm`. Previous number `C42392418` is SMD-4P 3.5 × 3.1 mm. No current LCSC or JLCPCB listing is a 10.7 MHz 280 kHz filter in the 3-pin 7.0 × 3.0 mm package, so `FL2` has no LCSC number.
+- DNP `C37` on A/B/C: `220 pF`, `C_0603_1608Metric`. Listed `C1604` is 2.2 nF 0603. Matching LCSC number: missing.
+- Fitted `C25` on A: `180 pF`, `C_0603_1608Metric`. Listed `C1732` is 270 pF 0805. Matching LCSC number: missing.
+- Fitted `C24` on A/B: `68 pF`, `C_0603_1608Metric`. Listed `C1790` is 100 pF 0805. Matching LCSC number: missing.
+- DNP `FL2` on B: 10.7 MHz 280 kHz, footprint `dogtra:CF_SMD_3P_7.0x3.0mm`. Listed `C42392418` is SMD-4P 3.5 × 3.1 mm. `C51932972` catalog fields conflict: LCSC and JLCPCB list SMD-4P 3.5 × 3.1 mm and ±330 kHz, while the LCSC photos show a 3-terminal body about 7 × 3 mm marked A5 and the Chinese LCSC title says 7x3x1.5, 280±50 kHz, 4P. JLCPCB `C56588728` lists SMD-3P 7x3 mm, with no frequency or bandwidth, stock 0, pre-order only, and no LCSC retail page. Neither candidate is confirmed as the matching part. Matching LCSC number: missing.
