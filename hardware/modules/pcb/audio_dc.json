@@ -6,7 +6,6 @@
   "variants": [
     "cdc"
   ],
-  "source_variant": "cdc",
   "footprints": {
     "C23": {
       "x": -6.0,

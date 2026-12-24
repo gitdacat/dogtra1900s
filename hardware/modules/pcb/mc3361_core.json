@@ -7,7 +7,6 @@
     "a455",
     "b107"
   ],
-  "source_variant": "a455",
   "footprints": {
     "C20": {
       "x": -10.0,
@@ -100,35 +99,7 @@
       "locked": false
     }
   },
-  "locked_tracks": [
-    {
-      "net": "MC_OSC2",
-      "layer": "F.Cu",
-      "width": 0.2,
-      "x1": -1.778,
-      "y1": -3.872,
-      "x2": -2.475,
-      "y2": -3.175
-    },
-    {
-      "net": "MC_OSC2",
-      "layer": "F.Cu",
-      "width": 0.2,
-      "x1": 5.097,
-      "y1": -3.872,
-      "x2": -1.778,
-      "y2": -3.872
-    },
-    {
-      "net": "MC_OSC2",
-      "layer": "F.Cu",
-      "width": 0.2,
-      "x1": 7.225,
-      "y1": -6.0,
-      "x2": 5.097,
-      "y2": -3.872
-    }
-  ],
+  "locked_tracks": [],
   "locked_vias": [],
   "keepouts": []
 }

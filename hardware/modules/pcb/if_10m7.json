@@ -6,7 +6,6 @@
   "variants": [
     "b107"
   ],
-  "source_variant": "b107",
   "footprints": {
     "C25": {
       "x": 4.0,

@@ -43,7 +43,7 @@ Each variant's root schematic (`variant-*/dogtra-rx-*.kicad_sch`) instantiates s
 | Direct conversion detector | `variant-c-dc/rx_direct_conv.kicad_sch` | `mod_rx_direct_conv` | C |
 | Direct conversion audio conditioning | `variant-c-dc/audio_dc.kicad_sch` | `mod_audio_dc` | C |
 
-Inter-module locked RF tracks (`LO_RX`, `TX_SW`, `RX_IN`, `MIX_OUT`, `LIM_IN`, `QUAD`, `ENV_SRC`) live in `mod_rf_interconnect`. Module boundaries, origins, and `locked_rf_nets` are tracked in [`modules/manifest.json`](modules/manifest.json).
+Board-level and legacy locked RF tracks/vias (`locked_rf_nets`) stay locked (`SetLocked(True)`) in `mod_rf_locked` until moved into a shared module's deliberate copper. Module boundaries, origins, and `locked_rf_nets` are tracked in [`modules/manifest.json`](modules/manifest.json), and `modular_pcb.py verify-modules` checks that every variant matches its module definitions with zero unlocked RF copper.
 
 ## Board size and stackup
 

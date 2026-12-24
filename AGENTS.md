@@ -51,9 +51,10 @@ There is no firmware code, unit-test suite, linter config, or GitHub Actions wor
 ```sh
 # Single-variant modular build, module sync, and bounded unlocked routing (macOS KiCad python3 shown; Linux uses system python3)
 /Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3 hardware/tools/modular_pcb.py status
+/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3 hardware/tools/modular_pcb.py verify-modules
 /Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3 hardware/tools/modular_pcb.py extract-module --variant a455 --module si5351_clock
-/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3 hardware/tools/modular_pcb.py apply-module --variant b107 --module si5351_clock
-/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3 hardware/tools/modular_pcb.py route-unlocked --variant a455 --passes 20
+/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3 hardware/tools/modular_pcb.py apply-module --variant b107 --module si5351_clock --route-unlocked
+/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3 hardware/tools/modular_pcb.py route-unlocked --variant a455 --passes 20 --timeout 180
 /Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3 hardware/tools/modular_pcb.py build --variant a455
 
 # Single-variant schematic ERC ("single test" for schematic edits)
@@ -116,8 +117,8 @@ ngspice -b <deck>.cir
 ## Working in hardware/
 
 - Change only the files the current task names.
-- Edit shared modules in `hardware/modules/` and variant files in `hardware/variant-*/` incrementally in place via KiCad 10 or `hardware/tools/modular_pcb.py` (`extract-module`, `apply-module`, `lock-rf`, `route-unlocked`, `build`). Do not regenerate boards from scratch.
-- Keep `locked_rf_nets` tracks and vias (defined in `hardware/modules/manifest.json`) locked with `SetLocked(True)` inside their module `PCB_GROUP` (`mod_*` or `mod_rf_interconnect`) before running `route-unlocked` so Specctra exports them as `(type fix)`.
+- Edit shared modules in `hardware/modules/` and variant files in `hardware/variant-*/` incrementally in place via KiCad 10 or `hardware/tools/modular_pcb.py` (`verify-modules`, `extract-module`, `apply-module`, `lock-rf`, `route-unlocked`, `build`). Do not regenerate boards from scratch.
+- Keep `locked_rf_nets` tracks and vias (defined in `hardware/modules/manifest.json`) locked with `SetLocked(True)` inside their module `PCB_GROUP` (`mod_*` or `mod_rf_locked`) before running `route-unlocked` so Specctra exports them as `(type fix)`.
 - Keep the variants as separate designs.
 - Target JLCPCB or PCBWay pre-assembly; parts are not ordered separately. Check part availability and verify that any substitute matches the footprint. Place an order only when the current task asks for it.
 - Follow [hardware/README.md](hardware/README.md) for stackup, variants, modular layout, and DNP options, and [hardware/parts.md](hardware/parts.md) for part selection and availability notes.
