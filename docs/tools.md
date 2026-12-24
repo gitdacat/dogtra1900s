@@ -4,11 +4,11 @@ Tools and incremental layout/routing workflow chosen for working on the hardware
 
 ## Required
 
-### KiCad 10 (committed files still at KiCad 9)
+### KiCad 10
 
 **KiCad 10** (`10.0.9+`) is the chosen CAD tool for schematic capture, PCB layout, design blocks, library management, ERC/DRC, and fabrication exports.
 
-> **Current repository state:** Committed files under `hardware/variant-*/` and `hardware/lib/` are still in **KiCad 9 (`9.0.9`)** format until the KiCad 10 migration issue ([#49](https://github.com/gitdacat/dogtra1900s/issues/49)) is completed. Saving a KiCad 9 file in KiCad 10 upgrades its file format version one-way, so do not save upgraded `.kicad_sch` or `.kicad_pcb` files until [#49](https://github.com/gitdacat/dogtra1900s/issues/49) runs.
+Committed files under `hardware/variant-*/` and `hardware/lib/` are in KiCad 10 format. Project `sym-lib-table` files resolve the standard symbol libraries through `${KICAD10_SYMBOL_DIR}`.
 
 - **KiCad GUI** (`kicad`, Schematic Editor, PCB Editor) — inspect and make incremental edits to the variant projects (`hardware/variant-*/*.kicad_pro`), hierarchical sub-sheets, PCB groups / Design Blocks, and custom libraries (`hardware/lib/`).
 - **`kicad-cli`** — run ERC, DRC (including `--schematic-parity`), manufacturing exports, format upgrades, and board renders from the command line.
@@ -54,7 +54,7 @@ Verify `pcbnew` is importable from that interpreter:
 python3 -c "import pcbnew; print(pcbnew.Version())"
 ```
 
-Note: `hardware/tools/generate_designs.py` hardcodes Linux paths (`/agent/repos/dogtra1900s/hardware`, `/usr/share/kicad/symbols`, `/usr/share/kicad/footprints`, and `/tmp/freerouting/freerouting.jar`) and regenerates all variant folders from scratch. Prefer incremental edits over running that script.
+Note: `hardware/tools/generate_designs.py` hardcodes Linux paths (`/agent/repos/dogtra1900s/hardware` and `/tmp/freerouting/freerouting.jar`) and regenerates all variant folders from scratch. It reads standard symbol and footprint libraries from `KICAD10_SYMBOL_DIR` and `KICAD10_FOOTPRINT_DIR`, falling back to `/usr/share/kicad/symbols` and `/usr/share/kicad/footprints` when those variables are unset. Prefer incremental edits over running that script.
 
 ### Git and GitHub CLI (`gh`)
 

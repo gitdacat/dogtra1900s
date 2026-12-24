@@ -8,7 +8,7 @@ The ESP32-C3 radio is 2.4 GHz only. It does not receive or transmit 27.195 MHz.
 
 ## Chosen hardware approach and tools
 
-- **Design and verification tools:** **KiCad 10** (`kicad-cli`, Schematic/PCB Editors, PCB Design Blocks, and bundled Python `pcbnew`) is the chosen CAD toolset, paired with **Grok Build** for board reviews (see [`docs/tools.md`](../docs/tools.md)). Committed files in `variant-*/` and `lib/` are still at KiCad `9.0.9` until [#49](https://github.com/gitdacat/dogtra1900s/issues/49) upgrades them.
+- **Design and verification tools:** **KiCad 10** (`kicad-cli`, Schematic/PCB Editors, PCB Design Blocks, and bundled Python `pcbnew`) is the chosen CAD toolset, paired with **Grok Build** for board reviews (see [`docs/tools.md`](../docs/tools.md)). Committed files in `variant-*/` and `lib/` are in KiCad 10 format.
 - **External ESP32-C3 over generic header:** The RF capture boards currently connect to an external 3.3 V ESP32-C3 board over a labeled 1×12 2.54 mm header (`J1`) carrying 3.3 V power, ground, I2C, TX/RX control signals, and 0–2.5 V conditioned analog outputs, with no onboard ESP32 or USB-C. Revisiting external header vs. onboard MCU ([#50](https://github.com/gitdacat/dogtra1900s/issues/50)) and confirming the exact ESP32-C3 board model and 3.3 V current budget ([#51](https://github.com/gitdacat/dogtra1900s/issues/51)) are tracked separately.
 - **Single-order pre-assembled multi-variant coverage:** The capture-board design finishes in a single JLCPCB or PCBWay pre-assembled order with no reorder, ordering the minimum order of each variant as separate designs in one checkout. Solder jumpers and DNP footprints handle minor circuit options on one board, while separate board variants cover incompatible receive architectures (currently three variants: A 455 kHz narrow-IF superhet, B 10.7 MHz wide-IF superhet, and C direct conversion; the number of variants is not fixed).
 - **Board outline:** Currently **75 mm × 100 mm** (width × height). If modular placement or RF routing requires more area, a larger outline within JLCPCB and PCBWay manufacturing and assembly capability may be used.
@@ -19,7 +19,7 @@ The ESP32-C3 radio is 2.4 GHz only. It does not receive or transmit 27.195 MHz.
 
 - [`README.md`](README.md) — board stackup, variants, power, header pinout, circuit overview, stuffing/DNP roles, ERC/DRC status, and fabrication files.
 - [`parts.md`](parts.md) — component selection, alternate candidates, rejected parts, pre-assembly availability notes, and BOM/LCSC discrepancies.
-- `variant-a-455/`, `variant-b-10m7/`, `variant-c-dc/` — KiCad projects (currently KiCad 9.0.9 format pending [#49](https://github.com/gitdacat/dogtra1900s/issues/49)), schematics, PCBs, `erc.rpt` / `drc.rpt` reports, and `fab/` manufacturing outputs for each variant.
+- `variant-a-455/`, `variant-b-10m7/`, `variant-c-dc/` — KiCad 10 projects, schematics, PCBs, `erc.rpt` / `drc.rpt` reports, and `fab/` manufacturing outputs for each variant.
 - [`lib/`](lib/) — custom KiCad symbol (`dogtra.kicad_sym`) and footprint (`dogtra.pretty/`) libraries shared across variants.
 - [`renders/`](renders/) — top and bottom 3D board renders (`*-top.png`, `*-bottom.png`).
 - [`tools/`](tools/) — PCB scripts (currently legacy `generate_designs.py`; modular incremental workflow and CLI setup live in [`docs/tools.md`](../docs/tools.md)).
@@ -139,13 +139,15 @@ Unpopulated by default:
 
 ## ERC and DRC
 
-KiCad 9.0.9.
+KiCad 10.0.9.
 
 | Variant | ERC | DRC |
 | --- | --- | --- |
-| A | 0 errors, 0 warnings | 0 violations, 0 unconnected items |
-| B | 0 errors, 0 warnings | 0 violations, 1 unconnected item |
-| C | 0 errors, 0 warnings | 0 violations, 2 unconnected items |
+| A | 0 errors, 5 warnings | 0 violations, 0 unconnected items |
+| B | 0 errors, 4 warnings | 0 violations, 1 unconnected item |
+| C | 0 errors, 4 warnings | 0 violations, 2 unconnected items |
+
+The ERC warnings are `lib_symbol_mismatch` on the `Jumper` symbols. The schematic copies keep the pin positions already wired on these sheets. KiCad 10's stock jumper symbols place those pins farther from the body, so the cached copies are left unchanged.
 
 Variant A has every ground pad connected. Variant B still has U2 pin 8 open. Variant C still has U2 pin 8 and U8 pin 2 open. Those pads sit between neighboring pins, and a via beside them hits a nearby track or the back-layer copper.
 
