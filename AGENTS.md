@@ -17,10 +17,10 @@ The work stays low budget and low power. Parts should be available from JLCPCB o
 - Issue and pull request text describes the problem objectively. Do not name people, and do not write who said what.
 - Use Grok Build when possible. A review of the boards is for Grok Build, not for the coordinator to do instead. A brainstorm checklist written for Grok Build to review is not itself the review.
 - Use the external ESP32-C3 board. Do not put an onboard ESP32 or USB-C on the capture boards. Leave a header for power, I2C, and the signal pins.
-- Fix known problems before ordering. The point of the three variants is to avoid a second PCB order. Do not leave a fallback for a later order.
+- Fix known problems before ordering. The capture-board design is finished in a single order, and there must never be a reorder. More than one board variant exists so that the one order covers the cases that could fail. The number of variants is not fixed. There can be more or fewer than three. Do not leave a fallback for a later order.
 - Keep the confirmed board size of 75 x 100 mm, width by height, and 4 layers. Do not restore 150 x 100 mm.
 - Before choosing a board size, layer count, or assembly quantity, check what JLCPCB and PCBWay can actually make and assemble.
-- The build needs 1 assembled board of each variant. Do not plan 4 assembled plus 4 spare.
+- Order the minimum order of each variant. Do not write a numeric assembled-board quantity into the order notes.
 - Do not treat the variant A filter stock as a blocking issue.
 - Prefer incremental edits. Do not regenerate every board from scratch on each change. Modularize, lay out or route one module at a time, and reuse modules between variants.
 - Put the RF loop on whichever side is easier to lay out. The bottom edge counts as a side.
@@ -32,6 +32,8 @@ The work stays low budget and low power. Parts should be available from JLCPCB o
 
 - [README.md](README.md) — project overview and folder map
 - [docs/requirements.md](docs/requirements.md) — confirmed facts, requirements, unfrozen discussion, open questions, and the recorded PCB decision
+- [docs/official-remote-hardware.md](docs/official-remote-hardware.md) — what is known about the real remote hardware
+- [docs/fcc/README.md](docs/fcc/README.md) — public FCC filings
 - [hardware/README.md](hardware/README.md) — current capture-board design
 - [hardware/ORDER.md](hardware/ORDER.md) — combined order list and ordering notes
 - [firmware/README.md](firmware/README.md) — firmware status
@@ -55,7 +57,7 @@ The work stays low budget and low power. Parts should be available from JLCPCB o
 ## Current repository state
 
 - `firmware/` has no implementation yet. Add firmware only when the current task asks for it.
-- `hardware/` holds three KiCad 9 capture-board variants: A (`variant-a-455/`), B (`variant-b-10m7/`), and C (`variant-c-dc/`). Each board is 75 mm × 100 mm, 4 copper layers, and 1.6 mm thick. The boards connect to an external ESP32-C3 board through a labeled 2.54 mm header. Header J1 expects 3.3 V.
+- `hardware/` currently holds KiCad 9 capture-board variants A (`variant-a-455/`), B (`variant-b-10m7/`), and C (`variant-c-dc/`). The number of variants is not a fixed requirement. Each board is 75 mm × 100 mm, 4 copper layers, and 1.6 mm thick. The boards connect to an external ESP32-C3 board through a labeled 2.54 mm header. Header J1 expects 3.3 V.
 - Hardware notes record ERC and DRC results in `hardware/README.md` and in `variant-*/erc.rpt` and `variant-*/drc.rpt`.
 - An I2C display and an I2C digit keypad are out of scope for the first hardware/PCB design.
 
@@ -63,7 +65,7 @@ The work stays low budget and low power. Parts should be available from JLCPCB o
 
 - Change only the files the current task names.
 - `hardware/tools/generate_designs.py` deletes each variant folder and rebuilds the KiCad projects, PCBs, manufacturing files, and renders. Prefer incremental module edits over running that script.
-- Keep the three variants as separate designs. Order notes say to upload them as separate orders.
+- Keep the variants as separate designs. Order notes say to upload them as separate orders.
 - Recheck LCSC numbers and stock on the order day. Match any substitute to the footprint. Place an order only when the current task asks for it.
 - Follow [hardware/ORDER.md](hardware/ORDER.md) for stackup, Gerbers, BOM, CPL, DNP parts, and hand-solder items.
 

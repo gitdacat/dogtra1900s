@@ -20,7 +20,9 @@ The 1900S bit timing, tone spacing, and frame format are not known. Nothing in t
 - FCC ID recorded earlier: `SWN-1900S`.
 - The remote in hand is labelled FCC ID `SWN-ARCHANDSFREE`.
 - The radio uses one channel at 27.195 MHz.
-- The FCC test report lists modulation FSK, emission type F1D, 20 dB bandwidth about 8.27 kHz, and 99% bandwidth about 7.709 kHz.
+- The SWN-1900S FCC test report lists modulation FSK, emission type F1D, 20 dB bandwidth about 8.27 kHz, and 99% bandwidth about 7.709 kHz.
+- The remote in hand carries FCC ID `SWN-ARCHANDSFREE`. That filing lists modulation "FM" and a 20 dB bandwidth of 262 kHz, measured with 100 kHz resolution bandwidth, so 262 kHz is treated as unreliable.
+- The modulation and signal bandwidth of the remote in hand have not been measured.
 - The 20 dB bandwidth is the width of the transmitted signal. It is not a range figure.
 - There is no public schematic. FCC schematics, PCB layout, block diagram, parts list, and operational description were filed as confidential.
 - There is no published decode of the 1900S protocol itself.
@@ -86,15 +88,15 @@ The following public work is a hint only. It is not assumed to match the 1900S.
 - The ESP32-C3 shall not be treated as a 27 MHz radio. Reception and transmission at 27.195 MHz need a separate RF path.
 - Receive shall come first.
 - The hardware shall stay useful if the first guess about the keying is wrong.
-- Discriminator audio and RSSI shall be exposed so FSK tones or an on-off envelope can be decoded in software.
+- Discriminator or detector audio and an envelope or amplitude indication shall be exposed so FSK tones or an on-off envelope can be decoded in software. The envelope indication is not a calibrated RSSI meter.
 - The hardware shall be able to decode either FSK tones or an on-off envelope in software, so a wrong first guess about the keying does not make the board useless.
-- The receiver filter bandwidth shall pass at least the roughly 8.27 kHz transmitted signal.
+- The receiver filter bandwidth shall pass at least the roughly 8.27 kHz 20 dB bandwidth listed in the SWN-1900S filing. The remote in hand has not been measured.
 - Later transmit shall remain possible on the same board.
 - Transmit shall stay unused until captures are decoded.
 
 ## Design choices discussed but not frozen
 
-These items were discussed. They are not frozen design decisions, and they are not a request to implement firmware or to draw a schematic or PCB.
+These items were discussed. They are not frozen design decisions, and they are not a request to implement firmware or to draw a schematic or PCB. The later PCB decision section, together with the files under `hardware/`, records the current boards.
 
 ### One-board direction
 
@@ -143,19 +145,19 @@ These items were discussed. They are not frozen design decisions, and they are n
 ## Open questions
 
 - What are the 1900S bit timing, tone spacing, and frame format?
-- What is the exact receiver IF?
-- Which receiver filter will be used?
-- Which discriminator part will be used?
-- Will the opened-remote photos show usable chip markings, given that markings may be masked?
+- What modulation and bandwidth does the remote in hand actually transmit?
+- Which parts are the unidentified chips on the opened remote?
+- Do the IF, filter, and discriminator choices in the current hardware files cover the unpublished 1900S receive architecture?
 - Which of the discussed hardware options, if any, will be frozen for a later design?
 
 ## PCB decision, 23 Dec 2026
 
-The owner asked for the PCB only, not firmware, and for one order that contains everything needed. Two or three board variants are acceptable if that avoids a second shipment.
+The first hardware drop is PCB only, not firmware. The design is finished in a single order that contains everything needed. There must never be a reorder. More than one board variant is used so that the one order covers the cases that could fail. The number of variants is not fixed. There can be more or fewer than three.
 
-The hardware files are in [`hardware/`](../hardware/). The decision recorded there is:
+The hardware files are in [`hardware/`](../hardware/). The current files record:
 
-- Three boards that connect to the owner's external ESP32-C3 board through a labeled 2.54 mm header. The boards have no onboard ESP32 module and no USB-C connector. The header expects 3.3 V.
+- Capture boards that connect to the external ESP32-C3 board through a labeled 2.54 mm header. The boards have no onboard ESP32 module and no USB-C connector. The header expects 3.3 V.
+- Each board is 75 mm × 100 mm, 4 copper layers, and 1.6 mm thick.
 - Variant A: MC3361, 455 kHz IF, 17.5 kHz filter.
 - Variant B: MC3361, 10.7 MHz IF, 180 kHz filter.
 - Variant C: direct-conversion detector, with no MC3361 and no ceramic IF filter.

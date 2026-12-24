@@ -23,11 +23,13 @@ Ground is poured on all four copper layers. The keepout under the printed loop a
 
 ## Variants
 
-Three boards are in this order because the receive architecture is still uncertain. Differences that a jumper, a DNP footprint, or a loose spare part can cover were kept on one board.
+The capture-board design is finished in a single order. There must never be a reorder. More than one board variant is included so that the one order covers the cases that could fail. The number of variants is not fixed. There can be more or fewer than three. Differences that a jumper, a DNP footprint, or a loose spare part can cover stay on one board.
+
+The current hardware files contain these variants:
 
 | Variant | Folder | Receive path | Why it exists |
 | --- | --- | --- | --- |
-| A | `variant-a-455/` | MC3361 superhet, 455 kHz IF, 17.5 kHz ceramic filter | Narrow IF. The 1900S 20 dB bandwidth is about 8.27 kHz, so 17.5 kHz passes that signal with some margin. |
+| A | `variant-a-455/` | MC3361 superhet, 455 kHz IF, 17.5 kHz ceramic filter | Narrow IF. The SWN-1900S filing lists a 20 dB bandwidth of about 8.27 kHz, so 17.5 kHz passes that listed signal with some margin. The remote in hand has not been measured. |
 | B | `variant-b-10m7/` | MC3361 superhet, 10.7 MHz IF, 180 kHz ceramic filter | Wide IF. Covers unknown tone spacing if 17.5 kHz is too narrow. Image rejection is weaker; that is acceptable for a nearby bench capture. |
 | C | `variant-c-dc/` | Direct conversion: diode product detector plus envelope detector | Does not depend on MC3361, a ceramic IF filter, or a discriminator. Useful if the superhet guess is wrong, or if the keying is on-off. |
 
@@ -97,7 +99,7 @@ Populated by default:
 
 - Variant A: FL1 = HCCF2-455.000-LTCAUL, 17.5 kHz, C55862935. The footprint lands input and output on the top corners and ground on the bottom center. L2 = 680 µH quadrature inductor.
 - Variant B: FL1 = HCCF3-10.700-LTCVS3L, 180 kHz, C19191232. L2 = 4.7 µH quadrature inductor.
-- Variant A and B: BAT54S envelope detector D3 on the receive input.
+- Variant A and B: BAT54S envelope detector D3 on the amplified `LIM_IN` path. R33 is the `RX_IN` fallback and is open by default.
 - Variant C: no MC3361 and no ceramic IF filter. D2 and D3 are BAT54S, with pin 1 as the anode and pin 3 as the cathode.
 
 Unpopulated by default:
@@ -112,9 +114,9 @@ Unpopulated by default:
 
 ## How to order
 
-See [ORDER.md](ORDER.md). Upload the three designs as separate JLCPCB PCB + assembly orders in one checkout so they ship together. Do not panel them: the three layouts differ, and a panel would force one outline.
+See [ORDER.md](ORDER.md). Upload each variant design as a separate JLCPCB PCB + assembly order in one checkout so they ship together. Do not panel them: the variant layouts differ, and a panel would force one outline.
 
-Order 5 pieces of each variant, which is JLCPCB's usual assembly minimum. Confirm every LCSC number and stock line on the day of the order. Stock checked for this design is recorded in ORDER.md and can change.
+Order the minimum order of each variant. Confirm every LCSC number and stock line on the day of the order. Stock checked for this design is recorded in ORDER.md and can change.
 
 Hand work after delivery:
 
