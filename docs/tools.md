@@ -97,7 +97,7 @@ python3 -m pip install easyeda2kicad
 python3 -m easyeda2kicad --footprint --3d --lcsc_id C1732 --output "$TMPDIR/lcsc-fp/lcsc" --overwrite
 ```
 
-Committed BOM footprints are in [`hardware/lib/lcsc.pretty/`](../hardware/lib/lcsc.pretty/README.md). Download fresh copies into `$TMPDIR`. Check the footprint against the datasheet before adopting it. Do not commit downloaded EasyEDA 3D models.
+Committed BOM reference footprints (upgraded to KiCad 10 format and cleaned with `fetch_bom_footprints.py`) are in [`hardware/lib/lcsc.pretty/`](../hardware/lib/lcsc.pretty/README.md). Download fresh copies into `$TMPDIR`. Check each footprint and its 0° orientation against the datasheet before adopting it into `hardware/lib/dogtra.pretty/`. Do not commit downloaded EasyEDA 3D models.
 
 ## Not yet chosen
 

@@ -28,7 +28,7 @@ The work stays low budget and low power. Parts should be available from JLCPCB o
 - RF connections that need deliberate routing must stay deliberately routed. Do not hand them to a full reroute on each regeneration.
 - Stop design iteration when told to stop.
 - After fixes, review for errors, potential problems, signal integrity, noise, and power, and loop until blocking issues are solved, unless the work is stopped.
-- Use the LCSC/EasyEDA footprint and 3D model for each purchased part. A generic KiCad library footprint is not enough when the LCSC package can differ. Follow [`.agents/skills/lcsc-footprint/SKILL.md`](.agents/skills/lcsc-footprint/SKILL.md). Check the downloaded footprint against the datasheet before adopting it. Keep downloaded EasyEDA 3D models out of git. Printed copper with no purchased part stays a custom `dogtra:` footprint.
+- Use the LCSC/EasyEDA footprint and 3D model for every purchased part (including standard passives and standard IC packages), rather than keeping generic KiCad library footprints. Follow [`.agents/skills/lcsc-footprint/SKILL.md`](.agents/skills/lcsc-footprint/SKILL.md). Check each downloaded footprint against the datasheet before adopting it into `hardware/lib/dogtra.pretty/`. Keep downloaded EasyEDA 3D models out of git. Printed copper with no purchased part stays a custom `dogtra:` footprint.
 
 ## Read these first
 
@@ -74,9 +74,10 @@ java -Djava.awt.headless=true -jar freerouting.jar -de <board>.dsn -do <board>.s
 # Optional single SPICE deck check
 ngspice -b <deck>.cir
 
-# Download an LCSC footprint and 3D model into a scratch directory
+# Download an LCSC footprint and 3D model into a scratch directory, then summarize and validate
 python3 -m easyeda2kicad --footprint --3d --lcsc_id C1732 --output "$TMPDIR/lcsc-fp/lcsc" --overwrite
 python3 -I .agents/skills/lcsc-footprint/scripts/summarize_footprint.py "$TMPDIR/lcsc-fp/lcsc.pretty/"*.kicad_mod
+python3 -I .agents/skills/lcsc-footprint/scripts/summarize_footprint.py --check hardware/lib/lcsc.pretty/*.kicad_mod
 ```
 
 - **Read-only inspection caveat:** Running KiCad 10's `kicad-cli pcb drc --schematic-parity` in place mutates the sibling `.kicad_prl` and creates a `~*.kicad_pro.lck` lockfile. For read-only checks, copy the variant folder into `$TMPDIR` first. Do not save KiCad 10 file-version upgrades into `hardware/` until [#49](https://github.com/gitdacat/dogtra1900s/issues/49) runs.
@@ -93,7 +94,7 @@ python3 -I .agents/skills/lcsc-footprint/scripts/summarize_footprint.py "$TMPDIR
 ### KiCad files, naming, and BOMs (`hardware/lib/`, `hardware/variant-*/`)
 
 - **Project and library naming:** Variant directories and stems stay paired (`variant-a-455/dogtra-rx-a455`, `variant-b-10m7/dogtra-rx-b107`, `variant-c-dc/dogtra-rx-cdc`). Custom symbols live in `hardware/lib/dogtra.kicad_sym` (`dogtra:<Name>`) and custom footprints in `hardware/lib/dogtra.pretty/<NAME>.kicad_mod` (always include the `dogtra:` library prefix on PCB footprints).
-- **LCSC footprints:** For a purchased part, start from the LCSC/EasyEDA footprint for that LCSC number. Reference downloads live in `hardware/lib/lcsc.pretty/`. Verify a footprint against the datasheet, then store the adopted footprint in `hardware/lib/dogtra.pretty/`. Do not keep a generic KiCad package footprint when the LCSC land pattern differs. Convert older easyeda2kicad `(module ...)` files to KiCad 10 format before placing them on a variant board.
+- **LCSC footprints:** Every purchased part adopts a datasheet-checked footprint derived from the LCSC/EasyEDA footprint for its LCSC number (falling back to a datasheet-drawn `dogtra:` footprint only when EasyEDA has no data). Upgraded and cleaned KiCad 10 reference footprints live in `hardware/lib/lcsc.pretty/`. After downloading any new part from a library, validate it for errors before committing or adopting (`summarize_footprint.py --check`, KiCad 10 `pcbnew.FootprintLoad`, wrong part/package/ordering-code check, `(attr smd|through_hole)`, rotated/custom/THT pad geometry and layers, `F.Fab`/`F.CrtYd`/`F.SilkS` hygiene, no absolute local `(model ...)` paths, and pin-1/CPL orientation against the datasheet). Store adopted footprints in `hardware/lib/dogtra.pretty/` instead of keeping generic KiCad package footprints. Convert raw `easyeda2kicad` `(module ...)` downloads to KiCad 10 format (`kicad-cli fp upgrade` / `fetch_bom_footprints.py`) and fix EasyEDA attribute/courtyard/silkscreen defects before placing them on a variant board. When LCSC, KiCad, and datasheet dimensions disagree, resolve hard mismatches (package, pad count, pitch, pin 1) before ordering; for minor dimensional or clearance uncertainty, choose the option with less redo risk (for example larger clearance, larger courtyard/keepout envelope, or safer drill with full annular ring) per [`.agents/skills/lcsc-footprint/SKILL.md`](.agents/skills/lcsc-footprint/SKILL.md).
 - **Footprint conventions (`hardware/lib/dogtra.pretty/`):** Use tab-indented KiCad S-expressions, `mm` coordinates, `0.05 mm` stroke on `F.CrtYd`, `0.12 mm` stroke on `F.Fab`, and `1 x 1 mm` (`0.15 mm` thickness) font on `F.SilkS`. Printed copper features without placed parts (`ANT_LOOP_27MHz`, `WIRE_PAD`, test pads, solder jumpers) must carry `(attr smd exclude_from_pos_files exclude_from_bom)`.
 - **Nets, copper, and exports:** Use `UPPER_SNAKE_CASE` signal names (`ADC_AUDIO`, `ADC_ENV`, `LO_RX`, `RX_IN`, `FSK_SEL`, `TX_EN`, `RX_MUTE`) and explicit rail names (`+3V3`, `+3V3_HDR`, `+3V3_RF`, `+3V3_A`, `+5V`, `GND`, `GND2`). Keep units in `mm`, route critical RF/LO/crystal traces with straight/45° segments marked `SetLocked(True)`, keep BOM columns as `Comment,Designator,Footprint,LCSC,Qty,DNP` (skipping `TP*`, `AE*`, `H*`, and power flags), and export CPL files with `--exclude-dnp`.
 

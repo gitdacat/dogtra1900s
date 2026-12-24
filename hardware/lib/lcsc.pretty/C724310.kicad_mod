@@ -1,22 +1,158 @@
-(module easyeda2kicad:IND-SMD_L4.5-W4.0_YP0403 (layer F.Cu) (tedit 5DC5F6A4)
+(footprint "C724310"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(property "Reference" "REF**"
+		(at 0 -3.33 0)
+		(layer "F.SilkS")
+		(uuid "a755545e-6137-492d-b49d-aa9f3e9c6dd7")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "IND-SMD_L4.5-W4.0_YP0403"
+		(at 0 3.33 0)
+		(layer "F.Fab")
+		(uuid "121ef4f9-c360-4472-b6a6-dd96a9217aac")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "f6260204-f86d-418a-a09e-c9d9e7c66b49")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "f354099f-de31-454a-a7ad-2f153a75fb85")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "LCSC Part" "C724310"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "8558379e-0d6c-48cc-8248-c7ecab8bdf40")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
 	(attr smd)
-	(fp_text reference REF** (at 0.000 -4.000) (layer F.SilkS)
-		(effects (font (size 1 1) (thickness 0.15)))
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -2.03 -2.4)
+		(end 2.03 -2.4)
+		(stroke
+			(width 0.25)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "2ee8fec0-d98f-44d3-a968-df39e568b553")
 	)
-	(fp_text value IND-SMD_L4.5-W4.0_YP0403 (at 0.000 4.000) (layer F.Fab)
-		(effects (font (size 1 1) (thickness 0.15)))
+	(fp_line
+		(start 2 2.4)
+		(end -2 2.4)
+		(stroke
+			(width 0.25)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "6cc03d4f-4815-4569-8ae9-e0c6a0102f75")
 	)
-	(fp_text user %R (at 0 0) (layer F.Fab)
-		(effects (font (size 1 1) (thickness 0.15)))
+	(fp_line
+		(start -2.25 -2)
+		(end 2.25 -2)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "b18bc960-bd26-4d6a-98d7-cf4d5a71b578")
 	)
-	(property "LCSC Part" "C724310")
-	(fp_line (start 2.00 2.40) (end -2.00 2.40) (layer F.SilkS) (width 0.25))
-	(fp_line (start -2.03 -2.40) (end 2.03 -2.40) (layer F.SilkS) (width 0.25))
-	(pad 1 smd rect (at -1.63 0.00 90.00) (size 4.200 1.750) (layers F.Cu F.Paste F.Mask))
-	(pad 2 smd rect (at 1.63 0.00 90.00) (size 4.200 1.750) (layers F.Cu F.Paste F.Mask))
-	(fp_circle (center -2.25 2.00) (end -2.22 2.00) (layer F.SilkS) (width 0.06))
-	(fp_line (start -2.25 -2.00) (end 2.25 -2.00) (layer F.CrtYd) (width 0.05))
-	(fp_line (start 2.25 -2.00) (end 2.25 2.00) (layer F.CrtYd) (width 0.05))
-	(fp_line (start 2.25 2.00) (end -2.25 2.00) (layer F.CrtYd) (width 0.05))
-	(fp_line (start -2.25 2.00) (end -2.25 -2.00) (layer F.CrtYd) (width 0.05))
+	(fp_line
+		(start -2.25 2)
+		(end -2.25 -2)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "0ca87338-c6c7-4a19-94a4-20169d36c73c")
+	)
+	(fp_line
+		(start 2.25 -2)
+		(end 2.25 2)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "b49c514a-5e99-48c7-8bd7-86931f8ea6df")
+	)
+	(fp_line
+		(start 2.25 2)
+		(end -2.25 2)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "247eb350-079c-4384-a059-62b1091b091f")
+	)
+	(fp_rect
+		(start -2.76 -2.35)
+		(end 2.76 2.35)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "3a4f04f4-a47f-586d-b4b5-2c39769ecdd0")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "7d1a2181-7030-4c32-b7db-a98f95ab7ba5")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "1" smd rect
+		(at -1.63 0 90)
+		(size 4.2 1.75)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "35c45ba2-1342-4f8b-96c4-a37136508bc5")
+	)
+	(pad "2" smd rect
+		(at 1.63 0 90)
+		(size 4.2 1.75)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "fbf8f06e-5338-4203-a955-86db76596aee")
+	)
+	(embedded_fonts no)
 )
