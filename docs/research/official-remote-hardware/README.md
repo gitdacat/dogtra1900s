@@ -4,11 +4,11 @@ This document collects what is currently known about the real Dogtra 1900S Hands
 
 Nothing here decodes the 1900S radio protocol. The bit timing, tone spacing, and frame format of the 1900S are still unknown. Chip markings are recorded as they appear in the photos. A marking is not a part number unless it is stated to be one, and every chip whose part could not be established is marked **unidentified**.
 
-Photos named below are listed in [photo-index.md](official-remote-hardware/photo-index.md). FCC documents are in [`docs/fcc/`](fcc/) in this repository.
+Photos named below are listed in [photo-index.md](photo-index.md). FCC documents are in [`docs/reference/fcc/`](../../reference/fcc/) in this repository.
 
 ## 1. The remote in hand
 
-Source: back-label photo `official-remote-hardware/photos/label-back-fcc-id.jpg`.
+Source: back-label photo `photos/label-back-fcc-id.jpg`.
 
 - Label text: "dogtra 1900S HANDSFREE".
 - FCC ID on the label: **SWN-ARCHANDSFREE**.
@@ -22,7 +22,7 @@ The remote is sold as a 1900S Handsfree, but its FCC ID is SWN-ARCHANDSFREE (ARC
 
 ## 2. Board
 
-Sources: teardown photos `official-remote-hardware/photos/board-silk-arc-tx-hf.jpg`, `official-remote-hardware/photos/board-hf-0628-and-nearby-chips.jpg`, `official-remote-hardware/photos/board-chip-side-overview.jpg`, `official-remote-hardware/photos/rf-coils-and-trimmer.jpg`.
+Sources: teardown photos `photos/board-silk-arc-tx-hf.jpg`, `photos/board-hf-0628-and-nearby-chips.jpg`, `photos/board-chip-side-overview.jpg`, `photos/rf-coils-and-trimmer.jpg`.
 
 - Board silk: **ARC_Tx+HF_Rev0.2**. The middle of the text is partly hidden by wires in the photos, but the visible parts match this reading.
 - A second silk marking, **1608**, sits under the board name. It is probably a date code, but that is not confirmed.
@@ -46,7 +46,7 @@ No datasheet has been matched to any of the unidentified chips yet.
 
 ## 4. FCC filings
 
-Both filings are public and already in the repository under `docs/fcc/`. In both cases the schematics, block diagram, parts list, PCB layout and operational description were filed as confidential, so no circuit information is public.
+Both filings are public and already in the repository under [`docs/reference/fcc/`](../../reference/fcc/). In both cases the schematics, block diagram, parts list, PCB layout and operational description were filed as confidential, so no circuit information is public.
 
 ### SWN-ARCHANDSFREE (ARC Handsfree)
 
@@ -77,6 +77,7 @@ This is a related but different filing.
 ### What the two filings mean together
 
 - Both products transmit on one channel at 27.195 MHz.
+- The 20 dB bandwidth is the spectral width of the transmitted signal (not a range figure).
 - The modulation is described differently: "FM" for the ARC Handsfree and "FSK (F1D)" for the 1900S. The 1900S bandwidth figures (about 8 kHz) are consistent with narrow FSK. The ARC Handsfree bandwidth figure is unreliable because of the measurement setting, so it does not show whether the ARC Handsfree modulation differs.
 - The remote in hand is labelled 1900S Handsfree but carries the ARC Handsfree FCC ID and the ARC board. Its modulation and signal bandwidth have not been measured.
 
@@ -94,8 +95,10 @@ These describe functions only. They do not describe the radio protocol.
 These projects cover other Dogtra models. None of them decodes the 1900S or the ARC Handsfree, and none of their timings should be assumed to apply.
 
 - [biribiribiri/sparky](https://github.com/biribiribiri/sparky): decodes a Dogtra 2300NCP. It describes binary continuous-phase FSK at 27.15 MHz, symbols of 0.75 ms, demodulated tones of about 6.29 kHz and 1.76 kHz, and a frame of a fixed prefix followed by repeated command, collar ID and intensity fields.
-- [remoshock/remoshock](https://github.com/remoshock/remoshock): supports Dogtra 200NCP and 600NCP. Its transmitter settings use 1500 samples per symbol at 2 MS/s (0.75 ms) for one and 1200 samples per symbol at 2 MS/s (0.60 ms) for the other, with different carriers and tone offsets.
+- [remoshock/remoshock](https://github.com/remoshock/remoshock): supports Dogtra 200NCP and 600NCP. Its transmitter settings use 1500 samples per symbol at 2 MS/s (0.75 ms) for one and 1200 samples per symbol at 2 MS/s (0.60 ms) for the other, with different carriers and tone offsets. It notes that Dogtra models use incompatible protocols.
 - [makyo/dogtra-py](https://github.com/makyo/dogtra-py): a placeholder repository with no protocol code.
+
+Published Dogtra bit lengths found so far are 0.60 ms and 0.75 ms.
 
 ## 7. Open questions
 

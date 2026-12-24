@@ -16,4 +16,4 @@ These are photos of the real remote and its board. "Original" means an unedited 
 | `photos/board-silk-arc-tx-hf.jpg` | Processed crop | Antenna end of the board | Shows the board silk `ARC_Tx+HF_Rev0.2` and `1608`, the `J21020J` marking, test points, and the RF coils. |
 | `photos/rf-coils-and-trimmer.jpg` | Processed crop (enlarged) | RF section | Close view of the air-core coils, the hollow-core coil (trimmer), discrete transistors and test points. |
 
-Not included: contact sheets, rotated or contrast-filtered copies, duplicate crops of the same detail, and crops that show mostly the table or case. The FCC filing photos are already in `docs/fcc/` and are not repeated here.
+Not included: contact sheets, rotated or contrast-filtered copies, duplicate crops of the same detail, and crops that show mostly the table or case. The FCC filing photos are already in [`docs/reference/fcc/`](../../reference/fcc/) and are not repeated here.

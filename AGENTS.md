@@ -20,7 +20,7 @@ The work stays low budget and low power. Parts should be available from JLCPCB o
 - Fix known problems before ordering. The capture-board design is finished in a single order, and there must never be a reorder. More than one board variant exists so that the one order covers the cases that could fail. The number of variants is not fixed. There can be more or fewer than three. Do not leave a fallback for a later order.
 - Keep the confirmed board size of 75 x 100 mm, width by height, and 4 layers. Do not restore 150 x 100 mm.
 - Before choosing a board size, layer count, or assembly quantity, check what JLCPCB and PCBWay can actually make and assemble.
-- Order the minimum order of each variant. Do not write a numeric assembled-board quantity into the order notes.
+- Order the minimum order of each variant. Do not write a numeric assembled-board quantity into the hardware documentation.
 - Do not treat the variant A filter stock as a blocking issue.
 - Prefer incremental edits. Do not regenerate every board from scratch on each change. Modularize, lay out or route one module at a time, and reuse modules between variants.
 - Put the RF loop on whichever side is easier to lay out. The bottom edge counts as a side.
@@ -30,15 +30,18 @@ The work stays low budget and low power. Parts should be available from JLCPCB o
 
 ## Read these first
 
-- [README.md](README.md) — project overview and folder map
-- [docs/requirements.md](docs/requirements.md) — confirmed facts, requirements, unfrozen discussion, open questions, and the recorded PCB decision
-- [docs/official-remote-hardware.md](docs/official-remote-hardware.md) — what is known about the real remote hardware
-- [docs/fcc/README.md](docs/fcc/README.md) — public FCC filings
-- [hardware/README.md](hardware/README.md) — current capture-board design
-- [hardware/ORDER.md](hardware/ORDER.md) — combined order list and ordering notes
+- [README.md](README.md) — project overview and repository layout
+- [docs/requirements.md](docs/requirements.md) — project and hardware requirements, including first-design scope exclusions
+- [docs/design-notes.md](docs/design-notes.md) — unfrozen design discussion, technical notes, and open design questions
+- [docs/tools.md](docs/tools.md) — developer environment and CLI tool setup
+- [docs/research/official-remote-hardware/README.md](docs/research/official-remote-hardware/README.md) — reverse-engineering notes, teardown markings, related work, and open questions on the real remote
+- [docs/reference/fcc/README.md](docs/reference/fcc/README.md) — public FCC filings
+- [docs/reference/part-specs/README.md](docs/reference/part-specs/README.md) — capture-board component datasheets
+- [hardware/README.md](hardware/README.md) — current capture-board design, folder layout, stuffing/DNP roles, and fabrication files
+- [hardware/parts.md](hardware/parts.md) — part selection, pre-assembly availability, and BOM discrepancy notes
 - [firmware/README.md](firmware/README.md) — firmware status
 
-`docs/requirements.md` separates confirmed facts, requirements, design choices that were discussed but not frozen, out-of-scope items, and open questions. Treat the unfrozen section as discussion. The later PCB decision section, together with the files under `hardware/`, records the current boards.
+Keep each document focused on the kind of content its name describes: requirements and scope boundaries in `docs/requirements.md`, unfrozen design discussion and open hardware design questions in `docs/design-notes.md`, developer environment setup in `docs/tools.md`, reverse-engineering findings and remote/protocol open questions in `docs/research/`, external filings and datasheets in `docs/reference/`, and capture-board design, libraries, variant files, scripts, and part availability in `hardware/` (see `hardware/README.md` for its internal layout). Treat `docs/design-notes.md` as unfrozen discussion.
 
 ## Protocol knowledge
 
@@ -65,9 +68,9 @@ The work stays low budget and low power. Parts should be available from JLCPCB o
 
 - Change only the files the current task names.
 - `hardware/tools/generate_designs.py` deletes each variant folder and rebuilds the KiCad projects, PCBs, manufacturing files, and renders. Prefer incremental module edits over running that script.
-- Keep the variants as separate designs. Order notes say to upload them as separate orders.
-- Recheck LCSC numbers and stock on the order day. Match any substitute to the footprint. Place an order only when the current task asks for it.
-- Follow [hardware/ORDER.md](hardware/ORDER.md) for stackup, Gerbers, BOM, CPL, DNP parts, and hand-solder items.
+- Keep the variants as separate designs.
+- Target JLCPCB or PCBWay pre-assembly; parts are not ordered separately. Check part availability and verify that any substitute matches the footprint. Place an order only when the current task asks for it.
+- Follow [hardware/README.md](hardware/README.md) for stackup, variants, and DNP options, and [hardware/parts.md](hardware/parts.md) for part selection and availability notes.
 
 ## Scope of a change
 

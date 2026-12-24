@@ -1,0 +1,73 @@
+# Part selection and availability
+
+The capture boards target JLCPCB or PCBWay pre-assembly rather than separate loose-part procurement. Per-variant bills of materials live in each variant's `fab/*-BOM.csv`, and component datasheets live in [`docs/reference/part-specs/`](../docs/reference/part-specs/README.md).
+
+This file tracks key part selections, alternate part candidates, rejected parts, pre-assembly availability notes, and BOM/LCSC discrepancies.
+
+## Key parts by variant
+
+| Variant | BOM | Primary receive-path parts |
+| --- | --- | --- |
+| A (455 kHz superhet) | [`variant-a-455/fab/dogtra-rx-a455-BOM.csv`](variant-a-455/fab/dogtra-rx-a455-BOM.csv) | MC3361BPG-S16-R (`C7302`), HCCF2-455.000-LTCAUL 17.5 kHz filter (`C55862935`), 680 µH inductor (`C724310`), BAT54S (`C47546`) |
+| B (10.7 MHz superhet) | [`variant-b-10m7/fab/dogtra-rx-b107-BOM.csv`](variant-b-10m7/fab/dogtra-rx-b107-BOM.csv) | MC3361BPG-S16-R (`C7302`), HCCF3-10.700-LTCVS3L 180 kHz filter (`C19191232`), 4.7 µH inductor (`C2921054`), BAT54S (`C47546`) |
+| C (direct conversion) | [`variant-c-dc/fab/dogtra-rx-cdc-BOM.csv`](variant-c-dc/fab/dogtra-rx-cdc-BOM.csv) | BAT54S (`C47546`, two), MCP6001T-I/OT (`C116490`), 1 µH inductor (`C395005`) |
+
+## Common active and specialty parts
+
+| Function | Part | LCSC | Notes |
+| --- | --- | --- | --- |
+| ESP32-C3 header (J1) | ZX-PZ2.54-1-12PZZ, 1x12, 2.54 mm | `C7501268` | Through-hole; verify whether the chosen pre-assembly service places THT parts. |
+| 5 V fallback header (J3) | HC-PZ254-11.5L-1x2PZ, 1x2, 2.54 mm | `C27985187` | Through-hole; optional 5 V input for U3. |
+| Clock generator | SI5351A-B-GTR | `C504891` | MSOP-10. Preferred over `C529366` for stock availability. |
+| 25 MHz crystal | X322525MMB4SI | `C70582` | 10 pF load capacitance. |
+| RF switch | SN74LVC1G3157DBVR | `C10426` | Three per board (antenna T/R, FSK tone select, TX enable). |
+| Op-amp | MCP6001T-I/OT | `C116490` | Audio bias buffer / envelope buffer. |
+| Envelope / detector diode | BAT54S | `C47546` | Dual series Schottky diode. |
+| Local 3.3 V regulator (U3) | ME6211C33M5G-N | `C82942` | Active only when solder jumper JP1 selects the 5 V fallback. |
+| RF / envelope amplifier (U10, DNP U9) | GALI-21+ | `C3193259` | Fitted as U10 envelope amplifier; unfitted as U9 transmit amplifier. |
+| Antenna trimmer (CV1) | TZB4R500AB10R00, 7–50 pF | `C125363` | Variable tuning capacitor. Stock needs re-checking. |
+| Power LED | KT-0603R | `C2286` | 3.3 V rail indicator; pad 1 is cathode. |
+| Ferrite bead (FB1, FB2) | GZ1608D601TF, 600 Ω @ 100 MHz | `C1002` | JLCPCB library part (no LCSC retail page). |
+| 0 Ω jumper | 0603 0 Ω | `C21189` | `R31` transmit bypass, and unfitted filter/envelope fallback footprints. |
+
+## Alternate part candidates
+
+Alternate MPN/LCSC candidates considered for filter, crystal, and antenna tuning options (including both non-BOM alternates and DNP footprint options). For the full circuit-level list of DNP designators, see [README.md](README.md#default-stuffing-and-dnp-parts). Datasheets for these parts are stored in [`docs/reference/part-specs/`](../docs/reference/part-specs/README.md).
+
+| Part | LCSC | Role / notes |
+| --- | --- | --- |
+| HCCF2-455.000-LTWCDL (10 kHz) | `C42392417` | Narrower 455 kHz filter option for Variant A (close to the ~8.27 kHz listed 20 dB bandwidth; use only after measuring). |
+| LTC455BW (~30 kHz) | `C6585890` | Wider 455 kHz filter option. Out of stock when checked; package differs from Variant A `FL1` (would require hand-fit). |
+| HCCD1-455.000-CDBC28L | `C19186009` | Variant A `FL3` ceramic discriminator (DNP). Listed 4 kHz bandwidth is narrower than 8.27 kHz. |
+| HCCF3-10.700-F280IL03A5L (280 kHz) | `C42392418` | Wider 10.7 MHz filter option for Variant B `FL2` (DNP). Footprint mismatch noted below. |
+| HCFF3-10.700-F150IL10AL (150 kHz) | `C42392419` | Alternate 10.7 MHz filter bandwidth. |
+| X322525MOB4SI (25 MHz, 12 pF) | `C9006` | Alternate crystal load capacitance for the Si5351. |
+| 0603 antenna-load capacitors (100 pF, 220 pF, 330 pF) | `C14858`, `C1604`, `C2991685` | Alternate small-loop loading values. (`C1604` mismatch noted below.) |
+
+## Rejected parts
+
+| Part | LCSC | Reason not used |
+| --- | --- | --- |
+| UA31136G-P16-R | `C127028` | Out of stock; TSSOP-16 package is not a drop-in match for SOIC-16 MC3361. |
+| SI5351A-B-GT | `C529366` | Mixed / out of stock on LCSC; replaced by `C504891` in the same MSOP-10 package. |
+| SA612A | `C1526039` | Requires ~4.5 V supply; the capture boards are 3.3 V. |
+| SA636 | `C729172` | Out of stock / discontinued. |
+| SN74CBT3253 | `C424399` | 5 V part; unsuitable for a 3.3 V board. |
+
+## Availability notes
+
+Checked 23 Dec 2026 against LCSC / JLCPCB public pages:
+
+- **In stock when checked:** `C7302` (MC3361 — stock was a few hundred when checked), `C504891` (SI5351A-B-GTR), `C55862935` (455 kHz 17.5 kHz filter), `C19191232` (10.7 MHz 180 kHz filter), `C42392418` (10.7 MHz 280 kHz filter).
+- **Listed on LCSC (stock not confirmed in-stock):** `C7501268` (1x12 through-hole header) and `C125363` (`CV1` trimmer) need stock re-checking.
+- **Out of stock when checked:** `C127028` (UA31136), `C6585890` (LTC455BW), `C729172` (SA636).
+- **JLCPCB library-only part:** `C1002` ferrite bead (`GZ1608D601TF`) has no LCSC retail page.
+
+## BOM vs LCSC listing discrepancies
+
+These LCSC numbers in the current `fab/*-BOM.csv` files disagree with their current LCSC listings (the stored datasheets in [`docs/reference/part-specs/`](../docs/reference/part-specs/README.md) follow the LCSC number):
+
+- `C1604` (DNP `C37` on A/B/C): BOM comment is `220 pF`; current LCSC listing is `2.2 nF` 0603.
+- `C1732` (fitted `C25` on A): BOM comment is `180 pF`; current LCSC listing is `270 pF` 0805.
+- `C1790` (fitted `C24` on A/B): BOM comment is `68 pF`; current LCSC listing is `100 pF` 0805.
+- `C42392418` (DNP `FL2` on B): BOM footprint is 3-pin 7.0 × 3.0 mm; current LCSC listing is SMD-4P 3.5 × 3.1 mm.
