@@ -8,6 +8,8 @@ Where several LCSC numbers share one manufacturer series document, that PDF is s
 
 The PCB designs were not changed. If a BOM comment and the current LCSC listing disagree, the stored file follows the LCSC number.
 
+The fitted A filter HCCF2-455.000-LTCAUL has a 3-page product specification that names that model. Five other Hangjing filters and the discriminator do not have a stored datasheet that names the exact ordering code. See [Exact-part datasheet not found](#exact-part-datasheet-not-found).
+
 ## Downloaded
 
 | LCSC | BOM / part name | Manufacturer and model | Use | File |
@@ -64,6 +66,22 @@ The PCB designs were not changed. If a BOM comment and the current LCSC listing 
 | C42392418 | 10.7MHz 280kHz DNP | HCI HCCF3-10.700-F280IL03A5L | DNP B | [hci-10.7MHz-ceramic-filter.pdf](hci-10.7MHz-ceramic-filter.pdf) |
 | C42392419 | alternate 10.7 MHz 150 kHz filter | HCI HCFF3-10.700-F150IL10AL | alternate | [hci-10.7MHz-ceramic-filter.pdf](hci-10.7MHz-ceramic-filter.pdf) |
 | C55862935 | HCCF2-455 17.5kHz | HCI HCCF2-455.000-LTCAUL | fitted A | [C55862935-HCCF2-455.000-LTCAUL.pdf](C55862935-HCCF2-455.000-LTCAUL.pdf) |
+
+## Exact-part datasheet not found
+
+Checked LCSC, JLCPCB, Hangjing/HCI product pages, and the manufacturer series PDFs those catalogs attach. No product specification that names the exact ordering code was found for the five parts below. Alternate copies found on LCSC, the manufacturer site, and distributor mirrors are the same series sheets already stored, or another series sheet that still does not name the exact part. Those files were not replaced.
+
+The fitted A filter `HCCF2-455.000-LTCAUL` already has its own 3-page specification that names the model.
+
+| LCSC | Exact part | Stored file | What the stored sheet lists | Exact-part datasheet |
+| --- | --- | --- | --- | --- |
+| C19191232 | HCCF3-10.700-LTCVS3L | [C19191232-HCCF3-10.700-LTCVS3L.pdf](C19191232-HCCF3-10.700-LTCVS3L.pdf) | HCCF3 series table with models such as HCCFV10.7MS3 at 180±40 kHz and 4.0±2.0 dB. The sheet does not name HCCF3-10.700-LTCVS3L. | Not found |
+| C42392418 | HCCF3-10.700-F280IL03A5L | [hci-10.7MHz-ceramic-filter.pdf](hci-10.7MHz-ceramic-filter.pdf) | HCCF3 series table with LTCA/LTCV/LTCS model names, including 280 kHz rows. The sheet does not name HCCF3-10.700-F280IL03A5L. | Not found |
+| C42392419 | HCFF3-10.700-F150IL10AL | [hci-10.7MHz-ceramic-filter.pdf](hci-10.7MHz-ceramic-filter.pdf) | Same HCCF3 series sheet, including LTCA10.7MJ at 150±40 kHz and 10 dB. The sheet does not name HCFF3-10.700-F150IL10AL. | Not found |
+| C42392417 | HCCF2-455.000-LTWCDL | [C42392417-HCCF2-455.000-LTWCDL.pdf](C42392417-HCCF2-455.000-LTWCDL.pdf) | HCCF2 series table with LTWC450 and LTWC455 rows, including LTWC455D at ±10 kHz and 6 dB. The sheet does not name HCCF2-455.000-LTWCDL. | Not found |
+| C19186009 | HCCD1-455.000-CDBC28L | [C19186009-HCCD1-455.000-CDBC28L.pdf](C19186009-HCCD1-455.000-CDBC28L.pdf) | HCCD1 series table with CDBM455 and CDBB455 models, including CDBM455C28 and CDBB455C28. The sheet does not name HCCD1-455.000-CDBC28L or a CDBC model. | Not found |
+
+LCSC catalog pages list bandwidth and insertion loss for these ordering codes. Those catalog values are not a substitute for a datasheet that names the exact part.
 
 ## Datasheet-to-BOM mapping note
 
