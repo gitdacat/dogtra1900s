@@ -6,19 +6,28 @@ Each board is a 27.195 MHz RF section with a labeled 2.54 mm header for the owne
 
 The ESP32-C3 radio is 2.4 GHz only. It does not receive or transmit 27.195 MHz.
 
+## Chosen hardware approach and tools
+
+- **Design and verification tools:** **KiCad 10** (`kicad-cli`, Schematic/PCB Editors, PCB Design Blocks, and bundled Python `pcbnew`) is the chosen CAD toolset, paired with **Grok Build** for board reviews (see [`docs/tools.md`](../docs/tools.md)). Committed files in `variant-*/` and `lib/` are still at KiCad `9.0.9` until [#49](https://github.com/gitdacat/dogtra1900s/issues/49) upgrades them.
+- **External ESP32-C3 over generic header:** The RF capture boards currently connect to an external 3.3 V ESP32-C3 board over a labeled 1×12 2.54 mm header (`J1`) carrying 3.3 V power, ground, I2C, TX/RX control signals, and 0–2.5 V conditioned analog outputs, with no onboard ESP32 or USB-C. Revisiting external header vs. onboard MCU ([#50](https://github.com/gitdacat/dogtra1900s/issues/50)) and confirming the exact ESP32-C3 board model and 3.3 V current budget ([#51](https://github.com/gitdacat/dogtra1900s/issues/51)) are tracked separately.
+- **Single-order pre-assembled multi-variant coverage:** The capture-board design finishes in a single JLCPCB or PCBWay pre-assembled order with no reorder, ordering the minimum order of each variant as separate designs in one checkout. Solder jumpers and DNP footprints handle minor circuit options on one board, while separate board variants cover incompatible receive architectures (currently three variants: A 455 kHz narrow-IF superhet, B 10.7 MHz wide-IF superhet, and C direct conversion; the number of variants is not fixed).
+- **Board outline:** Currently **75 mm × 100 mm** (width × height). If modular placement or RF routing requires more area, a larger outline within JLCPCB and PCBWay manufacturing and assembly capability may be used.
+- **4-layer stackup:** 4 copper layers at 1.6 mm thickness (`F.Cu` top signal, `In1.Cu GND` plane, `In2.Cu GND2` plane, `B.Cu` bottom signal) targeting JLCPCB `JLC04161H-7628` and the regular PCBWay 4-layer 1.6 mm stackup, with 4-layer keepouts under the printed loop and tuning traces (fixing the `.kicad_pcb` / `.gbrjob` stackup metadata is tracked in [#17](https://github.com/gitdacat/dogtra1900s/issues/17)).
+- **Module-at-a-time layout and locked RF routing:** Rather than regenerating boards from scratch with `tools/generate_designs.py`, edits target one functional module at a time across variants (shared header/power, `Si5351` clock, antenna loop/switches/tuning on whichever edge lays out cleanest, shared `MC3361` superhet stage on A/B, and audio/envelope stages) using hierarchical `.kicad_sch` sub-sheets, `pcbnew.PCB_GROUP` / Design Block modules, targeted `pcbnew` scripts, locked (`SetLocked(True)`) deliberate RF/LO/crystal routing, and bounded Freerouting only on unlocked non-RF glue nets (tracked in [#19](https://github.com/gitdacat/dogtra1900s/issues/19); workflow details in [`docs/tools.md`](../docs/tools.md)).
+
 ## Folder layout
 
 - [`README.md`](README.md) — board stackup, variants, power, header pinout, circuit overview, stuffing/DNP roles, ERC/DRC status, and fabrication files.
 - [`parts.md`](parts.md) — component selection, alternate candidates, rejected parts, pre-assembly availability notes, and BOM/LCSC discrepancies.
-- `variant-a-455/`, `variant-b-10m7/`, `variant-c-dc/` — KiCad 9 projects, schematics, PCBs, `erc.rpt` / `drc.rpt` reports, and `fab/` manufacturing outputs for each variant.
+- `variant-a-455/`, `variant-b-10m7/`, `variant-c-dc/` — KiCad projects (currently KiCad 9.0.9 format pending [#49](https://github.com/gitdacat/dogtra1900s/issues/49)), schematics, PCBs, `erc.rpt` / `drc.rpt` reports, and `fab/` manufacturing outputs for each variant.
 - [`lib/`](lib/) — custom KiCad symbol (`dogtra.kicad_sym`) and footprint (`dogtra.pretty/`) libraries shared across variants.
 - [`renders/`](renders/) — top and bottom 3D board renders (`*-top.png`, `*-bottom.png`).
-- [`tools/`](tools/) — PCB generation scripts (`generate_designs.py`; developer environment and CLI setup lives in [`docs/tools.md`](../docs/tools.md)).
+- [`tools/`](tools/) — PCB scripts (currently legacy `generate_designs.py`; modular incremental workflow and CLI setup live in [`docs/tools.md`](../docs/tools.md)).
 - [`erc-drc-summary.json`](erc-drc-summary.json) — combined ERC/DRC output summary from the last scripted run.
 
 ## Board size and stackup
 
-Each board is 75 mm × 100 mm (width × height). The printed 27 MHz loop is 28 mm × 18 mm.
+Each board is currently 75 mm × 100 mm (width × height); a larger size within JLCPCB and PCBWay manufacturing and assembly capability may be used if layout requires it. The printed 27 MHz loop is 28 mm × 18 mm.
 
 The boards are 4 copper layers and 1.6 mm thick, matching the JLCPCB `JLC04161H-7628` stackup and the regular PCBWay 4-layer 1.6 mm stackup:
 

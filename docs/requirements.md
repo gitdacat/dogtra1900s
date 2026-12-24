@@ -41,7 +41,7 @@ Functional, signaling, interface, power, manufacturing, and operational requirem
   - Order the minimum order of each variant as separate PCB + assembly orders in one checkout (variants are not paneled together).
   - Use multiple board variants (the number of variants is not fixed) so the single order covers all open questions and uncertainties in modulation, bandwidth, and receive architecture.
   - Keep minor differences on one board through jumpers or DNP footprints rather than extra board variants.
-- Keep the confirmed board size of 75 mm × 100 mm (width × height), 4 copper layers, and 1.6 mm thickness within JLCPCB and PCBWay manufacturing and assembly capability.
+- Use a 4-layer, 1.6 mm stackup within JLCPCB and PCBWay manufacturing and assembly capability. The current board size is 75 mm × 100 mm (width × height); a larger size within JLCPCB and PCBWay capability may be used if layout requires it.
 
 ## Out of scope for the first hardware design
 
