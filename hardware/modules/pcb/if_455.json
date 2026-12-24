@@ -1,0 +1,63 @@
+{
+  "module": "if_455",
+  "title": "455 kHz IF Filter and Discriminator",
+  "pcb_group": "mod_if_455",
+  "shared": false,
+  "variants": [
+    "a455"
+  ],
+  "source_variant": "a455",
+  "footprints": {
+    "C25": {
+      "x": 4.0,
+      "y": 8.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "C26": {
+      "x": 10.0,
+      "y": 8.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "FL1": {
+      "x": 0.0,
+      "y": 0.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "FL3": {
+      "x": 14.0,
+      "y": 0.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "JP5": {
+      "x": 14.0,
+      "y": -6.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "L2": {
+      "x": -2.0,
+      "y": 8.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "R13": {
+      "x": -2.0,
+      "y": -10.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "R14": {
+      "x": 4.0,
+      "y": -6.0,
+      "rot": 0.0,
+      "locked": false
+    }
+  },
+  "locked_tracks": [],
+  "locked_vias": [],
+  "keepouts": []
+}

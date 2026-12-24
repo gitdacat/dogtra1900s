@@ -1,0 +1,175 @@
+{
+  "module": "rx_direct_conv",
+  "title": "Direct Conversion Detector",
+  "pcb_group": "mod_rx_direct_conv",
+  "shared": false,
+  "variants": [
+    "cdc"
+  ],
+  "source_variant": "cdc",
+  "footprints": {
+    "C20": {
+      "x": -6.0,
+      "y": -4.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "C21": {
+      "x": 6.0,
+      "y": -4.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "C22": {
+      "x": 6.0,
+      "y": 0.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "C34": {
+      "x": -26.0,
+      "y": 16.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "D2": {
+      "x": 0.0,
+      "y": 0.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "L2": {
+      "x": 0.0,
+      "y": -4.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "R12": {
+      "x": -6.0,
+      "y": 0.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "R13": {
+      "x": 12.0,
+      "y": 0.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "R22": {
+      "x": 12.0,
+      "y": -4.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "R23": {
+      "x": 12.0,
+      "y": -8.0,
+      "rot": 0.0,
+      "locked": false
+    }
+  },
+  "locked_tracks": [
+    {
+      "net": "MIX_LO",
+      "layer": "F.Cu",
+      "width": 0.2,
+      "x1": -5.175,
+      "y1": 0.0,
+      "x2": -2.001,
+      "y2": -3.174
+    },
+    {
+      "net": "MIX_LO",
+      "layer": "F.Cu",
+      "width": 0.2,
+      "x1": -2.001,
+      "y1": -3.174,
+      "x2": 5.5652,
+      "y2": -3.174
+    },
+    {
+      "net": "MIX_LO",
+      "layer": "F.Cu",
+      "width": 0.2,
+      "x1": 5.5652,
+      "y1": -3.174,
+      "x2": 6.0,
+      "y2": -3.6088
+    },
+    {
+      "net": "MIX_LO",
+      "layer": "F.Cu",
+      "width": 0.2,
+      "x1": 6.0,
+      "y1": -4.4468,
+      "x2": 9.5532,
+      "y2": -8.0
+    },
+    {
+      "net": "MIX_LO",
+      "layer": "F.Cu",
+      "width": 0.2,
+      "x1": 6.0,
+      "y1": -3.6088,
+      "x2": 6.0,
+      "y2": -4.4468
+    },
+    {
+      "net": "MIX_LO",
+      "layer": "F.Cu",
+      "width": 0.2,
+      "x1": 9.5532,
+      "y1": -8.0,
+      "x2": 11.175,
+      "y2": -8.0
+    },
+    {
+      "net": "MIX_RF",
+      "layer": "F.Cu",
+      "width": 0.2,
+      "x1": 11.175,
+      "y1": -4.0,
+      "x2": 6.775,
+      "y2": -4.0
+    },
+    {
+      "net": "MIX_SUM",
+      "layer": "F.Cu",
+      "width": 0.2,
+      "x1": -0.4722,
+      "y1": -1.4153,
+      "x2": -0.9375,
+      "y2": -0.95
+    },
+    {
+      "net": "MIX_SUM",
+      "layer": "F.Cu",
+      "width": 0.2,
+      "x1": 10.2403,
+      "y1": -1.4153,
+      "x2": -0.4722,
+      "y2": -1.4153
+    },
+    {
+      "net": "MIX_SUM",
+      "layer": "F.Cu",
+      "width": 0.2,
+      "x1": 12.825,
+      "y1": -8.0,
+      "x2": 12.825,
+      "y2": -4.0
+    },
+    {
+      "net": "MIX_SUM",
+      "layer": "F.Cu",
+      "width": 0.2,
+      "x1": 12.825,
+      "y1": -4.0,
+      "x2": 10.2403,
+      "y2": -1.4153
+    }
+  ],
+  "locked_vias": [],
+  "keepouts": []
+}

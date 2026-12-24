@@ -1,0 +1,324 @@
+{
+  "version": 1,
+  "description": "Shared and variant-specific module registry for Dogtra 1900S capture boards.",
+  "locked_rf_nets": [
+    "ANT",
+    "TUNE_A",
+    "TUNE_B",
+    "TUNE_C",
+    "RX_ANT",
+    "RX_IN",
+    "LO_RX",
+    "XTAL_A",
+    "XTAL_B",
+    "TX_TONE0",
+    "TX_TONE1",
+    "TX_RAW",
+    "TX_DRV",
+    "TX_SW",
+    "TX_RF",
+    "PA_IN",
+    "PA_OUT",
+    "PA_BIAS",
+    "MIX_OUT",
+    "LIM_IN",
+    "QUAD",
+    "MC_OSC2",
+    "MIX_RF",
+    "MIX_LO",
+    "MIX_SUM",
+    "ENV_SRC",
+    "LNA_IN",
+    "LNA_OUT",
+    "ENV_RF"
+  ],
+  "inter_module_rf_nets": [
+    "LO_RX",
+    "TX_SW",
+    "RX_IN",
+    "MIX_OUT",
+    "LIM_IN",
+    "QUAD",
+    "ENV_SRC"
+  ],
+  "variants": {
+    "a455": {
+      "folder": "variant-a-455",
+      "stem": "dogtra-rx-a455",
+      "title": "dogtra-rx-a455 superhet 455 kHz",
+      "board_title": "A 455kHz superhet",
+      "root_uuid": "4dcb9673-2ed4-4d5c-a398-5b6ab6a8c3fc",
+      "modules": [
+        "header_power",
+        "si5351_clock",
+        "antenna_rf",
+        "mc3361_core",
+        "if_455",
+        "audio_superhet",
+        "envelope"
+      ],
+      "module_origins": {
+        "header_power": [5.0, 12.0],
+        "si5351_clock": [40.0, 22.0],
+        "antenna_rf": [50.0, 80.0],
+        "mc3361_core": [42.0, 46.0],
+        "if_455": [54.0, 46.0],
+        "audio_superhet": [46.0, 60.0],
+        "envelope": [24.0, 64.0]
+      },
+      "sheet_uuids": {
+        "header_power": "a4550001-0001-4000-8000-000000000001",
+        "si5351_clock": "a4550001-0001-4000-8000-000000000002",
+        "antenna_rf": "a4550001-0001-4000-8000-000000000003",
+        "mc3361_core": "a4550001-0001-4000-8000-000000000004",
+        "if_455": "a4550001-0001-4000-8000-000000000005",
+        "audio_superhet": "a4550001-0001-4000-8000-000000000006",
+        "envelope": "a4550001-0001-4000-8000-000000000007"
+      }
+    },
+    "b107": {
+      "folder": "variant-b-10m7",
+      "stem": "dogtra-rx-b107",
+      "title": "dogtra-rx-b107 superhet 10.7 MHz",
+      "board_title": "B 10.7MHz superhet",
+      "root_uuid": "48d2ddf9-e1dd-4d75-b534-ef94d37bca5c",
+      "modules": [
+        "header_power",
+        "si5351_clock",
+        "antenna_rf",
+        "mc3361_core",
+        "if_10m7",
+        "audio_superhet",
+        "envelope"
+      ],
+      "module_origins": {
+        "header_power": [5.0, 12.0],
+        "si5351_clock": [40.0, 22.0],
+        "antenna_rf": [50.0, 80.0],
+        "mc3361_core": [42.0, 46.0],
+        "if_10m7": [54.0, 46.0],
+        "audio_superhet": [46.0, 60.0],
+        "envelope": [24.0, 64.0]
+      },
+      "sheet_uuids": {
+        "header_power": "b1070001-0001-4000-8000-000000000001",
+        "si5351_clock": "b1070001-0001-4000-8000-000000000002",
+        "antenna_rf": "b1070001-0001-4000-8000-000000000003",
+        "mc3361_core": "b1070001-0001-4000-8000-000000000004",
+        "if_10m7": "b1070001-0001-4000-8000-000000000005",
+        "audio_superhet": "b1070001-0001-4000-8000-000000000006",
+        "envelope": "b1070001-0001-4000-8000-000000000007"
+      }
+    },
+    "cdc": {
+      "folder": "variant-c-dc",
+      "stem": "dogtra-rx-cdc",
+      "title": "dogtra-rx-cdc direct conversion",
+      "board_title": "C direct conversion",
+      "root_uuid": "b30efff3-1662-4a3c-bda0-ec55c9c6d9a1",
+      "modules": [
+        "header_power",
+        "si5351_clock",
+        "antenna_rf",
+        "rx_direct_conv",
+        "audio_dc",
+        "envelope"
+      ],
+      "module_origins": {
+        "header_power": [5.0, 12.0],
+        "si5351_clock": [40.0, 22.0],
+        "antenna_rf": [50.0, 80.0],
+        "rx_direct_conv": [34.0, 48.0],
+        "audio_dc": [58.0, 50.0],
+        "envelope": [24.0, 64.0]
+      },
+      "sheet_uuids": {
+        "header_power": "cdc00001-0001-4000-8000-000000000001",
+        "si5351_clock": "cdc00001-0001-4000-8000-000000000002",
+        "antenna_rf": "cdc00001-0001-4000-8000-000000000003",
+        "rx_direct_conv": "cdc00001-0001-4000-8000-000000000004",
+        "audio_dc": "cdc00001-0001-4000-8000-000000000005",
+        "envelope": "cdc00001-0001-4000-8000-000000000006"
+      }
+    }
+  },
+  "modules": {
+    "header_power": {
+      "title": "Header and Power",
+      "shared": true,
+      "variants": ["a455", "b107", "cdc"],
+      "sch_file": "modules/header_power.kicad_sch",
+      "pcb_group": "mod_header_power",
+      "pcb_def": "modules/pcb/header_power.json",
+      "refs": [
+        "J1", "J3", "U3", "JP1", "FB1", "FB2", "D1",
+        "C1", "C2", "C3", "C4", "C5", "C6", "C7", "C8", "C9", "C10",
+        "R5", "R6", "R7", "R8", "R9",
+        "TP1", "TP2", "TP3", "TP4", "TP5", "TP6", "TP7", "TP8", "TP9"
+      ],
+      "internal_rf_nets": [],
+      "ports": [
+        "I2C_SDA", "I2C_SCL", "FSK_SEL", "TX_EN", "RX_MUTE",
+        "ADC_AUDIO", "ADC_ENV", "ADC_SPARE", "ADC_Q"
+      ],
+      "owns_power_flags": true
+    },
+    "si5351_clock": {
+      "title": "Si5351 Clock and TX Switches",
+      "shared": true,
+      "variants": ["a455", "b107", "cdc"],
+      "sch_file": "modules/si5351_clock.kicad_sch",
+      "pcb_group": "mod_si5351_clock",
+      "pcb_def": "modules/pcb/si5351_clock.json",
+      "refs": [
+        "U2", "C11", "C12", "Y1", "C13", "C14",
+        "U5", "C15", "R10", "U6", "C16"
+      ],
+      "internal_rf_nets": [
+        "XTAL_A", "XTAL_B", "TX_TONE0", "TX_TONE1", "TX_RAW", "TX_DRV"
+      ],
+      "ports": [
+        "I2C_SDA", "I2C_SCL", "FSK_SEL", "TX_EN", "LO_RX", "TX_SW"
+      ]
+    },
+    "antenna_rf": {
+      "title": "Antenna Loop, Switches, and Tuning",
+      "shared": true,
+      "variants": ["a455", "b107", "cdc"],
+      "sch_file": "modules/antenna_rf.kicad_sch",
+      "pcb_group": "mod_antenna_rf",
+      "pcb_def": "modules/pcb/antenna_rf.json",
+      "refs": [
+        "R31", "C38", "U9", "R32", "L3", "C39", "C40",
+        "U7", "C17", "R11",
+        "AE1", "C18", "C19", "C36", "C37", "CV1", "L1", "J2",
+        "JP2", "JP3", "JP4", "TP10"
+      ],
+      "internal_rf_nets": [
+        "ANT", "TUNE_A", "TUNE_B", "TUNE_C",
+        "RX_ANT", "TX_RF", "PA_IN", "PA_OUT", "PA_BIAS"
+      ],
+      "ports": [
+        "TX_SW", "TX_EN", "RX_IN"
+      ],
+      "owns_keepouts": true
+    },
+    "envelope": {
+      "title": "Envelope Detector",
+      "shared": true,
+      "variants": ["a455", "b107", "cdc"],
+      "sch_file": "modules/envelope.kicad_sch",
+      "pcb_group": "mod_envelope",
+      "pcb_def": "modules/pcb/envelope.json",
+      "refs": [
+        "C41", "U10", "R34", "L4", "C42", "R35",
+        "D3", "C30", "R19",
+        "U11", "C43", "R36", "R37", "R20", "R30", "C31"
+      ],
+      "internal_rf_nets": [
+        "LNA_IN", "LNA_OUT", "ENV_RF"
+      ],
+      "ports": [
+        "ENV_SRC", "ADC_ENV"
+      ]
+    },
+    "mc3361_core": {
+      "title": "MC3361 Superhet Core",
+      "shared": true,
+      "variants": ["a455", "b107"],
+      "sch_file": "modules/mc3361_core.kicad_sch",
+      "pcb_group": "mod_mc3361_core",
+      "pcb_def": "modules/pcb/mc3361_core.json",
+      "refs": [
+        "U4", "C20", "C21", "C22", "C23", "R12", "C24",
+        "R15", "R21", "R22", "C33", "R24", "R25", "C34", "R33"
+      ],
+      "internal_rf_nets": [
+        "MC_OSC2"
+      ],
+      "ports": [
+        "RX_IN", "LO_RX", "MIX_OUT", "LIM_IN", "QUAD",
+        "AUDIO_RAW", "AUDIO_FILT", "RX_MUTE", "ENV_SRC"
+      ]
+    },
+    "audio_superhet": {
+      "title": "Superhet Audio Conditioning",
+      "shared": true,
+      "variants": ["a455", "b107"],
+      "sch_file": "modules/audio_superhet.kicad_sch",
+      "pcb_group": "mod_audio_superhet",
+      "pcb_def": "modules/pcb/audio_superhet.json",
+      "refs": [
+        "C27", "R16", "R17", "R18", "C28", "U8", "C29",
+        "C32", "R23", "R28", "R29", "C35", "R26", "R27"
+      ],
+      "internal_rf_nets": [],
+      "ports": [
+        "AUDIO_FILT", "AUDIO_RAW", "ADC_AUDIO", "ADC_SPARE", "ADC_Q"
+      ]
+    },
+    "if_455": {
+      "title": "455 kHz IF Filter and Discriminator",
+      "shared": false,
+      "variants": ["a455"],
+      "sch_file": "variant-a-455/if_455.kicad_sch",
+      "pcb_group": "mod_if_455",
+      "pcb_def": "modules/pcb/if_455.json",
+      "refs": [
+        "FL1", "R13", "R14", "L2", "C25", "C26", "FL3", "JP5"
+      ],
+      "internal_rf_nets": [],
+      "ports": [
+        "MIX_OUT", "LIM_IN", "QUAD", "AUDIO_RAW"
+      ]
+    },
+    "if_10m7": {
+      "title": "10.7 MHz IF Filter and Quadrature Tank",
+      "shared": false,
+      "variants": ["b107"],
+      "sch_file": "variant-b-10m7/if_10m7.kicad_sch",
+      "pcb_group": "mod_if_10m7",
+      "pcb_def": "modules/pcb/if_10m7.json",
+      "refs": [
+        "FL1", "FL2", "R13", "R14", "L2", "C25", "C26"
+      ],
+      "internal_rf_nets": [],
+      "ports": [
+        "MIX_OUT", "LIM_IN", "QUAD"
+      ]
+    },
+    "rx_direct_conv": {
+      "title": "Direct Conversion Detector",
+      "shared": false,
+      "variants": ["cdc"],
+      "sch_file": "variant-c-dc/rx_direct_conv.kicad_sch",
+      "pcb_group": "mod_rx_direct_conv",
+      "pcb_def": "modules/pcb/rx_direct_conv.json",
+      "refs": [
+        "C20", "L2", "C21", "R12", "R22", "R23", "D2", "C22", "R13", "C34"
+      ],
+      "internal_rf_nets": [
+        "MIX_RF", "MIX_LO", "MIX_SUM"
+      ],
+      "ports": [
+        "RX_IN", "LO_RX", "AUDIO_RAW", "ENV_SRC"
+      ]
+    },
+    "audio_dc": {
+      "title": "Direct Conversion Audio Conditioning",
+      "shared": false,
+      "variants": ["cdc"],
+      "sch_file": "variant-c-dc/audio_dc.kicad_sch",
+      "pcb_group": "mod_audio_dc",
+      "pcb_def": "modules/pcb/audio_dc.json",
+      "refs": [
+        "C23", "R24", "R14", "R15", "U8", "C24",
+        "C27", "R18", "R26", "R27", "R38", "R39", "R21"
+      ],
+      "internal_rf_nets": [],
+      "ports": [
+        "AUDIO_RAW", "RX_MUTE", "ADC_AUDIO", "ADC_SPARE", "ADC_Q"
+      ]
+    }
+  }
+}

@@ -1,0 +1,203 @@
+{
+  "module": "header_power",
+  "title": "Header and Power",
+  "pcb_group": "mod_header_power",
+  "shared": true,
+  "variants": [
+    "a455",
+    "b107",
+    "cdc"
+  ],
+  "source_variant": "a455",
+  "footprints": {
+    "C1": {
+      "x": 7.0,
+      "y": 34.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "C2": {
+      "x": 12.0,
+      "y": 34.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "C3": {
+      "x": 7.0,
+      "y": 44.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "C4": {
+      "x": 11.0,
+      "y": 2.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "C5": {
+      "x": 11.0,
+      "y": 6.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "C6": {
+      "x": 21.0,
+      "y": 2.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "C7": {
+      "x": 21.0,
+      "y": 6.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "C8": {
+      "x": 15.0,
+      "y": 44.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "C9": {
+      "x": 31.0,
+      "y": 40.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "C10": {
+      "x": 27.0,
+      "y": 40.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "D1": {
+      "x": 11.0,
+      "y": 22.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "FB1": {
+      "x": 16.0,
+      "y": 2.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "FB2": {
+      "x": 21.0,
+      "y": 44.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "J1": {
+      "x": 0.0,
+      "y": 0.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "J3": {
+      "x": 0.0,
+      "y": 34.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "JP1": {
+      "x": 21.0,
+      "y": 38.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "R5": {
+      "x": 11.0,
+      "y": 12.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "R6": {
+      "x": 11.0,
+      "y": 16.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "R7": {
+      "x": 16.0,
+      "y": 12.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "R8": {
+      "x": 16.0,
+      "y": 16.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "R9": {
+      "x": 16.0,
+      "y": 22.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "TP1": {
+      "x": 3.0,
+      "y": 82.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "TP2": {
+      "x": 9.0,
+      "y": 82.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "TP3": {
+      "x": 15.0,
+      "y": 82.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "TP4": {
+      "x": 21.0,
+      "y": 82.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "TP5": {
+      "x": 27.0,
+      "y": 82.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "TP6": {
+      "x": 33.0,
+      "y": 82.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "TP7": {
+      "x": 39.0,
+      "y": 82.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "TP8": {
+      "x": 45.0,
+      "y": 82.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "TP9": {
+      "x": 51.0,
+      "y": 82.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "U3": {
+      "x": 9.0,
+      "y": 40.0,
+      "rot": 0.0,
+      "locked": false
+    }
+  },
+  "locked_tracks": [],
+  "locked_vias": [],
+  "keepouts": []
+}

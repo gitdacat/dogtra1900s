@@ -1,12 +1,12 @@
-%TF.GenerationSoftware,KiCad,Pcbnew,9.0.9-9.0.9~ubuntu24.04.1*%
-%TF.CreationDate,2026-12-23T19:29:38+00:00*%
+%TF.GenerationSoftware,KiCad,Pcbnew,10.0.9*%
+%TF.CreationDate,2026-12-24T18:30:53+08:00*%
 %TF.ProjectId,dogtra-rx-b107,646f6774-7261-42d7-9278-2d623130372e,rev?*%
 %TF.SameCoordinates,Original*%
 %TF.FileFunction,Soldermask,Top*%
 %TF.FilePolarity,Negative*%
 %FSLAX46Y46*%
 G04 Gerber Fmt 4.6, Leading zero omitted, Abs format (unit mm)*
-G04 Created by KiCad (PCBNEW 9.0.9-9.0.9~ubuntu24.04.1) date 2026-12-23 19:29:38*
+G04 Created by KiCad (PCBNEW 10.0.9) date 2026-12-24 18:30:53*
 %MOMM*%
 %LPD*%
 G01*

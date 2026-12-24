@@ -13,17 +13,37 @@ The ESP32-C3 radio is 2.4 GHz only. It does not receive or transmit 27.195 MHz.
 - **Single-order pre-assembled multi-variant coverage:** The capture-board design finishes in a single JLCPCB or PCBWay pre-assembled order with no reorder, ordering the minimum order of each variant as separate designs in one checkout. Solder jumpers and DNP footprints handle minor circuit options on one board, while separate board variants cover incompatible receive architectures (currently three variants: A 455 kHz narrow-IF superhet, B 10.7 MHz wide-IF superhet, and C direct conversion; the number of variants is not fixed).
 - **Board outline:** Currently **75 mm × 100 mm** (width × height). If modular placement or RF routing requires more area, a larger outline within JLCPCB and PCBWay manufacturing and assembly capability may be used.
 - **4-layer stackup:** 4 copper layers at 1.6 mm thickness (`F.Cu` top signal, `In1.Cu GND` plane, `In2.Cu GND2` plane, `B.Cu` bottom signal) targeting JLCPCB `JLC04161H-7628` and the regular PCBWay 4-layer 1.6 mm stackup, with 4-layer keepouts under the printed loop and tuning traces (fixing the `.kicad_pcb` / `.gbrjob` stackup metadata is tracked in [#17](https://github.com/gitdacat/dogtra1900s/issues/17)).
-- **Module-at-a-time layout and locked RF routing:** Rather than regenerating boards from scratch with `tools/generate_designs.py`, edits target one functional module at a time across variants (shared header/power, `Si5351` clock, antenna loop/switches/tuning on whichever edge lays out cleanest, shared `MC3361` superhet stage on A/B, and audio/envelope stages) using hierarchical `.kicad_sch` sub-sheets, `pcbnew.PCB_GROUP` / Design Block modules, targeted `pcbnew` scripts, locked (`SetLocked(True)`) deliberate RF/LO/crystal routing, and bounded Freerouting only on unlocked non-RF glue nets (tracked in [#19](https://github.com/gitdacat/dogtra1900s/issues/19); workflow details in [`docs/tools.md`](../docs/tools.md)).
+- **Module-at-a-time layout and locked RF routing:** Edits target one functional module at a time across variants using shared hierarchical `.kicad_sch` sub-sheets and reusable PCB module definitions in [`modules/`](modules/), KiCad 10 `PCB_GROUP` containers (`mod_*`), locked (`SetLocked(True)`) RF/LO/crystal/IF copper, and incremental in-place updates via [`tools/modular_pcb.py`](tools/modular_pcb.py) with bounded Freerouting only on unlocked non-RF glue nets (workflow details in [`docs/tools.md`](../docs/tools.md)).
 
 ## Folder layout
 
 - [`README.md`](README.md) — board stackup, variants, power, header pinout, circuit overview, stuffing/DNP roles, ERC/DRC status, and fabrication files.
 - [`parts.md`](parts.md) — component selection, alternate candidates, rejected parts, pre-assembly availability notes, and BOM/LCSC discrepancies.
-- `variant-a-455/`, `variant-b-10m7/`, `variant-c-dc/` — KiCad 10 projects, schematics, PCBs, `erc.rpt` / `drc.rpt` reports, and `fab/` manufacturing outputs for each variant.
+- [`modules/`](modules/) — shared hierarchical schematic sub-sheets (`*.kicad_sch`), module registry ([`manifest.json`](modules/manifest.json)), and relative-coordinate PCB module definitions (`pcb/*.json`).
+- `variant-a-455/`, `variant-b-10m7/`, `variant-c-dc/` — KiCad 10 projects, hierarchical root schematics, variant-specific sub-sheets, PCBs, `erc.rpt` / `drc.rpt` reports, and `fab/` manufacturing outputs for each variant.
 - [`lib/`](lib/) — custom KiCad symbol (`dogtra.kicad_sym`) and footprint (`dogtra.pretty/`) libraries shared across variants.
 - [`renders/`](renders/) — top and bottom 3D board renders (`*-top.png`, `*-bottom.png`).
-- [`tools/`](tools/) — PCB scripts (currently legacy `generate_designs.py`; modular incremental workflow and CLI setup live in [`docs/tools.md`](../docs/tools.md)).
-- [`erc-drc-summary.json`](erc-drc-summary.json) — combined ERC/DRC output summary from the last scripted run.
+- [`tools/`](tools/) — incremental modular PCB CLI ([`modular_pcb.py`](tools/modular_pcb.py)).
+- [`erc-drc-summary.json`](erc-drc-summary.json) — combined ERC/DRC output summary updated per variant by `modular_pcb.py build`.
+
+## Modular structure
+
+Each variant's root schematic (`variant-*/dogtra-rx-*.kicad_sch`) instantiates shared hierarchical sub-sheets from [`modules/`](modules/) plus its own variant-specific sub-sheets. On the PCB, every module maps to a named KiCad `PCB_GROUP` (`mod_<module>`) and a relative-coordinate definition in `modules/pcb/<module>.json`, while all RF/LO/crystal/tuning/IF tracks and vias stay locked (`SetLocked(True)`) so Specctra DSN exports them as `(type fix)`.
+
+| Module | Schematic sub-sheet | PCB group | Used by |
+| --- | --- | --- | --- |
+| Header and power | `modules/header_power.kicad_sch` | `mod_header_power` | A, B, C |
+| Si5351 clock and TX switches | `modules/si5351_clock.kicad_sch` | `mod_si5351_clock` | A, B, C |
+| Antenna loop, switches, and tuning | `modules/antenna_rf.kicad_sch` | `mod_antenna_rf` | A, B, C |
+| Envelope detector | `modules/envelope.kicad_sch` | `mod_envelope` | A, B, C |
+| MC3361 superhet core | `modules/mc3361_core.kicad_sch` | `mod_mc3361_core` | A, B |
+| Superhet audio conditioning | `modules/audio_superhet.kicad_sch` | `mod_audio_superhet` | A, B |
+| 455 kHz IF filter and discriminator | `variant-a-455/if_455.kicad_sch` | `mod_if_455` | A |
+| 10.7 MHz IF filter and quadrature tank | `variant-b-10m7/if_10m7.kicad_sch` | `mod_if_10m7` | B |
+| Direct conversion detector | `variant-c-dc/rx_direct_conv.kicad_sch` | `mod_rx_direct_conv` | C |
+| Direct conversion audio conditioning | `variant-c-dc/audio_dc.kicad_sch` | `mod_audio_dc` | C |
+
+Inter-module locked RF tracks (`LO_RX`, `TX_SW`, `RX_IN`, `MIX_OUT`, `LIM_IN`, `QUAD`, `ENV_SRC`) live in `mod_rf_interconnect`. Module boundaries, origins, and `locked_rf_nets` are tracked in [`modules/manifest.json`](modules/manifest.json).
 
 ## Board size and stackup
 

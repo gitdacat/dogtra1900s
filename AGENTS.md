@@ -49,31 +49,28 @@ Keep each document focused on the kind of content its name describes: requiremen
 There is no firmware code, unit-test suite, linter config, or GitHub Actions workflow yet. Verification runs through `kicad-cli`, KiCad's bundled Python (`pcbnew`), and optional `ngspice` decks. Run checks on the **single variant** you touched rather than rebuilding everything:
 
 ```sh
+# Single-variant modular build, module sync, and bounded unlocked routing (macOS KiCad python3 shown; Linux uses system python3)
+/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3 hardware/tools/modular_pcb.py status
+/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3 hardware/tools/modular_pcb.py extract-module --variant a455 --module si5351_clock
+/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3 hardware/tools/modular_pcb.py apply-module --variant b107 --module si5351_clock
+/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3 hardware/tools/modular_pcb.py route-unlocked --variant a455 --passes 20
+/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3 hardware/tools/modular_pcb.py build --variant a455
+
 # Single-variant schematic ERC ("single test" for schematic edits)
 kicad-cli sch erc -o hardware/variant-a-455/erc.rpt --severity-all --exit-code-violations hardware/variant-a-455/dogtra-rx-a455.kicad_sch
 
-# Single-variant PCB DRC + schematic parity (checks saved zone fills; do not mask unfilled zones with --refill-zones)
-kicad-cli pcb drc -o hardware/variant-a-455/drc.rpt --severity-all --schematic-parity --exit-code-violations hardware/variant-a-455/dogtra-rx-a455.kicad_pcb
+# Single-variant PCB DRC (checks saved zone fills; do not mask unfilled zones with --refill-zones; add --schematic-parity when working on #53)
+kicad-cli pcb drc -o hardware/variant-a-455/drc.rpt --severity-all --exit-code-violations hardware/variant-a-455/dogtra-rx-a455.kicad_pcb
 
-# Single-variant fabrication exports and 3D renders
-kicad-cli pcb export gerbers -o hardware/variant-a-455/fab --layers F.Cu,In1.Cu,In2.Cu,B.Cu,F.Paste,B.Paste,F.SilkS,B.SilkS,F.Mask,B.Mask,Edge.Cuts hardware/variant-a-455/dogtra-rx-a455.kicad_pcb
-kicad-cli pcb export drill -o hardware/variant-a-455/fab --format excellon --excellon-units mm --generate-map hardware/variant-a-455/dogtra-rx-a455.kicad_pcb
-kicad-cli pcb export pos -o hardware/variant-a-455/fab/dogtra-rx-a455-CPL.csv --format csv --units mm --side both --exclude-dnp hardware/variant-a-455/dogtra-rx-a455.kicad_pcb
-kicad-cli pcb render -o hardware/renders/dogtra-rx-a455-top.png --side top --width 1500 --height 1000 --background opaque hardware/variant-a-455/dogtra-rx-a455.kicad_pcb
-kicad-cli pcb render -o hardware/renders/dogtra-rx-a455-bottom.png --side bottom --width 1500 --height 1000 --background opaque hardware/variant-a-455/dogtra-rx-a455.kicad_pcb
-
-# Syntax-check a single Python tool script and verify KiCad's bundled pcbnew (macOS path shown; Linux uses system python3)
-python3 -m py_compile hardware/tools/generate_designs.py
+# Syntax-check a single Python tool script and verify KiCad's bundled pcbnew
+python3 -m py_compile hardware/tools/modular_pcb.py
 /Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3 -c "import pcbnew; print(pcbnew.Version())"
-
-# Bounded headless Freerouting on unlocked nets (after ExportSpecctraDSN with locked RF copper as '(type fix)')
-java -Djava.awt.headless=true -jar freerouting.jar -de <board>.dsn -do <board>.ses -mp 20
 
 # Optional single SPICE deck check
 ngspice -b <deck>.cir
 ```
 
-- **Read-only inspection caveat:** Running KiCad 10's `kicad-cli pcb drc --schematic-parity` in place mutates the sibling `.kicad_prl` and creates a `~*.kicad_pro.lck` lockfile. For read-only checks, copy the variant folder into `$TMPDIR` first. Do not save KiCad 10 file-version upgrades into `hardware/` until [#49](https://github.com/gitdacat/dogtra1900s/issues/49) runs.
+- **Read-only inspection caveat:** Running KiCad 10's `kicad-cli pcb drc --schematic-parity` in place mutates the sibling `.kicad_prl` and creates a `~*.kicad_pro.lck` lockfile. For read-only checks, copy `hardware/` (including `modules/` and `lib/` alongside the variant folder) into `$TMPDIR` first.
 
 ## Code, KiCad, and documentation style guidelines
 
@@ -82,7 +79,7 @@ ngspice -b <deck>.cir
 - **Imports:** Begin files with `from __future__ import annotations`, followed by alphabetical standard-library imports, a blank line, and `import pcbnew` / local modules. Stick to the Python standard library plus KiCad's bundled `pcbnew` environment unless new dependencies are approved.
 - **Formatting and types:** Use 4-space indentation, double quotes, and built-in generic type annotations (`dict[str, str]`, `list[Part]`, `tuple[str, int]`, `Path`, `-> None`). Resolve repository paths dynamically via `Path(__file__).resolve().parents[1]` rather than hardcoding machine-specific `/agent/...` or `/Users/...` paths.
 - **Naming:** `snake_case` for functions/variables (`draw_loop_antenna`, `pcb_path`), `PascalCase` for classes (`SymbolCache`, `LibSymbol`), and `UPPER_SNAKE_CASE` for constants (`POWER_NETS`, `HEADER_PINS`).
-- **Error handling and `pcbnew` safety:** Use `subprocess.run(..., check=True)` or `subprocess.check_call(...)` so non-zero `kicad-cli` exits fail loudly instead of silently passing via `subprocess.call`. Raise `ValueError` or `RuntimeError` with actionable context on missing pins, nets, or unbalanced S-expressions. Always snapshot `list(board.GetTracks())` before calling `board.Remove(item)` (mutating SWIG containers mid-iteration invalidates iterators), save staged `.kicad_pcb` edits carefully so `pcbnew.SaveBoard()` does not clobber `.kicad_pro`, and parse `.kicad_pcb` / `.kicad_sch` text with balanced parenthesis parsers rather than token-order regexes (attributes like `(locked yes)` shift token positions).
+- **Error handling and `pcbnew` safety:** Use `subprocess.run(..., check=True)` or `subprocess.check_call(...)` so non-zero `kicad-cli` exits fail loudly instead of silently passing via `subprocess.call`. Raise `ValueError` or `RuntimeError` with actionable context on missing pins, nets, or unbalanced S-expressions. Always snapshot `list(board.GetTracks())` before calling `board.Delete(item)` (mutating SWIG containers mid-iteration invalidates iterators, and `board.Delete(item)` avoids SWIG memory leaks caused by `board.Remove(item)`), save staged `.kicad_pcb` edits carefully so `pcbnew.SaveBoard()` does not clobber `.kicad_pro`, and parse `.kicad_pcb` / `.kicad_sch` text with balanced parenthesis parsers rather than token-order regexes (attributes like `(locked yes)` shift token positions).
 
 ### KiCad files, naming, and BOMs (`hardware/lib/`, `hardware/variant-*/`)
 
@@ -119,10 +116,11 @@ ngspice -b <deck>.cir
 ## Working in hardware/
 
 - Change only the files the current task names.
-- `hardware/tools/generate_designs.py` deletes each variant folder and rebuilds the KiCad projects, PCBs, manufacturing files, and renders. Prefer incremental module edits over running that script.
+- Edit shared modules in `hardware/modules/` and variant files in `hardware/variant-*/` incrementally in place via KiCad 10 or `hardware/tools/modular_pcb.py` (`extract-module`, `apply-module`, `lock-rf`, `route-unlocked`, `build`). Do not regenerate boards from scratch.
+- Keep `locked_rf_nets` tracks and vias (defined in `hardware/modules/manifest.json`) locked with `SetLocked(True)` inside their module `PCB_GROUP` (`mod_*` or `mod_rf_interconnect`) before running `route-unlocked` so Specctra exports them as `(type fix)`.
 - Keep the variants as separate designs.
 - Target JLCPCB or PCBWay pre-assembly; parts are not ordered separately. Check part availability and verify that any substitute matches the footprint. Place an order only when the current task asks for it.
-- Follow [hardware/README.md](hardware/README.md) for stackup, variants, and DNP options, and [hardware/parts.md](hardware/parts.md) for part selection and availability notes.
+- Follow [hardware/README.md](hardware/README.md) for stackup, variants, modular layout, and DNP options, and [hardware/parts.md](hardware/parts.md) for part selection and availability notes.
 
 ## Scope of a change
 

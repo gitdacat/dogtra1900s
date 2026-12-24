@@ -1,19 +1,31 @@
-ERC report (2026-12-24T09:49:39, Encoding UTF8)
+ERC report (2026-12-24T18:30:56, Encoding UTF8)
 Report includes: Errors, Warnings, Exclusions
 
 ***** Sheet /
 [lib_symbol_mismatch]: Symbol 'SolderJumper_3_Bridged12' doesn't match copy in library 'Jumper'
     ; warning
-    @(375.92 mm, 599.44 mm): Symbol JP1 [SolderJumper_3_Bridged12]
+    @(228.60 mm, 38.10 mm): Symbol JP1 [SolderJumper_3_Bridged12]
 [lib_symbol_mismatch]: Symbol 'SolderJumper_2_Open' doesn't match copy in library 'Jumper'
     ; warning
-    @(792.48 mm, 91.44 mm): Symbol JP2 [SolderJumper_2_Open]
+    @(38.10 mm, 152.40 mm): Symbol JP2 [SolderJumper_2_Open]
 [lib_symbol_mismatch]: Symbol 'SolderJumper_2_Open' doesn't match copy in library 'Jumper'
     ; warning
-    @(833.12 mm, 91.44 mm): Symbol JP3 [SolderJumper_2_Open]
+    @(101.60 mm, 152.40 mm): Symbol JP3 [SolderJumper_2_Open]
 [lib_symbol_mismatch]: Symbol 'SolderJumper_2_Open' doesn't match copy in library 'Jumper'
     ; warning
-    @(873.76 mm, 91.44 mm): Symbol JP4 [SolderJumper_2_Open]
+    @(165.10 mm, 152.40 mm): Symbol JP4 [SolderJumper_2_Open]
+
+***** Sheet /Header and Power/
+
+***** Sheet /Si5351 Clock and TX Switches/
+
+***** Sheet /Antenna Loop, Switches, and Tuning/
+
+***** Sheet /Direct Conversion Detector/
+
+***** Sheet /Direct Conversion Audio Conditioning/
+
+***** Sheet /Envelope Detector/
 
  ** ERC messages: 4  Errors 0  Warnings 4
 

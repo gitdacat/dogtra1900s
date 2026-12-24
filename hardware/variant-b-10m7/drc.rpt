@@ -1,5 +1,5 @@
 ** Drc report for dogtra-rx-b107.kicad_pcb **
-** Created on 2026-12-24T09:49:32 **
+** Created on 2026-12-24T18:30:53 **
 ** Report includes: Errors, Warnings, Exclusions **
 
 ** Found 0 DRC violations **
@@ -7,8 +7,8 @@
 ** Found 1 unconnected pads **
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(0.6000 mm, 0.6000 mm): Zone [GND] on F.Cu, priority 0
     @(0.6000 mm, 0.6000 mm): Zone [GND] on GND, priority 0
+    @(0.6000 mm, 0.6000 mm): Zone [GND] on F.Cu, priority 0
 
 ** Found 0 Footprint errors **
 
