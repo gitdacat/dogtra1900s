@@ -18,8 +18,17 @@ import pcbnew
 
 ROOT = Path("/agent/repos/dogtra1900s/hardware")
 LIB = ROOT / "lib"
-SYM_DIR = Path("/usr/share/kicad/symbols")
-FP_DIR = Path("/usr/share/kicad/footprints")
+
+
+def kicad_library_dir(var_name: str, fallback: str) -> Path:
+    value = os.environ.get(var_name)
+    if value:
+        return Path(value)
+    return Path(fallback)
+
+
+SYM_DIR = kicad_library_dir("KICAD10_SYMBOL_DIR", "/usr/share/kicad/symbols")
+FP_DIR = kicad_library_dir("KICAD10_FOOTPRINT_DIR", "/usr/share/kicad/footprints")
 KICAD_CLI = "kicad-cli"
 
 POWER_NETS = {"GND", "+3V3", "+3V3_RF", "+3V3_A", "+5V", "+3V3_HDR", "+3V3_LDO"}
@@ -269,9 +278,9 @@ class Schematic:
 
         lines = [
             "(kicad_sch",
-            "\t(version 20250114)",
+            "\t(version 20260306)",
             '\t(generator "eeschema")',
-            '\t(generator_version "9.0")',
+            '\t(generator_version "10.0")',
             f'\t(uuid "{uid()}")',
             '\t(paper "A2")',
             "\t(title_block",
@@ -1188,7 +1197,7 @@ def write_project(dirpath: Path, name: str) -> None:
     ]
     rows = ['(sym_lib_table', '  (lib (name "dogtra")(type "KiCad")(uri "${KIPRJMOD}/../lib/dogtra.kicad_sym")(options "")(descr "Dogtra custom"))']
     for lib in libs:
-        rows.append(f'  (lib (name "{lib}")(type "KiCad")(uri "/usr/share/kicad/symbols/{lib}.kicad_sym")(options "")(descr ""))')
+        rows.append(f'  (lib (name "{lib}")(type "KiCad")(uri "${{KICAD10_SYMBOL_DIR}}/{lib}.kicad_sym")(options "")(descr ""))')
     rows.append(')')
     (dirpath / "sym-lib-table").write_text("\n".join(rows) + "\n")
     (dirpath / "fp-lib-table").write_text(
@@ -1411,7 +1420,6 @@ def build_pcb(sch: Schematic, path: Path, title: str) -> None:
     analog.SetTrackWidth(pcbnew.FromMM(0.25))
     settings.m_NetSettings.SetNetclass("Analog", analog)
     settings.m_ViasMinSize = pcbnew.FromMM(0.5)
-    settings.m_ViasMinDrill = pcbnew.FromMM(0.25)
     settings.m_MinThroughDrill = pcbnew.FromMM(0.2)
 
     # Unique refs: multi-unit symbols share a ref.
@@ -2337,7 +2345,7 @@ def draw_tuning_traces(board) -> None:
 def add_keepout(board, x1, y1, x2, y2) -> None:
     zone = pcbnew.ZONE(board)
     zone.SetIsRuleArea(True)
-    zone.SetDoNotAllowCopperPour(True)
+    zone.SetDoNotAllowZoneFills(True)
     zone.SetDoNotAllowVias(True)
     zone.SetDoNotAllowTracks(False)
     zone.SetDoNotAllowPads(False)

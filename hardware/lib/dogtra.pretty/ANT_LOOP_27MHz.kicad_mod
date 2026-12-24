@@ -1,15 +1,100 @@
 (footprint "ANT_LOOP_27MHz"
-	(version 20241229)
+	(version 20260206)
 	(generator "pcbnew")
+	(generator_version "10.0")
 	(layer "F.Cu")
 	(descr "Printed rectangular loop for 27.195 MHz, about 28 x 18 mm, with loading pads")
 	(tags "antenna loop 27MHz")
-	(property "Reference" "REF**" (at 0 -11.5 0) (layer "F.SilkS") (effects (font (size 1 1) (thickness 0.15))))
-	(property "Value" "ANT_LOOP_27MHz" (at 0 11.5 0) (layer "F.Fab") (effects (font (size 1 1) (thickness 0.15))))
+	(property "Reference" "REF**"
+		(at 0 -11.5 0)
+		(layer "F.SilkS")
+		(uuid "fe9639d9-26fc-4e16-9e85-81082d871f66")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "ANT_LOOP_27MHz"
+		(at 0 11.5 0)
+		(layer "F.Fab")
+		(uuid "28352291-d327-41aa-ad10-490efc35532d")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "f6b3fb61-5bcf-4ab3-9ebd-d4c2b6f3f865")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "85c622e6-4331-4833-a19a-75548126d3d5")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
 	(attr smd exclude_from_pos_files exclude_from_bom)
-	(fp_rect (start -14 -9) (end 14 9) (stroke (width 0.12) (type solid)) (fill none) (layer "F.Fab"))
-	(fp_rect (start -15.2 -10.2) (end 15.2 10.2) (stroke (width 0.05) (type solid)) (fill none) (layer "F.CrtYd"))
-	(fp_text user "27MHz LOOP" (at 0 0 0) (layer "F.SilkS") (effects (font (size 1 1) (thickness 0.15))))
-	(pad "1" smd rect (at -14 0) (size 2.4 2.4) (layers "F.Cu" "F.Paste" "F.Mask"))
-	(pad "2" smd rect (at 14 0) (size 2.4 2.4) (layers "F.Cu" "F.Paste" "F.Mask"))
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_rect
+		(start -15.2 -10.2)
+		(end 15.2 10.2)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "63e8ca30-8caa-42e4-828c-6c687e7639ed")
+	)
+	(fp_rect
+		(start -14 -9)
+		(end 14 9)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "14a43c26-4aa0-4d56-9b8b-6aec23b3017b")
+	)
+	(fp_text user "27MHz LOOP"
+		(at 0 0 0)
+		(layer "F.SilkS")
+		(uuid "a28f2b9c-eab8-4c96-91e4-9a702642169e")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "1" smd rect
+		(at -14 0)
+		(size 2.4 2.4)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "5ab1b58c-2fbe-4258-9f2a-ff559caf05ea")
+	)
+	(pad "2" smd rect
+		(at 14 0)
+		(size 2.4 2.4)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "65e13b85-ff1a-4a50-8293-87cc9d0bd52e")
+	)
+	(embedded_fonts no)
 )

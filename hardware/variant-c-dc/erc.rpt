@@ -1,6 +1,24 @@
-ERC report (2026-12-23T19:29:45+0000, Encoding UTF8)
+ERC report (2026-12-24T09:49:39, Encoding UTF8)
 Report includes: Errors, Warnings, Exclusions
 
 ***** Sheet /
+[lib_symbol_mismatch]: Symbol 'SolderJumper_3_Bridged12' doesn't match copy in library 'Jumper'
+    ; warning
+    @(375.92 mm, 599.44 mm): Symbol JP1 [SolderJumper_3_Bridged12]
+[lib_symbol_mismatch]: Symbol 'SolderJumper_2_Open' doesn't match copy in library 'Jumper'
+    ; warning
+    @(792.48 mm, 91.44 mm): Symbol JP2 [SolderJumper_2_Open]
+[lib_symbol_mismatch]: Symbol 'SolderJumper_2_Open' doesn't match copy in library 'Jumper'
+    ; warning
+    @(833.12 mm, 91.44 mm): Symbol JP3 [SolderJumper_2_Open]
+[lib_symbol_mismatch]: Symbol 'SolderJumper_2_Open' doesn't match copy in library 'Jumper'
+    ; warning
+    @(873.76 mm, 91.44 mm): Symbol JP4 [SolderJumper_2_Open]
 
- ** ERC messages: 0  Errors 0  Warnings 0
+ ** ERC messages: 4  Errors 0  Warnings 4
+
+ ** Ignored checks:
+    - Global label only appears once in the schematic
+    - Four connection points are joined together
+    - SPICE model issue
+    - Assigned footprint doesn't match footprint filters

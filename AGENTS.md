@@ -112,7 +112,7 @@ ngspice -b <deck>.cir
 ## Current repository state
 
 - `firmware/` has no implementation yet. Add firmware only when the current task asks for it.
-- `hardware/` currently holds capture-board variants A (`variant-a-455/`), B (`variant-b-10m7/`), and C (`variant-c-dc/`), still in KiCad 9 format pending the KiCad 10 upgrade ([#49](https://github.com/gitdacat/dogtra1900s/issues/49)). The number of variants is not a fixed requirement. Each board is currently 75 mm × 100 mm (expandable within JLCPCB/PCBWay capability if layout requires it), 4 copper layers, and 1.6 mm thick. The boards currently connect to an external ESP32-C3 board through a labeled 2.54 mm header. Header J1 expects 3.3 V.
+- `hardware/` currently holds capture-board variants A (`variant-a-455/`), B (`variant-b-10m7/`), and C (`variant-c-dc/`) in KiCad 10 format. The number of variants is not a fixed requirement. Each board is currently 75 mm × 100 mm (expandable within JLCPCB/PCBWay capability if layout requires it), 4 copper layers, and 1.6 mm thick. The boards currently connect to an external ESP32-C3 board through a labeled 2.54 mm header. Header J1 expects 3.3 V.
 - Hardware notes record ERC and DRC results in `hardware/README.md` and in `variant-*/erc.rpt` and `variant-*/drc.rpt`.
 - An I2C display and an I2C digit keypad are out of scope for the first hardware/PCB design.
 
