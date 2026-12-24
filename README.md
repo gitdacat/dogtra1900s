@@ -1,17 +1,26 @@
 # dogtra1900s
 
-Starting notes for reverse-engineering the radio protocol of a Dogtra 1900S, with the later possibility of controlling the collar from a computer. The 1900S bit timing, tone spacing, and frame format are not known yet.
+Reverse-engineering the 27.195 MHz radio protocol of a Dogtra 1900S, with the later possibility of controlling the collar from a computer. The 1900S bit timing, tone spacing, and frame format are not known yet.
 
-The work is meant to stay low budget and low power. Parts should be available from JLCPCB or PCBWay and orderable pre-assembled. The range of interest is about 10 metres.
+The work stays low budget and low power. Parts should be available from JLCPCB or PCBWay and orderable pre-assembled. The range of interest is about 10 metres.
 
-## Folders
+## Repository layout
 
-- [`docs/`](docs/) — project documents. The user requirements collected so far are in [`docs/requirements.md`](docs/requirements.md). Notes on the real remote hardware are in [`docs/official-remote-hardware.md`](docs/official-remote-hardware.md). Public FCC filings are in [`docs/fcc/`](docs/fcc/). Capture-board part datasheets are in [`docs/part-specs/`](docs/part-specs/).
+- [`docs/requirements.md`](docs/requirements.md) — functional, signaling, interface, power, manufacturing, scope, and safety requirements.
+- [`docs/design-notes.md`](docs/design-notes.md) — unfrozen design discussion, technical notes, and open design questions.
+- [`docs/tools.md`](docs/tools.md) — developer environment and CLI tool setup (KiCad, Python, Git/GitHub CLI).
+- [`docs/research/`](docs/research/) — reverse-engineering and hardware research findings:
+  - [`docs/research/official-remote-hardware/`](docs/research/official-remote-hardware/README.md) — teardown notes, chip markings, FCC comparison, related public work, open questions, and photos of the real remote.
+- [`docs/reference/`](docs/reference/) — external third-party reference documents:
+  - [`docs/reference/fcc/`](docs/reference/fcc/README.md) — public FCC filings (`SWN-ARCHANDSFREE` and `SWN-1900S`).
+  - [`docs/reference/part-specs/`](docs/reference/part-specs/README.md) — manufacturer datasheets for capture-board components.
+- [`hardware/`](hardware/) — KiCad 9 capture-board designs, libraries, manufacturing files, renders, scripts, and part availability notes. The design is finished in a single order with no reorder, using multiple board variants so the one order covers the cases that could fail:
+  - [`hardware/README.md`](hardware/README.md) — folder layout, board stackup, variants, power, header pinout, circuit overview, stuffing/DNP roles, fabrication files, and ERC/DRC status.
+  - [`hardware/parts.md`](hardware/parts.md) — part selection, alternate candidates, rejected parts, pre-assembly availability notes, and BOM/LCSC discrepancies.
+  - `hardware/variant-*/` — KiCad 9 variant projects (`variant-a-455/`, `variant-b-10m7/`, `variant-c-dc/`), ERC/DRC reports, and `fab/` manufacturing outputs.
+  - [`hardware/lib/`](hardware/lib/) — shared custom KiCad symbol and footprint libraries.
+  - [`hardware/renders/`](hardware/renders/) — top and bottom 3D board renders.
+  - [`hardware/tools/`](hardware/tools/) — PCB generation scripts (separate from environment setup in [`docs/tools.md`](docs/tools.md)).
 - [`firmware/`](firmware/) — firmware. Nothing is implemented yet.
-- [`hardware/`](hardware/) — KiCad PCB designs, manufacturing files, and the combined order list. Firmware is not part of this hardware drop. The design is finished in a single order, and there must never be a reorder. More than one board variant is used so that the one order covers the cases that could fail; see [`hardware/README.md`](hardware/README.md).
 
-## Requirements
-
-See [docs/requirements.md](docs/requirements.md). That document separates confirmed facts, design choices that were discussed but not frozen, and open questions.
-
-Coding agents should also read [AGENTS.md](AGENTS.md).
+Coding agents should also read [`AGENTS.md`](AGENTS.md).
