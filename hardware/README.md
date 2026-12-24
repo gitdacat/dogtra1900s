@@ -116,7 +116,7 @@ Unpopulated by default:
 
 See [ORDER.md](ORDER.md). Upload each variant design as a separate JLCPCB PCB + assembly order in one checkout so they ship together. Do not panel them: the variant layouts differ, and a panel would force one outline.
 
-Assembly quantity is not decided in these notes. Confirm every LCSC number and stock line on the day of the order. Stock checked for this design is recorded in ORDER.md and can change.
+Order the minimum order of each variant. Confirm every LCSC number and stock line on the day of the order. Stock checked for this design is recorded in ORDER.md and can change.
 
 Hand work after delivery:
 

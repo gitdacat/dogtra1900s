@@ -15,7 +15,7 @@ These boards do not include an ESP32 module or a USB-C connector. The owner's ex
    - CPL CSV from `variant-*/fab/*-CPL.csv`
 3. Put all variant orders in one payment / one shipment if the cart allows it. If the site ships each order separately, place them together on the same day and ask for combined shipping.
 4. Do not panel the variant boards. The layouts and outlines are the same size, but the copper and parts differ, so a panel would mix designs.
-5. Assembly quantity is not decided in these notes. Confirm what JLCPCB and PCBWay can assemble on the order day.
+5. Quantity: the minimum order of each variant. Confirm what JLCPCB and PCBWay can assemble on the order day.
 6. PCB: 4 layers, 1.6 mm, 75 mm × 100 mm. That is half the area of the original 150 mm × 100 mm outline. Use the JLCPCB `JLC04161H-7628` stackup, or the PCBWay regular 4-layer 1.6 mm stackup: L1 top signal, L2 ground, L3 ground, L4 bottom signal. Upload the inner-layer Gerbers `*-GND.g1` and `*-GND2.g2` with the outer layers. Confirm the CPL Y sign when uploading. The KiCad position file uses KiCad's Y convention; JLCPCB's KiCad CPL option is the matching choice.
 7. Mark DNP lines as do-not-place. Leave those footprints empty.
 8. J1 is a through-hole 1x12 header. If the assembly quote does not place through-hole parts, leave J1 off the assembly and solder it after delivery. The loose headers below cover that case.
@@ -55,8 +55,8 @@ Buy these from LCSC, or from JLCPCB as a parts order if that option is available
 
 | Part | LCSC | Qty | Why |
 | --- | --- | --- | --- |
-| ZX-PZ2.54-1-12PZZ, 1x12 2.54 mm header | C7501268 | not decided | J1, if assembly does not place through-hole parts. Count follows the assembled-board quantity, which is not decided. |
-| HC-PZ254-11.5L-1x2PZ, 1x2 2.54 mm header | C27985187 | not decided | J3, if the 5 V fallback header is not placed by assembly. Count follows the assembled-board quantity, which is not decided. |
+| ZX-PZ2.54-1-12PZZ, 1x12 2.54 mm header | C7501268 | enough for the minimum order | J1, if assembly does not place through-hole parts. |
+| HC-PZ254-11.5L-1x2PZ, 1x2 2.54 mm header | C27985187 | enough for the minimum order | J3, if the 5 V fallback header is not placed by assembly. |
 | ME6211C33M5G-N | C82942 | 5 | Spare local regulators. |
 | GALI-21+ | C3193259 | 6 | Spare envelope amplifiers, plus the unfitted transmit amplifiers. |
 | TZB4R500AB10R00 trimmer | C125363 | 5 | Spare antenna trimmers. |

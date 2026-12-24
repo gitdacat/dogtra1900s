@@ -20,7 +20,7 @@ The work stays low budget and low power. Parts should be available from JLCPCB o
 - Fix known problems before ordering. The capture-board design is finished in a single order, and there must never be a reorder. More than one board variant exists so that the one order covers the cases that could fail. The number of variants is not fixed. There can be more or fewer than three. Do not leave a fallback for a later order.
 - Keep the confirmed board size of 75 x 100 mm, width by height, and 4 layers. Do not restore 150 x 100 mm.
 - Before choosing a board size, layer count, or assembly quantity, check what JLCPCB and PCBWay can actually make and assemble.
-- Assembly quantity is not decided in the order notes. Do not write an assembled-board quantity into those notes until it is decided.
+- Order the minimum order of each variant. Do not write a numeric assembled-board quantity into the order notes.
 - Do not treat the variant A filter stock as a blocking issue.
 - Prefer incremental edits. Do not regenerate every board from scratch on each change. Modularize, lay out or route one module at a time, and reuse modules between variants.
 - Put the RF loop on whichever side is easier to lay out. The bottom edge counts as a side.
