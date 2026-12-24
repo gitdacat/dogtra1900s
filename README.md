@@ -8,7 +8,7 @@ The work is meant to stay low budget and low power. Parts should be available fr
 
 - [`docs/`](docs/) — project documents. The user requirements collected so far are in [`docs/requirements.md`](docs/requirements.md).
 - [`firmware/`](firmware/) — firmware. Nothing is implemented yet.
-- [`hardware/`](hardware/) — KiCad PCB designs, manufacturing files, and the combined order list. Firmware is not part of this hardware drop.
+- [`hardware/`](hardware/) — KiCad PCB designs, manufacturing files, and the combined order list. Firmware is not part of this hardware drop. The design is finished in a single order, and there must never be a reorder. More than one board variant is used so that the one order covers the cases that could fail; see [`hardware/README.md`](hardware/README.md).
 
 ## Requirements
 

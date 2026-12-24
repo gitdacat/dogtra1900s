@@ -1,24 +1,26 @@
 # Combined order list
 
-One checkout, three assembled designs, plus loose fallback parts. Prices are not listed here because they change. Confirm stock on the order day.
+One checkout of the assembled variant designs, plus loose fallback parts. Prices are not listed here because they change. Confirm stock on the order day.
+
+The capture-board design is finished in a single order. There must never be a reorder. More than one variant is ordered together so that the one order covers the cases that could fail. The number of variants is not fixed. There can be more or fewer than three.
 
 These boards do not include an ESP32 module or a USB-C connector. The owner's external ESP32-C3 board supplies 3.3 V through header J1.
 
 ## Ordering approach
 
-1. Create three JLCPCB orders, one per variant folder.
+1. Create one JLCPCB order per variant folder.
 2. For each order upload:
    - Gerbers and drill from `variant-*/fab/`
    - BOM CSV from `variant-*/fab/*-BOM.csv`
    - CPL CSV from `variant-*/fab/*-CPL.csv`
-3. Put all three orders in one payment / one shipment if the cart allows it. If the site ships each order separately, place them together on the same day and ask for combined shipping.
-4. Do not panel the three boards. The layouts and outlines are the same size, but the copper and parts differ, so a panel would mix designs.
+3. Put all variant orders in one payment / one shipment if the cart allows it. If the site ships each order separately, place them together on the same day and ask for combined shipping.
+4. Do not panel the variant boards. The layouts and outlines are the same size, but the copper and parts differ, so a panel would mix designs.
 5. Quantity: 5 assembled boards of each variant. That is the usual JLCPCB assembly minimum and gives a spare of each receive architecture.
 6. PCB: 4 layers, 1.6 mm, 75 mm × 100 mm. That is half the area of the original 150 mm × 100 mm outline. Use the JLCPCB `JLC04161H-7628` stackup, or the PCBWay regular 4-layer 1.6 mm stackup: L1 top signal, L2 ground, L3 ground, L4 bottom signal. Upload the inner-layer Gerbers `*-GND.g1` and `*-GND2.g2` with the outer layers. Confirm the CPL Y sign when uploading. The KiCad position file uses KiCad's Y convention; JLCPCB's KiCad CPL option is the matching choice.
 7. Mark DNP lines as do-not-place. Leave those footprints empty.
 8. J1 is a through-hole 1x12 header. If the assembly quote does not place through-hole parts, leave J1 off the assembly and solder it after delivery. The loose headers below cover that case.
 
-Separate designs cost more in setup and assembly fees than one design. That is the cost of not waiting on a second shipment if the first receive guess is wrong. A single flexible board would be cheaper, but the three receive paths are different circuits, not stuffing options.
+Separate designs cost more in setup and assembly fees than one design. That extra cost is accepted so the single order can cover the cases that could fail. There must never be a reorder. Receive paths that stuffing options cannot cover need separate circuits.
 
 ## Assembled boards
 
@@ -53,7 +55,7 @@ Buy these from LCSC, or from JLCPCB as a parts order if that option is available
 
 | Part | LCSC | Qty | Why |
 | --- | --- | --- | --- |
-| ZX-PZ2.54-1-12PZZ, 1x12 2.54 mm header | C7501268 | 18 | Five boards of each of three variants is 15 boards. 18 covers every board if J1 is not placed, plus spares. |
+| ZX-PZ2.54-1-12PZZ, 1x12 2.54 mm header | C7501268 | 18 | Five boards for each variant folder currently in `hardware/`. That is 15 boards. 18 covers every board if J1 is not placed, plus spares. |
 | HC-PZ254-11.5L-1x2PZ, 1x2 2.54 mm header | C27985187 | 18 | J3, if the 5 V fallback header is not placed by assembly. |
 | ME6211C33M5G-N | C82942 | 5 | Spare local regulators. |
 | GALI-21+ | C3193259 | 6 | Spare envelope amplifiers, plus the unfitted transmit amplifiers. |
