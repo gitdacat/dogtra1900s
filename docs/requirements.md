@@ -37,6 +37,7 @@ Functional, signaling, interface, power, manufacturing, and operational requirem
 ## Manufacturing and variant coverage
 
 - Use parts available from JLCPCB or PCBWay and orderable pre-assembled; parts are not ordered separately.
+- Keep all pre-assembled components on a single side (top side) of the PCB.
 - Finish the capture-board design in a single order with no reorder:
   - Order the minimum order of each variant as separate PCB + assembly orders in one checkout (variants are not paneled together).
   - Use multiple board variants (the number of variants is not fixed) so the single order covers all open questions and uncertainties in modulation, bandwidth, and receive architecture.
