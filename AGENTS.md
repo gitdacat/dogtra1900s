@@ -49,7 +49,7 @@ Keep each document focused on the kind of content its name describes: requiremen
 There is no firmware code, unit-test suite, linter config, or GitHub Actions workflow yet. Verification runs through `kicad-cli`, KiCad's bundled Python (`pcbnew`), and optional `ngspice` decks. Run checks on the **single variant** you touched rather than rebuilding everything:
 
 ```sh
-# Single-variant modular build, module sync, and bounded unlocked routing (macOS KiCad python3 shown; Linux uses system python3)
+# Single-variant modular build, module sync, and bounded unlocked routing (macOS KiCad python3 shown; Linux uses system python3; Freerouting 2.6+ required for route-unlocked)
 /Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3 hardware/tools/modular_pcb.py status
 /Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3 hardware/tools/modular_pcb.py verify-modules
 /Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3 hardware/tools/modular_pcb.py extract-module --variant a455 --module si5351_clock

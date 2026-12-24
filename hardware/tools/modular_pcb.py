@@ -134,8 +134,9 @@ def find_freerouting_cmd() -> list[str]:
     if env_jar and Path(env_jar).exists():
         return ["java", "-Djava.awt.headless=true", "-jar", env_jar]
     raise RuntimeError(
-        "Freerouting not found. Install Freerouting 2.6+ or set FREEROUTING_BIN / FREEROUTING_JAR "
-        "(or pass --dsn-only / --import-ses to use an external Specctra router)."
+        "Freerouting 2.6+ is required but was not found. Install Freerouting 2.6+ "
+        "(or set FREEROUTING_BIN / FREEROUTING_JAR), or pass --dsn-only / --import-ses "
+        "to use an external Specctra router."
     )
 
 
@@ -1202,8 +1203,8 @@ def cmd_route_unlocked(
             except subprocess.TimeoutExpired as exc:
                 raise RuntimeError(
                     f"Freerouting timed out after {timeout}s on {vkey}. "
-                    f"Use Freerouting 2.6+ (2.1.x ignores -mp), increase --timeout, "
-                    f"or route externally with --dsn-only / --import-ses."
+                    f"Freerouting 2.6+ is required (2.1.x ignores -mp pass limits); "
+                    f"upgrade Freerouting, increase --timeout, or use --dsn-only / --import-ses."
                 ) from exc
         elif not ses_path.exists():
             raise FileNotFoundError(f"SES file not found: {ses_path}")
@@ -1365,7 +1366,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_app.add_argument("--timeout", type=int, default=180)
     p_app.add_argument("--allow-drc-errors", action="store_true")
 
-    p_rt = sub.add_parser("route-unlocked", help="Autoroute only unlocked non-RF nets on one variant")
+    p_rt = sub.add_parser("route-unlocked", help="Autoroute only unlocked non-RF nets on one variant (requires Freerouting 2.6+ or --import-ses)")
     p_rt.add_argument("--variant", required=True, choices=["a455", "b107", "cdc"])
     p_rt.add_argument("--passes", type=int, default=20)
     p_rt.add_argument("--timeout", type=int, default=180)

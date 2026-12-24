@@ -102,12 +102,19 @@ python3 hardware/tools/modular_pcb.py build --variant a455
 
 ## Optional tools
 
-### Java and Freerouting (or another Specctra router)
+### Freerouting 2.6+ (or another Specctra router)
 
 Used for bounded Specctra DSN/SES autorouting of unlocked non-RF nets (`modular_pcb.py route-unlocked`, which exports `.dsn` with locked RF copper as `(type fix)`, routes unlocked nets, imports `.ses`, clamps fine-pitch neckdowns to `min_track_width`, and runs keepout-aware GND stitching to `In1.Cu`/`In2.Cu`).
 
-- Prefer **Freerouting `2.6+`** (`freerouting` app/CLI or `freerouting.jar`); older `2.1.x` releases ignore `-mp` pass limits and emit zero GND vias when planes exist (`route-unlocked` enforces a hard `--timeout` wall-clock bound and stitches GND pours afterward to handle both cases).
-- `modular_pcb.py` auto-detects `FREEROUTING_BIN`, `/Applications/freerouting.app/Contents/MacOS/freerouting` on macOS (which bundles its own JDK), `freerouting` on `PATH`, or `FREEROUTING_JAR`. Use `--dsn-only` / `--import-ses` to drive an alternative Specctra router.
+- **Freerouting `2.6+` is required** when using Freerouting (`freerouting` app/CLI with its bundled JDK 25, or `freerouting.jar` on JDK 25+). Older `2.1.x` releases are unsupported because they ignore `-mp` pass limits and omit SMD GND fanout vias when power planes exist (`route-unlocked` still enforces a hard `--timeout` wall-clock bound and runs post-SES GND stitching as safeguards).
+- `modular_pcb.py` auto-detects `FREEROUTING_BIN`, `/Applications/freerouting.app/Contents/MacOS/freerouting` on macOS (which bundles its own JDK 25), `freerouting` on `PATH`, or `FREEROUTING_JAR`. Use `--dsn-only` / `--import-ses` to drive an alternative Specctra router.
+- Verify installed version (expect `Freerouting v2.6.0` or newer):
+
+```sh
+# macOS bundled app (replace with 'freerouting' on Linux/PATH)
+/Applications/freerouting.app/Contents/MacOS/freerouting --help | head -n 1
+```
+
 - Never hand unlocked RF, crystal, or antenna-matching nets to a full-board autoroute; keep all `locked_rf_nets` copper locked (`SetLocked(True)`) so Specctra exports it as `(type fix)`.
 
 ### `ngspice`
