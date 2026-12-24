@@ -4,7 +4,7 @@ Guidance for coding agents working in this repository.
 
 ## What this repository is
 
-This project reverse-engineers the radio protocol of a Dogtra 1900S, with a later possibility of controlling the collar from a computer. The 1900S bit timing, tone spacing, and frame format are unpublished.
+This project reverse-engineers the 27.195 MHz radio protocol of a Dogtra 1900S, with a later possibility of controlling the collar from a computer. The 1900S bit timing, tone spacing, and frame format are unpublished.
 
 The work stays low budget and low power. Parts should be available from JLCPCB or PCBWay and orderable pre-assembled. The range of interest is about 10 metres.
 
@@ -12,8 +12,9 @@ The work stays low budget and low power. Parts should be available from JLCPCB o
 
 - Use GitHub milestones and GitHub issues as the trackers.
 - Existing issues can be assigned to milestones without asking. Propose any new issue or checklist before creating it, create it only after approval, and associate every new issue with a milestone.
+- Record issue dependencies only in GitHub's native `blocked-by` metadata (`gh issue edit <n> --add-blocked-by <m>`), never as duplicate or bidirectional text inside issue descriptions. Not every issue has a dependency; add one only when an upstream issue genuinely blocks the work.
 - One problem per issue. Do not combine several problems into one ticket.
-- Issues are trackers, not complete solutions. Do not over-specify the solution in an issue.
+- Issues are trackers, not complete solutions. Do not over-specify the solution in an issue; when adding exploration notes, state only roughly what needs to be investigated.
 - Issue and pull request text describes the problem objectively. Do not name people, and do not write who said what.
 - Use Grok Build when possible. A review of the boards is for Grok Build, not for the coordinator to do instead. A brainstorm checklist written for Grok Build to review is not itself the review.
 - Use the external ESP32-C3 board on the current designs (revisiting external vs. onboard MCU and confirming the exact board model are tracked in [#50](https://github.com/gitdacat/dogtra1900s/issues/50) and [#51](https://github.com/gitdacat/dogtra1900s/issues/51)). Do not put an onboard ESP32 or USB-C on the capture boards unless decided there. Leave a header for power, I2C, and the signal pins.
@@ -42,6 +43,57 @@ The work stays low budget and low power. Parts should be available from JLCPCB o
 - [firmware/README.md](firmware/README.md) — firmware status
 
 Keep each document focused on the kind of content its name describes: requirements and scope boundaries in `docs/requirements.md`, unfrozen design discussion and open hardware design questions in `docs/design-notes.md`, developer environment setup in `docs/tools.md`, reverse-engineering findings and remote/protocol open questions in `docs/research/`, external filings and datasheets in `docs/reference/`, and capture-board design, libraries, variant files, scripts, and part availability in `hardware/` (see `hardware/README.md` for its internal layout). Treat `docs/design-notes.md` as unfrozen discussion.
+
+## Verification, build, and single-variant check commands
+
+There is no firmware code, unit-test suite, linter config, or GitHub Actions workflow yet. Verification runs through `kicad-cli`, KiCad's bundled Python (`pcbnew`), and optional `ngspice` decks. Run checks on the **single variant** you touched rather than rebuilding everything:
+
+```sh
+# Single-variant schematic ERC ("single test" for schematic edits)
+kicad-cli sch erc -o hardware/variant-a-455/erc.rpt --severity-all --exit-code-violations hardware/variant-a-455/dogtra-rx-a455.kicad_sch
+
+# Single-variant PCB DRC + schematic parity (checks saved zone fills; do not mask unfilled zones with --refill-zones)
+kicad-cli pcb drc -o hardware/variant-a-455/drc.rpt --severity-all --schematic-parity --exit-code-violations hardware/variant-a-455/dogtra-rx-a455.kicad_pcb
+
+# Single-variant fabrication exports and 3D renders
+kicad-cli pcb export gerbers -o hardware/variant-a-455/fab --layers F.Cu,In1.Cu,In2.Cu,B.Cu,F.Paste,B.Paste,F.SilkS,B.SilkS,F.Mask,B.Mask,Edge.Cuts hardware/variant-a-455/dogtra-rx-a455.kicad_pcb
+kicad-cli pcb export drill -o hardware/variant-a-455/fab --format excellon --excellon-units mm --generate-map hardware/variant-a-455/dogtra-rx-a455.kicad_pcb
+kicad-cli pcb export pos -o hardware/variant-a-455/fab/dogtra-rx-a455-CPL.csv --format csv --units mm --side both --exclude-dnp hardware/variant-a-455/dogtra-rx-a455.kicad_pcb
+kicad-cli pcb render -o hardware/renders/dogtra-rx-a455-top.png --side top --width 1500 --height 1000 --background opaque hardware/variant-a-455/dogtra-rx-a455.kicad_pcb
+kicad-cli pcb render -o hardware/renders/dogtra-rx-a455-bottom.png --side bottom --width 1500 --height 1000 --background opaque hardware/variant-a-455/dogtra-rx-a455.kicad_pcb
+
+# Syntax-check a single Python tool script and verify KiCad's bundled pcbnew (macOS path shown; Linux uses system python3)
+python3 -m py_compile hardware/tools/generate_designs.py
+/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3 -c "import pcbnew; print(pcbnew.Version())"
+
+# Bounded headless Freerouting on unlocked nets (after ExportSpecctraDSN with locked RF copper as '(type fix)')
+java -Djava.awt.headless=true -jar freerouting.jar -de <board>.dsn -do <board>.ses -mp 20
+
+# Optional single SPICE deck check
+ngspice -b <deck>.cir
+```
+
+- **Read-only inspection caveat:** Running KiCad 10's `kicad-cli pcb drc --schematic-parity` in place mutates the sibling `.kicad_prl` and creates a `~*.kicad_pro.lck` lockfile. For read-only checks, copy the variant folder into `$TMPDIR` first. Do not save KiCad 10 file-version upgrades into `hardware/` until [#49](https://github.com/gitdacat/dogtra1900s/issues/49) runs.
+
+## Code, KiCad, and documentation style guidelines
+
+### Python scripts (`hardware/tools/`)
+
+- **Imports:** Begin files with `from __future__ import annotations`, followed by alphabetical standard-library imports, a blank line, and `import pcbnew` / local modules. Stick to the Python standard library plus KiCad's bundled `pcbnew` environment unless new dependencies are approved.
+- **Formatting and types:** Use 4-space indentation, double quotes, and built-in generic type annotations (`dict[str, str]`, `list[Part]`, `tuple[str, int]`, `Path`, `-> None`). Resolve repository paths dynamically via `Path(__file__).resolve().parents[1]` rather than hardcoding machine-specific `/agent/...` or `/Users/...` paths.
+- **Naming:** `snake_case` for functions/variables (`draw_loop_antenna`, `pcb_path`), `PascalCase` for classes (`SymbolCache`, `LibSymbol`), and `UPPER_SNAKE_CASE` for constants (`POWER_NETS`, `HEADER_PINS`).
+- **Error handling and `pcbnew` safety:** Use `subprocess.run(..., check=True)` or `subprocess.check_call(...)` so non-zero `kicad-cli` exits fail loudly instead of silently passing via `subprocess.call`. Raise `ValueError` or `RuntimeError` with actionable context on missing pins, nets, or unbalanced S-expressions. Always snapshot `list(board.GetTracks())` before calling `board.Remove(item)` (mutating SWIG containers mid-iteration invalidates iterators), save staged `.kicad_pcb` edits carefully so `pcbnew.SaveBoard()` does not clobber `.kicad_pro`, and parse `.kicad_pcb` / `.kicad_sch` text with balanced parenthesis parsers rather than token-order regexes (attributes like `(locked yes)` shift token positions).
+
+### KiCad files, naming, and BOMs (`hardware/lib/`, `hardware/variant-*/`)
+
+- **Project and library naming:** Variant directories and stems stay paired (`variant-a-455/dogtra-rx-a455`, `variant-b-10m7/dogtra-rx-b107`, `variant-c-dc/dogtra-rx-cdc`). Custom symbols live in `hardware/lib/dogtra.kicad_sym` (`dogtra:<Name>`) and custom footprints in `hardware/lib/dogtra.pretty/<NAME>.kicad_mod` (always include the `dogtra:` library prefix on PCB footprints).
+- **Footprint conventions (`hardware/lib/dogtra.pretty/`):** Use tab-indented KiCad S-expressions, `mm` coordinates, `0.05 mm` stroke on `F.CrtYd`, `0.12 mm` stroke on `F.Fab`, and `1 x 1 mm` (`0.15 mm` thickness) font on `F.SilkS`. Printed copper features without placed parts (`ANT_LOOP_27MHz`, `WIRE_PAD`, test pads, solder jumpers) must carry `(attr smd exclude_from_pos_files exclude_from_bom)`.
+- **Nets, copper, and exports:** Use `UPPER_SNAKE_CASE` signal names (`ADC_AUDIO`, `ADC_ENV`, `LO_RX`, `RX_IN`, `FSK_SEL`, `TX_EN`, `RX_MUTE`) and explicit rail names (`+3V3`, `+3V3_HDR`, `+3V3_RF`, `+3V3_A`, `+5V`, `GND`, `GND2`). Keep units in `mm`, route critical RF/LO/crystal traces with straight/45° segments marked `SetLocked(True)`, keep BOM columns as `Comment,Designator,Footprint,LCSC,Qty,DNP` (skipping `TP*`, `AE*`, `H*`, and power flags), and export CPL files with `--exclude-dnp`.
+
+### Markdown, comments, and Git hygiene
+
+- **Prose and comments:** Keep prose concise, objective, and free of emojis. Add code comments only when explaining non-obvious hardware/API invariants (such as pin-1 orientation, voltage limits, or SWIG/Specctra quirks).
+- **Git and commits:** Use imperative commit subjects (`Verb ... (#N)`) and keep PRs focused on a single issue.
 
 ## Protocol knowledge
 
