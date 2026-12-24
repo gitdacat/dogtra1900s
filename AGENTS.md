@@ -8,6 +8,15 @@ This project reverse-engineers the radio protocol of a Dogtra 1900S, with a late
 
 The work stays low budget and low power. Parts should be available from JLCPCB or PCBWay and orderable pre-assembled. The range of interest is about 10 metres.
 
+## Working rules
+
+- Use GitHub milestones and GitHub issues as the trackers for the work.
+- One problem per issue. Do not put several problems in one ticket.
+- Issues are trackers, not complete solutions. Do not over-specify the solution in an issue.
+- Issue and pull request text should describe the work objectively. Do not name people, and do not write who asked for or wanted something.
+- Use Grok Build for repository work when possible.
+- Prefer incremental edits to the board design. Do not regenerate every board from scratch on each change. Modularize the design so modules can be edited and reused.
+
 ## Read these first
 
 - [README.md](README.md) — project overview and folder map
@@ -42,7 +51,7 @@ The work stays low budget and low power. Parts should be available from JLCPCB o
 ## Working in hardware/
 
 - Change only the files the current task names.
-- `hardware/tools/generate_designs.py` deletes each variant folder and rebuilds the KiCad projects, PCBs, manufacturing files, and renders. Run it only when the current task asks to regenerate the boards.
+- `hardware/tools/generate_designs.py` deletes each variant folder and rebuilds the KiCad projects, PCBs, manufacturing files, and renders. Prefer incremental module edits over running that script.
 - Keep the three variants as separate designs. Order notes say to upload them as separate orders.
 - Recheck LCSC numbers and stock on the order day. Match any substitute to the footprint. Place an order only when the current task asks for it.
 - Follow [hardware/ORDER.md](hardware/ORDER.md) for stackup, Gerbers, BOM, CPL, DNP parts, and hand-solder items.
