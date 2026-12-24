@@ -6,7 +6,7 @@ Most files were taken from the LCSC product datasheet linked to each LCSC number
 
 Where several LCSC numbers share one manufacturer series document, that PDF is stored once.
 
-The PCB designs were not changed. If a BOM comment and the current LCSC listing disagree, the stored file follows the LCSC number.
+The PCB designs were not changed. Stored files follow the LCSC number.
 
 The fitted A filter HCCF2-455.000-LTCAUL has a 3-page product specification that names that model. Five other Hangjing filters and the discriminator do not have a stored datasheet that names the exact ordering code. See [Exact-part datasheet not found](#exact-part-datasheet-not-found).
 
@@ -16,13 +16,13 @@ The fitted A filter HCCF2-455.000-LTCAUL has a 3-page product specification that
 | --- | --- | --- | --- | --- |
 | C1002 | 600R@100MHz | Sunlord GZ1608D601TF | fitted A/B/C | [C1002-GZ1608D601TF.pdf](C1002-GZ1608D601TF.pdf) |
 | C1588 | 1nF | Samsung Electro-Mechanics CL10B102KB8NNNC | fitted A/B/C; DNP A/B/C | [samsung-CL-MLCC-catalog.pdf](samsung-CL-MLCC-catalog.pdf) |
-| C1604 | 220pF | FH 0603B222K500NT | DNP A/B/C | [fh-general-MLCC.pdf](fh-general-MLCC.pdf) |
+| C27675 | 220pF | Samsung Electro-Mechanics CL10C221JB8NNNC | DNP A/B/C | [samsung-CL-MLCC-catalog.pdf](samsung-CL-MLCC-catalog.pdf) |
 | C1647 | 18pF | Samsung Electro-Mechanics CL10C180JB8NNNC | fitted A/B/C | [samsung-CL-MLCC-catalog.pdf](samsung-CL-MLCC-catalog.pdf) |
 | C1656 | 27pF | Samsung Electro-Mechanics CL10C270JB8NNNC | DNP A/B/C | [samsung-CL-MLCC-catalog.pdf](samsung-CL-MLCC-catalog.pdf) |
 | C1663 | 33pF | Samsung Electro-Mechanics CL10C330JB8NNNC | DNP B | [samsung-CL-MLCC-catalog.pdf](samsung-CL-MLCC-catalog.pdf) |
 | C1671 | 47pF | Samsung Electro-Mechanics CL10C470JB8NNNC | fitted A/B/C | [samsung-CL-MLCC-catalog.pdf](samsung-CL-MLCC-catalog.pdf) |
-| C1732 | 180pF | FH 0805B271K500NT | fitted A | [fh-general-MLCC.pdf](fh-general-MLCC.pdf) |
-| C1790 | 68pF | Samsung Electro-Mechanics CL21C101JBANNNC | fitted A/B | [samsung-CL-MLCC-catalog.pdf](samsung-CL-MLCC-catalog.pdf) |
+| C17096 | 180pF | Samsung Electro-Mechanics CL10C181JB8NNNC | fitted A | [samsung-CL-MLCC-catalog.pdf](samsung-CL-MLCC-catalog.pdf) |
+| C28262 | 68pF | Samsung Electro-Mechanics CL10C680JB8NNNC | fitted A/B | [samsung-CL-MLCC-catalog.pdf](samsung-CL-MLCC-catalog.pdf) |
 | C2286 | LED | Hubei KENTO Elec KT-0603R | fitted A/B/C | [C2286-KT-0603R.pdf](C2286-KT-0603R.pdf) |
 | C4184 | 20k | UNI-ROYAL 0603WAF2002T5E | fitted A/B/C | [uni-royal-0603WAF.pdf](uni-royal-0603WAF.pdf) |
 | C7302 | MC3361BPG-S16-R | UTC MC3361BPG-S16-R | fitted A/B | [C7302-MC3361BPG-S16-R.pdf](C7302-MC3361BPG-S16-R.pdf) |
@@ -63,7 +63,7 @@ The fitted A filter HCCF2-455.000-LTCAUL has a 3-page product specification that
 | C19191232 | HCCF3-10.7 180kHz | HCI HCCF3-10.700-LTCVS3L | fitted B | [C19191232-HCCF3-10.700-LTCVS3L.pdf](C19191232-HCCF3-10.700-LTCVS3L.pdf) |
 | C27985187 | 5V IN | Hong Cheng HC-PZ254-11.5L-1x2PZ | fitted A/B/C | [C27985187-HC-PZ254-11.5L-1x2PZ.pdf](C27985187-HC-PZ254-11.5L-1x2PZ.pdf) |
 | C42392417 | narrower 455 kHz 10 kHz filter | HCI HCCF2-455.000-LTWCDL | alternate | [C42392417-HCCF2-455.000-LTWCDL.pdf](C42392417-HCCF2-455.000-LTWCDL.pdf) |
-| C42392418 | 10.7MHz 280kHz DNP | HCI HCCF3-10.700-F280IL03A5L | DNP B | [hci-10.7MHz-ceramic-filter.pdf](hci-10.7MHz-ceramic-filter.pdf) |
+| C42392418 | 10.7MHz 280kHz | HCI HCCF3-10.700-F280IL03A5L | not used; package does not match Variant B `FL2` | [hci-10.7MHz-ceramic-filter.pdf](hci-10.7MHz-ceramic-filter.pdf) |
 | C42392419 | alternate 10.7 MHz 150 kHz filter | HCI HCFF3-10.700-F150IL10AL | alternate | [hci-10.7MHz-ceramic-filter.pdf](hci-10.7MHz-ceramic-filter.pdf) |
 | C55862935 | HCCF2-455 17.5kHz | HCI HCCF2-455.000-LTCAUL | fitted A | [C55862935-HCCF2-455.000-LTCAUL.pdf](C55862935-HCCF2-455.000-LTCAUL.pdf) |
 
@@ -82,10 +82,6 @@ The fitted A filter `HCCF2-455.000-LTCAUL` already has its own 3-page specificat
 | C19186009 | HCCD1-455.000-CDBC28L | [C19186009-HCCD1-455.000-CDBC28L.pdf](C19186009-HCCD1-455.000-CDBC28L.pdf) | HCCD1 series table with CDBM455 and CDBB455 models, including CDBM455C28 and CDBB455C28. The sheet does not name HCCD1-455.000-CDBC28L or a CDBC model. | Not found |
 
 LCSC catalog pages list bandwidth and insertion loss for these ordering codes. Those catalog values are not a substitute for a datasheet that names the exact part.
-
-## Datasheet-to-BOM mapping note
-
-For `C1604`, `C1732`, `C1790`, and `C42392418`, the stored PDF follows the current LCSC listing rather than the BOM comment or footprint; discrepancy details are tracked in [hardware/parts.md](../../../hardware/parts.md#bom-vs-lcsc-listing-discrepancies).
 
 ## Spec not stored
 

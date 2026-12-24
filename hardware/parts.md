@@ -39,10 +39,9 @@ Alternate MPN/LCSC candidates considered for filter, crystal, and antenna tuning
 | HCCF2-455.000-LTWCDL (10 kHz) | `C42392417` | Narrower 455 kHz filter option for Variant A (close to the ~8.27 kHz listed 20 dB bandwidth; use only after measuring). |
 | LTC455BW (~30 kHz) | `C6585890` | Wider 455 kHz filter option. Out of stock when checked; package differs from Variant A `FL1` (would require hand-fit). |
 | HCCD1-455.000-CDBC28L | `C19186009` | Variant A `FL3` ceramic discriminator (DNP). Listed 4 kHz bandwidth is narrower than 8.27 kHz. |
-| HCCF3-10.700-F280IL03A5L (280 kHz) | `C42392418` | Wider 10.7 MHz filter option for Variant B `FL2` (DNP). Footprint mismatch noted below. |
 | HCFF3-10.700-F150IL10AL (150 kHz) | `C42392419` | Alternate 10.7 MHz filter bandwidth. |
 | X322525MOB4SI (25 MHz, 12 pF) | `C9006` | Alternate crystal load capacitance for the Si5351. |
-| 0603 antenna-load capacitors (100 pF, 220 pF, 330 pF) | `C14858`, `C1604`, `C2991685` | Alternate small-loop loading values. (`C1604` mismatch noted below.) |
+| 0603 antenna-load capacitors (100 pF, 220 pF, 330 pF) | `C14858`, `C27675`, `C2991685` | Alternate small-loop loading values. `C37` uses `C27675` (220 pF C0G 0603). |
 
 ## Rejected parts
 
@@ -53,21 +52,22 @@ Alternate MPN/LCSC candidates considered for filter, crystal, and antenna tuning
 | SA612A | `C1526039` | Requires ~4.5 V supply; the capture boards are 3.3 V. |
 | SA636 | `C729172` | Out of stock / discontinued. |
 | SN74CBT3253 | `C424399` | 5 V part; unsuitable for a 3.3 V board. |
+| HCCF3-10.700-F280IL03A5L (280 kHz) | `C42392418` | LCSC and JLCPCB list SMD-4P 3.5 × 3.1 mm. Variant B `FL2` is a 3-pin 7.0 × 3.0 mm footprint. |
 
 ## Availability notes
 
-Checked 23 Dec 2026 against LCSC / JLCPCB public pages:
+Checked 23 Dec 2026 against LCSC / JLCPCB public pages, with `C27675`, `C17096`, and `C28262` re-checked 24 Dec 2026:
 
-- **In stock when checked:** `C7302` (MC3361 — stock was a few hundred when checked), `C504891` (SI5351A-B-GTR), `C55862935` (455 kHz 17.5 kHz filter), `C19191232` (10.7 MHz 180 kHz filter), `C42392418` (10.7 MHz 280 kHz filter).
+- **In stock when checked:** `C7302` (MC3361 — stock was a few hundred when checked), `C504891` (SI5351A-B-GTR), `C55862935` (455 kHz 17.5 kHz filter), `C19191232` (10.7 MHz 180 kHz filter), `C27675` (220 pF 0603), `C17096` (180 pF 0603), `C28262` (68 pF 0603).
 - **Listed on LCSC (stock not confirmed in-stock):** `C7501268` (1x12 through-hole header) and `C125363` (`CV1` trimmer) need stock re-checking.
 - **Out of stock when checked:** `C127028` (UA31136), `C6585890` (LTC455BW), `C729172` (SA636).
 - **JLCPCB library-only part:** `C1002` ferrite bead (`GZ1608D601TF`) has no LCSC retail page.
 
 ## BOM vs LCSC listing discrepancies
 
-These LCSC numbers in the current `fab/*-BOM.csv` files disagree with their current LCSC listings (the stored datasheets in [`docs/reference/part-specs/`](../docs/reference/part-specs/README.md) follow the LCSC number):
+Checked 24 Dec 2026 against LCSC and JLCPCB catalog pages. Schematic values and PCB footprints were kept. The BOM LCSC numbers now match those values and footprints:
 
-- `C1604` (DNP `C37` on A/B/C): BOM comment is `220 pF`; current LCSC listing is `2.2 nF` 0603.
-- `C1732` (fitted `C25` on A): BOM comment is `180 pF`; current LCSC listing is `270 pF` 0805.
-- `C1790` (fitted `C24` on A/B): BOM comment is `68 pF`; current LCSC listing is `100 pF` 0805.
-- `C42392418` (DNP `FL2` on B): BOM footprint is 3-pin 7.0 × 3.0 mm; current LCSC listing is SMD-4P 3.5 × 3.1 mm.
+- DNP `C37` on A/B/C: `220 pF`, `C_0603_1608Metric`, LCSC `C27675` (Samsung `CL10C221JB8NNNC`, 220 pF C0G 0603). Previous number `C1604` is 2.2 nF 0603.
+- Fitted `C25` on A: `180 pF`, `C_0603_1608Metric`, LCSC `C17096` (Samsung `CL10C181JB8NNNC`, 180 pF C0G 0603). Previous number `C1732` is 270 pF 0805.
+- Fitted `C24` on A/B: `68 pF`, `C_0603_1608Metric`, LCSC `C28262` (Samsung `CL10C680JB8NNNC`, 68 pF C0G 0603). Previous number `C1790` is 100 pF 0805.
+- DNP `FL2` on B: footprint `dogtra:CF_SMD_3P_7.0x3.0mm`. Previous number `C42392418` is SMD-4P 3.5 × 3.1 mm. No current LCSC or JLCPCB listing is a 10.7 MHz 280 kHz filter in the 3-pin 7.0 × 3.0 mm package, so `FL2` has no LCSC number.
