@@ -13,3 +13,5 @@ The work is meant to stay low budget and low power. Parts should be available fr
 ## Requirements
 
 See [docs/requirements.md](docs/requirements.md). That document separates confirmed facts, design choices that were discussed but not frozen, and open questions.
+
+Coding agents should also read [AGENTS.md](AGENTS.md).
