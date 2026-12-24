@@ -84,11 +84,11 @@ python3 hardware/tools/modular_pcb.py extract-module --variant a455 --module si5
 # Apply that single updated module to variant B in place; pass --route-unlocked when placement or module copper changed
 # (apply-module checks DRC automatically and rolls back on regressions unless --allow-drc-errors is set)
 python3 hardware/tools/modular_pcb.py apply-module --variant b107 --module si5351_clock --route-unlocked
-python3 hardware/tools/modular_pcb.py apply-module --variant b107 --module antenna_rf --origin 50 80 --route-unlocked --timeout 180
+python3 hardware/tools/modular_pcb.py apply-module --variant b107 --module antenna_rf --origin 50 80 --route-unlocked --timeout 600
 
 # Enforce locks on all RF nets, or reroute ONLY unlocked non-RF glue nets (with post-SES width clamp & GND pour stitching)
 python3 hardware/tools/modular_pcb.py lock-rf --variant a455
-python3 hardware/tools/modular_pcb.py route-unlocked --variant a455 --passes 20 --timeout 180
+python3 hardware/tools/modular_pcb.py route-unlocked --variant a455 --passes 20 --timeout 600
 
 # Or plug in any external Specctra router instead of Freerouting
 python3 hardware/tools/modular_pcb.py route-unlocked --variant a455 --dsn-only

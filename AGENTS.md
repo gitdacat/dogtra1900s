@@ -54,7 +54,7 @@ There is no firmware code, unit-test suite, linter config, or GitHub Actions wor
 /Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3 hardware/tools/modular_pcb.py verify-modules
 /Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3 hardware/tools/modular_pcb.py extract-module --variant a455 --module si5351_clock
 /Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3 hardware/tools/modular_pcb.py apply-module --variant b107 --module si5351_clock --route-unlocked
-/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3 hardware/tools/modular_pcb.py route-unlocked --variant a455 --passes 20 --timeout 180
+/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3 hardware/tools/modular_pcb.py route-unlocked --variant a455 --passes 20 --timeout 600
 /Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3 hardware/tools/modular_pcb.py build --variant a455
 
 # Single-variant schematic ERC ("single test" for schematic edits)

@@ -981,7 +981,7 @@ def cmd_apply_module(
     origin_override: tuple[float, float] | None = None,
     route_unlocked: bool = False,
     passes: int = 20,
-    timeout: int = 180,
+    timeout: int = 600,
     allow_drc_errors: bool = False,
 ) -> None:
     """Incrementally apply one PCB module definition to one variant in place with DRC safety."""
@@ -1138,7 +1138,7 @@ def cmd_route_unlocked(
     manifest: dict,
     vkey: str,
     passes: int = 20,
-    timeout: int = 180,
+    timeout: int = 600,
     keep_dsn: bool = False,
     dsn_only: bool = False,
     import_ses: Path | None = None,
@@ -1193,10 +1193,12 @@ def cmd_route_unlocked(
 
         if import_ses is None:
             fr_cmd = find_freerouting_cmd()
+            threads = max(1, (os.cpu_count() or 2) - 1)
             cmd = fr_cmd + [
                 "-de", str(dsn_path.resolve()),
                 "-do", str(ses_path.resolve()),
                 "-mp", str(passes),
+                "-mt", str(threads),
             ]
             try:
                 subprocess.run(cmd, check=True, timeout=timeout)
@@ -1363,13 +1365,13 @@ def build_parser() -> argparse.ArgumentParser:
     p_app.add_argument("--origin", nargs=2, type=float, metavar=("X_MM", "Y_MM"))
     p_app.add_argument("--route-unlocked", action="store_true")
     p_app.add_argument("--passes", type=int, default=20)
-    p_app.add_argument("--timeout", type=int, default=180)
+    p_app.add_argument("--timeout", type=int, default=600)
     p_app.add_argument("--allow-drc-errors", action="store_true")
 
     p_rt = sub.add_parser("route-unlocked", help="Autoroute only unlocked non-RF nets on one variant (requires Freerouting 2.6+ or --import-ses)")
     p_rt.add_argument("--variant", required=True, choices=["a455", "b107", "cdc"])
     p_rt.add_argument("--passes", type=int, default=20)
-    p_rt.add_argument("--timeout", type=int, default=180)
+    p_rt.add_argument("--timeout", type=int, default=600)
     p_rt.add_argument("--keep-dsn", action="store_true")
     p_rt.add_argument("--dsn-only", action="store_true", help="Export DSN with fixed RF copper and stop")
     p_rt.add_argument("--import-ses", type=Path, help="Import an externally routed SES file instead of running Freerouting")
