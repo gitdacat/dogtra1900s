@@ -11,6 +11,7 @@ The work stays low budget and low power. Parts should be available from JLCPCB o
 ## Working rules
 
 - Use GitHub milestones and GitHub issues as the trackers.
+- Existing issues can be assigned to milestones without asking. Propose any new issue or checklist before creating it, and create it only after approval.
 - One problem per issue. Do not combine several problems into one ticket.
 - Issues are trackers, not complete solutions. Do not over-specify the solution in an issue.
 - Issue and pull request text describes the problem objectively. Do not name people, and do not write who said what.
@@ -18,10 +19,12 @@ The work stays low budget and low power. Parts should be available from JLCPCB o
 - Use the external ESP32-C3 board. Do not put an onboard ESP32 or USB-C on the capture boards. Leave a header for power, I2C, and the signal pins.
 - Fix known problems before ordering. The point of the three variants is to avoid a second PCB order. Do not leave a fallback for a later order.
 - Keep the confirmed board size of 75 x 100 mm, width by height, and 4 layers. Do not restore 150 x 100 mm.
+- Before choosing a board size, layer count, or assembly quantity, check what JLCPCB and PCBWay can actually make and assemble.
 - The build needs 1 assembled board of each variant. Do not plan 4 assembled plus 4 spare.
 - Do not treat the variant A filter stock as a blocking issue.
 - Prefer incremental edits. Do not regenerate every board from scratch on each change. Modularize, lay out or route one module at a time, and reuse modules between variants.
 - Put the RF loop on whichever side is easier to lay out. The bottom edge counts as a side.
+- RF connections that need deliberate routing must stay deliberately routed. Do not hand them to a full reroute on each regeneration.
 - Stop design iteration when told to stop.
 - After fixes, review for errors, potential problems, signal integrity, noise, and power, and loop until blocking issues are solved, unless the work is stopped.
 
