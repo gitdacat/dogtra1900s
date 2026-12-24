@@ -1,0 +1,4 @@
+{
+  "baseInstall": "[ ! -d '/agent/repos/dogtra1900s' ] || cd '/agent/repos/dogtra1900s' || exit $?\nbash .cursor/base-install.sh",
+  "install": "[ ! -d '/agent/repos/dogtra1900s' ] || cd '/agent/repos/dogtra1900s' || exit $?\nbash .cursor/install.sh"
+}
