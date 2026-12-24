@@ -1,0 +1,17 @@
+# KiCad lockfiles, local viewer state, backups, and caches
+~*.lck
+*.lck
+*.kicad_prl
+*.kicad_pcb-bak
+*.kicad_sch-bak
+*-backups/
+fp-info-cache
+sym-info-cache
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# macOS
+.DS_Store
