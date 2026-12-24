@@ -151,11 +151,11 @@ These items were discussed. They are not frozen design decisions, and they are n
 
 ## PCB decision, 23 Dec 2026
 
-The owner asked for the PCB only, not firmware, and for one order that contains everything needed. Two or three board variants are acceptable if that avoids a second shipment.
+The first hardware drop is PCB only, not firmware. The design is finished in a single order that contains everything needed. There must never be a reorder. More than one board variant is used so that the one order covers the cases that could fail. The number of variants is not fixed. There can be more or fewer than three.
 
-The hardware files are in [`hardware/`](../hardware/). The decision recorded there is:
+The hardware files are in [`hardware/`](../hardware/). The current files record:
 
-- Three boards that connect to the owner's external ESP32-C3 board through a labeled 2.54 mm header. The boards have no onboard ESP32 module and no USB-C connector. The header expects 3.3 V.
+- Capture boards that connect to the external ESP32-C3 board through a labeled 2.54 mm header. The boards have no onboard ESP32 module and no USB-C connector. The header expects 3.3 V.
 - Variant A: MC3361, 455 kHz IF, 17.5 kHz filter.
 - Variant B: MC3361, 10.7 MHz IF, 180 kHz filter.
 - Variant C: direct-conversion detector, with no MC3361 and no ceramic IF filter.

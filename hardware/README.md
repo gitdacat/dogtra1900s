@@ -23,7 +23,9 @@ Ground is poured on all four copper layers. The keepout under the printed loop a
 
 ## Variants
 
-Three boards are in this order because the receive architecture is still uncertain. Differences that a jumper, a DNP footprint, or a loose spare part can cover were kept on one board.
+The capture-board design is finished in a single order. There must never be a reorder. More than one board variant is included so that the one order covers the cases that could fail. The number of variants is not fixed. There can be more or fewer than three. Differences that a jumper, a DNP footprint, or a loose spare part can cover stay on one board.
+
+The current hardware files contain these variants:
 
 | Variant | Folder | Receive path | Why it exists |
 | --- | --- | --- | --- |
@@ -112,7 +114,7 @@ Unpopulated by default:
 
 ## How to order
 
-See [ORDER.md](ORDER.md). Upload the three designs as separate JLCPCB PCB + assembly orders in one checkout so they ship together. Do not panel them: the three layouts differ, and a panel would force one outline.
+See [ORDER.md](ORDER.md). Upload each variant design as a separate JLCPCB PCB + assembly order in one checkout so they ship together. Do not panel them: the variant layouts differ, and a panel would force one outline.
 
 Order 5 pieces of each variant, which is JLCPCB's usual assembly minimum. Confirm every LCSC number and stock line on the day of the order. Stock checked for this design is recorded in ORDER.md and can change.
 
