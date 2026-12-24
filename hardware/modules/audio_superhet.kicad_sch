@@ -1,0 +1,2186 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "9e313ae2-d0e6-5a13-90fb-69d0e9ea6280")
+	(paper "A3")
+	(title_block
+		(title "Superhet Audio Conditioning")
+		(date "2026-12-24")
+		(rev "A")
+		(company "dogtra1900s")
+	)
+	(lib_symbols
+		(symbol "Device:C"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0.254)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "C"
+				(at 0.635 2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font (size 1.27 1.27))
+					(justify left)
+				)
+			)
+			(property "Value" "C"
+				(at 0.635 -2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font (size 1.27 1.27))
+					(justify left)
+				)
+			)
+			(property "Footprint" ""
+				(at 0.9652 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property "Description" "Unpolarized capacitor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property "ki_keywords" "cap capacitor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property "ki_fp_filters" "C_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(symbol "C_0_1"
+				(polyline
+					(pts (xy -2.032 0.762) (xy 2.032 0.762))
+					(stroke (width 0.508) (type default))
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts (xy -2.032 -0.762) (xy 2.032 -0.762))
+					(stroke (width 0.508) (type default))
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "C_1_1"
+				(pin passive line
+					(at 0 3.81 270)
+					(length 2.794)
+					(name ""
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+					(number "1"
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 2.794)
+					(name ""
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+					(number "2"
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Device:R"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "R"
+				(at 2.032 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property "Value" "R"
+				(at 0 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property "Footprint" ""
+				(at -1.778 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property "Description" "Resistor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property "ki_keywords" "R res resistor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property "ki_fp_filters" "R_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(symbol "R_0_1"
+				(rectangle
+					(start -1.016 -2.54)
+					(end 1.016 2.54)
+					(stroke (width 0.254) (type default))
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "R_1_1"
+				(pin passive line
+					(at 0 3.81 270)
+					(length 1.27)
+					(name ""
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+					(number "1"
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 1.27)
+					(name ""
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+					(number "2"
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Amplifier_Operational:MCP6001-OT"
+			(pin_names
+				(offset 0.127)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "U"
+				(at -1.27 6.35 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font (size 1.27 1.27))
+					(justify left)
+				)
+			)
+			(property "Value" "MCP6001-OT"
+				(at -1.27 3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font (size 1.27 1.27))
+					(justify left)
+				)
+			)
+			(property "Footprint" "Package_TO_SOT_SMD:SOT-23-5"
+				(at -2.54 -5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+					(justify left)
+				)
+			)
+			(property "Datasheet" "https://ww1.microchip.com/downloads/en/DeviceDoc/MCP6001-1R-1U-2-4-1-MHz-Low-Power-Op-Amp-DS20001733L.pdf"
+				(at 0 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property "Description" "1MHz, Low-Power Op Amp, SOT-23-5"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property "ki_keywords" "single opamp"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property "ki_fp_filters" "SOT?23*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(symbol "MCP6001-OT_0_1"
+				(polyline
+					(pts (xy -5.08 5.08) (xy 5.08 0) (xy -5.08 -5.08) (xy -5.08 5.08))
+					(stroke (width 0.254) (type default))
+					(fill
+						(type background)
+					)
+				)
+				(pin power_in line
+					(at -2.54 -7.62 90)
+					(length 3.81)
+					(name "V-"
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+					(number "2"
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+				)
+				(pin power_in line
+					(at -2.54 7.62 270)
+					(length 3.81)
+					(name "V+"
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+					(number "5"
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+				)
+			)
+			(symbol "MCP6001-OT_1_1"
+				(pin output line
+					(at 7.62 0 180)
+					(length 2.54)
+					(name ""
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+					(number "1"
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+				)
+				(pin input line
+					(at -7.62 2.54 0)
+					(length 2.54)
+					(name "+"
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+					(number "3"
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+				)
+				(pin input line
+					(at -7.62 -2.54 0)
+					(length 2.54)
+					(name "-"
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+					(number "4"
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+	)
+	(text "Module: audio_superhet  |  Superhet Audio Conditioning  |  Variants: a455, b107"
+		(exclude_from_sim no)
+		(at 25.4 15.24 0)
+		(effects
+			(font (size 1.524 1.524))
+			(justify left bottom)
+		)
+		(uuid "f687f415-6ee0-521b-9d44-53201246e23e")
+	)
+	(wire
+		(pts (xy 38.1 34.29) (xy 38.1 31.75))
+		(stroke (width 0) (type default))
+		(uuid "11b885e6-dc78-4eb2-bda7-f0e7db09247b")
+	)
+	(wire
+		(pts (xy 38.1 41.91) (xy 38.1 44.45))
+		(stroke (width 0) (type default))
+		(uuid "6ba5a8d7-dc74-4e62-8276-ebf4eec3cb5d")
+	)
+	(wire
+		(pts (xy 101.6 41.91) (xy 101.6 44.45))
+		(stroke (width 0) (type default))
+		(uuid "a7e1d3dd-a068-416c-a8c5-93c3f32e0a32")
+	)
+	(wire
+		(pts (xy 101.6 34.29) (xy 101.6 31.75))
+		(stroke (width 0) (type default))
+		(uuid "a9d9810b-9223-44b8-83b7-5e85d431e7f6")
+	)
+	(wire
+		(pts (xy 165.1 34.29) (xy 165.1 31.75))
+		(stroke (width 0) (type default))
+		(uuid "b7dfeb2f-e586-4c12-a2d1-f8d4811c31e7")
+	)
+	(wire
+		(pts (xy 165.1 41.91) (xy 165.1 44.45))
+		(stroke (width 0) (type default))
+		(uuid "eb426d40-43eb-460d-99e2-eb9b9d77ecdf")
+	)
+	(wire
+		(pts (xy 228.6 41.91) (xy 228.6 44.45))
+		(stroke (width 0) (type default))
+		(uuid "510657b8-5244-4d3e-bc51-2c023c62a328")
+	)
+	(wire
+		(pts (xy 228.6 34.29) (xy 228.6 31.75))
+		(stroke (width 0) (type default))
+		(uuid "ccdee6e6-1007-4678-b26a-192b36d713ac")
+	)
+	(wire
+		(pts (xy 292.1 34.29) (xy 292.1 31.75))
+		(stroke (width 0) (type default))
+		(uuid "4140e642-cf83-4bd1-97d4-acccba84b055")
+	)
+	(wire
+		(pts (xy 292.1 41.91) (xy 292.1 44.45))
+		(stroke (width 0) (type default))
+		(uuid "e3ca507f-c3e3-488c-8d23-9496a06f2f2b")
+	)
+	(wire
+		(pts (xy 35.56 68.58) (xy 35.56 66.04))
+		(stroke (width 0) (type default))
+		(uuid "0c891ccc-9101-4372-bece-b3c89d5c45e3")
+	)
+	(wire
+		(pts (xy 45.72 76.2) (xy 48.26 76.2))
+		(stroke (width 0) (type default))
+		(uuid "65be300c-7dba-4e61-861c-1ad59e55eb5a")
+	)
+	(wire
+		(pts (xy 30.48 78.74) (xy 27.94 78.74))
+		(stroke (width 0) (type default))
+		(uuid "7549dc5d-0269-4314-a31c-80d8ae89afef")
+	)
+	(wire
+		(pts (xy 35.56 83.82) (xy 35.56 86.36))
+		(stroke (width 0) (type default))
+		(uuid "d51430f4-0d1b-46c2-887f-2dbd6e1d626e")
+	)
+	(wire
+		(pts (xy 30.48 73.66) (xy 27.94 73.66))
+		(stroke (width 0) (type default))
+		(uuid "dd936b78-32a3-471c-8a14-1e89b63918a2")
+	)
+	(wire
+		(pts (xy 101.6 72.39) (xy 101.6 69.85))
+		(stroke (width 0) (type default))
+		(uuid "1f9bca69-19af-4e19-8c44-b8c461dc3926")
+	)
+	(wire
+		(pts (xy 101.6 80.01) (xy 101.6 82.55))
+		(stroke (width 0) (type default))
+		(uuid "9b9276c3-ad6b-4b2d-ac70-f15b41f73f9f")
+	)
+	(wire
+		(pts (xy 165.1 80.01) (xy 165.1 82.55))
+		(stroke (width 0) (type default))
+		(uuid "8e4a9b62-effe-43ad-9c7c-63f3a24ddaa4")
+	)
+	(wire
+		(pts (xy 165.1 72.39) (xy 165.1 69.85))
+		(stroke (width 0) (type default))
+		(uuid "dd05fabd-2ba6-45c3-a865-70895926cb18")
+	)
+	(wire
+		(pts (xy 228.6 72.39) (xy 228.6 69.85))
+		(stroke (width 0) (type default))
+		(uuid "4e8c1ee5-714c-4244-a787-c544af09551d")
+	)
+	(wire
+		(pts (xy 228.6 80.01) (xy 228.6 82.55))
+		(stroke (width 0) (type default))
+		(uuid "bc54eea4-4524-4fb3-9f5c-89d6ae95cb36")
+	)
+	(wire
+		(pts (xy 292.1 72.39) (xy 292.1 69.85))
+		(stroke (width 0) (type default))
+		(uuid "22e6a1d8-a77c-42f0-b343-7d99070c85cf")
+	)
+	(wire
+		(pts (xy 292.1 80.01) (xy 292.1 82.55))
+		(stroke (width 0) (type default))
+		(uuid "4ed867c7-de08-465c-9481-305b71e6e0fb")
+	)
+	(wire
+		(pts (xy 38.1 118.11) (xy 38.1 120.65))
+		(stroke (width 0) (type default))
+		(uuid "304e596a-c5b4-443b-bf76-b3c65acbd151")
+	)
+	(wire
+		(pts (xy 38.1 110.49) (xy 38.1 107.95))
+		(stroke (width 0) (type default))
+		(uuid "859672ce-8dd3-44c1-83d1-b57fd4c6a704")
+	)
+	(wire
+		(pts (xy 101.6 118.11) (xy 101.6 120.65))
+		(stroke (width 0) (type default))
+		(uuid "7e999716-0058-46d5-940d-e6a65886aa4d")
+	)
+	(wire
+		(pts (xy 101.6 110.49) (xy 101.6 107.95))
+		(stroke (width 0) (type default))
+		(uuid "aa5e82ae-9104-43cd-b8ca-8ec0b97de2f0")
+	)
+	(wire
+		(pts (xy 165.1 110.49) (xy 165.1 107.95))
+		(stroke (width 0) (type default))
+		(uuid "7fbb3bae-c404-4319-8113-7740977e94fc")
+	)
+	(wire
+		(pts (xy 165.1 118.11) (xy 165.1 120.65))
+		(stroke (width 0) (type default))
+		(uuid "a40236c2-0113-419d-aeb6-517c429e4dbe")
+	)
+	(wire
+		(pts (xy 228.6 118.11) (xy 228.6 120.65))
+		(stroke (width 0) (type default))
+		(uuid "162732d8-12ac-48f4-ac11-9242e0cd7ce4")
+	)
+	(wire
+		(pts (xy 228.6 110.49) (xy 228.6 107.95))
+		(stroke (width 0) (type default))
+		(uuid "6da4aaee-f0fa-4924-8ac5-9bf8bc7d3b67")
+	)
+	(global_label "AUDIO_AC"
+		(shape bidirectional)
+		(at 38.1 44.45 90)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "5eb6dac9-5a8e-4929-9acb-1fbbcc521eb9")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 38.1 44.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+	)
+	(hierarchical_label "AUDIO_FILT"
+		(shape bidirectional)
+		(at 38.1 31.75 90)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "641c6b31-bb8a-40f1-939d-04dc4e28e097")
+	)
+	(global_label "AUDIO_BIAS"
+		(shape bidirectional)
+		(at 101.6 44.45 90)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "39762076-7e7f-4489-a728-933edcb75044")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 101.6 44.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+	)
+	(global_label "AUDIO_AC"
+		(shape bidirectional)
+		(at 101.6 31.75 90)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "5e52a43f-4224-4491-a721-6c88353756f8")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 101.6 31.75 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+	)
+	(global_label "AUDIO_BIAS"
+		(shape bidirectional)
+		(at 165.1 44.45 90)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "6a5b6d95-1ffa-4706-92e0-10903eeccb4a")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 165.1 44.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+	)
+	(global_label "+3V3_A"
+		(shape bidirectional)
+		(at 165.1 31.75 90)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "c1cdb42b-c403-4933-b23a-d4d59a9fa11b")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 165.1 31.75 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+	)
+	(global_label "AUDIO_BIAS"
+		(shape bidirectional)
+		(at 228.6 31.75 90)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "7c539430-5dbd-44e3-b691-8e695f351b05")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 228.6 31.75 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+	)
+	(global_label "GND"
+		(shape bidirectional)
+		(at 228.6 44.45 90)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "c2e52be5-aaaa-4784-a120-796108ff4751")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 228.6 44.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+	)
+	(global_label "GND"
+		(shape bidirectional)
+		(at 292.1 44.45 90)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "5b5601ee-cdd1-4cf4-b453-4a256cd8c9be")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 292.1 44.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+	)
+	(global_label "AUDIO_BIAS"
+		(shape bidirectional)
+		(at 292.1 31.75 90)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "ba7ab6d3-837c-488b-af9d-b9ac449db7cd")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 292.1 31.75 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+	)
+	(hierarchical_label "ADC_AUDIO"
+		(shape bidirectional)
+		(at 27.94 78.74 0)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "42dae5dd-25e0-41bb-b090-467d66bde1f9")
+	)
+	(global_label "GND"
+		(shape bidirectional)
+		(at 35.56 86.36 90)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "48a595e7-ad67-4835-bcec-9d5b81255fe7")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 35.56 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+	)
+	(hierarchical_label "ADC_AUDIO"
+		(shape bidirectional)
+		(at 48.26 76.2 0)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "75a3379b-da0a-4f31-9b9f-56dc6db6a673")
+	)
+	(global_label "+3V3_A"
+		(shape bidirectional)
+		(at 35.56 66.04 90)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "b365acd2-6b30-42a8-b0ff-f89b72cde6d6")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 35.56 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+	)
+	(global_label "AUDIO_BIAS"
+		(shape bidirectional)
+		(at 27.94 73.66 0)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "c1519a2c-b4d5-4a22-9b87-d121966ff3d3")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 27.94 73.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+	)
+	(global_label "GND"
+		(shape bidirectional)
+		(at 101.6 82.55 90)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "36984331-41c5-490c-b67c-2ef6dd2bd13c")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 101.6 82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+	)
+	(global_label "+3V3_A"
+		(shape bidirectional)
+		(at 101.6 69.85 90)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "386552d9-a3d5-430f-97cf-99d2405a390e")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 101.6 69.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+	)
+	(global_label "SPARE_AC"
+		(shape bidirectional)
+		(at 165.1 82.55 90)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "b6cb56fd-32e9-4dc0-8de2-0a49f1d9ff50")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 165.1 82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+	)
+	(hierarchical_label "AUDIO_RAW"
+		(shape bidirectional)
+		(at 165.1 69.85 90)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "c1fe0e83-3aec-4a78-b7f6-24fefbb5a732")
+	)
+	(global_label "SPARE_AC"
+		(shape bidirectional)
+		(at 228.6 69.85 90)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "6e1d4c39-117c-4117-a5ea-4291157c0c7f")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 228.6 69.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+	)
+	(hierarchical_label "ADC_SPARE"
+		(shape bidirectional)
+		(at 228.6 82.55 90)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "b10113a2-5dc5-47da-b8ae-66ca84e23bb1")
+	)
+	(global_label "+3V3_A"
+		(shape bidirectional)
+		(at 292.1 69.85 90)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "1fe1298b-69d7-40e7-9290-930d2325fc3f")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 292.1 69.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+	)
+	(hierarchical_label "ADC_SPARE"
+		(shape bidirectional)
+		(at 292.1 82.55 90)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "8a1e6fd5-b743-4871-ab8e-165eb75885c7")
+	)
+	(global_label "GND"
+		(shape bidirectional)
+		(at 38.1 120.65 90)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "95481317-e80a-4d79-8fec-90e310b061ca")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 38.1 120.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+	)
+	(hierarchical_label "ADC_SPARE"
+		(shape bidirectional)
+		(at 38.1 107.95 90)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "ec1127cb-a55e-45d7-ace5-58eb3bfe7aa2")
+	)
+	(global_label "GND"
+		(shape bidirectional)
+		(at 101.6 120.65 90)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "10d23aba-bc4f-40ee-88c4-af1b7941b7cd")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 101.6 120.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+	)
+	(hierarchical_label "ADC_SPARE"
+		(shape bidirectional)
+		(at 101.6 107.95 90)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "4ca90e28-6144-4eef-8140-6304193889a0")
+	)
+	(global_label "+3V3_A"
+		(shape bidirectional)
+		(at 165.1 107.95 90)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "66993acd-2066-4f09-93f4-6b2871817f1c")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 165.1 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+	)
+	(hierarchical_label "ADC_Q"
+		(shape bidirectional)
+		(at 165.1 120.65 90)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "98028620-51ba-4741-a964-cd4da3ccd718")
+	)
+	(hierarchical_label "ADC_Q"
+		(shape bidirectional)
+		(at 228.6 107.95 90)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "b66fd2a8-f988-4560-98e4-81d6a222e153")
+	)
+	(global_label "GND"
+		(shape bidirectional)
+		(at 228.6 120.65 90)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "c83232ba-f4e7-4529-9d88-b758b6bd80df")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 228.6 120.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 38.1 38.1 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "b63d163c-251a-463a-ab94-cac1d900f1cd")
+		(property "Reference" "C27"
+			(at 38.1 31.75 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "100nF"
+			(at 38.1 44.45 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 38.1 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 38.1 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" ""
+			(at 38.1 38.1 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "LCSC" "C14663"
+			(at 38.1 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "22f85a9b-852b-4fcc-8b28-1ab796f02b12"))
+		(pin "2" (uuid "abd0fa50-443f-4511-8fdb-9850a51d85cc"))
+		(instances
+			(project "dogtra-rx-a455"
+				(path "/4dcb9673-2ed4-4d5c-a398-5b6ab6a8c3fc/a4550001-0001-4000-8000-000000000006"
+					(reference "C27")
+					(unit 1)
+				)
+			)
+			(project "dogtra-rx-b107"
+				(path "/48d2ddf9-e1dd-4d75-b534-ef94d37bca5c/b1070001-0001-4000-8000-000000000006"
+					(reference "C27")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 101.6 38.1 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "031b23aa-762e-4f30-9988-aedfb91bd437")
+		(property "Reference" "R16"
+			(at 101.6 31.75 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "10k"
+			(at 101.6 44.45 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 101.6 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 101.6 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" ""
+			(at 101.6 38.1 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "LCSC" "C25804"
+			(at 101.6 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "ff51f560-2cb6-4d07-adc3-aa34a75960e3"))
+		(pin "2" (uuid "f828d368-ae60-4411-b160-8f85782ec780"))
+		(instances
+			(project "dogtra-rx-a455"
+				(path "/4dcb9673-2ed4-4d5c-a398-5b6ab6a8c3fc/a4550001-0001-4000-8000-000000000006"
+					(reference "R16")
+					(unit 1)
+				)
+			)
+			(project "dogtra-rx-b107"
+				(path "/48d2ddf9-e1dd-4d75-b534-ef94d37bca5c/b1070001-0001-4000-8000-000000000006"
+					(reference "R16")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 165.1 38.1 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "df8808b8-fa4a-4f12-a9a9-27aec6607dd7")
+		(property "Reference" "R17"
+			(at 165.1 31.75 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "20k"
+			(at 165.1 44.45 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 165.1 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 165.1 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" ""
+			(at 165.1 38.1 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "LCSC" "C4184"
+			(at 165.1 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "2cfdc234-6486-47a5-a7b6-ac340f2ffd22"))
+		(pin "2" (uuid "5d3aa7ba-f8ea-46fb-a940-b853bc0a8762"))
+		(instances
+			(project "dogtra-rx-a455"
+				(path "/4dcb9673-2ed4-4d5c-a398-5b6ab6a8c3fc/a4550001-0001-4000-8000-000000000006"
+					(reference "R17")
+					(unit 1)
+				)
+			)
+			(project "dogtra-rx-b107"
+				(path "/48d2ddf9-e1dd-4d75-b534-ef94d37bca5c/b1070001-0001-4000-8000-000000000006"
+					(reference "R17")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 228.6 38.1 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "b72cb6d5-5315-4e24-950a-9258753b5132")
+		(property "Reference" "R18"
+			(at 228.6 31.75 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "10k"
+			(at 228.6 44.45 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 228.6 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 228.6 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" ""
+			(at 228.6 38.1 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "LCSC" "C25804"
+			(at 228.6 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "32bf3442-a419-41ad-90d2-4c82ea6557de"))
+		(pin "2" (uuid "f75ca410-9ac6-4ee0-8d6c-6abf114f7567"))
+		(instances
+			(project "dogtra-rx-a455"
+				(path "/4dcb9673-2ed4-4d5c-a398-5b6ab6a8c3fc/a4550001-0001-4000-8000-000000000006"
+					(reference "R18")
+					(unit 1)
+				)
+			)
+			(project "dogtra-rx-b107"
+				(path "/48d2ddf9-e1dd-4d75-b534-ef94d37bca5c/b1070001-0001-4000-8000-000000000006"
+					(reference "R18")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 292.1 38.1 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "abb6a884-5767-48e4-989a-598895aa4c05")
+		(property "Reference" "C28"
+			(at 292.1 31.75 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "10nF"
+			(at 292.1 44.45 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 292.1 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 292.1 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" ""
+			(at 292.1 38.1 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "LCSC" "C57112"
+			(at 292.1 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "914253bc-87dd-4b38-b6c1-9cb39b868875"))
+		(pin "2" (uuid "0a88d826-17ff-46af-9897-9e6517cc4d3c"))
+		(instances
+			(project "dogtra-rx-a455"
+				(path "/4dcb9673-2ed4-4d5c-a398-5b6ab6a8c3fc/a4550001-0001-4000-8000-000000000006"
+					(reference "C28")
+					(unit 1)
+				)
+			)
+			(project "dogtra-rx-b107"
+				(path "/48d2ddf9-e1dd-4d75-b534-ef94d37bca5c/b1070001-0001-4000-8000-000000000006"
+					(reference "C28")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Amplifier_Operational:MCP6001-OT")
+		(at 38.1 76.2 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "da6798b7-17d0-4e08-87fd-cd2ed1632f47")
+		(property "Reference" "U8"
+			(at 38.1 69.85 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "MCP6001T-I/OT"
+			(at 38.1 82.55 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-5"
+			(at 38.1 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 38.1 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" ""
+			(at 38.1 76.2 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "LCSC" "C116490"
+			(at 38.1 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "5" (uuid "1d3f1f84-b87f-405c-9682-d24f90287fac"))
+		(pin "2" (uuid "c7bdabd0-59f0-433c-a119-e9f2852624a7"))
+		(pin "3" (uuid "eb4e1ea9-a559-4ddc-9583-967bf96152e2"))
+		(pin "4" (uuid "bcb6f638-5bf6-4178-bccb-ba0466c97593"))
+		(pin "1" (uuid "3770f2a5-c7b6-42a6-9ed9-3aa935e6faf2"))
+		(instances
+			(project "dogtra-rx-a455"
+				(path "/4dcb9673-2ed4-4d5c-a398-5b6ab6a8c3fc/a4550001-0001-4000-8000-000000000006"
+					(reference "U8")
+					(unit 1)
+				)
+			)
+			(project "dogtra-rx-b107"
+				(path "/48d2ddf9-e1dd-4d75-b534-ef94d37bca5c/b1070001-0001-4000-8000-000000000006"
+					(reference "U8")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 101.6 76.2 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "0166e5ad-33ac-46d7-9583-0a9bfe339078")
+		(property "Reference" "C29"
+			(at 101.6 69.85 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "100nF"
+			(at 101.6 82.55 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 101.6 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 101.6 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" ""
+			(at 101.6 76.2 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "LCSC" "C14663"
+			(at 101.6 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "537030a9-889d-4e87-b8bd-dce58d739a5c"))
+		(pin "2" (uuid "8f7ab71a-afe8-4f69-925e-39db2b0aeab9"))
+		(instances
+			(project "dogtra-rx-a455"
+				(path "/4dcb9673-2ed4-4d5c-a398-5b6ab6a8c3fc/a4550001-0001-4000-8000-000000000006"
+					(reference "C29")
+					(unit 1)
+				)
+			)
+			(project "dogtra-rx-b107"
+				(path "/48d2ddf9-e1dd-4d75-b534-ef94d37bca5c/b1070001-0001-4000-8000-000000000006"
+					(reference "C29")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 165.1 76.2 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "1cee441f-03e0-4cc2-a0ca-a32949cb8319")
+		(property "Reference" "C32"
+			(at 165.1 69.85 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "100nF"
+			(at 165.1 82.55 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 165.1 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 165.1 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" ""
+			(at 165.1 76.2 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "LCSC" "C14663"
+			(at 165.1 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "fe214000-f3df-462b-9dd8-cb6623a97d73"))
+		(pin "2" (uuid "87d237eb-12b4-41e8-ae47-1a7b03ad30a7"))
+		(instances
+			(project "dogtra-rx-a455"
+				(path "/4dcb9673-2ed4-4d5c-a398-5b6ab6a8c3fc/a4550001-0001-4000-8000-000000000006"
+					(reference "C32")
+					(unit 1)
+				)
+			)
+			(project "dogtra-rx-b107"
+				(path "/48d2ddf9-e1dd-4d75-b534-ef94d37bca5c/b1070001-0001-4000-8000-000000000006"
+					(reference "C32")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 228.6 76.2 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "756a3113-e39a-477b-973b-ae453ccd3fa0")
+		(property "Reference" "R23"
+			(at 228.6 69.85 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "10k"
+			(at 228.6 82.55 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 228.6 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 228.6 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" ""
+			(at 228.6 76.2 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "LCSC" "C25804"
+			(at 228.6 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "f6a0fd50-6b5e-4dd8-b47e-db866866abec"))
+		(pin "2" (uuid "1178f4d9-5b17-4c6f-a93b-88ef6936ba7f"))
+		(instances
+			(project "dogtra-rx-a455"
+				(path "/4dcb9673-2ed4-4d5c-a398-5b6ab6a8c3fc/a4550001-0001-4000-8000-000000000006"
+					(reference "R23")
+					(unit 1)
+				)
+			)
+			(project "dogtra-rx-b107"
+				(path "/48d2ddf9-e1dd-4d75-b534-ef94d37bca5c/b1070001-0001-4000-8000-000000000006"
+					(reference "R23")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 292.1 76.2 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "dfc5ae8e-66ab-4b98-9d0d-6f91fbc5b985")
+		(property "Reference" "R28"
+			(at 292.1 69.85 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "20k"
+			(at 292.1 82.55 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 292.1 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 292.1 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" ""
+			(at 292.1 76.2 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "LCSC" "C4184"
+			(at 292.1 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "6958259d-8caa-4821-b258-4f109e8c4e27"))
+		(pin "2" (uuid "045a90cb-b8f1-4653-9790-237b50f7ace3"))
+		(instances
+			(project "dogtra-rx-a455"
+				(path "/4dcb9673-2ed4-4d5c-a398-5b6ab6a8c3fc/a4550001-0001-4000-8000-000000000006"
+					(reference "R28")
+					(unit 1)
+				)
+			)
+			(project "dogtra-rx-b107"
+				(path "/48d2ddf9-e1dd-4d75-b534-ef94d37bca5c/b1070001-0001-4000-8000-000000000006"
+					(reference "R28")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 38.1 114.3 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "4ab6f2a9-6e46-4314-a829-3359c66629cd")
+		(property "Reference" "R29"
+			(at 38.1 107.95 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "10k"
+			(at 38.1 120.65 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 38.1 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 38.1 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" ""
+			(at 38.1 114.3 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "LCSC" "C25804"
+			(at 38.1 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "b5cf30f5-c68f-454a-9b7b-ec9aabfadf50"))
+		(pin "2" (uuid "4ca04699-03cf-466e-a6a1-4cdca95b4ab4"))
+		(instances
+			(project "dogtra-rx-a455"
+				(path "/4dcb9673-2ed4-4d5c-a398-5b6ab6a8c3fc/a4550001-0001-4000-8000-000000000006"
+					(reference "R29")
+					(unit 1)
+				)
+			)
+			(project "dogtra-rx-b107"
+				(path "/48d2ddf9-e1dd-4d75-b534-ef94d37bca5c/b1070001-0001-4000-8000-000000000006"
+					(reference "R29")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 101.6 114.3 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "17b722f4-e4e3-4eef-9a47-dbb29a354daf")
+		(property "Reference" "C35"
+			(at 101.6 107.95 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "10nF"
+			(at 101.6 120.65 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 101.6 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 101.6 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" ""
+			(at 101.6 114.3 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "LCSC" "C57112"
+			(at 101.6 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "9fadec4a-ed30-4c55-85d0-c81ae0ecea80"))
+		(pin "2" (uuid "601416a9-2ebf-4a65-b0ec-ea9cfeff9bb0"))
+		(instances
+			(project "dogtra-rx-a455"
+				(path "/4dcb9673-2ed4-4d5c-a398-5b6ab6a8c3fc/a4550001-0001-4000-8000-000000000006"
+					(reference "C35")
+					(unit 1)
+				)
+			)
+			(project "dogtra-rx-b107"
+				(path "/48d2ddf9-e1dd-4d75-b534-ef94d37bca5c/b1070001-0001-4000-8000-000000000006"
+					(reference "C35")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 165.1 114.3 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "b298289a-f8ac-4c61-a5d8-e92e605595cf")
+		(property "Reference" "R26"
+			(at 165.1 107.95 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "20k"
+			(at 165.1 120.65 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 165.1 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 165.1 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" ""
+			(at 165.1 114.3 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "LCSC" "C4184"
+			(at 165.1 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "e0aa45eb-9a12-425a-8527-422407a2792b"))
+		(pin "2" (uuid "f3971a68-71ec-4f74-a934-7c4ce0cb7514"))
+		(instances
+			(project "dogtra-rx-a455"
+				(path "/4dcb9673-2ed4-4d5c-a398-5b6ab6a8c3fc/a4550001-0001-4000-8000-000000000006"
+					(reference "R26")
+					(unit 1)
+				)
+			)
+			(project "dogtra-rx-b107"
+				(path "/48d2ddf9-e1dd-4d75-b534-ef94d37bca5c/b1070001-0001-4000-8000-000000000006"
+					(reference "R26")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 228.6 114.3 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "347afff7-648b-4a44-9dcd-afd36d76453c")
+		(property "Reference" "R27"
+			(at 228.6 107.95 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "10k"
+			(at 228.6 120.65 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 228.6 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 228.6 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" ""
+			(at 228.6 114.3 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "LCSC" "C25804"
+			(at 228.6 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "b21e6000-25ff-4761-8a40-19ce8a720ec0"))
+		(pin "2" (uuid "6fe65b2f-77bf-41c1-b1c8-1c6467929c4c"))
+		(instances
+			(project "dogtra-rx-a455"
+				(path "/4dcb9673-2ed4-4d5c-a398-5b6ab6a8c3fc/a4550001-0001-4000-8000-000000000006"
+					(reference "R27")
+					(unit 1)
+				)
+			)
+			(project "dogtra-rx-b107"
+				(path "/48d2ddf9-e1dd-4d75-b534-ef94d37bca5c/b1070001-0001-4000-8000-000000000006"
+					(reference "R27")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+)

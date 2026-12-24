@@ -1,0 +1,1430 @@
+#!/usr/bin/env python3
+"""Incremental module-at-a-time PCB workflow for Dogtra 1900S capture boards.
+
+Edits one variant and one module at a time in place without deleting variant
+folders or regenerating unrelated boards. Uses KiCad 10 PCB_GROUP containers
+and locked (SetLocked(True)) RF tracks/vias so Specctra DSN exports fixed RF
+copper as '(type fix)' and bounded routing touches only unlocked glue nets.
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+import math
+import os
+import re
+import shutil
+import subprocess
+import tempfile
+from collections import defaultdict
+from pathlib import Path
+
+import pcbnew
+
+HARDWARE_DIR = Path(__file__).resolve().parents[1]
+MODULES_DIR = HARDWARE_DIR / "modules"
+MANIFEST_PATH = MODULES_DIR / "manifest.json"
+KICAD_CLI = "kicad-cli"
+RF_LOCKED_GROUP = "mod_rf_locked"
+LEGACY_RF_GROUP = "mod_rf_interconnect"
+
+LAYER_NAME_TO_ID = {
+    "F.Cu": pcbnew.F_Cu,
+    "In1.Cu": pcbnew.In1_Cu,
+    "In2.Cu": pcbnew.In2_Cu,
+    "B.Cu": pcbnew.B_Cu,
+}
+LAYER_ID_TO_NAME = {v: k for k, v in LAYER_NAME_TO_ID.items()}
+
+
+def load_manifest() -> dict:
+    if not MANIFEST_PATH.exists():
+        raise FileNotFoundError(f"Module manifest not found: {MANIFEST_PATH}")
+    return json.loads(MANIFEST_PATH.read_text())
+
+
+def save_manifest(manifest: dict) -> None:
+    MANIFEST_PATH.write_text(json.dumps(manifest, indent=2) + "\n")
+
+
+def variant_paths(manifest: dict, vkey: str) -> tuple[Path, Path, Path, Path]:
+    if vkey not in manifest["variants"]:
+        raise ValueError(f"Unknown variant '{vkey}'. Choose from: {', '.join(manifest['variants'])}")
+    vcfg = manifest["variants"][vkey]
+    vdir = HARDWARE_DIR / vcfg["folder"]
+    stem = vcfg["stem"]
+    return vdir, vdir / f"{stem}.kicad_sch", vdir / f"{stem}.kicad_pcb", vdir / f"{stem}.kicad_pro"
+
+
+def save_board_safely(pcb_path: Path, board: pcbnew.BOARD) -> None:
+    """Save .kicad_pcb in place without clobbering sibling .kicad_pro."""
+    pro_path = pcb_path.with_suffix(".kicad_pro")
+    pro_backup = pro_path.read_bytes() if pro_path.exists() else None
+    try:
+        pcbnew.SaveBoard(str(pcb_path), board)
+    finally:
+        if pro_backup is not None and (not pro_path.exists() or pro_path.read_bytes() != pro_backup):
+            pro_path.write_bytes(pro_backup)
+
+
+def find_group(board: pcbnew.BOARD, name: str) -> pcbnew.PCB_GROUP | None:
+    for grp in list(board.Groups()):
+        if grp.GetName() == name:
+            return grp
+    return None
+
+
+def get_or_create_group(board: pcbnew.BOARD, name: str) -> pcbnew.PCB_GROUP:
+    grp = find_group(board, name)
+    if grp is None:
+        grp = pcbnew.PCB_GROUP(board)
+        grp.SetName(name)
+        board.Add(grp)
+    return grp
+
+
+def remove_from_other_groups(board: pcbnew.BOARD, item: pcbnew.BOARD_ITEM, target: pcbnew.PCB_GROUP) -> None:
+    parent = item.GetParentGroup()
+    if parent is not None and parent.GetName() != target.GetName():
+        parent.RemoveItem(item)
+
+
+def fill_zones(board: pcbnew.BOARD) -> None:
+    filler = pcbnew.ZONE_FILLER(board)
+    filler.Fill(board.Zones())
+
+
+def run_drc_counts(pcb_path: Path) -> tuple[int, int, list[str]]:
+    """Run KiCad DRC in a scratch copy so local .kicad_prl/lockfiles are never mutated."""
+    with tempfile.TemporaryDirectory() as td:
+        td_path = Path(td)
+        tmp_pcb = td_path / pcb_path.name
+        shutil.copy2(pcb_path, tmp_pcb)
+        pro_src = pcb_path.with_suffix(".kicad_pro")
+        if pro_src.exists():
+            shutil.copy2(pro_src, tmp_pcb.with_suffix(".kicad_pro"))
+        rpt_json = td_path / "drc.json"
+        subprocess.run(
+            [KICAD_CLI, "pcb", "drc", "--format", "json", "--severity-all", "-o", str(rpt_json), str(tmp_pcb)],
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+        data = json.loads(rpt_json.read_text())
+    violations = data.get("violations", [])
+    unconnected = data.get("unconnected_items", [])
+    summaries = [f"{v.get('type', 'unknown')}: {v.get('description', '')}" for v in violations[:10]]
+    return len(violations), len(unconnected), summaries
+
+
+def find_freerouting_cmd() -> list[str]:
+    """Locate a working Freerouting CLI executable or JAR."""
+    env_bin = os.environ.get("FREEROUTING_BIN")
+    if env_bin and Path(env_bin).exists():
+        return [env_bin]
+    mac_app = Path("/Applications/freerouting.app/Contents/MacOS/freerouting")
+    if mac_app.exists():
+        return [str(mac_app)]
+    on_path = shutil.which("freerouting")
+    if on_path:
+        return [on_path]
+    env_jar = os.environ.get("FREEROUTING_JAR")
+    if env_jar and Path(env_jar).exists():
+        return ["java", "-Djava.awt.headless=true", "-jar", env_jar]
+    raise RuntimeError(
+        "Freerouting 2.6+ is required but was not found. Install Freerouting 2.6+ "
+        "(or set FREEROUTING_BIN / FREEROUTING_JAR), or pass --dsn-only / --import-ses "
+        "to use an external Specctra router."
+    )
+
+
+def parse_sexp(text: str):
+    """Balanced-parenthesis S-expression parser for KiCad files."""
+    tokens: list[str] = []
+    i = 0
+    n = len(text)
+    while i < n:
+        c = text[i]
+        if c.isspace():
+            i += 1
+        elif c in "()":
+            tokens.append(c)
+            i += 1
+        elif c == '"':
+            j = i + 1
+            while j < n and text[j] != '"':
+                if text[j] == "\\":
+                    j += 2
+                else:
+                    j += 1
+            tokens.append(text[i : j + 1])
+            i = j + 1
+        else:
+            j = i
+            while j < n and not text[j].isspace() and text[j] not in '()"':
+                j += 1
+            tokens.append(text[i:j])
+            i = j
+    stack: list[list] = [[]]
+    for tok in tokens:
+        if tok == "(":
+            lst: list = []
+            stack[-1].append(lst)
+            stack.append(lst)
+        elif tok == ")":
+            if len(stack) == 1:
+                raise ValueError("Unbalanced closing parenthesis in S-expression")
+            stack.pop()
+        else:
+            stack[-1].append(tok)
+    if len(stack) != 1 or not stack[0]:
+        raise ValueError("Unbalanced S-expression")
+    return stack[0][0]
+
+
+def _unq(tok: str) -> str:
+    if isinstance(tok, str) and len(tok) >= 2 and tok[0] == '"' and tok[-1] == '"':
+        return tok[1:-1].replace('\\"', '"').replace("\\\\", "\\")
+    return str(tok)
+
+
+def _find_child(node: list, head: str):
+    for ch in node[1:]:
+        if isinstance(ch, list) and ch and ch[0] == head:
+            return ch
+    return None
+
+
+def _find_children(node: list, head: str) -> list[list]:
+    return [ch for ch in node[1:] if isinstance(ch, list) and ch and ch[0] == head]
+
+
+def _ref_sort_key(ref: str) -> tuple[str, int, str]:
+    m = re.match(r"^([A-Za-z]+)(\d+)(.*)$", ref)
+    if not m:
+        return (ref, 0, "")
+    return (m.group(1), int(m.group(2)), m.group(3))
+
+
+def export_bom_from_schematic(sch_path: Path, bom_path: Path) -> None:
+    """Generate BOM CSV directly from the hierarchical KiCad schematic netlist."""
+    with tempfile.TemporaryDirectory() as td:
+        net_path = Path(td) / "sch.net"
+        subprocess.run(
+            [KICAD_CLI, "sch", "export", "netlist", "-o", str(net_path), str(sch_path)],
+            check=True,
+        )
+        root = parse_sexp(net_path.read_text())
+
+    grouped: dict[tuple[str, str, str, bool], list[str]] = defaultdict(list)
+    comps_node = _find_child(root, "components")
+    if comps_node is None:
+        raise RuntimeError(f"No (components ...) section in netlist for {sch_path}")
+
+    for comp in _find_children(comps_node, "comp"):
+        ref = _unq(_find_child(comp, "ref")[1])
+        if ref.startswith(("TP", "AE", "H", "#")):
+            continue
+        value = _unq(_find_child(comp, "value")[1])
+        fp_node = _find_child(comp, "footprint")
+        footprint = _unq(fp_node[1]) if fp_node else ""
+        dnp = any(
+            _find_child(p, "name") is not None and _unq(_find_child(p, "name")[1]) == "dnp"
+            for p in _find_children(comp, "property")
+        )
+        lcsc = ""
+        fields = _find_child(comp, "fields")
+        if fields:
+            for fld in _find_children(fields, "field"):
+                name_node = _find_child(fld, "name")
+                if name_node and _unq(name_node[1]) == "LCSC":
+                    lcsc = _unq(fld[2]) if len(fld) > 2 else ""
+        grouped[(value, footprint, lcsc, dnp)].append(ref)
+
+    bom_path.parent.mkdir(parents=True, exist_ok=True)
+    with bom_path.open("w", newline="") as f:
+        writer = csv.writer(f)
+        writer.writerow(["Comment", "Designator", "Footprint", "LCSC", "Qty", "DNP"])
+        rows = []
+        for (value, fp, lcsc, dnp), refs in grouped.items():
+            sorted_refs = sorted(refs, key=_ref_sort_key)
+            rows.append((sorted_refs[0], value, ",".join(sorted_refs), fp, lcsc, len(sorted_refs), "DNP" if dnp else ""))
+        rows.sort(key=lambda r: r[0])
+        for _, value, refs_csv, fp, lcsc, qty, dnp_str in rows:
+            writer.writerow([value, refs_csv, fp, lcsc, qty, dnp_str])
+
+
+# ---------------------------------------------------------------------------
+# Post-routing cleanup and keepout-aware GND pour stitching helpers
+# ---------------------------------------------------------------------------
+
+
+def _dist_point_seg(px: float, py: float, x1: float, y1: float, x2: float, y2: float) -> float:
+    dx, dy = x2 - x1, y2 - y1
+    if dx == 0.0 and dy == 0.0:
+        return math.hypot(px - x1, py - y1)
+    t = max(0.0, min(1.0, ((px - x1) * dx + (py - y1) * dy) / (dx * dx + dy * dy)))
+    return math.hypot(px - (x1 + t * dx), py - (y1 + t * dy))
+
+
+def _board_bounds(board: pcbnew.BOARD) -> tuple[float, float, float, float]:
+    bb = board.GetBoardEdgesBoundingBox()
+    if bb.GetWidth() > 0 and bb.GetHeight() > 0:
+        return (
+            pcbnew.ToMM(bb.GetLeft()),
+            pcbnew.ToMM(bb.GetTop()),
+            pcbnew.ToMM(bb.GetRight()),
+            pcbnew.ToMM(bb.GetBottom()),
+        )
+    return (0.0, 0.0, 75.0, 100.0)
+
+
+def _point_in_poly_bbox_margin(zone: pcbnew.ZONE, x: float, y: float, margin_mm: float = 0.45) -> bool:
+    outline = zone.Outline()
+    pt = pcbnew.VECTOR2I(pcbnew.FromMM(x), pcbnew.FromMM(y))
+    for i in range(outline.OutlineCount()):
+        poly = outline.Outline(i)
+        if poly.PointInside(pt):
+            return True
+        if margin_mm > 0.0:
+            n = poly.PointCount()
+            for j in range(n):
+                a = poly.CPoint(j)
+                b = poly.CPoint((j + 1) % n)
+                if _dist_point_seg(
+                    x, y,
+                    pcbnew.ToMM(a.x), pcbnew.ToMM(a.y),
+                    pcbnew.ToMM(b.x), pcbnew.ToMM(b.y),
+                ) < margin_mm:
+                    return True
+    return False
+
+
+def _in_keepout(keepouts: list[pcbnew.ZONE], x: float, y: float, margin_mm: float = 0.45) -> bool:
+    return any(_point_in_poly_bbox_margin(kz, x, y, margin_mm) for kz in keepouts)
+
+
+def _point_in_zone_fill(zone: pcbnew.ZONE | None, layer: int, x: float, y: float) -> bool:
+    if zone is None or not zone.IsFilled():
+        return False
+    polys = zone.GetFilledPolysList(layer)
+    if polys is None:
+        return False
+    pt = pcbnew.VECTOR2I(pcbnew.FromMM(x), pcbnew.FromMM(y))
+    for i in range(polys.OutlineCount()):
+        if polys.Outline(i).PointInside(pt):
+            return True
+    return False
+
+
+def _dist_point_rect(px: float, py: float, x1: float, y1: float, x2: float, y2: float) -> float:
+    dx = max(x1 - px, 0.0, px - x2)
+    dy = max(y1 - py, 0.0, py - y2)
+    return math.hypot(dx, dy)
+
+
+def _pad_bbox_mm(pad: pcbnew.PAD) -> tuple[float, float, float, float]:
+    bb = pad.GetBoundingBox()
+    return (
+        pcbnew.ToMM(bb.GetLeft()),
+        pcbnew.ToMM(bb.GetTop()),
+        pcbnew.ToMM(bb.GetRight()),
+        pcbnew.ToMM(bb.GetBottom()),
+    )
+
+
+def _via_clear(
+    board: pcbnew.BOARD,
+    x: float,
+    y: float,
+    bounds: tuple[float, float, float, float],
+    keepouts: list[pcbnew.ZONE],
+    ignore_net: str = "GND",
+) -> bool:
+    bx1, by1, bx2, by2 = bounds
+    if not (bx1 + 1.5 < x < bx2 - 1.5 and by1 + 1.5 < y < by2 - 1.5):
+        return False
+    if _in_keepout(keepouts, x, y, margin_mm=0.45):
+        return False
+
+    via_r = 0.30
+    via_drill_r = 0.15
+    clearance = 0.20
+    hole_clr = 0.30
+
+    for fp in board.GetFootprints():
+        for pad in fp.Pads():
+            pos = pad.GetPosition()
+            px, py = pcbnew.ToMM(pos.x), pcbnew.ToMM(pos.y)
+            rx1, ry1, rx2, ry2 = _pad_bbox_mm(pad)
+            if pad.GetAttribute() in (pcbnew.PAD_ATTRIB_PTH, pcbnew.PAD_ATTRIB_NPTH):
+                drill_r = max(pcbnew.ToMM(pad.GetDrillSize().x), pcbnew.ToMM(pad.GetDrillSize().y)) / 2.0
+                if _dist_point_rect(x, y, rx1, ry1, rx2, ry2) < via_r + hole_clr + 0.15:
+                    return False
+                if math.hypot(px - x, py - y) < via_drill_r + hole_clr + drill_r + 0.25:
+                    return False
+            if pad.GetNetname() == ignore_net:
+                continue
+            if _dist_point_rect(x, y, rx1, ry1, rx2, ry2) < via_r + clearance:
+                return False
+
+    for item in board.GetTracks():
+        if item.GetClass() == "PCB_VIA":
+            pos = item.GetPosition()
+            px, py = pcbnew.ToMM(pos.x), pcbnew.ToMM(pos.y)
+            other_drill_r = pcbnew.ToMM(item.GetDrill()) / 2.0
+            if math.hypot(px - x, py - y) < via_drill_r + hole_clr + other_drill_r + 0.20:
+                return False
+            if item.GetNetname() == ignore_net:
+                continue
+            other_r = pcbnew.ToMM(item.GetWidth(pcbnew.F_Cu)) / 2.0
+            if math.hypot(px - x, py - y) < via_r + clearance + other_r:
+                return False
+        else:
+            if item.GetNetname() == ignore_net:
+                continue
+            s, e = item.GetStart(), item.GetEnd()
+            half = pcbnew.ToMM(item.GetWidth()) / 2.0
+            if _dist_point_seg(
+                x, y,
+                pcbnew.ToMM(s.x), pcbnew.ToMM(s.y),
+                pcbnew.ToMM(e.x), pcbnew.ToMM(e.y),
+            ) < via_r + clearance + half:
+                return False
+    return True
+
+
+def _stub_clear(
+    board: pcbnew.BOARD,
+    x1: float,
+    y1: float,
+    x2: float,
+    y2: float,
+    bounds: tuple[float, float, float, float],
+    keepouts: list[pcbnew.ZONE],
+    ignore_net: str = "GND",
+) -> bool:
+    bx1, by1, bx2, by2 = bounds
+    steps = max(4, int(math.hypot(x2 - x1, y2 - y1) / 0.15))
+    half_w = 0.10
+    clr = 0.20
+    for i in range(steps + 1):
+        t = i / steps
+        x = x1 + (x2 - x1) * t
+        y = y1 + (y2 - y1) * t
+        if not (bx1 + 1.0 < x < bx2 - 1.0 and by1 + 1.0 < y < by2 - 1.0):
+            return False
+        if _in_keepout(keepouts, x, y, margin_mm=0.25):
+            return False
+        for fp in board.GetFootprints():
+            for pad in fp.Pads():
+                if pad.GetNetname() == ignore_net:
+                    continue
+                rx1, ry1, rx2, ry2 = _pad_bbox_mm(pad)
+                if _dist_point_rect(x, y, rx1, ry1, rx2, ry2) < half_w + clr:
+                    return False
+        for item in board.GetTracks():
+            if item.GetNetname() == ignore_net:
+                continue
+            if item.GetClass() == "PCB_VIA":
+                pos = item.GetPosition()
+                px, py = pcbnew.ToMM(pos.x), pcbnew.ToMM(pos.y)
+                other_r = pcbnew.ToMM(item.GetWidth(pcbnew.F_Cu)) / 2.0
+                if math.hypot(px - x, py - y) < half_w + clr + other_r:
+                    return False
+            elif item.GetLayer() == pcbnew.F_Cu:
+                s, e = item.GetStart(), item.GetEnd()
+                half = pcbnew.ToMM(item.GetWidth()) / 2.0
+                if _dist_point_seg(
+                    x, y,
+                    pcbnew.ToMM(s.x), pcbnew.ToMM(s.y),
+                    pcbnew.ToMM(e.x), pcbnew.ToMM(e.y),
+                ) < half_w + clr + half:
+                    return False
+    return True
+
+
+def _add_gnd_via(board: pcbnew.BOARD, x: float, y: float, gnd_net) -> None:
+    via = pcbnew.PCB_VIA(board)
+    via.SetPosition(pcbnew.VECTOR2I(pcbnew.FromMM(x), pcbnew.FromMM(y)))
+    via.SetWidth(pcbnew.FromMM(0.6))
+    via.SetDrill(pcbnew.FromMM(0.3))
+    via.SetNet(gnd_net)
+    board.Add(via)
+
+
+def _add_gnd_track(board: pcbnew.BOARD, x1: float, y1: float, x2: float, y2: float, gnd_net, width: float = 0.2) -> None:
+    tr = pcbnew.PCB_TRACK(board)
+    tr.SetStart(pcbnew.VECTOR2I(pcbnew.FromMM(x1), pcbnew.FromMM(y1)))
+    tr.SetEnd(pcbnew.VECTOR2I(pcbnew.FromMM(x2), pcbnew.FromMM(y2)))
+    tr.SetWidth(pcbnew.FromMM(width))
+    tr.SetLayer(pcbnew.F_Cu)
+    tr.SetNet(gnd_net)
+    board.Add(tr)
+
+
+def clamp_min_track_width(board: pcbnew.BOARD) -> int:
+    """Fix fine-pitch neckdowns emitted by Freerouting narrower than board min_track_width."""
+    min_w = max(board.GetDesignSettings().m_TrackMinWidth, pcbnew.FromMM(0.15))
+    fixed = 0
+    for item in list(board.GetTracks()):
+        if item.GetClass() != "PCB_TRACK" or item.IsLocked():
+            continue
+        if item.GetWidth() < min_w:
+            item.SetWidth(min_w)
+            fixed += 1
+    return fixed
+
+
+def remove_dangling_unlocked_tracks(board: pcbnew.BOARD) -> int:
+    """Remove unlocked open-ended track stubs without touching locked RF copper."""
+    tol = pcbnew.FromMM(0.05)
+
+    def same(a, b) -> bool:
+        return abs(a.x - b.x) <= tol and abs(a.y - b.y) <= tol
+
+    removed = 0
+    changed = True
+    while changed:
+        changed = False
+        tracks = [t for t in board.GetTracks() if t.GetClass() == "PCB_TRACK"]
+        vias = [t for t in board.GetTracks() if t.GetClass() == "PCB_VIA"]
+        pads = [pad for fp in board.GetFootprints() for pad in fp.Pads()]
+        doomed = []
+        for track in tracks:
+            if track.IsLocked():
+                continue
+            net = track.GetNetname()
+            ok = True
+            for end in (track.GetStart(), track.GetEnd()):
+                hit = False
+                for pad in pads:
+                    if pad.GetNetname() == net and pad.HitTest(end, pcbnew.FromMM(0.15)):
+                        hit = True
+                        break
+                if not hit:
+                    for via in vias:
+                        if via.GetNetname() == net and same(via.GetPosition(), end):
+                            hit = True
+                            break
+                if not hit:
+                    for other in tracks:
+                        if other is track or other.GetNetname() != net:
+                            continue
+                        if other.GetLayer() != track.GetLayer():
+                            continue
+                        if (
+                            same(other.GetStart(), end)
+                            or same(other.GetEnd(), end)
+                            or other.HitTest(end, pcbnew.FromMM(0.15))
+                        ):
+                            hit = True
+                            break
+                if not hit:
+                    ok = False
+                    break
+            if not ok:
+                doomed.append(track)
+        for track in doomed:
+            parent = track.GetParentGroup()
+            if parent is not None:
+                parent.RemoveItem(track)
+            board.Delete(track)
+            removed += 1
+            changed = True
+    return removed
+
+
+def stitch_gnd_to_planes(board: pcbnew.BOARD) -> int:
+    """Stitch SMD GND pads and F.Cu/B.Cu GND pour islands to inner ground planes.
+
+    Specctra DSN does not carry KiCad pour-island connectivity rules, so some
+    routers (including Freerouting 2.1.x) emit zero GND vias when planes exist.
+    This pass stays outside all rule-area keepouts and clears all other copper.
+    """
+    gnd_net = board.FindNet("GND")
+    if gnd_net is None:
+        return 0
+
+    bounds = _board_bounds(board)
+    keepouts = [z for z in board.Zones() if z.GetIsRuleArea()]
+    gnd_zones = {
+        z.GetLayer(): z
+        for z in board.Zones()
+        if not z.GetIsRuleArea() and z.GetNetname() == "GND"
+    }
+    inner_zone = gnd_zones.get(pcbnew.In1_Cu) or gnd_zones.get(pcbnew.In2_Cu)
+    inner_layer = pcbnew.In1_Cu if pcbnew.In1_Cu in gnd_zones else pcbnew.In2_Cu
+    if inner_zone is None:
+        return 0
+
+    added = 0
+    fill_zones(board)
+
+    def gnd_through_points() -> list[tuple[float, float]]:
+        pts: list[tuple[float, float]] = []
+        for item in board.GetTracks():
+            if item.GetClass() == "PCB_VIA" and item.GetNetname() == "GND":
+                p = item.GetPosition()
+                pts.append((pcbnew.ToMM(p.x), pcbnew.ToMM(p.y)))
+        for fp in board.GetFootprints():
+            for pad in fp.Pads():
+                if pad.GetNetname() == "GND" and pad.GetAttribute() == pcbnew.PAD_ATTRIB_PTH:
+                    p = pad.GetPosition()
+                    pts.append((pcbnew.ToMM(p.x), pcbnew.ToMM(p.y)))
+        return pts
+
+    # Pass 1: Give every SMD GND pad a nearby via into the inner planes
+    existing_pts = gnd_through_points()
+    for fp in board.GetFootprints():
+        for pad in fp.Pads():
+            if pad.GetNetname() != "GND" or pad.GetAttribute() != pcbnew.PAD_ATTRIB_SMD:
+                continue
+            p = pad.GetPosition()
+            px, py = pcbnew.ToMM(p.x), pcbnew.ToMM(p.y)
+            if any(math.hypot(px - vx, py - vy) < 1.8 for vx, vy in existing_pts):
+                continue
+            placed = False
+            for radius in (1.15, 1.45, 1.80, 2.20, 2.60):
+                for dx, dy in (
+                    (radius, 0.0), (-radius, 0.0), (0.0, radius), (0.0, -radius),
+                    (radius, radius), (-radius, radius), (radius, -radius), (-radius, -radius),
+                ):
+                    vx, vy = px + dx, py + dy
+                    if not _point_in_zone_fill(inner_zone, inner_layer, vx, vy):
+                        continue
+                    if not _via_clear(board, vx, vy, bounds, keepouts):
+                        continue
+                    if not _stub_clear(board, px, py, vx, vy, bounds, keepouts):
+                        continue
+                    _add_gnd_via(board, vx, vy, gnd_net)
+                    _add_gnd_track(board, px, py, vx, vy, gnd_net, width=0.20)
+                    existing_pts.append((vx, vy))
+                    added += 1
+                    placed = True
+                    break
+                if placed:
+                    break
+
+    fill_zones(board)
+
+    # Pass 2: Stitch any remaining disconnected F.Cu / B.Cu GND pour islands
+    for layer in (pcbnew.F_Cu, pcbnew.B_Cu):
+        zone = gnd_zones.get(layer)
+        if zone is None or not zone.IsFilled():
+            continue
+        polys = zone.GetFilledPolysList(layer)
+        if polys is None:
+            continue
+        through_pts = gnd_through_points()
+        for idx in range(polys.OutlineCount()):
+            outline = polys.Outline(idx)
+            # Check if this polygon already contains a GND via or GND PTH pad
+            has_through = any(
+                outline.PointInside(pcbnew.VECTOR2I(pcbnew.FromMM(tx), pcbnew.FromMM(ty)))
+                for tx, ty in through_pts
+            )
+            if has_through:
+                continue
+            box = outline.BBox()
+            x1, y1 = pcbnew.ToMM(box.GetLeft()), pcbnew.ToMM(box.GetTop())
+            x2, y2 = pcbnew.ToMM(box.GetRight()), pcbnew.ToMM(box.GetBottom())
+            placed = False
+            yy = y1 + 0.35
+            while yy <= y2 and not placed:
+                xx = x1 + 0.35
+                while xx <= x2 and not placed:
+                    pt = pcbnew.VECTOR2I(pcbnew.FromMM(xx), pcbnew.FromMM(yy))
+                    if (
+                        outline.PointInside(pt)
+                        and _point_in_zone_fill(inner_zone, inner_layer, xx, yy)
+                        and _via_clear(board, xx, yy, bounds, keepouts)
+                    ):
+                        _add_gnd_via(board, xx, yy, gnd_net)
+                        through_pts.append((xx, yy))
+                        added += 1
+                        placed = True
+                    xx += 0.40
+                yy += 0.40
+
+    # Pass 3: Coarse plane-stitching vias across open board areas if needed
+    bx1, by1, bx2, by2 = bounds
+    front_zone = gnd_zones.get(pcbnew.F_Cu)
+    back_zone = gnd_zones.get(pcbnew.B_Cu)
+    if front_zone is not None and back_zone is not None:
+        fill_zones(board)
+        coarse_added = 0
+        through_pts = gnd_through_points()
+        y = by1 + 8.0
+        while y < by2 - 6.0 and coarse_added < 10:
+            x = bx1 + 8.0
+            while x < bx2 - 6.0 and coarse_added < 10:
+                if (
+                    all(math.hypot(x - tx, y - ty) > 5.0 for tx, ty in through_pts)
+                    and _point_in_zone_fill(front_zone, pcbnew.F_Cu, x, y)
+                    and _point_in_zone_fill(back_zone, pcbnew.B_Cu, x, y)
+                    and _point_in_zone_fill(inner_zone, inner_layer, x, y)
+                    and _via_clear(board, x, y, bounds, keepouts)
+                ):
+                    _add_gnd_via(board, x, y, gnd_net)
+                    through_pts.append((x, y))
+                    coarse_added += 1
+                    added += 1
+                x += 8.0
+            y += 8.0
+
+    fill_zones(board)
+    return added
+
+
+# ---------------------------------------------------------------------------
+# Subcommands
+# ---------------------------------------------------------------------------
+
+
+def _serialize_group(board: pcbnew.BOARD, grp: pcbnew.PCB_GROUP, ox: float, oy: float) -> dict:
+    footprints: dict[str, dict] = {}
+    locked_tracks: list[dict] = []
+    locked_vias: list[dict] = []
+    keepouts: list[dict] = []
+
+    for item in list(grp.GetItems()):
+        cls = item.GetClass()
+        if cls == "FOOTPRINT":
+            fp = pcbnew.Cast_to_FOOTPRINT(item)
+            pos = fp.GetPosition()
+            footprints[fp.GetReference()] = {
+                "x": round(pcbnew.ToMM(pos.x) - ox, 4),
+                "y": round(pcbnew.ToMM(pos.y) - oy, 4),
+                "rot": round(fp.GetOrientationDegrees(), 2),
+                "locked": bool(fp.IsLocked()),
+            }
+        elif cls == "PCB_TRACK":
+            tr = pcbnew.Cast_to_PCB_TRACK(item)
+            if not tr.IsLocked():
+                continue
+            lname = LAYER_ID_TO_NAME.get(tr.GetLayer())
+            if not lname:
+                continue
+            s, e = tr.GetStart(), tr.GetEnd()
+            locked_tracks.append({
+                "net": tr.GetNetname(),
+                "layer": lname,
+                "width": round(pcbnew.ToMM(tr.GetWidth()), 4),
+                "x1": round(pcbnew.ToMM(s.x) - ox, 4),
+                "y1": round(pcbnew.ToMM(s.y) - oy, 4),
+                "x2": round(pcbnew.ToMM(e.x) - ox, 4),
+                "y2": round(pcbnew.ToMM(e.y) - oy, 4),
+            })
+        elif cls == "PCB_VIA":
+            via = pcbnew.Cast_to_PCB_VIA(item)
+            if not via.IsLocked():
+                continue
+            p = via.GetPosition()
+            locked_vias.append({
+                "net": via.GetNetname(),
+                "x": round(pcbnew.ToMM(p.x) - ox, 4),
+                "y": round(pcbnew.ToMM(p.y) - oy, 4),
+                "width": round(pcbnew.ToMM(via.GetWidth(pcbnew.F_Cu)), 4),
+                "drill": round(pcbnew.ToMM(via.GetDrill()), 4),
+            })
+        elif cls == "ZONE":
+            z = pcbnew.Cast_to_ZONE(item)
+            if not z.GetIsRuleArea():
+                continue
+            lset = z.GetLayerSet()
+            layers = [name for name, lid in LAYER_NAME_TO_ID.items() if lset.Contains(lid)]
+            outline = z.Outline()
+            pts = []
+            if outline.OutlineCount() > 0:
+                poly = outline.Outline(0)
+                for idx in range(poly.PointCount()):
+                    pt = poly.CPoint(idx)
+                    pts.append([round(pcbnew.ToMM(pt.x) - ox, 4), round(pcbnew.ToMM(pt.y) - oy, 4)])
+            keepouts.append({
+                "layers": layers,
+                "outline": pts,
+                "no_tracks": bool(z.GetDoNotAllowTracks()),
+                "no_vias": bool(z.GetDoNotAllowVias()),
+                "no_zone_fills": bool(z.GetDoNotAllowZoneFills()),
+                "no_pads": bool(z.GetDoNotAllowPads()),
+                "no_footprints": bool(z.GetDoNotAllowFootprints()),
+            })
+
+    locked_tracks.sort(key=lambda t: (t["net"], t["layer"], t["x1"], t["y1"], t["x2"], t["y2"]))
+    locked_vias.sort(key=lambda v: (v["net"], v["x"], v["y"]))
+    keepouts.sort(key=lambda k: (k["outline"][0] if k["outline"] else [0, 0]))
+
+    return {
+        "footprints": dict(sorted(footprints.items(), key=lambda kv: _ref_sort_key(kv[0]))),
+        "locked_tracks": locked_tracks,
+        "locked_vias": locked_vias,
+        "keepouts": keepouts,
+    }
+
+
+def cmd_init_groups(manifest: dict, vkey: str, reset_rf_groups: bool = False) -> None:
+    """Organize footprints, keepouts, and locked RF copper into PCB_GROUPs in place.
+
+    Module groups (mod_<m>) hold shared footprints, keepouts, and any deliberate
+    module-owned locked RF copper. Board-level/legacy RF copper stays locked in
+    mod_rf_locked so shared module JSON definitions never claim divergent copper
+    from another variant.
+    """
+    _, _, pcb_path, _ = variant_paths(manifest, vkey)
+    vcfg = manifest["variants"][vkey]
+    board = pcbnew.LoadBoard(str(pcb_path))
+
+    ref_to_group: dict[str, str] = {}
+    module_group_names: set[str] = set()
+    keepout_group_name = None
+
+    for mname in vcfg["modules"]:
+        mcfg = manifest["modules"][mname]
+        gname = mcfg["pcb_group"]
+        module_group_names.add(gname)
+        get_or_create_group(board, gname)
+        for ref in mcfg["refs"]:
+            ref_to_group[ref] = gname
+        if mcfg.get("owns_keepouts"):
+            keepout_group_name = gname
+
+    all_rf_nets = set(manifest["locked_rf_nets"])
+    rf_locked_group = get_or_create_group(board, RF_LOCKED_GROUP)
+
+    fp_count = 0
+    for fp in list(board.GetFootprints()):
+        gname = ref_to_group.get(fp.GetReference())
+        if gname:
+            grp = get_or_create_group(board, gname)
+            remove_from_other_groups(board, fp, grp)
+            if not grp.ContainsItem(fp):
+                grp.AddItem(fp)
+            fp_count += 1
+
+    locked_tracks = 0
+    locked_vias = 0
+    for item in list(board.GetTracks()):
+        net = item.GetNetname()
+        if net not in all_rf_nets:
+            continue
+        item.SetLocked(True)
+        parent = item.GetParentGroup()
+        keep_in_mod = (
+            not reset_rf_groups
+            and parent is not None
+            and parent.GetName() in module_group_names
+        )
+        target = parent if keep_in_mod else rf_locked_group
+        remove_from_other_groups(board, item, target)
+        if not target.ContainsItem(item):
+            target.AddItem(item)
+        if item.GetClass() == "PCB_VIA":
+            locked_vias += 1
+        else:
+            locked_tracks += 1
+
+    keepout_count = 0
+    if keepout_group_name:
+        kgrp = get_or_create_group(board, keepout_group_name)
+        for zone in list(board.Zones()):
+            if zone.GetIsRuleArea():
+                remove_from_other_groups(board, zone, kgrp)
+                if not kgrp.ContainsItem(zone):
+                    kgrp.AddItem(zone)
+                keepout_count += 1
+
+    # Remove empty legacy mod_rf_interconnect group if migrated to mod_rf_locked
+    legacy = find_group(board, LEGACY_RF_GROUP)
+    if legacy is not None and len(list(legacy.GetItems())) == 0:
+        board.Delete(legacy)
+
+    save_board_safely(pcb_path, board)
+    print(
+        f"[{vkey}] Grouped {fp_count} footprints across {len(vcfg['modules'])} modules, "
+        f"locked {locked_tracks} RF tracks + {locked_vias} RF vias, grouped {keepout_count} keepouts."
+    )
+
+
+def cmd_lock_rf(manifest: dict, vkey: str) -> None:
+    """Ensure all RF net tracks and vias are locked with SetLocked(True)."""
+    cmd_init_groups(manifest, vkey, reset_rf_groups=False)
+
+
+def cmd_extract_module(manifest: dict, vkey: str, mname: str) -> None:
+    """Extract a PCB_GROUP module from a variant board into hardware/modules/pcb/<m>.json."""
+    if mname not in manifest["modules"]:
+        raise ValueError(f"Unknown module '{mname}'")
+    vcfg = manifest["variants"][vkey]
+    if mname not in vcfg["modules"]:
+        raise ValueError(f"Variant '{vkey}' does not include module '{mname}'")
+    mcfg = manifest["modules"][mname]
+    _, _, pcb_path, _ = variant_paths(manifest, vkey)
+    board = pcbnew.LoadBoard(str(pcb_path))
+
+    grp = find_group(board, mcfg["pcb_group"])
+    if grp is None:
+        raise RuntimeError(
+            f"Group '{mcfg['pcb_group']}' not found in {pcb_path}. Run 'init-groups --variant {vkey}' first."
+        )
+
+    ox, oy = vcfg["module_origins"][mname]
+    serialized = _serialize_group(board, grp, ox, oy)
+
+    payload = {
+        "module": mname,
+        "title": mcfg["title"],
+        "pcb_group": mcfg["pcb_group"],
+        "shared": mcfg["shared"],
+        "variants": mcfg["variants"],
+        **serialized,
+    }
+    out_path = HARDWARE_DIR / mcfg["pcb_def"]
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(json.dumps(payload, indent=2) + "\n")
+    print(
+        f"[{vkey}] Extracted '{mname}' -> {out_path.relative_to(HARDWARE_DIR)} "
+        f"({len(serialized['footprints'])} footprints, {len(serialized['locked_tracks'])} locked tracks, "
+        f"{len(serialized['locked_vias'])} locked vias, {len(serialized['keepouts'])} keepouts)."
+    )
+
+
+def _compare_module_data(expected: dict, actual: dict, tol: float = 0.005) -> list[str]:
+    diffs: list[str] = []
+    if set(expected["footprints"]) != set(actual["footprints"]):
+        diffs.append(
+            f"footprint ref mismatch: def={sorted(expected['footprints'])} board={sorted(actual['footprints'])}"
+        )
+    else:
+        for ref, ef in expected["footprints"].items():
+            af = actual["footprints"][ref]
+            if (
+                abs(ef["x"] - af["x"]) > tol
+                or abs(ef["y"] - af["y"]) > tol
+                or abs(ef["rot"] - af["rot"]) > 0.01
+                or bool(ef["locked"]) != bool(af["locked"])
+            ):
+                diffs.append(f"footprint {ref} mismatch: def={ef} board={af}")
+    if len(expected["locked_tracks"]) != len(actual["locked_tracks"]):
+        diffs.append(
+            f"locked_tracks count mismatch: def={len(expected['locked_tracks'])} board={len(actual['locked_tracks'])}"
+        )
+    else:
+        for idx, (et, at) in enumerate(zip(expected["locked_tracks"], actual["locked_tracks"])):
+            if (
+                et["net"] != at["net"]
+                or et["layer"] != at["layer"]
+                or abs(et["width"] - at["width"]) > tol
+                or abs(et["x1"] - at["x1"]) > tol
+                or abs(et["y1"] - at["y1"]) > tol
+                or abs(et["x2"] - at["x2"]) > tol
+                or abs(et["y2"] - at["y2"]) > tol
+            ):
+                diffs.append(f"locked_track[{idx}] mismatch: def={et} board={at}")
+                break
+    if len(expected["locked_vias"]) != len(actual["locked_vias"]):
+        diffs.append(
+            f"locked_vias count mismatch: def={len(expected['locked_vias'])} board={len(actual['locked_vias'])}"
+        )
+    if expected["keepouts"] != actual["keepouts"]:
+        diffs.append(f"keepouts mismatch: def={len(expected['keepouts'])} board={len(actual['keepouts'])}")
+    return diffs
+
+
+def cmd_verify_modules(manifest: dict, vkeys: list[str]) -> None:
+    """Verify every variant's PCB_GROUPs match hardware/modules/pcb/*.json and all RF copper is locked."""
+    all_rf_nets = set(manifest["locked_rf_nets"])
+    errors: list[str] = []
+
+    for vkey in vkeys:
+        vcfg = manifest["variants"][vkey]
+        _, _, pcb_path, _ = variant_paths(manifest, vkey)
+        board = pcbnew.LoadBoard(str(pcb_path))
+
+        unlocked_rf = [
+            item.GetNetname()
+            for item in board.GetTracks()
+            if item.GetNetname() in all_rf_nets and not item.IsLocked()
+        ]
+        if unlocked_rf:
+            errors.append(f"[{vkey}] {len(unlocked_rf)} unlocked RF copper items (e.g. {sorted(set(unlocked_rf))[:5]})")
+
+        for mname in vcfg["modules"]:
+            mcfg = manifest["modules"][mname]
+            def_path = HARDWARE_DIR / mcfg["pcb_def"]
+            if not def_path.exists():
+                errors.append(f"[{vkey}] missing module definition {def_path}")
+                continue
+            expected = json.loads(def_path.read_text())
+            grp = find_group(board, mcfg["pcb_group"])
+            if grp is None:
+                errors.append(f"[{vkey}] missing PCB_GROUP '{mcfg['pcb_group']}'")
+                continue
+            ox, oy = vcfg["module_origins"][mname]
+            actual = _serialize_group(board, grp, ox, oy)
+            for diff in _compare_module_data(expected, actual):
+                errors.append(f"[{vkey}:{mname}] {diff}")
+
+    if errors:
+        for err in errors:
+            print("ERROR:", err)
+        raise RuntimeError(f"Module verification failed with {len(errors)} issue(s).")
+    print(f"Verified modules and RF locks cleanly across variants: {', '.join(vkeys)}.")
+
+
+def cmd_apply_module(
+    manifest: dict,
+    vkey: str,
+    mname: str,
+    origin_override: tuple[float, float] | None = None,
+    route_unlocked: bool = False,
+    passes: int = 20,
+    timeout: int = 600,
+    allow_drc_errors: bool = False,
+) -> None:
+    """Incrementally apply one PCB module definition to one variant in place with DRC safety."""
+    if mname not in manifest["modules"]:
+        raise ValueError(f"Unknown module '{mname}'")
+    vcfg = manifest["variants"][vkey]
+    if mname not in vcfg["modules"]:
+        raise ValueError(f"Variant '{vkey}' does not include module '{mname}'")
+    mcfg = manifest["modules"][mname]
+    def_path = HARDWARE_DIR / mcfg["pcb_def"]
+    if not def_path.exists():
+        raise FileNotFoundError(f"Module PCB definition not found: {def_path}")
+
+    mod_def = json.loads(def_path.read_text())
+    _, _, pcb_path, _ = variant_paths(manifest, vkey)
+
+    orig_pcb_bytes = pcb_path.read_bytes()
+    orig_manifest_bytes = MANIFEST_PATH.read_bytes()
+    base_v, base_u, _ = run_drc_counts(pcb_path)
+
+    if origin_override is not None:
+        ox, oy = origin_override
+        vcfg["module_origins"][mname] = [ox, oy]
+        save_manifest(manifest)
+    else:
+        ox, oy = vcfg["module_origins"][mname]
+
+    try:
+        board = pcbnew.LoadBoard(str(pcb_path))
+        grp = get_or_create_group(board, mcfg["pcb_group"])
+
+        # Remove ONLY tracks, vias, and keepout zones currently owned by this module group
+        to_delete = [
+            item for item in list(grp.GetItems())
+            if item.GetClass() in ("PCB_TRACK", "PCB_VIA", "ZONE")
+        ]
+        for item in to_delete:
+            grp.RemoveItem(item)
+            board.Delete(item)
+
+        # If the shared module defines locked copper on specific internal RF nets,
+        # clear superseded legacy copper for those same nets from mod_rf_locked.
+        module_copper_nets = {t["net"] for t in mod_def.get("locked_tracks", [])} | {
+            v["net"] for v in mod_def.get("locked_vias", [])
+        }
+        if module_copper_nets:
+            rf_grp = find_group(board, RF_LOCKED_GROUP)
+            if rf_grp is not None:
+                superseded = [
+                    item for item in list(rf_grp.GetItems())
+                    if item.GetClass() in ("PCB_TRACK", "PCB_VIA")
+                    and item.GetNetname() in module_copper_nets
+                ]
+                for item in superseded:
+                    rf_grp.RemoveItem(item)
+                    board.Delete(item)
+
+        # Update ONLY this module's footprints in place
+        moved = 0
+        for ref, fcfg in mod_def["footprints"].items():
+            fp = board.FindFootprintByReference(ref)
+            if fp is None:
+                raise RuntimeError(f"Footprint '{ref}' missing on {pcb_path}")
+            fp.SetPosition(pcbnew.VECTOR2I(pcbnew.FromMM(ox + fcfg["x"]), pcbnew.FromMM(oy + fcfg["y"])))
+            fp.SetOrientationDegrees(float(fcfg["rot"]))
+            fp.SetLocked(bool(fcfg.get("locked", False)))
+            remove_from_other_groups(board, fp, grp)
+            if not grp.ContainsItem(fp):
+                grp.AddItem(fp)
+            moved += 1
+
+        # Re-create module-owned locked RF tracks
+        added_tracks = 0
+        for tcfg in mod_def.get("locked_tracks", []):
+            net = board.FindNet(tcfg["net"])
+            if net is None:
+                raise RuntimeError(f"Net '{tcfg['net']}' not found on {pcb_path}")
+            tr = pcbnew.PCB_TRACK(board)
+            tr.SetStart(pcbnew.VECTOR2I(pcbnew.FromMM(ox + tcfg["x1"]), pcbnew.FromMM(oy + tcfg["y1"])))
+            tr.SetEnd(pcbnew.VECTOR2I(pcbnew.FromMM(ox + tcfg["x2"]), pcbnew.FromMM(oy + tcfg["y2"])))
+            tr.SetWidth(pcbnew.FromMM(tcfg["width"]))
+            tr.SetLayer(LAYER_NAME_TO_ID[tcfg["layer"]])
+            tr.SetNet(net)
+            tr.SetLocked(True)
+            board.Add(tr)
+            grp.AddItem(tr)
+            added_tracks += 1
+
+        # Re-create module-owned locked vias
+        added_vias = 0
+        for vdef in mod_def.get("locked_vias", []):
+            net = board.FindNet(vdef["net"])
+            if net is None:
+                raise RuntimeError(f"Net '{vdef['net']}' not found on {pcb_path}")
+            via = pcbnew.PCB_VIA(board)
+            via.SetPosition(pcbnew.VECTOR2I(pcbnew.FromMM(ox + vdef["x"]), pcbnew.FromMM(oy + vdef["y"])))
+            via.SetWidth(pcbnew.FromMM(vdef["width"]))
+            via.SetDrill(pcbnew.FromMM(vdef["drill"]))
+            via.SetNet(net)
+            via.SetLocked(True)
+            board.Add(via)
+            grp.AddItem(via)
+            added_vias += 1
+
+        # Re-create module-owned 4-layer keepouts
+        added_keepouts = 0
+        for kdef in mod_def.get("keepouts", []):
+            zone = pcbnew.ZONE(board)
+            zone.SetIsRuleArea(True)
+            zone.SetDoNotAllowTracks(bool(kdef["no_tracks"]))
+            zone.SetDoNotAllowVias(bool(kdef["no_vias"]))
+            zone.SetDoNotAllowZoneFills(bool(kdef["no_zone_fills"]))
+            zone.SetDoNotAllowPads(bool(kdef["no_pads"]))
+            zone.SetDoNotAllowFootprints(bool(kdef["no_footprints"]))
+            lset = pcbnew.LSET()
+            for lname in kdef["layers"]:
+                lset.AddLayer(LAYER_NAME_TO_ID[lname])
+            zone.SetLayerSet(lset)
+            outline = zone.Outline()
+            outline.NewOutline()
+            for px, py in kdef["outline"]:
+                outline.Append(pcbnew.FromMM(ox + px), pcbnew.FromMM(oy + py))
+            board.Add(zone)
+            grp.AddItem(zone)
+            added_keepouts += 1
+
+        fill_zones(board)
+        save_board_safely(pcb_path, board)
+
+        if route_unlocked:
+            cmd_route_unlocked(manifest, vkey, passes=passes, timeout=timeout)
+
+        after_v, after_u, sample_v = run_drc_counts(pcb_path)
+        if not allow_drc_errors and (after_v > base_v or after_u > base_u):
+            hint = "" if route_unlocked else " Re-run with --route-unlocked (or --allow-drc-errors for manual GUI cleanup)."
+            raise RuntimeError(
+                f"Applying '{mname}' to '{vkey}' regressed DRC "
+                f"(violations {base_v}->{after_v}, unconnected {base_u}->{after_u}; "
+                f"examples: {sample_v[:3]}). Rolled back {pcb_path.name}.{hint}"
+            )
+    except Exception:
+        pcb_path.write_bytes(orig_pcb_bytes)
+        MANIFEST_PATH.write_bytes(orig_manifest_bytes)
+        raise
+
+    print(
+        f"[{vkey}] Applied module '{mname}' at ({ox:.2f}, {oy:.2f}): "
+        f"{moved} footprints, {added_tracks} locked tracks, {added_vias} locked vias, "
+        f"{added_keepouts} keepouts (DRC: {after_v} violations, {after_u} unconnected)."
+    )
+
+
+def cmd_route_unlocked(
+    manifest: dict,
+    vkey: str,
+    passes: int = 20,
+    timeout: int = 600,
+    keep_dsn: bool = False,
+    dsn_only: bool = False,
+    import_ses: Path | None = None,
+) -> None:
+    """Autoroute ONLY unlocked non-RF nets, preserving locked RF copper and stitching GND pours."""
+    _, _, pcb_path, _ = variant_paths(manifest, vkey)
+    board = pcbnew.LoadBoard(str(pcb_path))
+    all_rf_nets = set(manifest["locked_rf_nets"])
+
+    # Enforce lock on every RF track/via before removing unlocked glue routes
+    locked_before = 0
+    removed_unlocked = 0
+    for item in list(board.GetTracks()):
+        if item.GetNetname() in all_rf_nets:
+            item.SetLocked(True)
+        if item.IsLocked():
+            locked_before += 1
+        else:
+            parent = item.GetParentGroup()
+            if parent is not None:
+                parent.RemoveItem(item)
+            board.Delete(item)
+            removed_unlocked += 1
+
+    with tempfile.TemporaryDirectory() as td:
+        tmp_pcb = Path(td) / pcb_path.name
+        pro_src = pcb_path.with_suffix(".kicad_pro")
+        if pro_src.exists():
+            shutil.copy2(pro_src, tmp_pcb.with_suffix(".kicad_pro"))
+        dsn_path = pcb_path.with_suffix(".dsn") if (keep_dsn or dsn_only) else Path(td) / f"{pcb_path.stem}.dsn"
+        ses_path = import_ses if import_ses is not None else (
+            pcb_path.with_suffix(".ses") if keep_dsn else Path(td) / f"{pcb_path.stem}.ses"
+        )
+
+        pcbnew.SaveBoard(str(tmp_pcb), board)
+        if not pcbnew.ExportSpecctraDSN(board, str(dsn_path)):
+            raise RuntimeError(f"Specctra DSN export failed for {pcb_path}")
+
+        dsn_text = dsn_path.read_text()
+        fix_count = dsn_text.count("(type fix)")
+        if locked_before > 0 and fix_count == 0:
+            raise RuntimeError(
+                f"Expected locked items to export as '(type fix)' in {dsn_path}, found 0."
+            )
+
+        if dsn_only:
+            print(
+                f"[{vkey}] Exported {dsn_path.relative_to(HARDWARE_DIR)} "
+                f"({locked_before} locked RF items as {fix_count} '(type fix)' entries)."
+            )
+            return
+
+        if import_ses is None:
+            fr_cmd = find_freerouting_cmd()
+            threads = max(1, (os.cpu_count() or 2) - 1)
+            cmd = fr_cmd + [
+                "-de", str(dsn_path.resolve()),
+                "-do", str(ses_path.resolve()),
+                "-mp", str(passes),
+                "-mt", str(threads),
+            ]
+            try:
+                subprocess.run(cmd, check=True, timeout=timeout)
+            except subprocess.TimeoutExpired as exc:
+                raise RuntimeError(
+                    f"Freerouting timed out after {timeout}s on {vkey}. "
+                    f"Freerouting 2.6+ is required (2.1.x ignores -mp pass limits); "
+                    f"upgrade Freerouting, increase --timeout, or use --dsn-only / --import-ses."
+                ) from exc
+        elif not ses_path.exists():
+            raise FileNotFoundError(f"SES file not found: {ses_path}")
+
+        routed = pcbnew.LoadBoard(str(tmp_pcb))
+        if not pcbnew.ImportSpecctraSES(routed, str(ses_path)):
+            raise RuntimeError(f"Specctra SES import failed for {pcb_path}")
+
+        locked_after = sum(1 for item in routed.GetTracks() if item.IsLocked())
+        if locked_after != locked_before:
+            raise RuntimeError(
+                f"Locked RF copper count changed across autoroute: before={locked_before}, after={locked_after}"
+            )
+
+        clamped = clamp_min_track_width(routed)
+        dangling = remove_dangling_unlocked_tracks(routed)
+        stitched = stitch_gnd_to_planes(routed)
+        fill_zones(routed)
+        save_board_safely(pcb_path, routed)
+
+    drc_v, drc_u, _ = run_drc_counts(pcb_path)
+    print(
+        f"[{vkey}] Routed unlocked nets (cleared {removed_unlocked} unlocked items, "
+        f"preserved {locked_after} locked RF items as {fix_count} '(type fix)' entries, "
+        f"clamped {clamped} narrow stubs, removed {dangling} dangling stubs, "
+        f"stitched {stitched} GND vias; DRC: {drc_v} violations, {drc_u} unconnected)."
+    )
+
+
+def cmd_build(manifest: dict, vkey: str, render: bool = True) -> None:
+    """Build and export fabrication outputs, ERC, DRC, BOM, CPL, and renders for ONE variant."""
+    vdir, sch_path, pcb_path, _ = variant_paths(manifest, vkey)
+    fab_dir = vdir / "fab"
+    fab_dir.mkdir(parents=True, exist_ok=True)
+    stem = pcb_path.stem
+
+    erc_rpt = vdir / "erc.rpt"
+    drc_rpt = vdir / "drc.rpt"
+
+    subprocess.run(
+        [KICAD_CLI, "sch", "erc", "-o", str(erc_rpt), "--severity-all", str(sch_path)],
+        check=True,
+    )
+    export_bom_from_schematic(sch_path, fab_dir / f"{stem}-BOM.csv")
+
+    subprocess.run(
+        [KICAD_CLI, "pcb", "drc", "-o", str(drc_rpt), "--severity-all", str(pcb_path)],
+        check=True,
+    )
+    subprocess.run(
+        [
+            KICAD_CLI, "pcb", "export", "gerbers", "-o", str(fab_dir),
+            "--layers", "F.Cu,In1.Cu,In2.Cu,B.Cu,F.Paste,B.Paste,F.SilkS,B.SilkS,F.Mask,B.Mask,Edge.Cuts",
+            str(pcb_path),
+        ],
+        check=True,
+    )
+    subprocess.run(
+        [
+            KICAD_CLI, "pcb", "export", "drill", "-o", str(fab_dir),
+            "--format", "excellon", "--excellon-units", "mm", "--generate-map",
+            str(pcb_path),
+        ],
+        check=True,
+    )
+    subprocess.run(
+        [
+            KICAD_CLI, "pcb", "export", "pos", "-o", str(fab_dir / f"{stem}-CPL.csv"),
+            "--format", "csv", "--units", "mm", "--side", "both", "--exclude-dnp",
+            str(pcb_path),
+        ],
+        check=True,
+    )
+
+    if render:
+        render_dir = HARDWARE_DIR / "renders"
+        render_dir.mkdir(parents=True, exist_ok=True)
+        for side, suffix in (("top", "top"), ("bottom", "bottom")):
+            subprocess.run(
+                [
+                    KICAD_CLI, "pcb", "render", "-o", str(render_dir / f"{stem}-{suffix}.png"),
+                    "--side", side, "--width", "1500", "--height", "1000",
+                    "--background", "opaque", str(pcb_path),
+                ],
+                check=True,
+            )
+
+    summary_path = HARDWARE_DIR / "erc-drc-summary.json"
+    summary = json.loads(summary_path.read_text()) if summary_path.exists() else {}
+    summary[stem] = {
+        "erc": erc_rpt.read_text()[-4000:],
+        "drc": drc_rpt.read_text()[-4000:],
+    }
+    summary_path.write_text(json.dumps(summary, indent=2) + "\n")
+
+    erc_summary = [line for line in erc_rpt.read_text().splitlines() if line.startswith(" ** ERC")]
+    drc_summary = [line for line in drc_rpt.read_text().splitlines() if line.startswith("** Found")]
+    print(f"[{vkey}] Build complete ({fab_dir.relative_to(HARDWARE_DIR)}):")
+    for line in erc_summary + drc_summary:
+        print(f"  {line.strip()}")
+
+
+def cmd_status(manifest: dict, vkeys: list[str]) -> None:
+    """Print PCB_GROUP module and locked-RF status for the selected variants."""
+    all_rf_nets = set(manifest["locked_rf_nets"])
+    for vkey in vkeys:
+        _, _, pcb_path, _ = variant_paths(manifest, vkey)
+        board = pcbnew.LoadBoard(str(pcb_path))
+        groups = sorted(list(board.Groups()), key=lambda g: g.GetName())
+        rf_locked = 0
+        rf_unlocked = 0
+        other_tracks = 0
+        for item in board.GetTracks():
+            if item.GetNetname() in all_rf_nets:
+                if item.IsLocked():
+                    rf_locked += 1
+                else:
+                    rf_unlocked += 1
+            else:
+                other_tracks += 1
+        print(f"=== {vkey} ({pcb_path.relative_to(HARDWARE_DIR)}) ===")
+        print(f"  Groups: {len(groups)} | RF copper: {rf_locked} locked, {rf_unlocked} unlocked | Non-RF items: {other_tracks}")
+        for grp in groups:
+            items = list(grp.GetItems())
+            fps = sum(1 for x in items if x.GetClass() == "FOOTPRINT")
+            trs = sum(1 for x in items if x.GetClass() == "PCB_TRACK")
+            vias = sum(1 for x in items if x.GetClass() == "PCB_VIA")
+            zones = sum(1 for x in items if x.GetClass() == "ZONE")
+            print(f"    {grp.GetName():22s}: {fps:2d} footprints, {trs:3d} tracks, {vias:2d} vias, {zones} keepouts")
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(description=__doc__)
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    p_stat = sub.add_parser("status", help="Inspect PCB_GROUP modules and RF lock status")
+    p_stat.add_argument("--variant", choices=["a455", "b107", "cdc"], help="Single variant (default: all)")
+
+    p_ver = sub.add_parser("verify-modules", help="Verify PCB_GROUPs match modules/pcb/*.json and all RF copper is locked")
+    p_ver.add_argument("--variant", choices=["a455", "b107", "cdc"], help="Single variant (default: all)")
+
+    p_init = sub.add_parser("init-groups", help="Group footprints/keepouts and lock RF copper in place")
+    p_init.add_argument("--variant", required=True, choices=["a455", "b107", "cdc"])
+    p_init.add_argument("--reset-rf-groups", action="store_true", help="Move all locked RF copper to mod_rf_locked")
+
+    p_lock = sub.add_parser("lock-rf", help="Lock all RF tracks/vias in place")
+    p_lock.add_argument("--variant", required=True, choices=["a455", "b107", "cdc"])
+
+    p_ext = sub.add_parser("extract-module", help="Extract a PCB_GROUP module to hardware/modules/pcb/<m>.json")
+    p_ext.add_argument("--variant", required=True, choices=["a455", "b107", "cdc"])
+    p_ext.add_argument("--module", required=True)
+
+    p_app = sub.add_parser("apply-module", help="Incrementally apply one PCB module to one variant in place")
+    p_app.add_argument("--variant", required=True, choices=["a455", "b107", "cdc"])
+    p_app.add_argument("--module", required=True)
+    p_app.add_argument("--origin", nargs=2, type=float, metavar=("X_MM", "Y_MM"))
+    p_app.add_argument("--route-unlocked", action="store_true")
+    p_app.add_argument("--passes", type=int, default=20)
+    p_app.add_argument("--timeout", type=int, default=600)
+    p_app.add_argument("--allow-drc-errors", action="store_true")
+
+    p_rt = sub.add_parser("route-unlocked", help="Autoroute only unlocked non-RF nets on one variant (requires Freerouting 2.6+ or --import-ses)")
+    p_rt.add_argument("--variant", required=True, choices=["a455", "b107", "cdc"])
+    p_rt.add_argument("--passes", type=int, default=20)
+    p_rt.add_argument("--timeout", type=int, default=600)
+    p_rt.add_argument("--keep-dsn", action="store_true")
+    p_rt.add_argument("--dsn-only", action="store_true", help="Export DSN with fixed RF copper and stop")
+    p_rt.add_argument("--import-ses", type=Path, help="Import an externally routed SES file instead of running Freerouting")
+
+    p_bld = sub.add_parser("build", help="Run ERC, DRC, BOM, Gerbers, drill, CPL, and renders for one variant")
+    p_bld.add_argument("--variant", required=True, choices=["a455", "b107", "cdc"])
+    p_bld.add_argument("--no-render", action="store_true")
+
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    manifest = load_manifest()
+    args = build_parser().parse_args(argv)
+
+    if args.command == "status":
+        vkeys = [args.variant] if args.variant else list(manifest["variants"].keys())
+        cmd_status(manifest, vkeys)
+    elif args.command == "verify-modules":
+        vkeys = [args.variant] if args.variant else list(manifest["variants"].keys())
+        cmd_verify_modules(manifest, vkeys)
+    elif args.command == "init-groups":
+        cmd_init_groups(manifest, args.variant, reset_rf_groups=args.reset_rf_groups)
+    elif args.command == "lock-rf":
+        cmd_lock_rf(manifest, args.variant)
+    elif args.command == "extract-module":
+        cmd_extract_module(manifest, args.variant, args.module)
+    elif args.command == "apply-module":
+        origin = (args.origin[0], args.origin[1]) if args.origin else None
+        cmd_apply_module(
+            manifest,
+            args.variant,
+            args.module,
+            origin_override=origin,
+            route_unlocked=args.route_unlocked,
+            passes=args.passes,
+            timeout=args.timeout,
+            allow_drc_errors=args.allow_drc_errors,
+        )
+    elif args.command == "route-unlocked":
+        cmd_route_unlocked(
+            manifest,
+            args.variant,
+            passes=args.passes,
+            timeout=args.timeout,
+            keep_dsn=args.keep_dsn,
+            dsn_only=args.dsn_only,
+            import_ses=args.import_ses,
+        )
+    elif args.command == "build":
+        cmd_build(manifest, args.variant, render=not args.no_render)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

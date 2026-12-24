@@ -1,0 +1,82 @@
+{
+  "module": "si5351_clock",
+  "title": "Si5351 Clock and TX Switches",
+  "pcb_group": "mod_si5351_clock",
+  "shared": true,
+  "variants": [
+    "a455",
+    "b107",
+    "cdc"
+  ],
+  "footprints": {
+    "C11": {
+      "x": -6.0,
+      "y": -6.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "C12": {
+      "x": 6.0,
+      "y": -6.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "C13": {
+      "x": -6.0,
+      "y": 8.0,
+      "rot": 90.0,
+      "locked": false
+    },
+    "C14": {
+      "x": 6.0,
+      "y": 8.0,
+      "rot": 90.0,
+      "locked": false
+    },
+    "C15": {
+      "x": 16.0,
+      "y": -8.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "C16": {
+      "x": 28.0,
+      "y": -8.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "R10": {
+      "x": 22.0,
+      "y": -2.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "U2": {
+      "x": 0.0,
+      "y": 0.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "U5": {
+      "x": 16.0,
+      "y": -2.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "U6": {
+      "x": 28.0,
+      "y": -2.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "Y1": {
+      "x": 0.0,
+      "y": 8.0,
+      "rot": 0.0,
+      "locked": false
+    }
+  },
+  "locked_tracks": [],
+  "locked_vias": [],
+  "keepouts": []
+}

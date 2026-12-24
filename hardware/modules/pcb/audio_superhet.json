@@ -1,0 +1,99 @@
+{
+  "module": "audio_superhet",
+  "title": "Superhet Audio Conditioning",
+  "pcb_group": "mod_audio_superhet",
+  "shared": true,
+  "variants": [
+    "a455",
+    "b107"
+  ],
+  "footprints": {
+    "C27": {
+      "x": -14.0,
+      "y": -4.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "C28": {
+      "x": -8.0,
+      "y": 0.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "C29": {
+      "x": 8.0,
+      "y": 0.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "C32": {
+      "x": -2.0,
+      "y": 8.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "C35": {
+      "x": 22.0,
+      "y": 26.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "R16": {
+      "x": -8.0,
+      "y": -4.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "R17": {
+      "x": -2.0,
+      "y": -4.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "R18": {
+      "x": -14.0,
+      "y": 0.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "R23": {
+      "x": -8.0,
+      "y": 8.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "R26": {
+      "x": 22.0,
+      "y": -6.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "R27": {
+      "x": 22.0,
+      "y": -2.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "R28": {
+      "x": -26.0,
+      "y": 28.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "R29": {
+      "x": -20.0,
+      "y": 28.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "U8": {
+      "x": 0.0,
+      "y": 0.0,
+      "rot": 0.0,
+      "locked": false
+    }
+  },
+  "locked_tracks": [],
+  "locked_vias": [],
+  "keepouts": []
+}

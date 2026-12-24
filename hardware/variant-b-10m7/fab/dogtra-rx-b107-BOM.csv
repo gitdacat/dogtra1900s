@@ -12,8 +12,8 @@ Comment,Designator,Footprint,LCSC,Qty,DNP
 100pF,C36,Capacitor_SMD:C_0603_1608Metric,C14858,1,DNP
 220pF,C37,Capacitor_SMD:C_0603_1608Metric,C1604,1,DNP
 1nF,"C38,C39",Capacitor_SMD:C_0603_1608Metric,C1588,2,DNP
-100nF,C40,Capacitor_SMD:C_0603_1608Metric,C14663,1,DNP
 10uF,"C4,C6,C8,C9",Capacitor_SMD:C_0603_1608Metric,C19702,4,
+100nF,C40,Capacitor_SMD:C_0603_1608Metric,C14663,1,DNP
 7-50pF,CV1,Capacitor_SMD:C_Trimmer_Murata_TZB4-A,C125363,1,
 LED,D1,LED_SMD:LED_0603_1608Metric,C2286,1,
 BAT54S,D3,Package_TO_SOT_SMD:SOT-23,C47546,1,
@@ -27,8 +27,8 @@ WIRE_ANT,J2,dogtra:WIRE_PAD,,1,
 TUNE1,JP2,Jumper:SolderJumper-2_P1.3mm_Open_Pad1.0x1.5mm,,1,
 TUNE2,JP3,Jumper:SolderJumper-2_P1.3mm_Open_Pad1.0x1.5mm,,1,
 TUNE3,JP4,Jumper:SolderJumper-2_P1.3mm_Open_Pad1.0x1.5mm,,1,
-4.7uH,L2,Inductor_SMD:L_0603_1608Metric,C2921054,1,
 1uH,"L1,L3",Inductor_SMD:L_0603_1608Metric,C395005,2,DNP
+4.7uH,L2,Inductor_SMD:L_0603_1608Metric,C2921054,1,
 1uH,L4,Inductor_SMD:L_0603_1608Metric,C395005,1,
 22R,R10,Resistor_SMD:R_0603_1608Metric,C23345,1,
 100R,R11,Resistor_SMD:R_0603_1608Metric,C22775,1,

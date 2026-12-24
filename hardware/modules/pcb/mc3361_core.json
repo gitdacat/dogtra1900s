@@ -1,0 +1,105 @@
+{
+  "module": "mc3361_core",
+  "title": "MC3361 Superhet Core",
+  "pcb_group": "mod_mc3361_core",
+  "shared": true,
+  "variants": [
+    "a455",
+    "b107"
+  ],
+  "footprints": {
+    "C20": {
+      "x": -10.0,
+      "y": -4.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "C21": {
+      "x": -10.0,
+      "y": 0.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "C22": {
+      "x": -10.0,
+      "y": 4.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "C23": {
+      "x": 8.0,
+      "y": -6.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "C24": {
+      "x": -4.0,
+      "y": -10.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "C33": {
+      "x": 14.0,
+      "y": 22.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "C34": {
+      "x": -34.0,
+      "y": 18.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "R12": {
+      "x": -10.0,
+      "y": -10.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "R15": {
+      "x": 20.0,
+      "y": 0.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "R21": {
+      "x": 18.0,
+      "y": 14.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "R22": {
+      "x": 24.0,
+      "y": 14.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "R24": {
+      "x": 8.0,
+      "y": 22.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "R25": {
+      "x": 20.0,
+      "y": 22.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "R33": {
+      "x": -29.0,
+      "y": 18.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "U4": {
+      "x": 0.0,
+      "y": 0.0,
+      "rot": 0.0,
+      "locked": false
+    }
+  },
+  "locked_tracks": [],
+  "locked_vias": [],
+  "keepouts": []
+}

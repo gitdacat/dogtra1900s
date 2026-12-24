@@ -1,0 +1,112 @@
+{
+  "module": "envelope",
+  "title": "Envelope Detector",
+  "pcb_group": "mod_envelope",
+  "shared": true,
+  "variants": [
+    "a455",
+    "b107",
+    "cdc"
+  ],
+  "footprints": {
+    "C30": {
+      "x": 5.0,
+      "y": 6.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "C31": {
+      "x": -6.0,
+      "y": 18.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "C41": {
+      "x": -6.0,
+      "y": 0.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "C42": {
+      "x": -11.0,
+      "y": 6.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "C43": {
+      "x": -1.0,
+      "y": 18.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "D3": {
+      "x": 0.0,
+      "y": 6.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "L4": {
+      "x": -16.0,
+      "y": 6.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "R19": {
+      "x": -16.0,
+      "y": 12.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "R20": {
+      "x": -16.0,
+      "y": 18.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "R30": {
+      "x": -11.0,
+      "y": 18.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "R34": {
+      "x": 6.0,
+      "y": 0.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "R35": {
+      "x": -6.0,
+      "y": 6.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "R36": {
+      "x": -2.0,
+      "y": 12.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "R37": {
+      "x": 3.0,
+      "y": 12.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "U10": {
+      "x": 0.0,
+      "y": 0.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "U11": {
+      "x": -9.0,
+      "y": 12.0,
+      "rot": 0.0,
+      "locked": false
+    }
+  },
+  "locked_tracks": [],
+  "locked_vias": [],
+  "keepouts": []
+}

@@ -1,0 +1,92 @@
+{
+  "module": "audio_dc",
+  "title": "Direct Conversion Audio Conditioning",
+  "pcb_group": "mod_audio_dc",
+  "shared": false,
+  "variants": [
+    "cdc"
+  ],
+  "footprints": {
+    "C23": {
+      "x": -6.0,
+      "y": -2.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "C24": {
+      "x": 8.0,
+      "y": 0.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "C27": {
+      "x": -6.0,
+      "y": -6.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "R14": {
+      "x": 0.0,
+      "y": -6.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "R15": {
+      "x": 6.0,
+      "y": -6.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "R18": {
+      "x": 12.0,
+      "y": -2.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "R21": {
+      "x": 12.0,
+      "y": -6.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "R24": {
+      "x": 12.0,
+      "y": 0.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "R26": {
+      "x": 0.0,
+      "y": 6.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "R27": {
+      "x": 6.0,
+      "y": 6.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "R38": {
+      "x": -18.0,
+      "y": 6.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "R39": {
+      "x": -12.0,
+      "y": 6.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "U8": {
+      "x": 0.0,
+      "y": 0.0,
+      "rot": 0.0,
+      "locked": false
+    }
+  },
+  "locked_tracks": [],
+  "locked_vias": [],
+  "keepouts": []
+}

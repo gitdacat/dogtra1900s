@@ -1,0 +1,74 @@
+{
+  "module": "rx_direct_conv",
+  "title": "Direct Conversion Detector",
+  "pcb_group": "mod_rx_direct_conv",
+  "shared": false,
+  "variants": [
+    "cdc"
+  ],
+  "footprints": {
+    "C20": {
+      "x": -6.0,
+      "y": -4.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "C21": {
+      "x": 6.0,
+      "y": -4.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "C22": {
+      "x": 6.0,
+      "y": 0.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "C34": {
+      "x": -26.0,
+      "y": 16.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "D2": {
+      "x": 0.0,
+      "y": 0.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "L2": {
+      "x": 0.0,
+      "y": -4.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "R12": {
+      "x": -6.0,
+      "y": 0.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "R13": {
+      "x": 12.0,
+      "y": 0.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "R22": {
+      "x": 12.0,
+      "y": -4.0,
+      "rot": 0.0,
+      "locked": false
+    },
+    "R23": {
+      "x": 12.0,
+      "y": -8.0,
+      "rot": 0.0,
+      "locked": false
+    }
+  },
+  "locked_tracks": [],
+  "locked_vias": [],
+  "keepouts": []
+}
