@@ -1,12 +1,12 @@
 %TF.GenerationSoftware,KiCad,Pcbnew,10.0.9*%
-%TF.CreationDate,2026-12-25T23:53:51+08:00*%
+%TF.CreationDate,2026-12-26T00:14:40+08:00*%
 %TF.ProjectId,dogtra-rx-b107,646f6774-7261-42d7-9278-2d623130372e,rev?*%
 %TF.SameCoordinates,Original*%
 %TF.FileFunction,Soldermask,Top*%
 %TF.FilePolarity,Negative*%
 %FSLAX46Y46*%
 G04 Gerber Fmt 4.6, Leading zero omitted, Abs format (unit mm)*
-G04 Created by KiCad (PCBNEW 10.0.9) date 2026-12-25 23:53:51*
+G04 Created by KiCad (PCBNEW 10.0.9) date 2026-12-26 00:14:40*
 %MOMM*%
 %LPD*%
 G01*
@@ -325,7 +325,7 @@ X62825000Y-25500000D03*
 %TD*%
 D10*
 %TO.C,J301*%
-X62000000Y-50400000D03*
+X72600000Y-52800000D03*
 %TD*%
 D17*
 %TO.C,C402*%
@@ -339,7 +339,7 @@ X67099999Y-55725000D03*
 %TD*%
 D12*
 %TO.C,TP301*%
-X69500000Y-50400000D03*
+X66500000Y-50400000D03*
 %TD*%
 D13*
 %TO.C,R503*%
