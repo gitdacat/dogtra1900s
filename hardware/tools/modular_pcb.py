@@ -98,6 +98,31 @@ def fill_zones(board: pcbnew.BOARD) -> None:
     filler.Fill(board.Zones())
 
 
+def _norm_deg(angle: float) -> float:
+    """Wrap a degree value into [0, 360) after 0.01-degree rounding."""
+    wrapped = round(angle, 2) % 360.0
+    if wrapped < 0.0:
+        wrapped += 360.0
+    if wrapped >= 360.0:
+        wrapped = 0.0
+    return wrapped
+
+
+def _ref_local_placement(fp: pcbnew.FOOTPRINT) -> tuple[float, float, float]:
+    """Return the reference offset and angle in the footprint's local frame.
+
+    KiCad stores footprint text `x/y` in the footprint local frame;
+    `GetFPRelativePosition()` matches those file coordinates. The stored
+    text angle is the board angle, so the local angle is board text angle
+    minus the footprint orientation. Rotating the footprint keeps these
+    local values unchanged and carries the reference with the part.
+    """
+    rf = fp.Reference()
+    rel = rf.GetFPRelativePosition()
+    local_rot = _norm_deg(rf.GetTextAngleDegrees() - fp.GetOrientationDegrees())
+    return round(pcbnew.ToMM(rel.x), 4), round(pcbnew.ToMM(rel.y), 4), local_rot
+
+
 def run_drc_counts(pcb_path: Path) -> tuple[int, int, list[str]]:
     """Run KiCad DRC in a scratch copy so local .kicad_prl/lockfiles are never mutated."""
     with tempfile.TemporaryDirectory() as td:
@@ -865,7 +890,7 @@ def _serialize_group(board: pcbnew.BOARD, grp: pcbnew.PCB_GROUP, ox: float, oy: 
             fp = pcbnew.Cast_to_FOOTPRINT(item)
             pos = fp.GetPosition()
             rf = fp.Reference()
-            rpos = rf.GetPosition()
+            ref_x, ref_y, ref_rot = _ref_local_placement(fp)
             footprints[fp.GetReference()] = {
                 "x": round(pcbnew.ToMM(pos.x) - ox, 4),
                 "y": round(pcbnew.ToMM(pos.y) - oy, 4),
@@ -873,9 +898,9 @@ def _serialize_group(board: pcbnew.BOARD, grp: pcbnew.PCB_GROUP, ox: float, oy: 
                 "locked": bool(fp.IsLocked()),
                 "ref": {
                     "layer": board.GetLayerName(rf.GetLayer()),
-                    "x": round(pcbnew.ToMM(rpos.x - pos.x), 4),
-                    "y": round(pcbnew.ToMM(rpos.y - pos.y), 4),
-                    "rot": round(rf.GetTextAngleDegrees(), 2),
+                    "x": ref_x,
+                    "y": ref_y,
+                    "rot": ref_rot,
                     "size": round(pcbnew.ToMM(rf.GetTextHeight()), 4),
                     "thickness": round(pcbnew.ToMM(rf.GetTextThickness()), 4),
                     "visible": bool(rf.IsVisible()),
@@ -1288,8 +1313,11 @@ def cmd_apply_module(
                 if lid < 0:
                     raise ValueError(f"Unknown layer '{rcfg['layer']}' for footprint {ref} ref")
                 rf.SetLayer(lid)
-                rf.SetPosition(pcbnew.VECTOR2I(pcbnew.FromMM(fp_x + rcfg["x"]), pcbnew.FromMM(fp_y + rcfg["y"])))
-                rf.SetTextAngleDegrees(float(rcfg["rot"]))
+                rf.SetFPRelativePosition(
+                    pcbnew.VECTOR2I(pcbnew.FromMM(float(rcfg["x"])), pcbnew.FromMM(float(rcfg["y"])))
+                )
+                # Stored rot is local to the footprint; KiCad text angle is the board angle.
+                rf.SetTextAngleDegrees(float(fcfg["rot"]) + float(rcfg["rot"]))
                 sz = pcbnew.FromMM(float(rcfg["size"]))
                 rf.SetTextWidth(sz)
                 rf.SetTextHeight(sz)

@@ -46,9 +46,9 @@
       "locked": false,
       "ref": {
         "layer": "F.Silkscreen",
-        "x": 0.0,
-        "y": 2.45,
-        "rot": 0.0,
+        "x": -2.45,
+        "y": 0.0,
+        "rot": 270.0,
         "size": 0.8,
         "thickness": 0.15,
         "visible": true
@@ -61,9 +61,9 @@
       "locked": false,
       "ref": {
         "layer": "F.Silkscreen",
-        "x": 1.05,
-        "y": 2.45,
-        "rot": 0.0,
+        "x": -2.45,
+        "y": 1.05,
+        "rot": 270.0,
         "size": 0.8,
         "thickness": 0.15,
         "visible": true
