@@ -17,8 +17,8 @@ The work stays low budget and low power. Parts should be available from JLCPCB o
 - [`hardware/`](hardware/) — KiCad 10 capture-board designs, libraries, manufacturing files, renders, scripts, and part availability notes. The design is finished in a single order with no reorder, using multiple board variants so the one order covers the cases that could fail:
   - [`hardware/README.md`](hardware/README.md) — chosen hardware approach, folder layout, board stackup, variants, power, header pinout, circuit overview, stuffing/DNP roles, fabrication files, and ERC/DRC status.
   - [`hardware/parts.md`](hardware/parts.md) — part selection, alternate candidates, rejected parts, pre-assembly availability notes, and BOM/LCSC discrepancies.
-  - [`hardware/pre-ordering-checklist.md`](hardware/pre-ordering-checklist.md) — self-contained pre-production and pre-ordering checks for Variants A, B, and C.
-  - [`hardware/clearance-checklist.md`](hardware/clearance-checklist.md) — fabrication, RF, and assembly clearance targets for JLCPCB and PCBWay.
+  - [`hardware/checklist-pre-ordering.md`](hardware/checklist-pre-ordering.md) — self-contained pre-production and pre-ordering checks for Variants A, B, and C.
+  - [`hardware/checklist-clearance.md`](hardware/checklist-clearance.md) — fabrication, RF, and assembly clearance targets for JLCPCB and PCBWay.
   - [`hardware/modules/`](hardware/modules/) — shared hierarchical schematic sub-sheets, module manifest, and relative-coordinate PCB module definitions.
   - `hardware/variant-*/` — KiCad variant projects (`variant-a-455/`, `variant-b-10m7/`, `variant-c-dc/`), ERC/DRC reports, and `fab/` manufacturing outputs.
   - [`hardware/lib/`](hardware/lib/) — shared custom KiCad symbol and footprint libraries.

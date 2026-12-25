@@ -1,6 +1,6 @@
 # Pre-ordering checklist
 
-Complete this checklist on Variants A, B, and C before placing the single capture-board order. Each item is a pass/fail check. Fabrication, RF, and assembly clearance targets live in [`clearance-checklist.md`](clearance-checklist.md) and are not repeated here.
+Complete this checklist on Variants A, B, and C before placing the single capture-board order. Each item is a pass/fail check. Fabrication, RF, and assembly clearance targets live in [`checklist-clearance.md`](checklist-clearance.md) and are not repeated here.
 
 Designators, net names, and file paths below match the current capture-board files. Variant scope is marked where a check does not apply to every board.
 
@@ -47,7 +47,7 @@ Run scriptable checks on one variant at a time. Copy `hardware/` into a temporar
 - [ ] Cross-variant designator uniqueness: the same designator is used on more than one variant only for the same part in both function and specification, and in the same module where that applies. Variant-only parts stay in their own blocks (`FL701` / `FL702` / `JP701` / `C701` on A; `FL801` / `FL802` / `C802` on B; `D901` / `U951` on C).
 - [ ] Deliberate RF, LO, crystal, loop, and tuning copper is locked (`SetLocked(True)`) or sits in a locked `PCB_GROUP` (`mod_*` or `mod_rf_locked`). Shared RF copper that is meant to be reused lives in `hardware/modules/pcb/*.json` rather than remaining unlocked for autorouting. Autorouting is used only on remaining unlocked non-RF nets.
 - [ ] Antenna-loop and tuning 4-layer keepouts block non-antenna tracks, vias, and zone fills on `F.Cu`, `In1.Cu`, `In2.Cu`, and `B.Cu`. Current keepouts in `hardware/modules/pcb/antenna_rf.json` and on each PCB still have tracks allowed (`no_tracks`: false / `(tracks allowed)`), so this item fails until those keepouts block tracks.
-- [ ] Clearances and `.kicad_pro` rule minima meet [`clearance-checklist.md`](clearance-checklist.md), including the recorded Board Setup gaps.
+- [ ] Clearances and `.kicad_pro` rule minima meet [`checklist-clearance.md`](checklist-clearance.md), including the recorded Board Setup gaps.
 - [ ] Part-to-part SMD spacing is checked on A, B, and C. JLCPCB publishes recommended SMD spacing: [Minimum Spacing Requirements for SMD Components](https://jlcpcb.com/help/article/minimum-spacing-for-smd-components). PCBWay [assembly capabilities](https://www.pcbway.com/assembly-capabilities.html) do not list a part-to-part clearance. A [PCBWay layout article](https://www.pcbway.com/blog/PCB_Design_Layout/12_PCB_Layout_Guidelines_for_Better_Component_Placement_2801c08b.html) gives 0.3 mm between same-type SMT parts as a preliminary reference and states that the figure is not a manufacturing standard.
 - [ ] Every IC ground pad connects to an inner ground plane, with no open islands. Specifically confirm `U201` pin 8 on B and C, and `U951` pin 2 on C. [`hardware/README.md`](README.md) currently records those pads as open.
 - [ ] Outer-layer ground pours have no leftover islands on `F.Cu` or `B.Cu`. Ground vias stitch across signal crossings so return current is not forced around a split.
