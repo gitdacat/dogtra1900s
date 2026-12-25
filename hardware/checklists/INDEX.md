@@ -1,6 +1,6 @@
 # Capture-board checklists
 
-Complete these checklists on Variants A, B, and C before placing the single capture-board order. Each checkbox is a pass/fail check. Where a check is a judgment rather than a numeric rule, record pass, fix, or accept-risk against the stated goal.
+Complete these checklists on Variants A, B, and C before placing the single capture-board order. Numeric rules are pass/fail. Judgment checks record pass, fix, or accept-risk against the stated goal.
 
 Refer to modules and component roles, not board-specific reference labels. Module names follow [`hardware/modules/manifest.json`](../modules/manifest.json). Net names below are architectural signal names. Variant scope is marked where a check does not apply to every board. The IF discriminator bypass jumper is Variant A only. `LIM_IN` and the quadrature tank (`QUAD`) are on Variants A and B only.
 

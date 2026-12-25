@@ -1,6 +1,6 @@
 # Requirements, variant coverage, and board outline
 
-See [`INDEX.md`](INDEX.md) for completion order, shared notes, related documents, and skill pointers. Where a check is a judgment rather than a numeric rule, record pass, fix, or accept-risk against the stated goal.
+See [`INDEX.md`](INDEX.md) for completion order, shared notes, related documents, and skill pointers. Numeric rules are pass/fail. Judgment checks record pass, fix, or accept-risk against the stated goal.
 
 - [ ] Variants A (`variant-a-455/`), B (`variant-b-10m7/`), and C (`variant-c-dc/`) together cover the intended receive fallbacks in [`hardware/README.md`](../README.md) and meet [`docs/requirements.md`](../../docs/requirements.md): separate 27.195 MHz path, receive first, shared-antenna isolation, FM/FSK and OOK capture outputs, about 8.27 kHz narrowband coverage plus wider and direct-conversion fallbacks, 3.3 V header interface, and single-order pre-assembly. Goal: the single order still captures the unpublished 1900S signal if the first receive guess is wrong.
 - [ ] Each board outline is 75 mm × 100 mm (width × height), or a larger outline that both JLCPCB and PCBWay can fabricate and assemble. The printed 27.195 MHz loop antenna in `antenna_rf` sits on a board edge that leaves the keepout, shunt tuning capacitors and trimmer capacitor, and the external wire-antenna pad usable. Goal: keep the loop clear of nearby copper and still allow a wire-antenna fallback.
