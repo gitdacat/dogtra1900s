@@ -1,6 +1,6 @@
 # Clearance checklist (4-layer, 1.6 mm, 1 oz outer, JLCPCB / PCBWay)
 
-Applies alongside component-specific footprint clearances. Because this board is low-voltage (3.3 V / 5 V only), high-voltage creepage/clearance rules do not apply. The full pre-ordering sequence is in [`checklist-pre-ordering.md`](checklist-pre-ordering.md).
+Applies alongside component-specific footprint clearances. Because this board is low-voltage (3.3 V / 5 V only), high-voltage creepage/clearance rules do not apply. The full pre-ordering sequence is in [`checklist-pre-ordering.md`](checklist-pre-ordering.md). Where a check is a judgment rather than a numeric rule, record pass, fix, or accept-risk against the stated goal.
 
 Designators and net names below match the capture-board files on `main` after the module-block renumbering. `JP701` is Variant A only. `LIM_IN` and the quadrature tank (`QUAD`) are on Variants A and B only.
 
@@ -19,20 +19,20 @@ Designators and net names below match the capture-board files on `main` after th
 
 ## Signal, RF, and grounding (27.195 MHz + IF + digital)
 
-- [ ] Antenna loop (`AE301`) and tuning traces (`JP301`–`JP303`): keepout clear of GND/power pours, vias, and unrelated traces on all 4 layers
-- [ ] RF / LO nets (`ANT`, `RX_IN`, `TX_RF`, `TX_SW`, `PA_IN`, `PA_OUT`, `LO_RX`, `TX_TONE0`, `TX_TONE1`): extra spacing from unrelated signals (aim >= 0.3–0.5 mm / ~2–3× trace width where space allows)
-- [ ] Sensitive analog / IF nets (`ADC_AUDIO`, `ADC_ENV`, `LIM_IN` on A and B, quadrature tank `QUAD` on A and B): separated from switching digital lines (`I2C_SDA`, `I2C_SCL`, `FSK_SEL`, `TX_EN`, `RX_MUTE`)
-- [ ] High-impedance / tuning nodes (`AE301`, `C302`–`C305`, `CV301`): short leads and minimal stray coupling to neighboring copper/planes
-- [ ] Return-path continuity: no split planes or unrelated slots directly beneath RF, clock, or IF traces
+- [ ] Antenna-loop and tuning keepouts distinguish intentional `F.Cu` RF copper from prohibited copper. The antenna-loop keepout (`AE301`) allows only the loop copper itself on `F.Cu`. The tuning-trace keepout (`JP301`–`JP303`, `TP301`) allows only the intentional tuning traces and pads on `F.Cu`. Prohibited on all 4 layers (`F.Cu`, `In1.Cu`, `In2.Cu`, `B.Cu`): `GND`/power pours, vias, and any non-antenna / non-tuning tracks. Nearby copper or vias detune the 27.195 MHz loop inductance and lower Q.
+- [ ] RF / LO nets (`ANT`, `RX_IN`, `TX_RF`, `TX_SW`, `PA_IN`, `PA_OUT`, `LO_RX`, `TX_TONE0`, `TX_TONE1`): extra spacing from unrelated signals (aim >= 0.3–0.5 mm / ~2–3× trace width where space allows). Goal: close digital or power copper couples noise and LO energy into the RF path.
+- [ ] Sensitive analog / IF nets (`ADC_AUDIO`, `ADC_ENV`, `LIM_IN` on A and B, quadrature tank `QUAD` on A and B): separated from switching digital lines (`I2C_SDA`, `I2C_SCL`, `FSK_SEL`, `TX_EN`, `RX_MUTE`). Goal: digital edges on those lines show up as audio or envelope noise.
+- [ ] High-impedance / tuning nodes (`AE301`, `C302`–`C305`, `CV301`): short leads and minimal stray coupling to neighboring copper/planes. Goal: extra capacitance or coupling shifts 27.195 MHz resonance and lowers loop Q.
+- [ ] Return-path continuity: `In1.Cu` (`GND`) and `In2.Cu` (`GND2`) stay unbroken solid reference planes beneath RF, clock, and IF traces, with no split planes or unrelated slots directly under those traces. Ground vias stitch `F.Cu`, `In1.Cu`, `In2.Cu`, and `B.Cu` together across signal crossings and around keepout and board edges. Broken inner planes disrupt return current. Outer-layer (`F.Cu` / `B.Cu`) pours may have small gaps from normal track, pad, via, and mounting-hole clearances and from the intentional antenna/tuning keepouts. Any detached or floating outer-layer `GND` island is either stitched to the inner planes with ground vias or removed. Floating islands can act as stray resonators or stubs near 27.195 MHz and shift coupling.
 
 ## Mechanical, assembly, and rework
 
-- [ ] Component courtyard-to-courtyard clearance: no overlaps across all parts (including DNP footprints if you may hand-solder them later)
-- [ ] Tall/edge parts and connectors (`J101`, `J102`, `J301`, `CV301`): clear access for headers, wire leads, and tuning screwdriver on `CV301`
-- [ ] Solder jumpers (`JP101`, `JP301`–`JP303`, and Variant A `JP701`): space around pads for cutting traces and soldering without hitting adjacent parts
-- [ ] Mounting holes (`H1`–`H4`): screw-head / standoff / washer keepout clear of copper, vias, and SMD bodies
-- [ ] Test points (`TP101`–`TP109`, `TP301`): probe clearance from neighboring components and board edge
-- [ ] SMT-to-board-edge margin: keep ceramic caps and fragile parts back from routed/V-cut edges to avoid flex cracking during depaneling
+- [ ] Component courtyard-to-courtyard clearance: no overlaps across all parts (including DNP footprints if you may hand-solder them later). Goal: overlapping courtyards block placement or later hand fitting.
+- [ ] Tall/edge parts and connectors (`J101`, `J102`, `J301`, `CV301`): clear access for headers, wire leads, and tuning screwdriver on `CV301`. Goal: a blocked trimmer or header cannot be wired or tuned after assembly.
+- [ ] Solder jumpers (`JP101`, `JP301`–`JP303`, and Variant A `JP701`): space around pads for cutting traces and soldering without hitting adjacent parts. Goal: a crowded jumper cannot be opened or bridged cleanly.
+- [ ] Mounting holes (`H1`–`H4`): screw-head / standoff / washer keepout clear of copper, vias, and SMD bodies. Goal: hardware can short copper or crack a nearby ceramic part.
+- [ ] Test points (`TP101`–`TP109`, `TP301`): probe clearance from neighboring components and board edge. Goal: a probe must reach the pad without shorting a neighbor or slipping off the board.
+- [ ] SMT-to-board-edge margin: keep ceramic caps and fragile parts back from routed/V-cut edges to avoid flex cracking during depaneling.
 
 ## References
 
