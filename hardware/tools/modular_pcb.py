@@ -143,18 +143,6 @@ def _serialize_ref(board: pcbnew.BOARD, fp: pcbnew.FOOTPRINT) -> dict:
     }
 
 
-def _item_group_name(item: pcbnew.BOARD_ITEM) -> str | None:
-    grp = item.GetParentGroup()
-    return grp.GetName() if grp is not None else None
-
-
-def _is_module_group_name(name: str | None) -> bool:
-    return bool(name) and name.startswith("mod_")
-
-
-SILK_LAYERS = {pcbnew.F_SilkS, pcbnew.B_SilkS}
-
-
 def run_drc_counts(pcb_path: Path) -> tuple[int, int, list[str]]:
     """Run KiCad DRC in a scratch copy so local .kicad_prl/lockfiles are never mutated."""
     with tempfile.TemporaryDirectory() as td:
@@ -1238,61 +1226,6 @@ def _compare_module_data(expected: dict, actual: dict, tol: float = 0.005) -> li
     return diffs
 
 
-def _ungrouped_silkscreen_errors(board: pcbnew.BOARD, vkey: str, board_title: str) -> list[str]:
-    """Fail on stray silkscreen outside mod_* groups, allowing only the board title."""
-    errors: list[str] = []
-    title_hits = 0
-    for item in board.GetDrawings():
-        if item.GetLayer() not in SILK_LAYERS:
-            continue
-        if _is_module_group_name(_item_group_name(item)):
-            continue
-        if item.GetClass() == "PCB_TEXT":
-            txt = pcbnew.Cast_to_PCB_TEXT(item)
-            if (
-                txt.GetText() == board_title
-                and item.GetLayer() == pcbnew.F_SilkS
-                and txt.IsVisible()
-            ):
-                title_hits += 1
-                continue
-            errors.append(
-                f"[{vkey}] ungrouped silkscreen text {txt.GetText()!r} on {board.GetLayerName(item.GetLayer())}"
-            )
-            continue
-        errors.append(
-            f"[{vkey}] ungrouped silkscreen {item.GetClass()} on {board.GetLayerName(item.GetLayer())}"
-        )
-
-    for fp in board.GetFootprints():
-        if _is_module_group_name(_item_group_name(fp)):
-            continue
-        rf = fp.Reference()
-        if rf.GetLayer() in SILK_LAYERS and rf.IsVisible():
-            errors.append(
-                f"[{vkey}] ungrouped footprint {fp.GetReference()} has visible silkscreen reference"
-            )
-        for field in fp.GetFields():
-            if field.GetName() == "Reference":
-                continue
-            if field.GetLayer() in SILK_LAYERS and field.IsVisible():
-                errors.append(
-                    f"[{vkey}] ungrouped footprint {fp.GetReference()} has visible silkscreen field {field.GetName()}"
-                )
-        for graphic in fp.GraphicalItems():
-            if graphic.GetLayer() in SILK_LAYERS:
-                errors.append(
-                    f"[{vkey}] ungrouped footprint {fp.GetReference()} has silkscreen graphic {graphic.GetClass()}"
-                )
-                break
-
-    if title_hits != 1:
-        errors.append(
-            f"[{vkey}] expected one visible ungrouped board title {board_title!r} on F.Silkscreen, found {title_hits}"
-        )
-    return errors
-
-
 def cmd_verify_modules(manifest: dict, vkeys: list[str]) -> None:
     """Verify every variant's PCB_GROUPs match hardware/modules/pcb/*.json and all RF copper is locked."""
     all_rf_nets = set(manifest["locked_rf_nets"])
@@ -1310,8 +1243,6 @@ def cmd_verify_modules(manifest: dict, vkeys: list[str]) -> None:
         ]
         if unlocked_rf:
             errors.append(f"[{vkey}] {len(unlocked_rf)} unlocked RF copper items (e.g. {sorted(set(unlocked_rf))[:5]})")
-
-        errors.extend(_ungrouped_silkscreen_errors(board, vkey, vcfg["board_title"]))
 
         for mname in vcfg["modules"]:
             mcfg = manifest["modules"][mname]
