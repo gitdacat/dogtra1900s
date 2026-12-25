@@ -20,7 +20,7 @@
 		)
 		(uuid "c7885496-81eb-5ec7-9ea9-50650b29bce6")
 	)
-	(text "J1 expects 3.3 V from the external ESP32-C3 board. Do not feed 5 V."
+	(text "J101 expects 3.3 V from the external ESP32-C3 board. Do not feed 5 V."
 		(exclude_from_sim no)
 		(at 25.4 22.86 0)
 		(effects

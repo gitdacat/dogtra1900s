@@ -9,74 +9,174 @@
     "cdc"
   ],
   "footprints": {
-    "C11": {
+    "C201": {
       "x": -6.0,
       "y": -6.0,
       "rot": 0.0,
-      "locked": false
+      "locked": false,
+      "ref": {
+        "layer": "F.Silkscreen",
+        "x": -1.4,
+        "y": -1.75,
+        "rot": 0.0,
+        "size": 0.8,
+        "thickness": 0.15,
+        "visible": true
+      }
     },
-    "C12": {
+    "C202": {
       "x": 6.0,
       "y": -6.0,
       "rot": 0.0,
-      "locked": false
+      "locked": false,
+      "ref": {
+        "layer": "F.Silkscreen",
+        "x": -2.45,
+        "y": 0.0,
+        "rot": 90.0,
+        "size": 0.8,
+        "thickness": 0.15,
+        "visible": true
+      }
     },
-    "C13": {
+    "C203": {
       "x": -6.0,
       "y": 8.0,
       "rot": 90.0,
-      "locked": false
+      "locked": false,
+      "ref": {
+        "layer": "F.Silkscreen",
+        "x": 0.0,
+        "y": 2.45,
+        "rot": 0.0,
+        "size": 0.8,
+        "thickness": 0.15,
+        "visible": true
+      }
     },
-    "C14": {
+    "C204": {
       "x": 6.0,
       "y": 8.0,
       "rot": 90.0,
-      "locked": false
+      "locked": false,
+      "ref": {
+        "layer": "F.Silkscreen",
+        "x": 1.05,
+        "y": 2.45,
+        "rot": 0.0,
+        "size": 0.8,
+        "thickness": 0.15,
+        "visible": true
+      }
     },
-    "C15": {
+    "C205": {
       "x": 16.0,
       "y": -8.0,
       "rot": 0.0,
-      "locked": false
+      "locked": false,
+      "ref": {
+        "layer": "F.Silkscreen",
+        "x": 0.0,
+        "y": -1.75,
+        "rot": 0.0,
+        "size": 0.8,
+        "thickness": 0.15,
+        "visible": true
+      }
     },
-    "C16": {
+    "C206": {
       "x": 28.0,
       "y": -8.0,
       "rot": 0.0,
-      "locked": false
+      "locked": false,
+      "ref": {
+        "layer": "F.Silkscreen",
+        "x": -2.8,
+        "y": -1.75,
+        "rot": 0.0,
+        "size": 0.8,
+        "thickness": 0.15,
+        "visible": true
+      }
     },
-    "R10": {
+    "R201": {
       "x": 22.0,
       "y": -2.0,
       "rot": 0.0,
-      "locked": false
+      "locked": false,
+      "ref": {
+        "layer": "F.Silkscreen",
+        "x": 0.0,
+        "y": -1.75,
+        "rot": 0.0,
+        "size": 0.8,
+        "thickness": 0.15,
+        "visible": true
+      }
     },
-    "U2": {
+    "U201": {
       "x": 0.0,
       "y": 0.0,
       "rot": 0.0,
-      "locked": false
+      "locked": false,
+      "ref": {
+        "layer": "F.Silkscreen",
+        "x": 0.0,
+        "y": -2.88,
+        "rot": 0.0,
+        "size": 0.8,
+        "thickness": 0.15,
+        "visible": true
+      }
     },
-    "U5": {
+    "U202": {
       "x": 16.0,
       "y": -2.0,
       "rot": 0.0,
-      "locked": false
+      "locked": false,
+      "ref": {
+        "layer": "F.Silkscreen",
+        "x": -2.1,
+        "y": 2.66,
+        "rot": 0.0,
+        "size": 0.8,
+        "thickness": 0.15,
+        "visible": true
+      }
     },
-    "U6": {
+    "U203": {
       "x": 28.0,
       "y": -2.0,
       "rot": 0.0,
-      "locked": false
+      "locked": false,
+      "ref": {
+        "layer": "F.Silkscreen",
+        "x": 1.05,
+        "y": -2.59,
+        "rot": 0.0,
+        "size": 0.8,
+        "thickness": 0.15,
+        "visible": true
+      }
     },
-    "Y1": {
+    "Y201": {
       "x": 0.0,
       "y": 8.0,
       "rot": 0.0,
-      "locked": false
+      "locked": false,
+      "ref": {
+        "layer": "F.Silkscreen",
+        "x": -3.15,
+        "y": 1.4,
+        "rot": 90.0,
+        "size": 0.8,
+        "thickness": 0.15,
+        "visible": true
+      }
     }
   },
   "locked_tracks": [],
   "locked_vias": [],
-  "keepouts": []
+  "keepouts": [],
+  "silkscreen_texts": []
 }

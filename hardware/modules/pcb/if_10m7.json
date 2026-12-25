@@ -7,50 +7,114 @@
     "b107"
   ],
   "footprints": {
-    "C25": {
+    "C801": {
       "x": 4.0,
       "y": 8.0,
       "rot": 0.0,
-      "locked": false
+      "locked": false,
+      "ref": {
+        "layer": "F.Silkscreen",
+        "x": 0.0,
+        "y": -1.75,
+        "rot": 0.0,
+        "size": 0.8,
+        "thickness": 0.15,
+        "visible": true
+      }
     },
-    "C26": {
+    "C802": {
       "x": 10.0,
       "y": 8.0,
       "rot": 0.0,
-      "locked": false
+      "locked": false,
+      "ref": {
+        "layer": "F.Silkscreen",
+        "x": -2.45,
+        "y": 0.0,
+        "rot": 90.0,
+        "size": 0.8,
+        "thickness": 0.15,
+        "visible": true
+      }
     },
-    "FL1": {
+    "FL801": {
       "x": 0.0,
       "y": 0.0,
       "rot": 0.0,
-      "locked": false
+      "locked": false,
+      "ref": {
+        "layer": "F.Silkscreen",
+        "x": 0.0,
+        "y": 2.45,
+        "rot": 0.0,
+        "size": 0.8,
+        "thickness": 0.15,
+        "visible": true
+      }
     },
-    "FL2": {
+    "FL802": {
       "x": 14.0,
       "y": 0.0,
       "rot": 0.0,
-      "locked": false
+      "locked": false,
+      "ref": {
+        "layer": "F.Silkscreen",
+        "x": 0.0,
+        "y": -2.45,
+        "rot": 0.0,
+        "size": 0.8,
+        "thickness": 0.15,
+        "visible": true
+      }
     },
-    "L2": {
+    "L801": {
       "x": -2.0,
       "y": 8.0,
       "rot": 0.0,
-      "locked": false
+      "locked": false,
+      "ref": {
+        "layer": "F.Silkscreen",
+        "x": 1.4,
+        "y": 1.75,
+        "rot": 0.0,
+        "size": 0.8,
+        "thickness": 0.15,
+        "visible": true
+      }
     },
-    "R13": {
+    "R801": {
       "x": -2.0,
       "y": -10.0,
       "rot": 0.0,
-      "locked": false
+      "locked": false,
+      "ref": {
+        "layer": "F.Silkscreen",
+        "x": 1.75,
+        "y": -1.75,
+        "rot": 0.0,
+        "size": 0.8,
+        "thickness": 0.15,
+        "visible": true
+      }
     },
-    "R14": {
+    "R802": {
       "x": 4.0,
       "y": -6.0,
       "rot": 0.0,
-      "locked": false
+      "locked": false,
+      "ref": {
+        "layer": "F.Silkscreen",
+        "x": 0.7,
+        "y": 1.75,
+        "rot": 0.0,
+        "size": 0.8,
+        "thickness": 0.15,
+        "visible": true
+      }
     }
   },
   "locked_tracks": [],
   "locked_vias": [],
-  "keepouts": []
+  "keepouts": [],
+  "silkscreen_texts": []
 }

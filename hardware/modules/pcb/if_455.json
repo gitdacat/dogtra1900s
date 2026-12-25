@@ -7,56 +7,129 @@
     "a455"
   ],
   "footprints": {
-    "C25": {
+    "C701": {
       "x": 4.0,
       "y": 8.0,
       "rot": 0.0,
-      "locked": false
+      "locked": false,
+      "ref": {
+        "layer": "F.Silkscreen",
+        "x": 0.35,
+        "y": 1.75,
+        "rot": 0.0,
+        "size": 0.8,
+        "thickness": 0.15,
+        "visible": true
+      }
     },
-    "C26": {
+    "C702": {
       "x": 10.0,
       "y": 8.0,
       "rot": 0.0,
-      "locked": false
+      "locked": false,
+      "ref": {
+        "layer": "F.Silkscreen",
+        "x": -0.35,
+        "y": 1.75,
+        "rot": 0.0,
+        "size": 0.8,
+        "thickness": 0.15,
+        "visible": true
+      }
     },
-    "FL1": {
+    "FL701": {
       "x": 0.0,
       "y": 0.0,
       "rot": 0.0,
-      "locked": false
+      "locked": false,
+      "ref": {
+        "layer": "F.Silkscreen",
+        "x": 0.0,
+        "y": 4.2,
+        "rot": 0.0,
+        "size": 0.8,
+        "thickness": 0.15,
+        "visible": true
+      }
     },
-    "FL3": {
+    "FL702": {
       "x": 14.0,
       "y": 0.0,
       "rot": 0.0,
-      "locked": false
+      "locked": false,
+      "ref": {
+        "layer": "F.Silkscreen",
+        "x": 4.2,
+        "y": 0.0,
+        "rot": 90.0,
+        "size": 0.8,
+        "thickness": 0.15,
+        "visible": true
+      }
     },
-    "JP5": {
+    "JP701": {
       "x": 14.0,
       "y": -6.0,
       "rot": 0.0,
-      "locked": false
+      "locked": false,
+      "ref": {
+        "layer": "F.Silkscreen",
+        "x": 0.0,
+        "y": -2.1,
+        "rot": 0.0,
+        "size": 0.8,
+        "thickness": 0.15,
+        "visible": true
+      }
     },
-    "L2": {
+    "L701": {
       "x": -2.0,
       "y": 8.0,
       "rot": 0.0,
-      "locked": false
+      "locked": false,
+      "ref": {
+        "layer": "F.Silkscreen",
+        "x": 3.5,
+        "y": 0.0,
+        "rot": 90.0,
+        "size": 0.8,
+        "thickness": 0.15,
+        "visible": true
+      }
     },
-    "R13": {
+    "R701": {
       "x": -2.0,
       "y": -10.0,
       "rot": 0.0,
-      "locked": false
+      "locked": false,
+      "ref": {
+        "layer": "F.Silkscreen",
+        "x": 0.0,
+        "y": -1.75,
+        "rot": 0.0,
+        "size": 0.8,
+        "thickness": 0.15,
+        "visible": true
+      }
     },
-    "R14": {
+    "R702": {
       "x": 4.0,
       "y": -6.0,
       "rot": 0.0,
-      "locked": false
+      "locked": false,
+      "ref": {
+        "layer": "F.Silkscreen",
+        "x": 0.0,
+        "y": 1.75,
+        "rot": 0.0,
+        "size": 0.8,
+        "thickness": 0.15,
+        "visible": true
+      }
     }
   },
   "locked_tracks": [],
   "locked_vias": [],
-  "keepouts": []
+  "keepouts": [],
+  "silkscreen_texts": []
 }

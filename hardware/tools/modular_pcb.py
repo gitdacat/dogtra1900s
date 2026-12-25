@@ -857,18 +857,44 @@ def _serialize_group(board: pcbnew.BOARD, grp: pcbnew.PCB_GROUP, ox: float, oy: 
     locked_tracks: list[dict] = []
     locked_vias: list[dict] = []
     keepouts: list[dict] = []
+    silkscreen_texts: list[dict] = []
 
     for item in list(grp.GetItems()):
         cls = item.GetClass()
         if cls == "FOOTPRINT":
             fp = pcbnew.Cast_to_FOOTPRINT(item)
             pos = fp.GetPosition()
+            rf = fp.Reference()
+            rpos = rf.GetPosition()
             footprints[fp.GetReference()] = {
                 "x": round(pcbnew.ToMM(pos.x) - ox, 4),
                 "y": round(pcbnew.ToMM(pos.y) - oy, 4),
                 "rot": round(fp.GetOrientationDegrees(), 2),
                 "locked": bool(fp.IsLocked()),
+                "ref": {
+                    "layer": board.GetLayerName(rf.GetLayer()),
+                    "x": round(pcbnew.ToMM(rpos.x - pos.x), 4),
+                    "y": round(pcbnew.ToMM(rpos.y - pos.y), 4),
+                    "rot": round(rf.GetTextAngleDegrees(), 2),
+                    "size": round(pcbnew.ToMM(rf.GetTextHeight()), 4),
+                    "thickness": round(pcbnew.ToMM(rf.GetTextThickness()), 4),
+                    "visible": bool(rf.IsVisible()),
+                },
             }
+        elif cls == "PCB_TEXT":
+            txt = pcbnew.Cast_to_PCB_TEXT(item)
+            p = txt.GetPosition()
+            silkscreen_texts.append({
+                "text": txt.GetText(),
+                "layer": board.GetLayerName(txt.GetLayer()),
+                "x": round(pcbnew.ToMM(p.x) - ox, 4),
+                "y": round(pcbnew.ToMM(p.y) - oy, 4),
+                "rot": round(txt.GetTextAngleDegrees(), 2),
+                "size": round(pcbnew.ToMM(txt.GetTextHeight()), 4),
+                "thickness": round(pcbnew.ToMM(txt.GetTextThickness()), 4),
+                "h_justify": int(txt.GetHorizJustify()),
+                "v_justify": int(txt.GetVertJustify()),
+            })
         elif cls == "PCB_TRACK":
             tr = pcbnew.Cast_to_PCB_TRACK(item)
             if not tr.IsLocked():
@@ -924,12 +950,14 @@ def _serialize_group(board: pcbnew.BOARD, grp: pcbnew.PCB_GROUP, ox: float, oy: 
     locked_tracks.sort(key=lambda t: (t["net"], t["layer"], t["x1"], t["y1"], t["x2"], t["y2"]))
     locked_vias.sort(key=lambda v: (v["net"], v["x"], v["y"]))
     keepouts.sort(key=lambda k: (k["outline"][0] if k["outline"] else [0, 0]))
+    silkscreen_texts.sort(key=lambda t: (t["layer"], t["x"], t["y"], t["text"]))
 
     return {
         "footprints": dict(sorted(footprints.items(), key=lambda kv: _ref_sort_key(kv[0]))),
         "locked_tracks": locked_tracks,
         "locked_vias": locked_vias,
         "keepouts": keepouts,
+        "silkscreen_texts": silkscreen_texts,
     }
 
 
@@ -1055,7 +1083,8 @@ def cmd_extract_module(manifest: dict, vkey: str, mname: str) -> None:
     print(
         f"[{vkey}] Extracted '{mname}' -> {out_path.relative_to(HARDWARE_DIR)} "
         f"({len(serialized['footprints'])} footprints, {len(serialized['locked_tracks'])} locked tracks, "
-        f"{len(serialized['locked_vias'])} locked vias, {len(serialized['keepouts'])} keepouts)."
+        f"{len(serialized['locked_vias'])} locked vias, {len(serialized['keepouts'])} keepouts, "
+        f"{len(serialized['silkscreen_texts'])} silkscreen texts)."
     )
 
 
@@ -1075,6 +1104,19 @@ def _compare_module_data(expected: dict, actual: dict, tol: float = 0.005) -> li
                 or bool(ef["locked"]) != bool(af["locked"])
             ):
                 diffs.append(f"footprint {ref} mismatch: def={ef} board={af}")
+                continue
+            if "ref" in ef and "ref" in af:
+                er, ar = ef["ref"], af["ref"]
+                if (
+                    er["layer"] != ar["layer"]
+                    or bool(er["visible"]) != bool(ar["visible"])
+                    or abs(er["x"] - ar["x"]) > tol
+                    or abs(er["y"] - ar["y"]) > tol
+                    or abs(er["rot"] - ar["rot"]) > 0.01
+                    or abs(er["size"] - ar["size"]) > tol
+                    or abs(er["thickness"] - ar["thickness"]) > tol
+                ):
+                    diffs.append(f"footprint {ref} ref silkscreen mismatch: def={er} board={ar}")
     if len(expected["locked_tracks"]) != len(actual["locked_tracks"]):
         diffs.append(
             f"locked_tracks count mismatch: def={len(expected['locked_tracks'])} board={len(actual['locked_tracks'])}"
@@ -1098,6 +1140,25 @@ def _compare_module_data(expected: dict, actual: dict, tol: float = 0.005) -> li
         )
     if expected["keepouts"] != actual["keepouts"]:
         diffs.append(f"keepouts mismatch: def={len(expected['keepouts'])} board={len(actual['keepouts'])}")
+    exp_texts = expected.get("silkscreen_texts", [])
+    act_texts = actual.get("silkscreen_texts", [])
+    if len(exp_texts) != len(act_texts):
+        diffs.append(f"silkscreen_texts count mismatch: def={len(exp_texts)} board={len(act_texts)}")
+    else:
+        for idx, (et, at) in enumerate(zip(exp_texts, act_texts)):
+            if (
+                et["text"] != at["text"]
+                or et["layer"] != at["layer"]
+                or abs(et["x"] - at["x"]) > tol
+                or abs(et["y"] - at["y"]) > tol
+                or abs(et["rot"] - at["rot"]) > 0.01
+                or abs(et["size"] - at["size"]) > tol
+                or abs(et["thickness"] - at["thickness"]) > tol
+                or int(et["h_justify"]) != int(at["h_justify"])
+                or int(et["v_justify"]) != int(at["v_justify"])
+            ):
+                diffs.append(f"silkscreen_texts[{idx}] mismatch: def={et} board={at}")
+                break
     return diffs
 
 
@@ -1181,10 +1242,13 @@ def cmd_apply_module(
         board = pcbnew.LoadBoard(str(pcb_path))
         grp = get_or_create_group(board, mcfg["pcb_group"])
 
-        # Remove ONLY tracks, vias, and keepout zones currently owned by this module group
+        # Remove ONLY tracks, vias, keepout zones, and module-owned silkscreen texts in this group
+        del_classes = {"PCB_TRACK", "PCB_VIA", "ZONE"}
+        if "silkscreen_texts" in mod_def:
+            del_classes.add("PCB_TEXT")
         to_delete = [
             item for item in list(grp.GetItems())
-            if item.GetClass() in ("PCB_TRACK", "PCB_VIA", "ZONE")
+            if item.GetClass() in del_classes
         ]
         for item in to_delete:
             grp.RemoveItem(item)
@@ -1213,9 +1277,24 @@ def cmd_apply_module(
             fp = board.FindFootprintByReference(ref)
             if fp is None:
                 raise RuntimeError(f"Footprint '{ref}' missing on {pcb_path}")
-            fp.SetPosition(pcbnew.VECTOR2I(pcbnew.FromMM(ox + fcfg["x"]), pcbnew.FromMM(oy + fcfg["y"])))
+            fp_x, fp_y = ox + fcfg["x"], oy + fcfg["y"]
+            fp.SetPosition(pcbnew.VECTOR2I(pcbnew.FromMM(fp_x), pcbnew.FromMM(fp_y)))
             fp.SetOrientationDegrees(float(fcfg["rot"]))
             fp.SetLocked(bool(fcfg.get("locked", False)))
+            if "ref" in fcfg:
+                rcfg = fcfg["ref"]
+                rf = fp.Reference()
+                lid = board.GetLayerID(rcfg["layer"])
+                if lid < 0:
+                    raise ValueError(f"Unknown layer '{rcfg['layer']}' for footprint {ref} ref")
+                rf.SetLayer(lid)
+                rf.SetPosition(pcbnew.VECTOR2I(pcbnew.FromMM(fp_x + rcfg["x"]), pcbnew.FromMM(fp_y + rcfg["y"])))
+                rf.SetTextAngleDegrees(float(rcfg["rot"]))
+                sz = pcbnew.FromMM(float(rcfg["size"]))
+                rf.SetTextWidth(sz)
+                rf.SetTextHeight(sz)
+                rf.SetTextThickness(pcbnew.FromMM(float(rcfg["thickness"])))
+                rf.SetVisible(bool(rcfg["visible"]))
             remove_from_other_groups(board, fp, grp)
             if not grp.ContainsItem(fp):
                 grp.AddItem(fp)
@@ -1276,6 +1355,27 @@ def cmd_apply_module(
             grp.AddItem(zone)
             added_keepouts += 1
 
+        # Re-create module-owned silkscreen texts
+        added_texts = 0
+        for tdef in mod_def.get("silkscreen_texts", []):
+            lid = board.GetLayerID(tdef["layer"])
+            if lid < 0:
+                raise ValueError(f"Unknown layer '{tdef['layer']}' for module silkscreen text")
+            pt = pcbnew.PCB_TEXT(board)
+            pt.SetText(tdef["text"])
+            pt.SetLayer(lid)
+            pt.SetPosition(pcbnew.VECTOR2I(pcbnew.FromMM(ox + tdef["x"]), pcbnew.FromMM(oy + tdef["y"])))
+            pt.SetTextAngleDegrees(float(tdef["rot"]))
+            sz = pcbnew.FromMM(float(tdef["size"]))
+            pt.SetTextWidth(sz)
+            pt.SetTextHeight(sz)
+            pt.SetTextThickness(pcbnew.FromMM(float(tdef["thickness"])))
+            pt.SetHorizJustify(int(tdef["h_justify"]))
+            pt.SetVertJustify(int(tdef["v_justify"]))
+            board.Add(pt)
+            grp.AddItem(pt)
+            added_texts += 1
+
         fill_zones(board)
         save_board_safely(pcb_path, board)
 
@@ -1298,7 +1398,8 @@ def cmd_apply_module(
     print(
         f"[{vkey}] Applied module '{mname}' at ({ox:.2f}, {oy:.2f}): "
         f"{moved} footprints, {added_tracks} locked tracks, {added_vias} locked vias, "
-        f"{added_keepouts} keepouts (DRC: {after_v} violations, {after_u} unconnected)."
+        f"{added_keepouts} keepouts, {added_texts} silkscreen texts "
+        f"(DRC: {after_v} violations, {after_u} unconnected)."
     )
 
 
@@ -1514,7 +1615,8 @@ def cmd_status(manifest: dict, vkeys: list[str]) -> None:
             trs = sum(1 for x in items if x.GetClass() == "PCB_TRACK")
             vias = sum(1 for x in items if x.GetClass() == "PCB_VIA")
             zones = sum(1 for x in items if x.GetClass() == "ZONE")
-            print(f"    {grp.GetName():22s}: {fps:2d} footprints, {trs:3d} tracks, {vias:2d} vias, {zones} keepouts")
+            txts = sum(1 for x in items if x.GetClass() == "PCB_TEXT")
+            print(f"    {grp.GetName():22s}: {fps:2d} footprints, {trs:3d} tracks, {vias:2d} vias, {zones} keepouts, {txts:2d} silk texts")
 
 
 def build_parser() -> argparse.ArgumentParser:

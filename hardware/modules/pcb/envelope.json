@@ -9,104 +9,249 @@
     "cdc"
   ],
   "footprints": {
-    "C30": {
+    "C401": {
       "x": 5.0,
       "y": 6.0,
       "rot": 0.0,
-      "locked": false
+      "locked": false,
+      "ref": {
+        "layer": "F.Silkscreen",
+        "x": 0.0,
+        "y": -1.75,
+        "rot": 0.0,
+        "size": 0.8,
+        "thickness": 0.15,
+        "visible": true
+      }
     },
-    "C31": {
+    "C402": {
       "x": -6.0,
       "y": 18.0,
       "rot": 0.0,
-      "locked": false
+      "locked": false,
+      "ref": {
+        "layer": "F.Silkscreen",
+        "x": 0.0,
+        "y": -1.75,
+        "rot": 0.0,
+        "size": 0.8,
+        "thickness": 0.15,
+        "visible": true
+      }
     },
-    "C41": {
+    "C403": {
       "x": -6.0,
       "y": 0.0,
       "rot": 0.0,
-      "locked": false
+      "locked": false,
+      "ref": {
+        "layer": "F.Silkscreen",
+        "x": 0.0,
+        "y": -1.75,
+        "rot": 0.0,
+        "size": 0.8,
+        "thickness": 0.15,
+        "visible": true
+      }
     },
-    "C42": {
+    "C404": {
       "x": -11.0,
       "y": 6.0,
       "rot": 0.0,
-      "locked": false
+      "locked": false,
+      "ref": {
+        "layer": "F.Silkscreen",
+        "x": 0.0,
+        "y": -1.75,
+        "rot": 0.0,
+        "size": 0.8,
+        "thickness": 0.15,
+        "visible": true
+      }
     },
-    "C43": {
+    "C405": {
       "x": -1.0,
       "y": 18.0,
       "rot": 0.0,
-      "locked": false
+      "locked": false,
+      "ref": {
+        "layer": "F.Silkscreen",
+        "x": -1.4,
+        "y": -1.75,
+        "rot": 0.0,
+        "size": 0.8,
+        "thickness": 0.15,
+        "visible": true
+      }
     },
-    "D3": {
+    "D401": {
       "x": 0.0,
       "y": 6.0,
       "rot": 0.0,
-      "locked": false
+      "locked": false,
+      "ref": {
+        "layer": "F.Silkscreen",
+        "x": 0.0,
+        "y": 2.8,
+        "rot": 0.0,
+        "size": 0.8,
+        "thickness": 0.15,
+        "visible": true
+      }
     },
-    "L4": {
+    "L401": {
       "x": -16.0,
       "y": 6.0,
       "rot": 0.0,
-      "locked": false
+      "locked": false,
+      "ref": {
+        "layer": "F.Silkscreen",
+        "x": 0.0,
+        "y": -1.75,
+        "rot": 0.0,
+        "size": 0.8,
+        "thickness": 0.15,
+        "visible": true
+      }
     },
-    "R19": {
+    "R401": {
       "x": -16.0,
       "y": 12.0,
       "rot": 0.0,
-      "locked": false
+      "locked": false,
+      "ref": {
+        "layer": "F.Silkscreen",
+        "x": 0.0,
+        "y": -1.75,
+        "rot": 0.0,
+        "size": 0.8,
+        "thickness": 0.15,
+        "visible": true
+      }
     },
-    "R20": {
+    "R402": {
       "x": -16.0,
       "y": 18.0,
       "rot": 0.0,
-      "locked": false
+      "locked": false,
+      "ref": {
+        "layer": "F.Silkscreen",
+        "x": 0.0,
+        "y": -1.75,
+        "rot": 0.0,
+        "size": 0.8,
+        "thickness": 0.15,
+        "visible": true
+      }
     },
-    "R30": {
+    "R403": {
       "x": -11.0,
       "y": 18.0,
       "rot": 0.0,
-      "locked": false
+      "locked": false,
+      "ref": {
+        "layer": "F.Silkscreen",
+        "x": 0.0,
+        "y": -1.75,
+        "rot": 0.0,
+        "size": 0.8,
+        "thickness": 0.15,
+        "visible": true
+      }
     },
-    "R34": {
+    "R404": {
       "x": 6.0,
       "y": 0.0,
       "rot": 0.0,
-      "locked": false
+      "locked": false,
+      "ref": {
+        "layer": "F.Silkscreen",
+        "x": -1.4,
+        "y": -1.75,
+        "rot": 0.0,
+        "size": 0.8,
+        "thickness": 0.15,
+        "visible": true
+      }
     },
-    "R35": {
+    "R405": {
       "x": -6.0,
       "y": 6.0,
       "rot": 0.0,
-      "locked": false
+      "locked": false,
+      "ref": {
+        "layer": "F.Silkscreen",
+        "x": 0.0,
+        "y": -1.75,
+        "rot": 0.0,
+        "size": 0.8,
+        "thickness": 0.15,
+        "visible": true
+      }
     },
-    "R36": {
+    "R406": {
       "x": -2.0,
       "y": 12.0,
       "rot": 0.0,
-      "locked": false
+      "locked": false,
+      "ref": {
+        "layer": "F.Silkscreen",
+        "x": -0.7,
+        "y": 1.75,
+        "rot": 0.0,
+        "size": 0.8,
+        "thickness": 0.15,
+        "visible": true
+      }
     },
-    "R37": {
+    "R407": {
       "x": 3.0,
       "y": 12.0,
       "rot": 0.0,
-      "locked": false
+      "locked": false,
+      "ref": {
+        "layer": "F.Silkscreen",
+        "x": 0.0,
+        "y": 1.75,
+        "rot": 0.0,
+        "size": 0.8,
+        "thickness": 0.15,
+        "visible": true
+      }
     },
-    "U10": {
+    "U401": {
       "x": 0.0,
       "y": 0.0,
       "rot": 0.0,
-      "locked": false
+      "locked": false,
+      "ref": {
+        "layer": "F.Silkscreen",
+        "x": -0.3,
+        "y": 3.41,
+        "rot": 0.0,
+        "size": 0.8,
+        "thickness": 0.15,
+        "visible": true
+      }
     },
-    "U11": {
+    "U402": {
       "x": -9.0,
       "y": 12.0,
       "rot": 0.0,
-      "locked": false
+      "locked": false,
+      "ref": {
+        "layer": "F.Silkscreen",
+        "x": 1.05,
+        "y": -2.59,
+        "rot": 0.0,
+        "size": 0.8,
+        "thickness": 0.15,
+        "visible": true
+      }
     }
   },
   "locked_tracks": [],
   "locked_vias": [],
-  "keepouts": []
+  "keepouts": [],
+  "silkscreen_texts": []
 }

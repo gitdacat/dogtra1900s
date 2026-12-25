@@ -1062,7 +1062,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "bdd70645-487b-4229-a468-10aed80ad7d3")
-		(property "Reference" "C20"
+		(property "Reference" "C901"
 			(at 38.1 31.75 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1118,7 +1118,7 @@
 		(instances
 			(project "dogtra-rx-cdc"
 				(path "/b30efff3-1662-4a3c-bda0-ec55c9c6d9a1/cdc00001-0001-4000-8000-000000000004"
-					(reference "C20")
+					(reference "C901")
 					(unit 1)
 				)
 			)
@@ -1135,7 +1135,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "a8c48851-b4b1-44de-bdf7-df85f5025a13")
-		(property "Reference" "L2"
+		(property "Reference" "L901"
 			(at 101.6 31.75 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1191,7 +1191,7 @@
 		(instances
 			(project "dogtra-rx-cdc"
 				(path "/b30efff3-1662-4a3c-bda0-ec55c9c6d9a1/cdc00001-0001-4000-8000-000000000004"
-					(reference "L2")
+					(reference "L901")
 					(unit 1)
 				)
 			)
@@ -1208,7 +1208,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "2ad61852-b54d-4549-91df-3293ee1a3975")
-		(property "Reference" "C21"
+		(property "Reference" "C902"
 			(at 165.1 31.75 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1264,7 +1264,7 @@
 		(instances
 			(project "dogtra-rx-cdc"
 				(path "/b30efff3-1662-4a3c-bda0-ec55c9c6d9a1/cdc00001-0001-4000-8000-000000000004"
-					(reference "C21")
+					(reference "C902")
 					(unit 1)
 				)
 			)
@@ -1281,7 +1281,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "fe632236-47c3-4377-b799-b7ad17f68bfa")
-		(property "Reference" "R12"
+		(property "Reference" "R901"
 			(at 228.6 31.75 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1337,7 +1337,7 @@
 		(instances
 			(project "dogtra-rx-cdc"
 				(path "/b30efff3-1662-4a3c-bda0-ec55c9c6d9a1/cdc00001-0001-4000-8000-000000000004"
-					(reference "R12")
+					(reference "R901")
 					(unit 1)
 				)
 			)
@@ -1354,7 +1354,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "f8a58bb5-eb1f-441d-8d9b-8dd6694c7025")
-		(property "Reference" "R22"
+		(property "Reference" "R903"
 			(at 292.1 31.75 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1410,7 +1410,7 @@
 		(instances
 			(project "dogtra-rx-cdc"
 				(path "/b30efff3-1662-4a3c-bda0-ec55c9c6d9a1/cdc00001-0001-4000-8000-000000000004"
-					(reference "R22")
+					(reference "R903")
 					(unit 1)
 				)
 			)
@@ -1427,7 +1427,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "d283301a-0887-4981-8726-cc44a56ce12e")
-		(property "Reference" "R23"
+		(property "Reference" "R904"
 			(at 38.1 69.85 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1483,7 +1483,7 @@
 		(instances
 			(project "dogtra-rx-cdc"
 				(path "/b30efff3-1662-4a3c-bda0-ec55c9c6d9a1/cdc00001-0001-4000-8000-000000000004"
-					(reference "R23")
+					(reference "R904")
 					(unit 1)
 				)
 			)
@@ -1500,7 +1500,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "63f8f860-75c9-45ff-9486-99b881d62cb5")
-		(property "Reference" "D2"
+		(property "Reference" "D901"
 			(at 101.6 69.85 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1557,7 +1557,7 @@
 		(instances
 			(project "dogtra-rx-cdc"
 				(path "/b30efff3-1662-4a3c-bda0-ec55c9c6d9a1/cdc00001-0001-4000-8000-000000000004"
-					(reference "D2")
+					(reference "D901")
 					(unit 1)
 				)
 			)
@@ -1574,7 +1574,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "2972a386-f777-4f4b-b8ad-88b874935990")
-		(property "Reference" "C22"
+		(property "Reference" "C903"
 			(at 165.1 69.85 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1630,7 +1630,7 @@
 		(instances
 			(project "dogtra-rx-cdc"
 				(path "/b30efff3-1662-4a3c-bda0-ec55c9c6d9a1/cdc00001-0001-4000-8000-000000000004"
-					(reference "C22")
+					(reference "C903")
 					(unit 1)
 				)
 			)
@@ -1647,7 +1647,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "3667e076-ab3d-4e91-b8c8-f825620cb2e6")
-		(property "Reference" "R13"
+		(property "Reference" "R902"
 			(at 228.6 69.85 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1703,7 +1703,7 @@
 		(instances
 			(project "dogtra-rx-cdc"
 				(path "/b30efff3-1662-4a3c-bda0-ec55c9c6d9a1/cdc00001-0001-4000-8000-000000000004"
-					(reference "R13")
+					(reference "R902")
 					(unit 1)
 				)
 			)
@@ -1720,7 +1720,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "de04fcc6-0a80-47c4-9a92-064a170da3b9")
-		(property "Reference" "C34"
+		(property "Reference" "C904"
 			(at 292.1 69.85 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1776,7 +1776,7 @@
 		(instances
 			(project "dogtra-rx-cdc"
 				(path "/b30efff3-1662-4a3c-bda0-ec55c9c6d9a1/cdc00001-0001-4000-8000-000000000004"
-					(reference "C34")
+					(reference "C904")
 					(unit 1)
 				)
 			)

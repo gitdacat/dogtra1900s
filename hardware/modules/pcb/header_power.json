@@ -9,194 +9,651 @@
     "cdc"
   ],
   "footprints": {
-    "C1": {
+    "C101": {
       "x": 7.0,
       "y": 34.0,
       "rot": 0.0,
-      "locked": false
+      "locked": false,
+      "ref": {
+        "layer": "F.Silkscreen",
+        "x": 0.0,
+        "y": -1.75,
+        "rot": 0.0,
+        "size": 0.8,
+        "thickness": 0.15,
+        "visible": true
+      }
     },
-    "C2": {
+    "C102": {
       "x": 12.0,
       "y": 34.0,
       "rot": 0.0,
-      "locked": false
+      "locked": false,
+      "ref": {
+        "layer": "F.Silkscreen",
+        "x": 0.0,
+        "y": -1.75,
+        "rot": 0.0,
+        "size": 0.8,
+        "thickness": 0.15,
+        "visible": true
+      }
     },
-    "C3": {
+    "C103": {
       "x": 7.0,
       "y": 44.0,
       "rot": 0.0,
-      "locked": false
+      "locked": false,
+      "ref": {
+        "layer": "F.Silkscreen",
+        "x": -1.05,
+        "y": -1.75,
+        "rot": 0.0,
+        "size": 0.8,
+        "thickness": 0.15,
+        "visible": true
+      }
     },
-    "C4": {
+    "C104": {
       "x": 11.0,
       "y": 2.0,
       "rot": 0.0,
-      "locked": false
+      "locked": false,
+      "ref": {
+        "layer": "F.Silkscreen",
+        "x": 0.0,
+        "y": -1.75,
+        "rot": 0.0,
+        "size": 0.8,
+        "thickness": 0.15,
+        "visible": true
+      }
     },
-    "C5": {
+    "C105": {
       "x": 11.0,
       "y": 6.0,
       "rot": 0.0,
-      "locked": false
+      "locked": false,
+      "ref": {
+        "layer": "F.Silkscreen",
+        "x": 0.0,
+        "y": 1.75,
+        "rot": 0.0,
+        "size": 0.8,
+        "thickness": 0.15,
+        "visible": true
+      }
     },
-    "C6": {
+    "C106": {
       "x": 21.0,
       "y": 2.0,
       "rot": 0.0,
-      "locked": false
+      "locked": false,
+      "ref": {
+        "layer": "F.Silkscreen",
+        "x": 0.0,
+        "y": 1.75,
+        "rot": 0.0,
+        "size": 0.8,
+        "thickness": 0.15,
+        "visible": true
+      }
     },
-    "C7": {
+    "C107": {
       "x": 21.0,
       "y": 6.0,
       "rot": 0.0,
-      "locked": false
+      "locked": false,
+      "ref": {
+        "layer": "F.Silkscreen",
+        "x": 0.0,
+        "y": 1.75,
+        "rot": 0.0,
+        "size": 0.8,
+        "thickness": 0.15,
+        "visible": true
+      }
     },
-    "C8": {
+    "C108": {
       "x": 15.0,
       "y": 44.0,
       "rot": 0.0,
-      "locked": false
+      "locked": false,
+      "ref": {
+        "layer": "F.Silkscreen",
+        "x": -1.4,
+        "y": 1.75,
+        "rot": 0.0,
+        "size": 0.8,
+        "thickness": 0.15,
+        "visible": true
+      }
     },
-    "C9": {
+    "C109": {
       "x": 31.0,
       "y": 40.0,
       "rot": 0.0,
-      "locked": false
+      "locked": false,
+      "ref": {
+        "layer": "F.Silkscreen",
+        "x": 1.05,
+        "y": 1.75,
+        "rot": 0.0,
+        "size": 0.8,
+        "thickness": 0.15,
+        "visible": true
+      }
     },
-    "C10": {
+    "C110": {
       "x": 27.0,
       "y": 40.0,
       "rot": 0.0,
-      "locked": false
+      "locked": false,
+      "ref": {
+        "layer": "F.Silkscreen",
+        "x": 1.4,
+        "y": 1.75,
+        "rot": 0.0,
+        "size": 0.8,
+        "thickness": 0.15,
+        "visible": true
+      }
     },
-    "D1": {
+    "D101": {
       "x": 11.0,
       "y": 22.0,
       "rot": 0.0,
-      "locked": false
+      "locked": false,
+      "ref": {
+        "layer": "F.Silkscreen",
+        "x": -0.16,
+        "y": -1.75,
+        "rot": 0.0,
+        "size": 0.8,
+        "thickness": 0.15,
+        "visible": true
+      }
     },
-    "FB1": {
+    "FB101": {
       "x": 16.0,
       "y": 2.0,
       "rot": 0.0,
-      "locked": false
+      "locked": false,
+      "ref": {
+        "layer": "F.Silkscreen",
+        "x": 0.0,
+        "y": -1.75,
+        "rot": 0.0,
+        "size": 0.8,
+        "thickness": 0.15,
+        "visible": true
+      }
     },
-    "FB2": {
+    "FB102": {
       "x": 21.0,
       "y": 44.0,
       "rot": 0.0,
-      "locked": false
+      "locked": false,
+      "ref": {
+        "layer": "F.Silkscreen",
+        "x": 0.0,
+        "y": 1.75,
+        "rot": 0.0,
+        "size": 0.8,
+        "thickness": 0.15,
+        "visible": true
+      }
     },
-    "J1": {
+    "J101": {
       "x": 0.0,
       "y": 0.0,
       "rot": 0.0,
-      "locked": false
+      "locked": false,
+      "ref": {
+        "layer": "F.Silkscreen",
+        "x": 2.45,
+        "y": 13.97,
+        "rot": 90.0,
+        "size": 0.8,
+        "thickness": 0.15,
+        "visible": true
+      }
     },
-    "J3": {
+    "J102": {
       "x": 0.0,
       "y": 34.0,
       "rot": 0.0,
-      "locked": false
+      "locked": false,
+      "ref": {
+        "layer": "F.Silkscreen",
+        "x": -2.45,
+        "y": 1.27,
+        "rot": 90.0,
+        "size": 0.8,
+        "thickness": 0.15,
+        "visible": true
+      }
     },
-    "JP1": {
+    "JP101": {
       "x": 21.0,
       "y": 38.0,
       "rot": 0.0,
-      "locked": false
+      "locked": false,
+      "ref": {
+        "layer": "F.Silkscreen",
+        "x": 1.4,
+        "y": 2.0,
+        "rot": 0.0,
+        "size": 0.8,
+        "thickness": 0.15,
+        "visible": true
+      }
     },
-    "R5": {
+    "R101": {
       "x": 11.0,
       "y": 12.0,
       "rot": 0.0,
-      "locked": false
+      "locked": false,
+      "ref": {
+        "layer": "F.Silkscreen",
+        "x": 0.0,
+        "y": 1.75,
+        "rot": 0.0,
+        "size": 0.8,
+        "thickness": 0.15,
+        "visible": true
+      }
     },
-    "R6": {
+    "R102": {
       "x": 11.0,
       "y": 16.0,
       "rot": 0.0,
-      "locked": false
+      "locked": false,
+      "ref": {
+        "layer": "F.Silkscreen",
+        "x": 1.75,
+        "y": 1.75,
+        "rot": 0.0,
+        "size": 0.8,
+        "thickness": 0.15,
+        "visible": true
+      }
     },
-    "R7": {
+    "R103": {
       "x": 16.0,
       "y": 12.0,
       "rot": 0.0,
-      "locked": false
+      "locked": false,
+      "ref": {
+        "layer": "F.Silkscreen",
+        "x": -2.45,
+        "y": -1.05,
+        "rot": 90.0,
+        "size": 0.8,
+        "thickness": 0.15,
+        "visible": true
+      }
     },
-    "R8": {
+    "R104": {
       "x": 16.0,
       "y": 16.0,
       "rot": 0.0,
-      "locked": false
+      "locked": false,
+      "ref": {
+        "layer": "F.Silkscreen",
+        "x": 0.35,
+        "y": 1.75,
+        "rot": 0.0,
+        "size": 0.8,
+        "thickness": 0.15,
+        "visible": true
+      }
     },
-    "R9": {
+    "R105": {
       "x": 16.0,
       "y": 22.0,
       "rot": 0.0,
-      "locked": false
+      "locked": false,
+      "ref": {
+        "layer": "F.Silkscreen",
+        "x": 0.0,
+        "y": -1.75,
+        "rot": 0.0,
+        "size": 0.8,
+        "thickness": 0.15,
+        "visible": true
+      }
     },
-    "TP1": {
+    "TP101": {
       "x": 3.0,
       "y": 82.0,
       "rot": 0.0,
-      "locked": false
+      "locked": false,
+      "ref": {
+        "layer": "F.Silkscreen",
+        "x": 0.0,
+        "y": -1.75,
+        "rot": 0.0,
+        "size": 0.8,
+        "thickness": 0.15,
+        "visible": true
+      }
     },
-    "TP2": {
+    "TP102": {
       "x": 9.0,
       "y": 82.0,
       "rot": 0.0,
-      "locked": false
+      "locked": false,
+      "ref": {
+        "layer": "F.Silkscreen",
+        "x": 0.0,
+        "y": -1.75,
+        "rot": 0.0,
+        "size": 0.8,
+        "thickness": 0.15,
+        "visible": true
+      }
     },
-    "TP3": {
+    "TP103": {
       "x": 15.0,
       "y": 82.0,
       "rot": 0.0,
-      "locked": false
+      "locked": false,
+      "ref": {
+        "layer": "F.Silkscreen",
+        "x": 0.0,
+        "y": -1.75,
+        "rot": 0.0,
+        "size": 0.8,
+        "thickness": 0.15,
+        "visible": true
+      }
     },
-    "TP4": {
+    "TP104": {
       "x": 21.0,
       "y": 82.0,
       "rot": 0.0,
-      "locked": false
+      "locked": false,
+      "ref": {
+        "layer": "F.Silkscreen",
+        "x": 0.0,
+        "y": -1.75,
+        "rot": 0.0,
+        "size": 0.8,
+        "thickness": 0.15,
+        "visible": true
+      }
     },
-    "TP5": {
+    "TP105": {
       "x": 27.0,
       "y": 82.0,
       "rot": 0.0,
-      "locked": false
+      "locked": false,
+      "ref": {
+        "layer": "F.Silkscreen",
+        "x": 0.0,
+        "y": -1.75,
+        "rot": 0.0,
+        "size": 0.8,
+        "thickness": 0.15,
+        "visible": true
+      }
     },
-    "TP6": {
+    "TP106": {
       "x": 33.0,
       "y": 82.0,
       "rot": 0.0,
-      "locked": false
+      "locked": false,
+      "ref": {
+        "layer": "F.Silkscreen",
+        "x": 0.0,
+        "y": -1.75,
+        "rot": 0.0,
+        "size": 0.8,
+        "thickness": 0.15,
+        "visible": true
+      }
     },
-    "TP7": {
+    "TP107": {
       "x": 39.0,
       "y": 82.0,
       "rot": 0.0,
-      "locked": false
+      "locked": false,
+      "ref": {
+        "layer": "F.Silkscreen",
+        "x": 0.0,
+        "y": 1.75,
+        "rot": 0.0,
+        "size": 0.8,
+        "thickness": 0.15,
+        "visible": true
+      }
     },
-    "TP8": {
+    "TP108": {
       "x": 45.0,
       "y": 82.0,
       "rot": 0.0,
-      "locked": false
+      "locked": false,
+      "ref": {
+        "layer": "F.Silkscreen",
+        "x": 0.0,
+        "y": 1.75,
+        "rot": 0.0,
+        "size": 0.8,
+        "thickness": 0.15,
+        "visible": true
+      }
     },
-    "TP9": {
+    "TP109": {
       "x": 51.0,
       "y": 82.0,
       "rot": 0.0,
-      "locked": false
+      "locked": false,
+      "ref": {
+        "layer": "F.Silkscreen",
+        "x": 0.0,
+        "y": -1.75,
+        "rot": 0.0,
+        "size": 0.8,
+        "thickness": 0.15,
+        "visible": true
+      }
     },
-    "U3": {
+    "U101": {
       "x": 9.0,
       "y": 40.0,
       "rot": 0.0,
-      "locked": false
+      "locked": false,
+      "ref": {
+        "layer": "F.Silkscreen",
+        "x": 1.05,
+        "y": -2.59,
+        "rot": 0.0,
+        "size": 0.8,
+        "thickness": 0.15,
+        "visible": true
+      }
     }
   },
   "locked_tracks": [],
   "locked_vias": [],
-  "keepouts": []
+  "keepouts": [],
+  "silkscreen_texts": [
+    {
+      "text": "5V",
+      "layer": "F.Silkscreen",
+      "x": 1.0,
+      "y": 31.2,
+      "rot": 0.0,
+      "size": 0.8,
+      "thickness": 0.0,
+      "h_justify": -1,
+      "v_justify": 0
+    },
+    {
+      "text": "GND",
+      "layer": "F.Silkscreen",
+      "x": 1.0,
+      "y": 39.2,
+      "rot": 0.0,
+      "size": 0.8,
+      "thickness": 0.0,
+      "h_justify": -1,
+      "v_justify": 0
+    },
+    {
+      "text": "3V3",
+      "layer": "F.Silkscreen",
+      "x": 3.6,
+      "y": 0.0,
+      "rot": 0.0,
+      "size": 0.8,
+      "thickness": 0.0,
+      "h_justify": -1,
+      "v_justify": 0
+    },
+    {
+      "text": "GND",
+      "layer": "F.Silkscreen",
+      "x": 3.6,
+      "y": 2.54,
+      "rot": 0.0,
+      "size": 0.8,
+      "thickness": 0.0,
+      "h_justify": -1,
+      "v_justify": 0
+    },
+    {
+      "text": "SDA",
+      "layer": "F.Silkscreen",
+      "x": 3.6,
+      "y": 5.08,
+      "rot": 0.0,
+      "size": 0.8,
+      "thickness": 0.0,
+      "h_justify": -1,
+      "v_justify": 0
+    },
+    {
+      "text": "SCL",
+      "layer": "F.Silkscreen",
+      "x": 3.6,
+      "y": 7.62,
+      "rot": 0.0,
+      "size": 0.8,
+      "thickness": 0.0,
+      "h_justify": -1,
+      "v_justify": 0
+    },
+    {
+      "text": "AUDIO",
+      "layer": "F.Silkscreen",
+      "x": 3.6,
+      "y": 10.16,
+      "rot": 0.0,
+      "size": 0.8,
+      "thickness": 0.0,
+      "h_justify": -1,
+      "v_justify": 0
+    },
+    {
+      "text": "ENV",
+      "layer": "F.Silkscreen",
+      "x": 3.6,
+      "y": 12.7,
+      "rot": 0.0,
+      "size": 0.8,
+      "thickness": 0.0,
+      "h_justify": -1,
+      "v_justify": 0
+    },
+    {
+      "text": "FSK",
+      "layer": "F.Silkscreen",
+      "x": 3.6,
+      "y": 15.24,
+      "rot": 0.0,
+      "size": 0.8,
+      "thickness": 0.0,
+      "h_justify": -1,
+      "v_justify": 0
+    },
+    {
+      "text": "TXEN",
+      "layer": "F.Silkscreen",
+      "x": 3.6,
+      "y": 17.78,
+      "rot": 0.0,
+      "size": 0.8,
+      "thickness": 0.0,
+      "h_justify": -1,
+      "v_justify": 0
+    },
+    {
+      "text": "MUTE",
+      "layer": "F.Silkscreen",
+      "x": 3.6,
+      "y": 20.32,
+      "rot": 0.0,
+      "size": 0.8,
+      "thickness": 0.0,
+      "h_justify": -1,
+      "v_justify": 0
+    },
+    {
+      "text": "SPARE",
+      "layer": "F.Silkscreen",
+      "x": 3.6,
+      "y": 22.86,
+      "rot": 0.0,
+      "size": 0.8,
+      "thickness": 0.0,
+      "h_justify": -1,
+      "v_justify": 0
+    },
+    {
+      "text": "Q",
+      "layer": "F.Silkscreen",
+      "x": 3.6,
+      "y": 25.4,
+      "rot": 0.0,
+      "size": 0.8,
+      "thickness": 0.0,
+      "h_justify": -1,
+      "v_justify": 0
+    },
+    {
+      "text": "GND",
+      "layer": "F.Silkscreen",
+      "x": 3.6,
+      "y": 27.94,
+      "rot": 0.0,
+      "size": 0.8,
+      "thickness": 0.0,
+      "h_justify": -1,
+      "v_justify": 0
+    },
+    {
+      "text": "3V3 IN",
+      "layer": "F.Silkscreen",
+      "x": 4.2,
+      "y": -2.6,
+      "rot": 0.0,
+      "size": 0.8,
+      "thickness": 0.0,
+      "h_justify": 0,
+      "v_justify": 0
+    },
+    {
+      "text": "3V3 LDO",
+      "layer": "F.Silkscreen",
+      "x": 21.0,
+      "y": 34.8,
+      "rot": 0.0,
+      "size": 0.8,
+      "thickness": 0.0,
+      "h_justify": 0,
+      "v_justify": 0
+    }
+  ]
 }
