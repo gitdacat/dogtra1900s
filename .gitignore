@@ -8,6 +8,10 @@
 fp-info-cache
 sym-info-cache
 
+# Specctra autorouter scratch files (generated on demand by modular_pcb.py route-unlocked)
+*.dsn
+*.ses
+
 # Python
 __pycache__/
 *.py[cod]

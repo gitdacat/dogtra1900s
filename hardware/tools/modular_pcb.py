@@ -98,6 +98,267 @@ def fill_zones(board: pcbnew.BOARD) -> None:
     filler.Fill(board.Zones())
 
 
+# ---------------------------------------------------------------------------
+# Module silkscreen and reference helpers
+# ---------------------------------------------------------------------------
+
+DISALLOWED_SILK_LAYERS = {"B.Silkscreen"}
+REF_REQUIRED_KEYS = (
+    "layer",
+    "x",
+    "y",
+    "rot",
+    "width",
+    "height",
+    "thickness",
+    "visible",
+    "h_justify",
+    "v_justify",
+    "keep_upright",
+)
+SILK_TEXT_REQUIRED_KEYS = (
+    "text",
+    "layer",
+    "x",
+    "y",
+    "rot",
+    "width",
+    "height",
+    "thickness",
+    "h_justify",
+    "v_justify",
+    "visible",
+)
+
+
+def _norm_deg(angle: float) -> float:
+    """Wrap a degree value into [0, 360) after 0.01-degree rounding."""
+    wrapped = round(angle, 2) % 360.0
+    if wrapped < 0.0:
+        wrapped += 360.0
+    if wrapped >= 360.0:
+        wrapped = 0.0
+    return wrapped
+
+
+def _angle_diff_deg(a: float, b: float, period: float = 360.0) -> float:
+    """Smallest circular angular difference in degrees within [0, period / 2]."""
+    delta = (a - b) % period
+    return min(delta, period - delta)
+
+
+def _upright_deg(angle: float) -> float:
+    """Fold a board text angle into KiCad's KeepUpright range [0, 90] U (270, 360)."""
+    norm = _norm_deg(angle)
+    if 90.0 < norm <= 270.0:
+        return _norm_deg(norm - 180.0)
+    return norm
+
+
+def _silkscreen_text_sort_key(item: dict) -> tuple[str, float, float, str]:
+    return (item["layer"], item["x"], item["y"], item["text"])
+
+
+def _ref_local_placement(fp: pcbnew.FOOTPRINT) -> tuple[float, float, float]:
+    """Return the reference offset and angle in the footprint's local frame.
+
+    KiCad stores footprint text `x/y` in the footprint local frame;
+    `GetFPRelativePosition()` matches those file coordinates. The stored
+    text angle is the board angle, so the local angle is board text angle
+    minus the footprint orientation. Rotating the footprint keeps these
+    local values unchanged and carries the reference with the part.
+    """
+    rf = fp.Reference()
+    rel = rf.GetFPRelativePosition()
+    local_rot = _norm_deg(rf.GetTextAngleDegrees() - fp.GetOrientationDegrees())
+    return round(pcbnew.ToMM(rel.x), 4), round(pcbnew.ToMM(rel.y), 4), local_rot
+
+
+def _serialize_text_style(item: pcbnew.EDA_TEXT) -> dict:
+    return {
+        "width": round(pcbnew.ToMM(item.GetTextWidth()), 4),
+        "height": round(pcbnew.ToMM(item.GetTextHeight()), 4),
+        "thickness": round(pcbnew.ToMM(item.GetTextThickness()), 4),
+        "visible": bool(item.IsVisible()),
+        "h_justify": int(item.GetHorizJustify()),
+        "v_justify": int(item.GetVertJustify()),
+    }
+
+
+def _apply_text_style(item: pcbnew.EDA_TEXT, cfg: dict) -> None:
+    item.SetTextWidth(pcbnew.FromMM(float(cfg["width"])))
+    item.SetTextHeight(pcbnew.FromMM(float(cfg["height"])))
+    item.SetTextThickness(pcbnew.FromMM(float(cfg["thickness"])))
+    item.SetVisible(bool(cfg["visible"]))
+    item.SetHorizJustify(int(cfg["h_justify"]))
+    item.SetVertJustify(int(cfg["v_justify"]))
+    # Single-sided top silkscreen never uses mirrored text.
+    item.SetMirrored(False)
+
+
+def _text_style_matches(expected: dict, actual: dict, tol: float) -> bool:
+    return (
+        bool(expected["visible"]) == bool(actual["visible"])
+        and int(expected["h_justify"]) == int(actual["h_justify"])
+        and int(expected["v_justify"]) == int(actual["v_justify"])
+        and abs(expected["width"] - actual["width"]) <= tol
+        and abs(expected["height"] - actual["height"]) <= tol
+        and abs(expected["thickness"] - actual["thickness"]) <= tol
+    )
+
+
+def _resolve_silkscreen_layer(board: pcbnew.BOARD, layer_name: str, context: str) -> int:
+    lid = board.GetLayerID(layer_name)
+    if lid < 0:
+        raise ValueError(f"Unknown layer '{layer_name}' for {context}")
+    canonical = board.GetLayerName(lid)
+    if canonical in DISALLOWED_SILK_LAYERS:
+        raise ValueError(f"Disallowed silkscreen layer '{layer_name}' ({canonical}) for {context} (top-side silkscreen only)")
+    if canonical != layer_name:
+        raise ValueError(f"Non-canonical layer alias '{layer_name}' for {context}; use '{canonical}'")
+    return lid
+
+
+def _serialize_ref(board: pcbnew.BOARD, fp: pcbnew.FOOTPRINT) -> dict:
+    """Serialize a footprint reference in the footprint-local frame."""
+    rf = fp.Reference()
+    ref_x, ref_y, ref_rot = _ref_local_placement(fp)
+    return {
+        "layer": board.GetLayerName(rf.GetLayer()),
+        "x": ref_x,
+        "y": ref_y,
+        "rot": ref_rot,
+        **_serialize_text_style(rf),
+        "keep_upright": bool(rf.IsKeepUpright()),
+    }
+
+
+def _apply_ref(board: pcbnew.BOARD, fp: pcbnew.FOOTPRINT, fp_rot: float, rcfg: dict) -> None:
+    rf = fp.Reference()
+    rf.SetLayer(_resolve_silkscreen_layer(board, rcfg["layer"], f"footprint {fp.GetReference()} ref"))
+    rf.SetFPRelativePosition(
+        pcbnew.VECTOR2I(pcbnew.FromMM(float(rcfg["x"])), pcbnew.FromMM(float(rcfg["y"])))
+    )
+    keep_upright = bool(rcfg["keep_upright"])
+    # Stored rot is local to the footprint; KiCad text angle is the board angle,
+    # folded into the upright half-plane when KeepUpright is enabled.
+    board_rot = fp_rot + float(rcfg["rot"])
+    rf.SetTextAngleDegrees(_upright_deg(board_rot) if keep_upright else _norm_deg(board_rot))
+    _apply_text_style(rf, rcfg)
+    rf.SetKeepUpright(keep_upright)
+
+
+def _compare_ref(ref: str, ef: dict, af: dict, tol: float) -> list[str]:
+    if "ref" not in ef or "ref" not in af:
+        return [
+            f"footprint {ref} missing ref silkscreen: def_has_ref={'ref' in ef} board_has_ref={'ref' in af}"
+        ]
+    er, ar = ef["ref"], af["ref"]
+    missing = [key for key in REF_REQUIRED_KEYS if key not in er or key not in ar]
+    if missing:
+        return [f"footprint {ref} ref silkscreen missing keys {missing}: def={er} board={ar}"]
+    rot_period = 180.0 if bool(er["keep_upright"]) else 360.0
+    if (
+        er["layer"] != ar["layer"]
+        or bool(er["keep_upright"]) != bool(ar["keep_upright"])
+        or abs(er["x"] - ar["x"]) > tol
+        or abs(er["y"] - ar["y"]) > tol
+        or _angle_diff_deg(er["rot"], ar["rot"], period=rot_period) > 0.01
+        or not _text_style_matches(er, ar, tol)
+    ):
+        return [f"footprint {ref} ref silkscreen mismatch: def={er} board={ar}"]
+    return []
+
+
+def _serialize_silkscreen_text(board: pcbnew.BOARD, txt: pcbnew.PCB_TEXT, ox: float, oy: float) -> dict:
+    p = txt.GetPosition()
+    return {
+        "text": txt.GetText(),
+        "layer": board.GetLayerName(txt.GetLayer()),
+        "x": round(pcbnew.ToMM(p.x) - ox, 4),
+        "y": round(pcbnew.ToMM(p.y) - oy, 4),
+        "rot": _norm_deg(txt.GetTextAngleDegrees()),
+        **_serialize_text_style(txt),
+    }
+
+
+def _apply_silkscreen_text(
+    board: pcbnew.BOARD, grp: pcbnew.PCB_GROUP, ox: float, oy: float, tdef: dict
+) -> None:
+    lid = _resolve_silkscreen_layer(board, tdef["layer"], f"module silkscreen text {tdef['text']!r}")
+    pt = pcbnew.PCB_TEXT(board)
+    pt.SetText(tdef["text"])
+    pt.SetLayer(lid)
+    pt.SetPosition(pcbnew.VECTOR2I(pcbnew.FromMM(ox + float(tdef["x"])), pcbnew.FromMM(oy + float(tdef["y"]))))
+    pt.SetTextAngleDegrees(_norm_deg(float(tdef["rot"])))
+    _apply_text_style(pt, tdef)
+    board.Add(pt)
+    grp.AddItem(pt)
+
+
+def _compare_silkscreen_texts(expected: dict, actual: dict, tol: float) -> list[str]:
+    if "silkscreen_texts" not in expected or "silkscreen_texts" not in actual:
+        return [
+            f"missing silkscreen_texts key: def_has={'silkscreen_texts' in expected} "
+            f"board_has={'silkscreen_texts' in actual}"
+        ]
+    exp_raw = expected["silkscreen_texts"]
+    act_raw = actual["silkscreen_texts"]
+    if len(exp_raw) != len(act_raw):
+        return [f"silkscreen_texts count mismatch: def={len(exp_raw)} board={len(act_raw)}"]
+    key_errors: list[str] = []
+    for idx, entry in enumerate(exp_raw):
+        missing = [key for key in SILK_TEXT_REQUIRED_KEYS if key not in entry]
+        if missing:
+            key_errors.append(f"silkscreen_texts[{idx}] missing keys {missing} in def: {entry}")
+    for idx, entry in enumerate(act_raw):
+        missing = [key for key in SILK_TEXT_REQUIRED_KEYS if key not in entry]
+        if missing:
+            key_errors.append(f"silkscreen_texts[{idx}] missing keys {missing} on board: {entry}")
+    if key_errors:
+        return key_errors
+
+    exp_texts = sorted(exp_raw, key=_silkscreen_text_sort_key)
+    act_texts = sorted(act_raw, key=_silkscreen_text_sort_key)
+    diffs: list[str] = []
+    for idx, (et, at) in enumerate(zip(exp_texts, act_texts)):
+        if (
+            et["text"] != at["text"]
+            or et["layer"] != at["layer"]
+            or abs(et["x"] - at["x"]) > tol
+            or abs(et["y"] - at["y"]) > tol
+            or _angle_diff_deg(et["rot"], at["rot"]) > 0.01
+            or not _text_style_matches(et, at, tol)
+        ):
+            diffs.append(f"silkscreen_texts[{idx}] mismatch: def={et} board={at}")
+    return diffs
+
+
+def _check_module_silkscreen_invariants(
+    board: pcbnew.BOARD, grp: pcbnew.PCB_GROUP, vkey: str, mname: str
+) -> list[str]:
+    """Ensure module-owned silkscreen stays top-side only and unmirrored."""
+    errors: list[str] = []
+    for item in grp.GetItems():
+        cls = item.GetClass()
+        if cls == "FOOTPRINT":
+            fp = pcbnew.Cast_to_FOOTPRINT(item)
+            rf = fp.Reference()
+            lname = board.GetLayerName(rf.GetLayer())
+            if lname in DISALLOWED_SILK_LAYERS:
+                errors.append(f"[{vkey}:{mname}] footprint {fp.GetReference()} ref is on {lname}")
+            if rf.IsMirrored():
+                errors.append(f"[{vkey}:{mname}] footprint {fp.GetReference()} ref is mirrored")
+        elif cls == "PCB_TEXT":
+            txt = pcbnew.Cast_to_PCB_TEXT(item)
+            lname = board.GetLayerName(txt.GetLayer())
+            if lname in DISALLOWED_SILK_LAYERS:
+                errors.append(f"[{vkey}:{mname}] silkscreen text {txt.GetText()!r} is on {lname}")
+            if txt.IsMirrored():
+                errors.append(f"[{vkey}:{mname}] silkscreen text {txt.GetText()!r} is mirrored")
+    return errors
+
+
 def run_drc_counts(pcb_path: Path) -> tuple[int, int, list[str]]:
     """Run KiCad DRC in a scratch copy so local .kicad_prl/lockfiles are never mutated."""
     with tempfile.TemporaryDirectory() as td:
@@ -857,6 +1118,7 @@ def _serialize_group(board: pcbnew.BOARD, grp: pcbnew.PCB_GROUP, ox: float, oy: 
     locked_tracks: list[dict] = []
     locked_vias: list[dict] = []
     keepouts: list[dict] = []
+    silkscreen_texts: list[dict] = []
 
     for item in list(grp.GetItems()):
         cls = item.GetClass()
@@ -866,9 +1128,13 @@ def _serialize_group(board: pcbnew.BOARD, grp: pcbnew.PCB_GROUP, ox: float, oy: 
             footprints[fp.GetReference()] = {
                 "x": round(pcbnew.ToMM(pos.x) - ox, 4),
                 "y": round(pcbnew.ToMM(pos.y) - oy, 4),
-                "rot": round(fp.GetOrientationDegrees(), 2),
+                "rot": _norm_deg(fp.GetOrientationDegrees()),
                 "locked": bool(fp.IsLocked()),
+                "ref": _serialize_ref(board, fp),
             }
+        elif cls == "PCB_TEXT":
+            txt = pcbnew.Cast_to_PCB_TEXT(item)
+            silkscreen_texts.append(_serialize_silkscreen_text(board, txt, ox, oy))
         elif cls == "PCB_TRACK":
             tr = pcbnew.Cast_to_PCB_TRACK(item)
             if not tr.IsLocked():
@@ -924,12 +1190,14 @@ def _serialize_group(board: pcbnew.BOARD, grp: pcbnew.PCB_GROUP, ox: float, oy: 
     locked_tracks.sort(key=lambda t: (t["net"], t["layer"], t["x1"], t["y1"], t["x2"], t["y2"]))
     locked_vias.sort(key=lambda v: (v["net"], v["x"], v["y"]))
     keepouts.sort(key=lambda k: (k["outline"][0] if k["outline"] else [0, 0]))
+    silkscreen_texts.sort(key=_silkscreen_text_sort_key)
 
     return {
         "footprints": dict(sorted(footprints.items(), key=lambda kv: _ref_sort_key(kv[0]))),
         "locked_tracks": locked_tracks,
         "locked_vias": locked_vias,
         "keepouts": keepouts,
+        "silkscreen_texts": silkscreen_texts,
     }
 
 
@@ -1055,7 +1323,8 @@ def cmd_extract_module(manifest: dict, vkey: str, mname: str) -> None:
     print(
         f"[{vkey}] Extracted '{mname}' -> {out_path.relative_to(HARDWARE_DIR)} "
         f"({len(serialized['footprints'])} footprints, {len(serialized['locked_tracks'])} locked tracks, "
-        f"{len(serialized['locked_vias'])} locked vias, {len(serialized['keepouts'])} keepouts)."
+        f"{len(serialized['locked_vias'])} locked vias, {len(serialized['keepouts'])} keepouts, "
+        f"{len(serialized['silkscreen_texts'])} silkscreen texts)."
     )
 
 
@@ -1071,10 +1340,11 @@ def _compare_module_data(expected: dict, actual: dict, tol: float = 0.005) -> li
             if (
                 abs(ef["x"] - af["x"]) > tol
                 or abs(ef["y"] - af["y"]) > tol
-                or abs(ef["rot"] - af["rot"]) > 0.01
+                or _angle_diff_deg(ef["rot"], af["rot"]) > 0.01
                 or bool(ef["locked"]) != bool(af["locked"])
             ):
                 diffs.append(f"footprint {ref} mismatch: def={ef} board={af}")
+            diffs.extend(_compare_ref(ref, ef, af, tol))
     if len(expected["locked_tracks"]) != len(actual["locked_tracks"]):
         diffs.append(
             f"locked_tracks count mismatch: def={len(expected['locked_tracks'])} board={len(actual['locked_tracks'])}"
@@ -1098,6 +1368,7 @@ def _compare_module_data(expected: dict, actual: dict, tol: float = 0.005) -> li
         )
     if expected["keepouts"] != actual["keepouts"]:
         diffs.append(f"keepouts mismatch: def={len(expected['keepouts'])} board={len(actual['keepouts'])}")
+    diffs.extend(_compare_silkscreen_texts(expected, actual, tol))
     return diffs
 
 
@@ -1131,6 +1402,7 @@ def cmd_verify_modules(manifest: dict, vkeys: list[str]) -> None:
                 errors.append(f"[{vkey}] missing PCB_GROUP '{mcfg['pcb_group']}'")
                 continue
             ox, oy = vcfg["module_origins"][mname]
+            errors.extend(_check_module_silkscreen_invariants(board, grp, vkey, mname))
             actual = _serialize_group(board, grp, ox, oy)
             for diff in _compare_module_data(expected, actual):
                 errors.append(f"[{vkey}:{mname}] {diff}")
@@ -1181,10 +1453,14 @@ def cmd_apply_module(
         board = pcbnew.LoadBoard(str(pcb_path))
         grp = get_or_create_group(board, mcfg["pcb_group"])
 
-        # Remove ONLY tracks, vias, and keepout zones currently owned by this module group
+        if "silkscreen_texts" not in mod_def:
+            raise ValueError(f"Module definition '{def_path.name}' is missing required 'silkscreen_texts' key")
+
+        # Remove ONLY tracks, vias, keepout zones, and module-owned silkscreen texts in this group
+        del_classes = {"PCB_TRACK", "PCB_VIA", "ZONE", "PCB_TEXT"}
         to_delete = [
             item for item in list(grp.GetItems())
-            if item.GetClass() in ("PCB_TRACK", "PCB_VIA", "ZONE")
+            if item.GetClass() in del_classes
         ]
         for item in to_delete:
             grp.RemoveItem(item)
@@ -1213,9 +1489,15 @@ def cmd_apply_module(
             fp = board.FindFootprintByReference(ref)
             if fp is None:
                 raise RuntimeError(f"Footprint '{ref}' missing on {pcb_path}")
-            fp.SetPosition(pcbnew.VECTOR2I(pcbnew.FromMM(ox + fcfg["x"]), pcbnew.FromMM(oy + fcfg["y"])))
+            fp_x, fp_y = ox + fcfg["x"], oy + fcfg["y"]
+            fp.SetPosition(pcbnew.VECTOR2I(pcbnew.FromMM(fp_x), pcbnew.FromMM(fp_y)))
             fp.SetOrientationDegrees(float(fcfg["rot"]))
             fp.SetLocked(bool(fcfg.get("locked", False)))
+            if "ref" not in fcfg:
+                raise ValueError(
+                    f"Module definition '{def_path.name}' footprint '{ref}' is missing required 'ref' key"
+                )
+            _apply_ref(board, fp, float(fcfg["rot"]), fcfg["ref"])
             remove_from_other_groups(board, fp, grp)
             if not grp.ContainsItem(fp):
                 grp.AddItem(fp)
@@ -1276,6 +1558,12 @@ def cmd_apply_module(
             grp.AddItem(zone)
             added_keepouts += 1
 
+        # Re-create module-owned silkscreen texts
+        added_texts = 0
+        for tdef in mod_def["silkscreen_texts"]:
+            _apply_silkscreen_text(board, grp, ox, oy, tdef)
+            added_texts += 1
+
         fill_zones(board)
         save_board_safely(pcb_path, board)
 
@@ -1298,7 +1586,8 @@ def cmd_apply_module(
     print(
         f"[{vkey}] Applied module '{mname}' at ({ox:.2f}, {oy:.2f}): "
         f"{moved} footprints, {added_tracks} locked tracks, {added_vias} locked vias, "
-        f"{added_keepouts} keepouts (DRC: {after_v} violations, {after_u} unconnected)."
+        f"{added_keepouts} keepouts, {added_texts} silkscreen texts "
+        f"(DRC: {after_v} violations, {after_u} unconnected)."
     )
 
 
@@ -1514,7 +1803,8 @@ def cmd_status(manifest: dict, vkeys: list[str]) -> None:
             trs = sum(1 for x in items if x.GetClass() == "PCB_TRACK")
             vias = sum(1 for x in items if x.GetClass() == "PCB_VIA")
             zones = sum(1 for x in items if x.GetClass() == "ZONE")
-            print(f"    {grp.GetName():22s}: {fps:2d} footprints, {trs:3d} tracks, {vias:2d} vias, {zones} keepouts")
+            txts = sum(1 for x in items if x.GetClass() == "PCB_TEXT")
+            print(f"    {grp.GetName():22s}: {fps:2d} footprints, {trs:3d} tracks, {vias:2d} vias, {zones} keepouts, {txts:2d} silk texts")
 
 
 def build_parser() -> argparse.ArgumentParser:

@@ -9,7 +9,7 @@ The ESP32-C3 radio is 2.4 GHz only. It does not receive or transmit 27.195 MHz.
 ## Chosen hardware approach and tools
 
 - **Design and verification tools:** **KiCad 10** (`kicad-cli`, Schematic/PCB Editors, PCB Design Blocks, and bundled Python `pcbnew`) is the chosen CAD toolset, paired with **Grok Build** for board reviews (see [`docs/tools.md`](../docs/tools.md)). Committed files in `variant-*/` and `lib/` are in KiCad 10 format.
-- **External ESP32-C3 over generic header:** The RF capture boards currently connect to an external 3.3 V ESP32-C3 board over a labeled 1×12 2.54 mm header (`J1`) carrying 3.3 V power, ground, I2C, TX/RX control signals, and 0–2.5 V conditioned analog outputs, with no onboard ESP32 or USB-C. Revisiting external header vs. onboard MCU ([#50](https://github.com/gitdacat/dogtra1900s/issues/50)) and confirming the exact ESP32-C3 board model and 3.3 V current budget ([#51](https://github.com/gitdacat/dogtra1900s/issues/51)) are tracked separately.
+- **External ESP32-C3 over generic header:** The RF capture boards currently connect to an external 3.3 V ESP32-C3 board over a labeled 1×12 2.54 mm header (`J101`) carrying 3.3 V power, ground, I2C, TX/RX control signals, and 0–2.5 V conditioned analog outputs, with no onboard ESP32 or USB-C. Revisiting external header vs. onboard MCU ([#50](https://github.com/gitdacat/dogtra1900s/issues/50)) and confirming the exact ESP32-C3 board model and 3.3 V current budget ([#51](https://github.com/gitdacat/dogtra1900s/issues/51)) are tracked separately.
 - **Single-order pre-assembled multi-variant coverage:** The capture-board design finishes in a single JLCPCB or PCBWay pre-assembled order with no reorder, ordering the minimum order of each variant as separate designs in one checkout. Solder jumpers and DNP footprints handle minor circuit options on one board, while separate board variants cover incompatible receive architectures (currently three variants: A 455 kHz narrow-IF superhet, B 10.7 MHz wide-IF superhet, and C direct conversion; the number of variants is not fixed).
 - **Board outline:** Currently **75 mm × 100 mm** (width × height). If modular placement or RF routing requires more area, a larger outline within JLCPCB and PCBWay manufacturing and assembly capability may be used.
 - **4-layer stackup:** 4 copper layers at 1.6 mm thickness (`F.Cu` top signal, `In1.Cu GND` plane, `In2.Cu GND2` plane, `B.Cu` bottom signal) targeting JLCPCB `JLC04161H-7628` and the regular PCBWay 4-layer 1.6 mm stackup, with 4-layer keepouts under the printed loop and tuning traces (fixing the `.kicad_pcb` / `.gbrjob` stackup metadata is tracked in [#17](https://github.com/gitdacat/dogtra1900s/issues/17)).
@@ -30,18 +30,18 @@ The ESP32-C3 radio is 2.4 GHz only. It does not receive or transmit 27.195 MHz.
 
 Each variant's root schematic (`variant-*/dogtra-rx-*.kicad_sch`) instantiates shared hierarchical sub-sheets from [`modules/`](modules/) plus its own variant-specific sub-sheets. On the PCB, every module maps to a named KiCad `PCB_GROUP` (`mod_<module>`) and a relative-coordinate definition in `modules/pcb/<module>.json`, while all RF/LO/crystal/tuning/IF tracks and vias stay locked (`SetLocked(True)`) so Specctra DSN exports them as `(type fix)`.
 
-| Module | Schematic sub-sheet | PCB group | Used by |
-| --- | --- | --- | --- |
-| Header and power | `modules/header_power.kicad_sch` | `mod_header_power` | A, B, C |
-| Si5351 clock and TX switches | `modules/si5351_clock.kicad_sch` | `mod_si5351_clock` | A, B, C |
-| Antenna loop, switches, and tuning | `modules/antenna_rf.kicad_sch` | `mod_antenna_rf` | A, B, C |
-| Envelope detector | `modules/envelope.kicad_sch` | `mod_envelope` | A, B, C |
-| MC3361 superhet core | `modules/mc3361_core.kicad_sch` | `mod_mc3361_core` | A, B |
-| Superhet audio conditioning | `modules/audio_superhet.kicad_sch` | `mod_audio_superhet` | A, B |
-| 455 kHz IF filter and discriminator | `variant-a-455/if_455.kicad_sch` | `mod_if_455` | A |
-| 10.7 MHz IF filter and quadrature tank | `variant-b-10m7/if_10m7.kicad_sch` | `mod_if_10m7` | B |
-| Direct conversion detector | `variant-c-dc/rx_direct_conv.kicad_sch` | `mod_rx_direct_conv` | C |
-| Direct conversion audio conditioning | `variant-c-dc/audio_dc.kicad_sch` | `mod_audio_dc` | C |
+| Module | Ref block | Schematic sub-sheet | PCB group | Used by |
+| --- | --- | --- | --- | --- |
+| Header and power | `101+` | `modules/header_power.kicad_sch` | `mod_header_power` | A, B, C |
+| Si5351 clock and TX switches | `201+` | `modules/si5351_clock.kicad_sch` | `mod_si5351_clock` | A, B, C |
+| Antenna loop, switches, and tuning | `301+` | `modules/antenna_rf.kicad_sch` | `mod_antenna_rf` | A, B, C |
+| Envelope detector | `401+` | `modules/envelope.kicad_sch` | `mod_envelope` | A, B, C |
+| MC3361 superhet core | `501+` | `modules/mc3361_core.kicad_sch` | `mod_mc3361_core` | A, B |
+| Superhet audio conditioning | `601+` | `modules/audio_superhet.kicad_sch` | `mod_audio_superhet` | A, B |
+| 455 kHz IF filter and discriminator | `701+` | `variant-a-455/if_455.kicad_sch` | `mod_if_455` | A |
+| 10.7 MHz IF filter and quadrature tank | `801+` | `variant-b-10m7/if_10m7.kicad_sch` | `mod_if_10m7` | B |
+| Direct conversion detector | `901+` | `variant-c-dc/rx_direct_conv.kicad_sch` | `mod_rx_direct_conv` | C |
+| Direct conversion audio conditioning | `951+` | `variant-c-dc/audio_dc.kicad_sch` | `mod_audio_dc` | C |
 
 Board-level and legacy locked RF tracks/vias (`locked_rf_nets`) stay locked (`SetLocked(True)`) in `mod_rf_locked` until moved into a shared module's deliberate copper. Module boundaries, origins, and `locked_rf_nets` are tracked in [`modules/manifest.json`](modules/manifest.json), and `modular_pcb.py verify-modules` checks that every variant matches its module definitions with zero unlocked RF copper.
 
@@ -76,11 +76,11 @@ UA31136 / LCSC C127028 was out of stock and is TSSOP-16, not a drop-in for the S
 
 ## Power
 
-J1 pin 1 expects **3.3 V** from the external ESP32-C3 board, with ground on pins 2 and 12. Do not feed 5 V into J1.
+J101 pin 1 expects **3.3 V** from the external ESP32-C3 board, with ground on pins 2 and 12. Do not feed 5 V into J101.
 
-The default supply is J1 3.3 V through solder jumper JP1, bridged from pad 1 to pad 2. J3 is a separate 5 V input. ME6211 U3 makes a local 3.3 V rail from that 5 V. To use the fallback, move the JP1 bridge from pads 1-2 to pads 2-3. Do not bridge all three pads, and do not feed 5 V into J1. The two 3.3 V sources must not be connected together.
+The default supply is J101 3.3 V through solder jumper JP101, bridged from pad 1 to pad 2. J102 is a separate 5 V input. ME6211 U101 makes a local 3.3 V rail from that 5 V. To use the fallback, move the JP101 bridge from pads 1-2 to pads 2-3. Do not bridge all three pads, and do not feed 5 V into J101. The two 3.3 V sources must not be connected together.
 
-Header or LDO 3.3 V enters `+3V3`. Ferrite `FB1` feeds the RF rail `+3V3_RF`. Ferrite `FB2` feeds the analog rail `+3V3_A`.
+Header or LDO 3.3 V enters `+3V3`. Ferrite `FB101` feeds the RF rail `+3V3_RF`. Ferrite `FB102` feeds the analog rail `+3V3_A`.
 
 The external board must be able to supply the radio section. Keep the two grounds common.
 
@@ -112,7 +112,7 @@ MC3361B pin 13 is Scan Control, not RSSI. The datasheet gives scan low as 0 to 0
 | Pin | A and B | C |
 | --- | --- | --- |
 | AUDIO | Filtered discriminator audio, AC-coupled and biased at 1.10 V. Typical filtered audio is 800 mVpp, so the header sits near 0.70 to 1.50 V. | Product-detector audio, AC-coupled, attenuated, and biased at 1.10 V. The series resistor keeps a large detector swing inside 0 to 2.5 V. |
-| ENV | Default tap is LIM_IN, after the mixer and IF filter. A GALI-21 amplifier feeds the BAT54S detector, then an op-amp and a 10 kOhm / 20 kOhm divider. R33 is the RX_IN fallback and is open by default. R35 bypasses the amplifier and is open by default. The divider keeps the header at or below 2.20 V. | Same amplifier, detector, and divider, tapping RX_IN. |
+| ENV | Default tap is LIM_IN, after the mixer and IF filter. A GALI-21 amplifier feeds the BAT54S detector, then an op-amp and a 10 kOhm / 20 kOhm divider. R507 is the RX_IN fallback and is open by default. R405 bypasses the amplifier and is open by default. The divider keeps the header at or below 2.20 V. | Same amplifier, detector, and divider, tapping RX_IN. |
 | SPARE | Raw pin-9 audio, AC-coupled and biased at 1.10 V. Typical pin-9 audio is 1.4 Vpp, so the header sits near 0.40 to 1.80 V. | Detector audio, AC-coupled, attenuated, and biased at 1.10 V. |
 | Q | Unused, biased at 1.10 V by 20 kOhm / 10 kOhm. | Unused, biased at 1.10 V. |
 
@@ -127,9 +127,9 @@ Background design notes (Si5351 I2C timing, LO/IF notes, antenna sizing) are in 
 - `TX_EN` enables the transmit path. Default is receive. Transmit stays unused until captures are decoded.
 - Shared antenna through a 74LVC1G3157 so transmit does not feed straight into the receiver.
 - Printed 27 MHz loop. Ground is kept out under the loop and under the printed tuning traces on all four copper layers.
-- Trimmer CV1, 7 to 50 pF, in parallel with the loading capacitors. C36 100 pF and C37 220 pF are unfitted pads for a larger load.
-- Printed tuning traces JP2, JP3, and JP4, open by default. Bridge one jumper to add that section.
-- Hand-solder pad J2 (`WIRE`) for an external wire antenna fallback (for example, a short ~20–40 cm or ~1 m wire if the printed loop is weak).
+- Trimmer CV301, 7 to 50 pF, in parallel with the loading capacitors. C304 100 pF and C305 220 pF are unfitted pads for a larger load.
+- Printed tuning traces JP301, JP302, and JP303, open by default. Bridge one jumper to add that section.
+- Hand-solder pad J301 (`WIRE`) for an external wire antenna fallback (for example, a short ~20–40 cm or ~1 m wire if the printed loop is weak).
 - Discriminator or detector audio, a raw audio spare, and an envelope detector, all conditioned for the ESP32-C3 ADC range.
 - Test pads: 3V3, GND, SDA, SCL, AUDIO, ENV, TXEN, FSK, MUTE.
 - A power LED on the 3.3 V rail.
@@ -140,22 +140,22 @@ This section tracks circuit-level stuffing and DNP roles by designator. Part sel
 
 Populated by default:
 
-- Variant A: FL1 = HCCF2-455.000-LTCAUL, 17.5 kHz, C55862935. The footprint lands input and output on the top corners and ground on the bottom center. L2 = 680 µH quadrature inductor.
-- Variant B: FL1 = HCCF3-10.700-LTCVS3L, 180 kHz, C19191232. L2 = 4.7 µH quadrature inductor.
-- Variant A and B: BAT54S envelope detector D3 on the amplified `LIM_IN` path. R33 is the `RX_IN` fallback and is open by default.
-- Variant C: no MC3361 and no ceramic IF filter. D2 and D3 are BAT54S, with pin 1 as the anode and pin 3 as the cathode.
+- Variant A: FL701 = HCCF2-455.000-LTCAUL, 17.5 kHz, C55862935. The footprint lands input and output on the top corners and ground on the bottom center. L701 = 680 µH quadrature inductor.
+- Variant B: FL801 = HCCF3-10.700-LTCVS3L, 180 kHz, C19191232. L801 = 4.7 µH quadrature inductor.
+- Variant A and B: BAT54S envelope detector D401 on the amplified `LIM_IN` path. R507 is the `RX_IN` fallback and is open by default.
+- Variant C: no MC3361 and no ceramic IF filter. D901 and D401 are BAT54S, with pin 1 as the anode and pin 3 as the cathode.
 
 Unpopulated by default:
 
-- R15 (Variants A and B): 0 Ω IF-filter bypass, if the fitted filter is too narrow.
-- C19, C36, C37: alternate antenna loading capacitors (27 pF, 100 pF, 220 pF).
-- L1: optional antenna shunt inductor.
-- R33 (Variants A and B): 0 Ω `RX_IN` envelope-detector fallback tap.
-- R35: 0 Ω envelope-amplifier bypass.
-- Variant A FL3: ceramic discriminator, unfitted. Pad 3 is the audio output and reaches the audio path only if JP5 is bridged.
-- Variants A and B C26: alternate quadrature capacitor (100 pF on A, 33 pF on B).
-- Variant B FL2: 280 kHz 10.7 MHz filter footprint.
-- U9 GALI-21 transmit amplifier and its bias/coupling parts (C38, C39, C40, L3, R32). R31 is the fitted 0 ohm bypass. Remove R31 before using U9.
+- R502 (Variants A and B): 0 Ω IF-filter bypass, if the fitted filter is too narrow.
+- C303, C304, C305: alternate antenna loading capacitors (27 pF, 100 pF, 220 pF).
+- L301: optional antenna shunt inductor.
+- R507 (Variants A and B): 0 Ω `RX_IN` envelope-detector fallback tap.
+- R405: 0 Ω envelope-amplifier bypass.
+- Variant A FL702: ceramic discriminator, unfitted. Pad 3 is the audio output and reaches the audio path only if JP701 is bridged.
+- Variant A C702 and Variant B C802: alternate quadrature capacitor (100 pF on A, 33 pF on B).
+- Variant B FL802: 280 kHz 10.7 MHz filter footprint.
+- U302 GALI-21 transmit amplifier and its bias/coupling parts (C306, C307, C308, L302, R303). R302 is the fitted 0 ohm bypass. Remove R302 before using U302.
 
 ## ERC and DRC
 
@@ -169,7 +169,7 @@ KiCad 10.0.9.
 
 The ERC warnings are `lib_symbol_mismatch` on the `Jumper` symbols. The schematic copies keep the pin positions already wired on these sheets. KiCad 10's stock jumper symbols place those pins farther from the body, so the cached copies are left unchanged.
 
-Variant A has every ground pad connected. Variant B still has U2 pin 8 open. Variant C still has U2 pin 8 and U8 pin 2 open. Those pads sit between neighboring pins, and a via beside them hits a nearby track or the back-layer copper.
+Variant A has every ground pad connected. Variant B still has U201 pin 8 open. Variant C still has U201 pin 8 and U951 pin 2 open. Those pads sit between neighboring pins, and a via beside them hits a nearby track or the back-layer copper.
 
 Reports: `variant-*/erc.rpt` and `variant-*/drc.rpt`.
 

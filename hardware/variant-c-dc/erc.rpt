@@ -1,19 +1,19 @@
-ERC report (2026-12-24T20:04:24, Encoding UTF8)
+ERC report (2026-12-25T16:39:00, Encoding UTF8)
 Report includes: Errors, Warnings, Exclusions
 
 ***** Sheet /
 [lib_symbol_mismatch]: Symbol 'SolderJumper_3_Bridged12' doesn't match copy in library 'Jumper'
     ; warning
-    @(228.60 mm, 38.10 mm): Symbol JP1 [SolderJumper_3_Bridged12]
+    @(228.60 mm, 38.10 mm): Symbol JP101 [SolderJumper_3_Bridged12]
 [lib_symbol_mismatch]: Symbol 'SolderJumper_2_Open' doesn't match copy in library 'Jumper'
     ; warning
-    @(38.10 mm, 152.40 mm): Symbol JP2 [SolderJumper_2_Open]
+    @(38.10 mm, 152.40 mm): Symbol JP301 [SolderJumper_2_Open]
 [lib_symbol_mismatch]: Symbol 'SolderJumper_2_Open' doesn't match copy in library 'Jumper'
     ; warning
-    @(101.60 mm, 152.40 mm): Symbol JP3 [SolderJumper_2_Open]
+    @(101.60 mm, 152.40 mm): Symbol JP302 [SolderJumper_2_Open]
 [lib_symbol_mismatch]: Symbol 'SolderJumper_2_Open' doesn't match copy in library 'Jumper'
     ; warning
-    @(165.10 mm, 152.40 mm): Symbol JP4 [SolderJumper_2_Open]
+    @(165.10 mm, 152.40 mm): Symbol JP303 [SolderJumper_2_Open]
 
 ***** Sheet /Header and Power/
 

@@ -16,19 +16,19 @@ This file tracks key part selections, alternate part candidates, rejected parts,
 
 | Function | Part | LCSC | Notes |
 | --- | --- | --- | --- |
-| ESP32-C3 header (J1) | ZX-PZ2.54-1-12PZZ, 1x12, 2.54 mm | `C7501268` | Through-hole; verify whether the chosen pre-assembly service places THT parts. |
-| 5 V fallback header (J3) | HC-PZ254-11.5L-1x2PZ, 1x2, 2.54 mm | `C27985187` | Through-hole; optional 5 V input for U3. |
+| ESP32-C3 header (J101) | ZX-PZ2.54-1-12PZZ, 1x12, 2.54 mm | `C7501268` | Through-hole; verify whether the chosen pre-assembly service places THT parts. |
+| 5 V fallback header (J102) | HC-PZ254-11.5L-1x2PZ, 1x2, 2.54 mm | `C27985187` | Through-hole; optional 5 V input for U101. |
 | Clock generator | SI5351A-B-GTR | `C504891` | MSOP-10. Preferred over `C529366` for stock availability. |
 | 25 MHz crystal | X322525MMB4SI | `C70582` | 10 pF load capacitance. |
 | RF switch | SN74LVC1G3157DBVR | `C10426` | Three per board (antenna T/R, FSK tone select, TX enable). |
 | Op-amp | MCP6001T-I/OT | `C116490` | Audio bias buffer / envelope buffer. |
 | Envelope / detector diode | BAT54S | `C47546` | Dual series Schottky diode. |
-| Local 3.3 V regulator (U3) | ME6211C33M5G-N | `C82942` | Active only when solder jumper JP1 selects the 5 V fallback. |
-| RF / envelope amplifier (U10, DNP U9) | GALI-21+ | `C3193259` | Fitted as U10 envelope amplifier; unfitted as U9 transmit amplifier. |
-| Antenna trimmer (CV1) | TZB4R500AB10R00, 7–50 pF | `C125363` | Variable tuning capacitor. Stock needs re-checking. |
+| Local 3.3 V regulator (U101) | ME6211C33M5G-N | `C82942` | Active only when solder jumper JP101 selects the 5 V fallback. |
+| RF / envelope amplifier (U401, DNP U302) | GALI-21+ | `C3193259` | Fitted as U401 envelope amplifier; unfitted as U302 transmit amplifier. |
+| Antenna trimmer (CV301) | TZB4R500AB10R00, 7–50 pF | `C125363` | Variable tuning capacitor. Stock needs re-checking. |
 | Power LED | KT-0603R | `C2286` | 3.3 V rail indicator; pad 1 is cathode. |
-| Ferrite bead (FB1, FB2) | GZ1608D601TF, 600 Ω @ 100 MHz | `C1002` | JLCPCB library part (no LCSC retail page). |
-| 0 Ω jumper | 0603 0 Ω | `C21189` | `R31` transmit bypass, and unfitted filter/envelope fallback footprints. |
+| Ferrite bead (FB101, FB102) | GZ1608D601TF, 600 Ω @ 100 MHz | `C1002` | JLCPCB library part (no LCSC retail page). |
+| 0 Ω jumper | 0603 0 Ω | `C21189` | `R302` transmit bypass, and unfitted filter/envelope fallback footprints. |
 
 ## Alternate part candidates
 
@@ -37,11 +37,11 @@ Alternate MPN/LCSC candidates considered for filter, crystal, and antenna tuning
 | Part | LCSC | Role / notes |
 | --- | --- | --- |
 | HCCF2-455.000-LTWCDL (10 kHz) | `C42392417` | Narrower 455 kHz filter option for Variant A (close to the ~8.27 kHz listed 20 dB bandwidth; use only after measuring). |
-| LTC455BW (~30 kHz) | `C6585890` | Wider 455 kHz filter option. Out of stock when checked; package differs from Variant A `FL1` (would require hand-fit). |
-| HCCD1-455.000-CDBC28L | `C19186009` | Variant A `FL3` ceramic discriminator (DNP). Listed 4 kHz bandwidth is narrower than 8.27 kHz. |
+| LTC455BW (~30 kHz) | `C6585890` | Wider 455 kHz filter option. Out of stock when checked; package differs from Variant A `FL701` (would require hand-fit). |
+| HCCD1-455.000-CDBC28L | `C19186009` | Variant A `FL702` ceramic discriminator (DNP). Listed 4 kHz bandwidth is narrower than 8.27 kHz. |
 | HCFF3-10.700-F150IL10AL (150 kHz) | `C42392419` | Alternate 10.7 MHz filter bandwidth. |
 | X322525MOB4SI (25 MHz, 12 pF) | `C9006` | Alternate crystal load capacitance for the Si5351. |
-| 0603 antenna-load capacitors (100 pF, 330 pF) | `C14858`, `C2991685` | Alternate small-loop loading values. Matching LCSC number for DNP `C37` 220 pF is missing. |
+| 0603 antenna-load capacitors (100 pF, 330 pF) | `C14858`, `C2991685` | Alternate small-loop loading values. Matching LCSC number for DNP `C305` 220 pF is missing. |
 
 ## Rejected parts
 
@@ -58,7 +58,7 @@ Alternate MPN/LCSC candidates considered for filter, crystal, and antenna tuning
 Checked 23 Dec 2026 against LCSC / JLCPCB public pages:
 
 - **In stock when checked:** `C7302` (MC3361 — stock was a few hundred when checked), `C504891` (SI5351A-B-GTR), `C55862935` (455 kHz 17.5 kHz filter), `C19191232` (10.7 MHz 180 kHz filter).
-- **Listed on LCSC (stock not confirmed in-stock):** `C7501268` (1x12 through-hole header) and `C125363` (`CV1` trimmer) need stock re-checking.
+- **Listed on LCSC (stock not confirmed in-stock):** `C7501268` (1x12 through-hole header) and `C125363` (`CV301` trimmer) need stock re-checking.
 - **Out of stock when checked:** `C127028` (UA31136), `C6585890` (LTC455BW), `C729172` (SA636).
 - **JLCPCB library-only part:** `C1002` ferrite bead (`GZ1608D601TF`) has no LCSC retail page.
 
@@ -66,7 +66,7 @@ Checked 23 Dec 2026 against LCSC / JLCPCB public pages:
 
 Checked 24 Dec 2026 against LCSC and JLCPCB catalog pages. Schematic values and PCB footprints were kept. The previously listed LCSC numbers do not match those parts, so the matching LCSC numbers are marked missing. No equivalent LCSC numbers were substituted.
 
-- DNP `C37` on A/B/C: `220 pF`, `C_0603_1608Metric`. Listed `C1604` is 2.2 nF 0603. Matching LCSC number: missing.
-- Fitted `C25` on A: `180 pF`, `C_0603_1608Metric`. Listed `C1732` is 270 pF 0805. Matching LCSC number: missing.
-- Fitted `C24` on A/B: `68 pF`, `C_0603_1608Metric`. Listed `C1790` is 100 pF 0805. Matching LCSC number: missing.
-- DNP `FL2` on B: 10.7 MHz 280 kHz, footprint `dogtra:CF_SMD_3P_7.0x3.0mm`. Listed `C42392418` is SMD-4P 3.5 × 3.1 mm. `C51932972` catalog fields conflict: LCSC and JLCPCB list SMD-4P 3.5 × 3.1 mm and ±330 kHz, while the LCSC photos show a 3-terminal body about 7 × 3 mm marked A5 and the Chinese LCSC title says 7x3x1.5, 280±50 kHz, 4P. JLCPCB `C56588728` lists SMD-3P 7x3 mm, with no frequency or bandwidth, stock 0, pre-order only, and no LCSC retail page. Neither candidate is confirmed as the matching part. Matching LCSC number: missing.
+- DNP `C305` on A/B/C: `220 pF`, `C_0603_1608Metric`. Listed `C1604` is 2.2 nF 0603. Matching LCSC number: missing.
+- Fitted `C701` on A: `180 pF`, `C_0603_1608Metric`. Listed `C1732` is 270 pF 0805. Matching LCSC number: missing.
+- Fitted `C505` on A/B: `68 pF`, `C_0603_1608Metric`. Listed `C1790` is 100 pF 0805. Matching LCSC number: missing.
+- DNP `FL802` on B: 10.7 MHz 280 kHz, footprint `dogtra:CF_SMD_3P_7.0x3.0mm`. Listed `C42392418` is SMD-4P 3.5 × 3.1 mm. `C51932972` catalog fields conflict: LCSC and JLCPCB list SMD-4P 3.5 × 3.1 mm and ±330 kHz, while the LCSC photos show a 3-terminal body about 7 × 3 mm marked A5 and the Chinese LCSC title says 7x3x1.5, 280±50 kHz, 4P. JLCPCB `C56588728` lists SMD-3P 7x3 mm, with no frequency or bandwidth, stock 0, pre-order only, and no LCSC retail page. Neither candidate is confirmed as the matching part. Matching LCSC number: missing.

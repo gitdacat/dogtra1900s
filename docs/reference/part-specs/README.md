@@ -83,12 +83,12 @@ LCSC catalog pages list bandwidth and insertion loss for these ordering codes. T
 
 | Item | Reason |
 | --- | --- |
-| J2 wire-antenna pad | PCB copper pad. No purchased part and no manufacturer datasheet. |
-| JP1, JP2, JP3, JP4, JP5 solder jumpers | PCB copper jumpers. No purchased part and no manufacturer datasheet. |
-| DNP `C37` 220 pF, A/B/C | Listed LCSC `C1604` is FH `0603B222K500NT`, 2.2 nF 0603. That catalog spec does not match the BOM part. Matching LCSC number and matching public spec: missing. |
-| Fitted `C25` 180 pF, A | Listed LCSC `C1732` is FH `0805B271K500NT`, 270 pF 0805. That catalog spec does not match the BOM part. Matching LCSC number and matching public spec: missing. |
-| Fitted `C24` 68 pF, A/B | Listed LCSC `C1790` is Samsung `CL21C101JBANNNC`, 100 pF 0805. That catalog spec does not match the BOM part. Matching LCSC number and matching public spec: missing. |
-| DNP `FL2` 10.7 MHz 280 kHz, B | Listed LCSC `C42392418` is HCI `HCCF3-10.700-F280IL03A5L`, SMD-4P 3.5 × 3.1 mm. The `FL2` footprint is 3-pin 7.0 × 3.0 mm. `C51932972` and JLCPCB `C56588728` are not confirmed matches: catalog package, pin count, and bandwidth fields conflict, and the stored HCCF3 series sheet does not name those ordering codes. Matching LCSC number and matching public spec: missing. |
+| J301 wire-antenna pad | PCB copper pad. No purchased part and no manufacturer datasheet. |
+| JP101, JP301, JP302, JP303, JP701 solder jumpers | PCB copper jumpers. No purchased part and no manufacturer datasheet. |
+| DNP `C305` 220 pF, A/B/C | Listed LCSC `C1604` is FH `0603B222K500NT`, 2.2 nF 0603. That catalog spec does not match the BOM part. Matching LCSC number and matching public spec: missing. |
+| Fitted `C701` 180 pF, A | Listed LCSC `C1732` is FH `0805B271K500NT`, 270 pF 0805. That catalog spec does not match the BOM part. Matching LCSC number and matching public spec: missing. |
+| Fitted `C505` 68 pF, A/B | Listed LCSC `C1790` is Samsung `CL21C101JBANNNC`, 100 pF 0805. That catalog spec does not match the BOM part. Matching LCSC number and matching public spec: missing. |
+| DNP `FL802` 10.7 MHz 280 kHz, B | Listed LCSC `C42392418` is HCI `HCCF3-10.700-F280IL03A5L`, SMD-4P 3.5 × 3.1 mm. The `FL802` footprint is 3-pin 7.0 × 3.0 mm. `C51932972` and JLCPCB `C56588728` are not confirmed matches: catalog package, pin count, and bandwidth fields conflict, and the stored HCCF3 series sheet does not name those ordering codes. Matching LCSC number and matching public spec: missing. |
 
 Parts checked and rejected for the design (listed in [hardware/parts.md](../../../hardware/parts.md)) are not stored in this folder.
 
