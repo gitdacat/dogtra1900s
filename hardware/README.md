@@ -19,8 +19,7 @@ The ESP32-C3 radio is 2.4 GHz only. It does not receive or transmit 27.195 MHz.
 
 - [`README.md`](README.md) — board stackup, variants, power, header pinout, circuit overview, stuffing/DNP roles, ERC/DRC status, and fabrication files.
 - [`parts.md`](parts.md) — component selection, alternate candidates, rejected parts, pre-assembly availability notes, and BOM/LCSC discrepancies.
-- [`checklist-pre-ordering.md`](checklist-pre-ordering.md) — self-contained pre-production and pre-ordering checks for Variants A, B, and C.
-- [`checklist-clearance.md`](checklist-clearance.md) — fabrication, RF, and assembly clearance targets for JLCPCB and PCBWay, plus current `.kicad_pro` rule gaps.
+- [`checklists/`](checklists/README.md) — pre-production, clearance, and ordering checklists for Variants A, B, and C.
 - [`modules/`](modules/) — shared hierarchical schematic sub-sheets (`*.kicad_sch`), module registry ([`manifest.json`](modules/manifest.json)), and relative-coordinate PCB module definitions (`pcb/*.json`).
 - `variant-a-455/`, `variant-b-10m7/`, `variant-c-dc/` — KiCad 10 projects, hierarchical root schematics, variant-specific sub-sheets, PCBs, `erc.rpt` / `drc.rpt` reports, and `fab/` manufacturing outputs for each variant.
 - [`lib/`](lib/) — custom KiCad symbol (`dogtra.kicad_sym`) and footprint (`dogtra.pretty/`) libraries shared across variants.
@@ -182,7 +181,7 @@ Each variant folder has a `fab/` directory containing Gerbers (including inner g
 - `*-CPL.csv` excludes DNP parts (`--exclude-dnp`) and uses KiCad's Y-axis sign convention (matching JLCPCB's KiCad CPL option).
 - `*-BOM.csv` still lists unpopulated footprints with `DNP` in the final column; mark those lines as do-not-place when uploading for assembly so those footprints stay empty.
 - Upload each variant as a separate PCB + assembly order in one checkout (do not panel the variants together), ordering the minimum order of each variant.
-- Pre-ordering checks are in [`checklist-pre-ordering.md`](checklist-pre-ordering.md). Clearance targets for fabrication, RF spacing, and assembly are in [`checklist-clearance.md`](checklist-clearance.md).
+- Pre-ordering, clearance, and ordering checks are in [`checklists/`](checklists/README.md).
 
 ## Renders
 
