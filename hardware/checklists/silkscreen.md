@@ -1,6 +1,6 @@
 # Silkscreen and PCB art
 
-See [`README.md`](README.md) for completion order, shared notes, related documents, and skill pointers. Where a check is a judgment rather than a numeric rule, record pass, fix, or accept-risk against the stated goal.
+See [`INDEX.md`](INDEX.md) for completion order, shared notes, related documents, and skill pointers. Where a check is a judgment rather than a numeric rule, record pass, fix, or accept-risk against the stated goal.
 
 - [ ] Silkscreen is on one side of the board only. Current bottom-legend Gerbers (`variant-*/fab/*-B_Silkscreen.gbo`) contain no drawn features. Goal: a second silk side adds cost and is unused if all parts are on top.
 - [ ] Module reference designators are visible, legible, and cleanly placed on `F.Silkscreen`. Module boundaries or groupings are marked. `H1`–`H4` references currently sit on `F.Fab`. Goal: assembly and debug need to identify each part and module on the finished board.

@@ -1,6 +1,6 @@
 # Schematic, DRC, parity, and layout
 
-See [`README.md`](README.md) for completion order, shared notes, related documents, and skill pointers. Where a check is a judgment rather than a numeric rule, record pass, fix, or accept-risk against the stated goal.
+See [`INDEX.md`](INDEX.md) for completion order, shared notes, related documents, and skill pointers. Where a check is a judgment rather than a numeric rule, record pass, fix, or accept-risk against the stated goal.
 
 Clearance targets are in [`clearance.md`](clearance.md).
 

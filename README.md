@@ -12,12 +12,12 @@ The work stays low budget and low power. Parts should be available from JLCPCB o
 - [`docs/research/`](docs/research/) — reverse-engineering and hardware research findings:
   - [`docs/research/official-remote-hardware/`](docs/research/official-remote-hardware/README.md) — teardown notes, chip markings, FCC comparison, related public work, open questions, and photos of the real remote.
 - [`docs/reference/`](docs/reference/) — external third-party reference documents:
-  - [`docs/reference/fcc/`](docs/reference/fcc/README.md) — public FCC filings (`SWN-ARCHANDSFREE` and `SWN-1900S`).
-  - [`docs/reference/part-specs/`](docs/reference/part-specs/README.md) — manufacturer datasheets for capture-board components.
+  - [`docs/reference/fcc/`](docs/reference/fcc/INDEX.md) — public FCC filings (`SWN-ARCHANDSFREE` and `SWN-1900S`).
+  - [`docs/reference/part-specs/`](docs/reference/part-specs/INDEX.md) — manufacturer datasheets for capture-board components.
 - [`hardware/`](hardware/) — KiCad 10 capture-board designs, libraries, manufacturing files, renders, scripts, and part availability notes. The design is finished in a single order with no reorder, using multiple board variants so the one order covers the cases that could fail:
   - [`hardware/README.md`](hardware/README.md) — chosen hardware approach, folder layout, board stackup, variants, power, header pinout, circuit overview, stuffing/DNP roles, fabrication files, and ERC/DRC status.
   - [`hardware/parts.md`](hardware/parts.md) — part selection, alternate candidates, rejected parts, pre-assembly availability notes, and BOM/LCSC discrepancies.
-  - [`hardware/checklists/`](hardware/checklists/README.md) — pre-production, clearance, and ordering checklists for Variants A, B, and C.
+  - [`hardware/checklists/`](hardware/checklists/INDEX.md) — pre-production, clearance, and ordering checklists for Variants A, B, and C.
   - [`hardware/modules/`](hardware/modules/) — shared hierarchical schematic sub-sheets, module manifest, and relative-coordinate PCB module definitions.
   - `hardware/variant-*/` — KiCad variant projects (`variant-a-455/`, `variant-b-10m7/`, `variant-c-dc/`), ERC/DRC reports, and `fab/` manufacturing outputs.
   - [`hardware/lib/`](hardware/lib/) — shared custom KiCad symbol and footprint libraries.

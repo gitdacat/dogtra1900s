@@ -1,6 +1,6 @@
 # Part selection and availability
 
-The capture boards target JLCPCB or PCBWay pre-assembly rather than separate loose-part procurement. Per-variant bills of materials live in each variant's `fab/*-BOM.csv`, and component datasheets live in [`docs/reference/part-specs/`](../docs/reference/part-specs/README.md).
+The capture boards target JLCPCB or PCBWay pre-assembly rather than separate loose-part procurement. Per-variant bills of materials live in each variant's `fab/*-BOM.csv`, and component datasheets live in [`docs/reference/part-specs/`](../docs/reference/part-specs/INDEX.md).
 
 This file tracks key part selections, alternate part candidates, rejected parts, pre-assembly availability notes, and BOM/LCSC discrepancies.
 
@@ -32,7 +32,7 @@ This file tracks key part selections, alternate part candidates, rejected parts,
 
 ## Alternate part candidates
 
-Alternate MPN/LCSC candidates considered for filter, crystal, and antenna tuning options (including both non-BOM alternates and DNP footprint options). For the full circuit-level list of DNP designators, see [README.md](README.md#default-stuffing-and-dnp-parts). Datasheets for these parts are stored in [`docs/reference/part-specs/`](../docs/reference/part-specs/README.md).
+Alternate MPN/LCSC candidates considered for filter, crystal, and antenna tuning options (including both non-BOM alternates and DNP footprint options). For the full circuit-level list of DNP designators, see [README.md](README.md#default-stuffing-and-dnp-parts). Datasheets for these parts are stored in [`docs/reference/part-specs/`](../docs/reference/part-specs/INDEX.md).
 
 | Part | LCSC | Role / notes |
 | --- | --- | --- |

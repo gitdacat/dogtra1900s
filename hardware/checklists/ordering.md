@@ -1,6 +1,6 @@
 # Vendor order placement
 
-See [`README.md`](README.md) for completion order, shared notes, related documents, and skill pointers. Where a check is a judgment rather than a numeric rule, record pass, fix, or accept-risk against the stated goal.
+See [`INDEX.md`](INDEX.md) for completion order, shared notes, related documents, and skill pointers. Where a check is a judgment rather than a numeric rule, record pass, fix, or accept-risk against the stated goal.
 
 - [ ] Live stock, pricing, and lead time are checked for every fitted part on A, B, and C. Recheck `C7501268` (`J101`), `C125363` (`CV301`), and JLCPCB library-only `C1002` (`FB101` / `FB102`) against [`hardware/parts.md`](../parts.md). Goal: an out-of-stock fitted part stops the single order.
 - [ ] Footprint and pin-1 orientation are previewed in the fabricator assembly viewer for every placed part. Goal: a rotated IC, diode, or LED will not work after assembly.

@@ -1,8 +1,8 @@
 # Electrical, RF, and circuit checks
 
-See [`README.md`](README.md) for completion order, shared notes, related documents, and skill pointers. Where a check is a judgment rather than a numeric rule, record pass, fix, or accept-risk against the stated goal.
+See [`INDEX.md`](INDEX.md) for completion order, shared notes, related documents, and skill pointers. Where a check is a judgment rather than a numeric rule, record pass, fix, or accept-risk against the stated goal.
 
-Use stored datasheets in [`docs/reference/part-specs/`](../../docs/reference/part-specs/README.md). The datasheets and SPICE skills listed in [`README.md`](README.md) cover extraction and simulation procedure.
+Use stored datasheets in [`docs/reference/part-specs/`](../../docs/reference/part-specs/INDEX.md). The datasheets and SPICE skills listed in [`INDEX.md`](INDEX.md) cover extraction and simulation procedure.
 
 - [ ] Si5351 `U201` crystal load on A, B, and C: fitted crystal `Y201` is `X322525MMB4SI` (`C70582`, 10 pF). Confirm the Si5351 internal load setting against that crystal. Datasheet guidance for 6 pF, 8 pF, and 10 pF crystals is to use the internal load and keep external capacitors at or below 2 pF. Current boards fit 18 pF `C203` and `C204`. Goal: the wrong load can stop oscillation or pull the 27.195 MHz clocks off frequency.
 - [ ] `GALI-21+` bias from 3.3 V: envelope amplifier `U401` (`R404`, `L401`, `C403` / `C404`) on A, B, and C, and unfitted TX amplifier `U302` (`R303`, `L302`) if that option is kept. Confirm operating point, coupling-capacitor impedance at 455 kHz on Variant A, and current versus the external ESP32-C3 board 3.3 V regulator. Goal: `GALI-21+` is specified from a higher bias rail; at 3.3 V the device may not reach its intended current, gain, or linearity. Coupling capacitors must be low impedance at the IF or RF frequency they pass, and the extra supply current must fit the ESP32-C3 board 3.3 V budget. Pass if bias current, gain, and coupling loss are acceptable at 3.3 V; fix the bias network or drop the stage if not.

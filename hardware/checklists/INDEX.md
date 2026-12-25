@@ -22,7 +22,7 @@ Do not place an order from these checklists alone. Passing ERC or DRC is not a s
 - [`hardware/README.md`](../README.md) — variants, stackup, stuffing, ERC/DRC status, and fabrication files
 - [`hardware/parts.md`](../parts.md) — part selection, availability, and BOM/LCSC discrepancies
 - [`docs/tools.md`](../../docs/tools.md) — KiCad CLI commands and modular layout workflow
-- [`docs/reference/part-specs/`](../../docs/reference/part-specs/README.md) — stored datasheets
+- [`docs/reference/part-specs/`](../../docs/reference/part-specs/INDEX.md) — stored datasheets
 - [`AGENTS.md`](../../AGENTS.md) — verification commands and repository rules
 
 ## Repo skills
