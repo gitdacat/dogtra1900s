@@ -1,6 +1,6 @@
 # Clearance checklist (4-layer, 1.6 mm, 1 oz outer, JLCPCB / PCBWay)
 
-Applies alongside component-specific footprint clearances. Because this board is low-voltage (3.3 V / 5 V only), high-voltage creepage/clearance rules do not apply.
+Applies alongside component-specific footprint clearances. Because this board is low-voltage (3.3 V / 5 V only), high-voltage creepage/clearance rules do not apply. The full pre-ordering sequence is in [`pre-ordering-checklist.md`](pre-ordering-checklist.md).
 
 Designators and net names below match the capture-board files on `main` after the module-block renumbering. `JP701` is Variant A only. `LIM_IN` and the quadrature tank (`QUAD`) are on Variants A and B only.
 
