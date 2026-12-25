@@ -19,9 +19,14 @@
         "x": 0.0,
         "y": 3.2,
         "rot": 0.0,
-        "size": 0.8,
+        "width": 0.8,
+        "height": 0.8,
         "thickness": 0.15,
-        "visible": true
+        "visible": true,
+        "h_justify": 0,
+        "v_justify": 0,
+        "mirrored": false,
+        "keep_upright": true
       }
     },
     "C301": {
@@ -34,9 +39,14 @@
         "x": 0.0,
         "y": 1.75,
         "rot": 0.0,
-        "size": 0.8,
+        "width": 0.8,
+        "height": 0.8,
         "thickness": 0.15,
-        "visible": true
+        "visible": true,
+        "h_justify": 0,
+        "v_justify": 0,
+        "mirrored": false,
+        "keep_upright": true
       }
     },
     "C302": {
@@ -49,9 +59,14 @@
         "x": 0.35,
         "y": 1.75,
         "rot": 0.0,
-        "size": 0.8,
+        "width": 0.8,
+        "height": 0.8,
         "thickness": 0.15,
-        "visible": true
+        "visible": true,
+        "h_justify": 0,
+        "v_justify": 0,
+        "mirrored": false,
+        "keep_upright": true
       }
     },
     "C303": {
@@ -64,9 +79,14 @@
         "x": 0.0,
         "y": 1.75,
         "rot": 0.0,
-        "size": 0.8,
+        "width": 0.8,
+        "height": 0.8,
         "thickness": 0.15,
-        "visible": true
+        "visible": true,
+        "h_justify": 0,
+        "v_justify": 0,
+        "mirrored": false,
+        "keep_upright": true
       }
     },
     "C304": {
@@ -79,9 +99,14 @@
         "x": -1.4,
         "y": 2.45,
         "rot": 0.0,
-        "size": 0.8,
+        "width": 0.8,
+        "height": 0.8,
         "thickness": 0.15,
-        "visible": true
+        "visible": true,
+        "h_justify": 0,
+        "v_justify": 0,
+        "mirrored": false,
+        "keep_upright": true
       }
     },
     "C305": {
@@ -94,9 +119,14 @@
         "x": 0.7,
         "y": -1.75,
         "rot": 0.0,
-        "size": 0.8,
+        "width": 0.8,
+        "height": 0.8,
         "thickness": 0.15,
-        "visible": true
+        "visible": true,
+        "h_justify": 0,
+        "v_justify": 0,
+        "mirrored": false,
+        "keep_upright": true
       }
     },
     "C306": {
@@ -109,9 +139,14 @@
         "x": 0.0,
         "y": -1.75,
         "rot": 0.0,
-        "size": 0.8,
+        "width": 0.8,
+        "height": 0.8,
         "thickness": 0.15,
-        "visible": true
+        "visible": true,
+        "h_justify": 0,
+        "v_justify": 0,
+        "mirrored": false,
+        "keep_upright": true
       }
     },
     "C307": {
@@ -124,9 +159,14 @@
         "x": 0.0,
         "y": 1.75,
         "rot": 0.0,
-        "size": 0.8,
+        "width": 0.8,
+        "height": 0.8,
         "thickness": 0.15,
-        "visible": true
+        "visible": true,
+        "h_justify": 0,
+        "v_justify": 0,
+        "mirrored": false,
+        "keep_upright": true
       }
     },
     "C308": {
@@ -139,9 +179,14 @@
         "x": 0.0,
         "y": -1.75,
         "rot": 0.0,
-        "size": 0.8,
+        "width": 0.8,
+        "height": 0.8,
         "thickness": 0.15,
-        "visible": true
+        "visible": true,
+        "h_justify": 0,
+        "v_justify": 0,
+        "mirrored": false,
+        "keep_upright": true
       }
     },
     "CV301": {
@@ -154,9 +199,14 @@
         "x": -3.5,
         "y": 3.15,
         "rot": 90.0,
-        "size": 0.8,
+        "width": 0.8,
+        "height": 0.8,
         "thickness": 0.15,
-        "visible": true
+        "visible": true,
+        "h_justify": 0,
+        "v_justify": 0,
+        "mirrored": false,
+        "keep_upright": true
       }
     },
     "J301": {
@@ -169,9 +219,14 @@
         "x": 0.0,
         "y": -2.1,
         "rot": 0.0,
-        "size": 0.8,
+        "width": 0.8,
+        "height": 0.8,
         "thickness": 0.15,
-        "visible": true
+        "visible": true,
+        "h_justify": 0,
+        "v_justify": 0,
+        "mirrored": false,
+        "keep_upright": true
       }
     },
     "JP301": {
@@ -184,9 +239,14 @@
         "x": 0.0,
         "y": -2.1,
         "rot": 0.0,
-        "size": 0.8,
+        "width": 0.8,
+        "height": 0.8,
         "thickness": 0.15,
-        "visible": true
+        "visible": true,
+        "h_justify": 0,
+        "v_justify": 0,
+        "mirrored": false,
+        "keep_upright": true
       }
     },
     "JP302": {
@@ -199,9 +259,14 @@
         "x": 0.0,
         "y": -2.1,
         "rot": 0.0,
-        "size": 0.8,
+        "width": 0.8,
+        "height": 0.8,
         "thickness": 0.15,
-        "visible": true
+        "visible": true,
+        "h_justify": 0,
+        "v_justify": 0,
+        "mirrored": false,
+        "keep_upright": true
       }
     },
     "JP303": {
@@ -214,9 +279,14 @@
         "x": 0.0,
         "y": -2.1,
         "rot": 0.0,
-        "size": 0.8,
+        "width": 0.8,
+        "height": 0.8,
         "thickness": 0.15,
-        "visible": true
+        "visible": true,
+        "h_justify": 0,
+        "v_justify": 0,
+        "mirrored": false,
+        "keep_upright": true
       }
     },
     "L301": {
@@ -229,9 +299,14 @@
         "x": 0.0,
         "y": -1.75,
         "rot": 0.0,
-        "size": 0.8,
+        "width": 0.8,
+        "height": 0.8,
         "thickness": 0.15,
-        "visible": true
+        "visible": true,
+        "h_justify": 0,
+        "v_justify": 0,
+        "mirrored": false,
+        "keep_upright": true
       }
     },
     "L302": {
@@ -244,9 +319,14 @@
         "x": -2.45,
         "y": 1.05,
         "rot": 90.0,
-        "size": 0.8,
+        "width": 0.8,
+        "height": 0.8,
         "thickness": 0.15,
-        "visible": true
+        "visible": true,
+        "h_justify": 0,
+        "v_justify": 0,
+        "mirrored": false,
+        "keep_upright": true
       }
     },
     "R301": {
@@ -259,9 +339,14 @@
         "x": 2.45,
         "y": -1.75,
         "rot": 0.0,
-        "size": 0.8,
+        "width": 0.8,
+        "height": 0.8,
         "thickness": 0.15,
-        "visible": true
+        "visible": true,
+        "h_justify": 0,
+        "v_justify": 0,
+        "mirrored": false,
+        "keep_upright": true
       }
     },
     "R302": {
@@ -274,9 +359,14 @@
         "x": 0.0,
         "y": -1.75,
         "rot": 0.0,
-        "size": 0.8,
+        "width": 0.8,
+        "height": 0.8,
         "thickness": 0.15,
-        "visible": true
+        "visible": true,
+        "h_justify": 0,
+        "v_justify": 0,
+        "mirrored": false,
+        "keep_upright": true
       }
     },
     "R303": {
@@ -289,9 +379,14 @@
         "x": 3.5,
         "y": -0.35,
         "rot": 0.0,
-        "size": 0.8,
+        "width": 0.8,
+        "height": 0.8,
         "thickness": 0.15,
-        "visible": true
+        "visible": true,
+        "h_justify": 0,
+        "v_justify": 0,
+        "mirrored": false,
+        "keep_upright": true
       }
     },
     "TP301": {
@@ -304,9 +399,14 @@
         "x": 0.0,
         "y": -1.75,
         "rot": 0.0,
-        "size": 0.8,
+        "width": 0.8,
+        "height": 0.8,
         "thickness": 0.15,
-        "visible": true
+        "visible": true,
+        "h_justify": 0,
+        "v_justify": 0,
+        "mirrored": false,
+        "keep_upright": true
       }
     },
     "U301": {
@@ -319,9 +419,14 @@
         "x": -1.4,
         "y": -2.94,
         "rot": 0.0,
-        "size": 0.8,
+        "width": 0.8,
+        "height": 0.8,
         "thickness": 0.15,
-        "visible": true
+        "visible": true,
+        "h_justify": 0,
+        "v_justify": 0,
+        "mirrored": false,
+        "keep_upright": true
       }
     },
     "U302": {
@@ -334,9 +439,14 @@
         "x": -3.45,
         "y": 3.06,
         "rot": 0.0,
-        "size": 0.8,
+        "width": 0.8,
+        "height": 0.8,
         "thickness": 0.15,
-        "visible": true
+        "visible": true,
+        "h_justify": 0,
+        "v_justify": 0,
+        "mirrored": false,
+        "keep_upright": true
       }
     }
   },

@@ -123,6 +123,38 @@ def _ref_local_placement(fp: pcbnew.FOOTPRINT) -> tuple[float, float, float]:
     return round(pcbnew.ToMM(rel.x), 4), round(pcbnew.ToMM(rel.y), 4), local_rot
 
 
+def _serialize_ref(board: pcbnew.BOARD, fp: pcbnew.FOOTPRINT) -> dict:
+    """Serialize a footprint reference in the footprint-local frame."""
+    rf = fp.Reference()
+    ref_x, ref_y, ref_rot = _ref_local_placement(fp)
+    return {
+        "layer": board.GetLayerName(rf.GetLayer()),
+        "x": ref_x,
+        "y": ref_y,
+        "rot": ref_rot,
+        "width": round(pcbnew.ToMM(rf.GetTextWidth()), 4),
+        "height": round(pcbnew.ToMM(rf.GetTextHeight()), 4),
+        "thickness": round(pcbnew.ToMM(rf.GetTextThickness()), 4),
+        "visible": bool(rf.IsVisible()),
+        "h_justify": int(rf.GetHorizJustify()),
+        "v_justify": int(rf.GetVertJustify()),
+        "mirrored": bool(rf.IsMirrored()),
+        "keep_upright": bool(rf.IsKeepUpright()),
+    }
+
+
+def _item_group_name(item: pcbnew.BOARD_ITEM) -> str | None:
+    grp = item.GetParentGroup()
+    return grp.GetName() if grp is not None else None
+
+
+def _is_module_group_name(name: str | None) -> bool:
+    return bool(name) and name.startswith("mod_")
+
+
+SILK_LAYERS = {pcbnew.F_SilkS, pcbnew.B_SilkS}
+
+
 def run_drc_counts(pcb_path: Path) -> tuple[int, int, list[str]]:
     """Run KiCad DRC in a scratch copy so local .kicad_prl/lockfiles are never mutated."""
     with tempfile.TemporaryDirectory() as td:
@@ -889,22 +921,12 @@ def _serialize_group(board: pcbnew.BOARD, grp: pcbnew.PCB_GROUP, ox: float, oy: 
         if cls == "FOOTPRINT":
             fp = pcbnew.Cast_to_FOOTPRINT(item)
             pos = fp.GetPosition()
-            rf = fp.Reference()
-            ref_x, ref_y, ref_rot = _ref_local_placement(fp)
             footprints[fp.GetReference()] = {
                 "x": round(pcbnew.ToMM(pos.x) - ox, 4),
                 "y": round(pcbnew.ToMM(pos.y) - oy, 4),
                 "rot": round(fp.GetOrientationDegrees(), 2),
                 "locked": bool(fp.IsLocked()),
-                "ref": {
-                    "layer": board.GetLayerName(rf.GetLayer()),
-                    "x": ref_x,
-                    "y": ref_y,
-                    "rot": ref_rot,
-                    "size": round(pcbnew.ToMM(rf.GetTextHeight()), 4),
-                    "thickness": round(pcbnew.ToMM(rf.GetTextThickness()), 4),
-                    "visible": bool(rf.IsVisible()),
-                },
+                "ref": _serialize_ref(board, fp),
             }
         elif cls == "PCB_TEXT":
             txt = pcbnew.Cast_to_PCB_TEXT(item)
@@ -919,6 +941,7 @@ def _serialize_group(board: pcbnew.BOARD, grp: pcbnew.PCB_GROUP, ox: float, oy: 
                 "thickness": round(pcbnew.ToMM(txt.GetTextThickness()), 4),
                 "h_justify": int(txt.GetHorizJustify()),
                 "v_justify": int(txt.GetVertJustify()),
+                "visible": bool(txt.IsVisible()),
             })
         elif cls == "PCB_TRACK":
             tr = pcbnew.Cast_to_PCB_TRACK(item)
@@ -1129,16 +1152,41 @@ def _compare_module_data(expected: dict, actual: dict, tol: float = 0.005) -> li
                 or bool(ef["locked"]) != bool(af["locked"])
             ):
                 diffs.append(f"footprint {ref} mismatch: def={ef} board={af}")
-                continue
-            if "ref" in ef and "ref" in af:
+            if "ref" not in ef or "ref" not in af:
+                diffs.append(
+                    f"footprint {ref} missing ref silkscreen: def_has_ref={'ref' in ef} board_has_ref={'ref' in af}"
+                )
+            else:
                 er, ar = ef["ref"], af["ref"]
-                if (
+                required = (
+                    "layer",
+                    "x",
+                    "y",
+                    "rot",
+                    "width",
+                    "height",
+                    "thickness",
+                    "visible",
+                    "h_justify",
+                    "v_justify",
+                    "mirrored",
+                    "keep_upright",
+                )
+                missing = [key for key in required if key not in er or key not in ar]
+                if missing:
+                    diffs.append(f"footprint {ref} ref silkscreen missing keys {missing}: def={er} board={ar}")
+                elif (
                     er["layer"] != ar["layer"]
                     or bool(er["visible"]) != bool(ar["visible"])
+                    or bool(er["mirrored"]) != bool(ar["mirrored"])
+                    or bool(er["keep_upright"]) != bool(ar["keep_upright"])
+                    or int(er["h_justify"]) != int(ar["h_justify"])
+                    or int(er["v_justify"]) != int(ar["v_justify"])
                     or abs(er["x"] - ar["x"]) > tol
                     or abs(er["y"] - ar["y"]) > tol
                     or abs(er["rot"] - ar["rot"]) > 0.01
-                    or abs(er["size"] - ar["size"]) > tol
+                    or abs(er["width"] - ar["width"]) > tol
+                    or abs(er["height"] - ar["height"]) > tol
                     or abs(er["thickness"] - ar["thickness"]) > tol
                 ):
                     diffs.append(f"footprint {ref} ref silkscreen mismatch: def={er} board={ar}")
@@ -1181,10 +1229,68 @@ def _compare_module_data(expected: dict, actual: dict, tol: float = 0.005) -> li
                 or abs(et["thickness"] - at["thickness"]) > tol
                 or int(et["h_justify"]) != int(at["h_justify"])
                 or int(et["v_justify"]) != int(at["v_justify"])
+                or bool(et.get("visible", True)) != bool(at.get("visible", True))
+                or "visible" not in et
+                or "visible" not in at
             ):
                 diffs.append(f"silkscreen_texts[{idx}] mismatch: def={et} board={at}")
                 break
     return diffs
+
+
+def _ungrouped_silkscreen_errors(board: pcbnew.BOARD, vkey: str, board_title: str) -> list[str]:
+    """Fail on stray silkscreen outside mod_* groups, allowing only the board title."""
+    errors: list[str] = []
+    title_hits = 0
+    for item in board.GetDrawings():
+        if item.GetLayer() not in SILK_LAYERS:
+            continue
+        if _is_module_group_name(_item_group_name(item)):
+            continue
+        if item.GetClass() == "PCB_TEXT":
+            txt = pcbnew.Cast_to_PCB_TEXT(item)
+            if (
+                txt.GetText() == board_title
+                and item.GetLayer() == pcbnew.F_SilkS
+                and txt.IsVisible()
+            ):
+                title_hits += 1
+                continue
+            errors.append(
+                f"[{vkey}] ungrouped silkscreen text {txt.GetText()!r} on {board.GetLayerName(item.GetLayer())}"
+            )
+            continue
+        errors.append(
+            f"[{vkey}] ungrouped silkscreen {item.GetClass()} on {board.GetLayerName(item.GetLayer())}"
+        )
+
+    for fp in board.GetFootprints():
+        if _is_module_group_name(_item_group_name(fp)):
+            continue
+        rf = fp.Reference()
+        if rf.GetLayer() in SILK_LAYERS and rf.IsVisible():
+            errors.append(
+                f"[{vkey}] ungrouped footprint {fp.GetReference()} has visible silkscreen reference"
+            )
+        for field in fp.GetFields():
+            if field.GetName() == "Reference":
+                continue
+            if field.GetLayer() in SILK_LAYERS and field.IsVisible():
+                errors.append(
+                    f"[{vkey}] ungrouped footprint {fp.GetReference()} has visible silkscreen field {field.GetName()}"
+                )
+        for graphic in fp.GraphicalItems():
+            if graphic.GetLayer() in SILK_LAYERS:
+                errors.append(
+                    f"[{vkey}] ungrouped footprint {fp.GetReference()} has silkscreen graphic {graphic.GetClass()}"
+                )
+                break
+
+    if title_hits != 1:
+        errors.append(
+            f"[{vkey}] expected one visible ungrouped board title {board_title!r} on F.Silkscreen, found {title_hits}"
+        )
+    return errors
 
 
 def cmd_verify_modules(manifest: dict, vkeys: list[str]) -> None:
@@ -1204,6 +1310,8 @@ def cmd_verify_modules(manifest: dict, vkeys: list[str]) -> None:
         ]
         if unlocked_rf:
             errors.append(f"[{vkey}] {len(unlocked_rf)} unlocked RF copper items (e.g. {sorted(set(unlocked_rf))[:5]})")
+
+        errors.extend(_ungrouped_silkscreen_errors(board, vkey, vcfg["board_title"]))
 
         for mname in vcfg["modules"]:
             mcfg = manifest["modules"][mname]
@@ -1318,11 +1426,23 @@ def cmd_apply_module(
                 )
                 # Stored rot is local to the footprint; KiCad text angle is the board angle.
                 rf.SetTextAngleDegrees(float(fcfg["rot"]) + float(rcfg["rot"]))
-                sz = pcbnew.FromMM(float(rcfg["size"]))
-                rf.SetTextWidth(sz)
-                rf.SetTextHeight(sz)
+                if "width" in rcfg and "height" in rcfg:
+                    rf.SetTextWidth(pcbnew.FromMM(float(rcfg["width"])))
+                    rf.SetTextHeight(pcbnew.FromMM(float(rcfg["height"])))
+                else:
+                    sz = pcbnew.FromMM(float(rcfg["size"]))
+                    rf.SetTextWidth(sz)
+                    rf.SetTextHeight(sz)
                 rf.SetTextThickness(pcbnew.FromMM(float(rcfg["thickness"])))
                 rf.SetVisible(bool(rcfg["visible"]))
+                if "h_justify" in rcfg:
+                    rf.SetHorizJustify(int(rcfg["h_justify"]))
+                if "v_justify" in rcfg:
+                    rf.SetVertJustify(int(rcfg["v_justify"]))
+                if "mirrored" in rcfg:
+                    rf.SetMirrored(bool(rcfg["mirrored"]))
+                if "keep_upright" in rcfg:
+                    rf.SetKeepUpright(bool(rcfg["keep_upright"]))
             remove_from_other_groups(board, fp, grp)
             if not grp.ContainsItem(fp):
                 grp.AddItem(fp)
@@ -1400,6 +1520,7 @@ def cmd_apply_module(
             pt.SetTextThickness(pcbnew.FromMM(float(tdef["thickness"])))
             pt.SetHorizJustify(int(tdef["h_justify"]))
             pt.SetVertJustify(int(tdef["v_justify"]))
+            pt.SetVisible(bool(tdef.get("visible", True)))
             board.Add(pt)
             grp.AddItem(pt)
             added_texts += 1
