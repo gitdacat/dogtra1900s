@@ -36,8 +36,8 @@ The work stays low budget and low power. Parts should be available from JLCPCB o
 - [docs/design-notes.md](docs/design-notes.md) — unfrozen design discussion, technical notes, and open design questions
 - [docs/tools.md](docs/tools.md) — developer environment, CLI tool setup, and modular layout/routing workflow
 - [docs/research/official-remote-hardware/README.md](docs/research/official-remote-hardware/README.md) — reverse-engineering notes, teardown markings, related work, and open questions on the real remote
-- [docs/reference/fcc/README.md](docs/reference/fcc/README.md) — public FCC filings
-- [docs/reference/part-specs/README.md](docs/reference/part-specs/README.md) — capture-board component datasheets
+- [docs/reference/fcc/INDEX.md](docs/reference/fcc/INDEX.md) — public FCC filings
+- [docs/reference/part-specs/INDEX.md](docs/reference/part-specs/INDEX.md) — capture-board component datasheets
 - [hardware/README.md](hardware/README.md) — chosen hardware approach, current capture-board design, folder layout, stuffing/DNP roles, and fabrication files
 - [hardware/parts.md](hardware/parts.md) — part selection, pre-assembly availability, and BOM discrepancy notes
 - [firmware/README.md](firmware/README.md) — firmware status

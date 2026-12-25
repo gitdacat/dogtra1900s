@@ -1,0 +1,15 @@
+# Silkscreen and PCB art
+
+See [`INDEX.md`](INDEX.md) for completion order, scoring rules (`pass`/`fail` vs. `pass`/`fix`/`accept-risk`), shared notes, and skill pointers.
+
+- [ ] **Top-side silkscreen only (A, B, C)** — Inspect bottom-legend Gerbers and confirm they contain no drawn features.
+  - **Why:** A second silkscreen side adds cost and is unused when all parts sit on the top side.
+- [ ] **Part, module, and mounting-hole labels (A, B, C)** — Part and module labels are visible, legible, and cleanly placed on `F.Silkscreen`, module boundaries or groupings are marked, and mounting-hole labels sit on a fabrication or silkscreen layer readable for assembly and debug.
+  - **Why:** Assembly and debug need to identify each part, module, and mounting hole on the finished board.
+- [ ] **Header and jumper pin-label alignment (A, B, C)** — Silkscreen labels align with the physical pins they name on the MCU 3.3 V header, the separate 5 V input header, and the solder jumpers. Check those labels against the PCB.
+  - **Why:** A misaligned power label can put 5 V on the wrong pin.
+- [ ] **Printed 27.195 MHz loop antenna marking (A, B, C)** — Excluded from BOM and CPL, does not look like a placed part, and still has readable loop identity text.
+  - **Criteria:** `pass` if the loop is absent from BOM and CPL, does not look like a placed part, and still has readable loop identity text.
+  - **Why:** A BOM-excluded copper feature should not look like a placed part while still remaining identifiable on the board.
+- [ ] **PCB art, logos, and non-label markings (A, B, C)** — Confirm any required markings are present (and clear of pads), or confirm their absence.
+  - **Why:** Prevents unexpected art from covering pads or required identification markings from being omitted.

@@ -19,6 +19,7 @@ The ESP32-C3 radio is 2.4 GHz only. It does not receive or transmit 27.195 MHz.
 
 - [`README.md`](README.md) — board stackup, variants, power, header pinout, circuit overview, stuffing/DNP roles, ERC/DRC status, and fabrication files.
 - [`parts.md`](parts.md) — component selection, alternate candidates, rejected parts, pre-assembly availability notes, and BOM/LCSC discrepancies.
+- [`checklists/`](checklists/INDEX.md) — pre-production, clearance, and ordering checklists for Variants A, B, and C.
 - [`modules/`](modules/) — shared hierarchical schematic sub-sheets (`*.kicad_sch`), module registry ([`manifest.json`](modules/manifest.json)), and relative-coordinate PCB module definitions (`pcb/*.json`).
 - `variant-a-455/`, `variant-b-10m7/`, `variant-c-dc/` — KiCad 10 projects, hierarchical root schematics, variant-specific sub-sheets, PCBs, `erc.rpt` / `drc.rpt` reports, and `fab/` manufacturing outputs for each variant.
 - [`lib/`](lib/) — custom KiCad symbol (`dogtra.kicad_sym`) and footprint (`dogtra.pretty/`) libraries shared across variants.
@@ -136,7 +137,7 @@ Background design notes (Si5351 I2C timing, LO/IF notes, antenna sizing) are in 
 
 ## Default stuffing and DNP parts
 
-This section tracks circuit-level stuffing and DNP roles by designator. Part selection, alternate MPN/LCSC candidates, rejected parts, availability notes, and BOM/LCSC discrepancies are in [parts.md](parts.md); component datasheets are in [`docs/reference/part-specs/`](../docs/reference/part-specs/README.md).
+This section tracks circuit-level stuffing and DNP roles by designator. Part selection, alternate MPN/LCSC candidates, rejected parts, availability notes, and BOM/LCSC discrepancies are in [parts.md](parts.md); component datasheets are in [`docs/reference/part-specs/`](../docs/reference/part-specs/INDEX.md).
 
 Populated by default:
 
@@ -180,6 +181,7 @@ Each variant folder has a `fab/` directory containing Gerbers (including inner g
 - `*-CPL.csv` excludes DNP parts (`--exclude-dnp`) and uses KiCad's Y-axis sign convention (matching JLCPCB's KiCad CPL option).
 - `*-BOM.csv` still lists unpopulated footprints with `DNP` in the final column; mark those lines as do-not-place when uploading for assembly so those footprints stay empty.
 - Upload each variant as a separate PCB + assembly order in one checkout (do not panel the variants together), ordering the minimum order of each variant.
+- Pre-ordering, clearance, and ordering checks are in [`checklists/`](checklists/INDEX.md).
 
 ## Renders
 
