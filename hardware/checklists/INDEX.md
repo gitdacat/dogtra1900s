@@ -1,10 +1,8 @@
 # Capture-board checklists
 
-Complete these checklists on Variants A, B, and C before placing the single capture-board order. Numeric rules are pass/fail. Judgment checks record pass, fix, or accept-risk against the stated goal.
+Work through these checklists on Variants A, B, and C before placing the single capture-board order.
 
-Refer to modules and component roles, not board-specific reference labels. Module names follow [`hardware/modules/manifest.json`](../modules/manifest.json). Net names below are architectural signal names. Variant scope is marked where a check does not apply to every board. The IF discriminator bypass jumper is Variant A only. `LIM_IN` and the quadrature tank (`QUAD`) are on Variants A and B only.
-
-Do not place an order from these checklists alone. Passing ERC or DRC is not a substitute for the board review.
+> **Review gate:** Do not place an order from these checklists alone. Passing ERC or DRC is not a substitute for the board review.
 
 ## Recommended completion order
 
@@ -15,6 +13,14 @@ Do not place an order from these checklists alone. Passing ERC or DRC is not a s
 5. [`silkscreen.md`](silkscreen.md) — silkscreen and PCB art
 6. [`fab-and-parts.md`](fab-and-parts.md) — stackup, manufacturing outputs, and part verification
 7. [`ordering.md`](ordering.md) — vendor order placement
+
+## How to use these checklists
+
+- **Scoring:** Numeric rules are `pass` / `fail`. Judgment checks record `pass`, `fix`, or `accept-risk` against the stated rationale and criteria.
+- **Naming:** Checks refer to modules and component roles rather than board-specific reference labels. Module names follow [`hardware/modules/manifest.json`](../modules/manifest.json), and net names are architectural signal names.
+- **Variant scope:** Checks apply to Variants A, B, and C unless marked otherwise.
+  - The IF discriminator bypass jumper is **Variant A only**.
+  - `LIM_IN` and the quadrature tank (`QUAD`) are **Variants A and B only**.
 
 ## Related repository documents
 
