@@ -11,8 +11,8 @@
 		(uuid "5996256e-fe6c-4694-9c0a-ee2ea9a5b61d")
 		(effects
 			(font
-				(size 0.8 0.8)
-				(thickness 0.12)
+				(size 1 1)
+				(thickness 0.15)
 			)
 		)
 	)
@@ -22,8 +22,8 @@
 		(uuid "fe45d3e6-ab00-4615-8a9d-5ef3680c5730")
 		(effects
 			(font
-				(size 0.8 0.8)
-				(thickness 0.12)
+				(size 1 1)
+				(thickness 0.15)
 			)
 		)
 	)
@@ -51,6 +51,28 @@
 	)
 	(attr smd exclude_from_pos_files exclude_from_bom)
 	(duplicate_pad_numbers_are_jumpers no)
+	(fp_rect
+		(start -1.35 -1.35)
+		(end 1.35 1.35)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "2f8a6e21-8c9d-4c4b-9e6a-1b4c3d5e6f01")
+	)
+	(fp_circle
+		(center 0 0)
+		(end 1.1 0)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "3a9b7f32-9d0e-4d5c-8f7b-2c5d4e6f7a02")
+	)
 	(pad "1" smd circle
 		(at 0 0)
 		(size 2.2 2.2)
