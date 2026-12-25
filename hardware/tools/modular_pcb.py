@@ -652,6 +652,9 @@ def run_drc_counts(pcb_path: Path) -> tuple[int, int, list[str]]:
         pro_src = pcb_path.with_suffix(".kicad_pro")
         if pro_src.exists():
             shutil.copy2(pro_src, tmp_pcb.with_suffix(".kicad_pro"))
+        dru_src = pcb_path.with_suffix(".kicad_dru")
+        if dru_src.exists():
+            shutil.copy2(dru_src, tmp_pcb.with_suffix(".kicad_dru"))
         rpt_json = td_path / "drc.json"
         subprocess.run(
             [KICAD_CLI, "pcb", "drc", "--format", "json", "--severity-all", "-o", str(rpt_json), str(tmp_pcb)],
@@ -2250,6 +2253,9 @@ def cmd_route_unlocked(
         pro_src = pcb_path.with_suffix(".kicad_pro")
         if pro_src.exists():
             shutil.copy2(pro_src, tmp_pcb.with_suffix(".kicad_pro"))
+        dru_src = pcb_path.with_suffix(".kicad_dru")
+        if dru_src.exists():
+            shutil.copy2(dru_src, tmp_pcb.with_suffix(".kicad_dru"))
         dsn_path = pcb_path.with_suffix(".dsn") if (keep_dsn or dsn_only) else Path(td) / f"{pcb_path.stem}.dsn"
         ses_path = import_ses if import_ses is not None else (
             pcb_path.with_suffix(".ses") if keep_dsn else Path(td) / f"{pcb_path.stem}.ses"
