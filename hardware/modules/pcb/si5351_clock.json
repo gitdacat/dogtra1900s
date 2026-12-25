@@ -10,17 +10,17 @@
   ],
   "footprints": {
     "C201": {
-      "x": -6.0,
-      "y": -6.0,
+      "x": -5.0,
+      "y": -5.5,
       "rot": 0.0,
       "locked": false,
       "ref": {
         "layer": "F.Silkscreen",
-        "x": -1.4,
+        "x": 0.0,
         "y": -1.75,
         "rot": 0.0,
         "width": 0.8,
-        "height": 0.8,
+        "height": 1.0,
         "thickness": 0.15,
         "visible": true,
         "h_justify": 0,
@@ -29,17 +29,17 @@
       }
     },
     "C202": {
-      "x": 6.0,
-      "y": -6.0,
+      "x": 5.0,
+      "y": -5.5,
       "rot": 0.0,
       "locked": false,
       "ref": {
         "layer": "F.Silkscreen",
-        "x": -2.45,
-        "y": 0.0,
-        "rot": 90.0,
+        "x": 0.0,
+        "y": -1.75,
+        "rot": 0.0,
         "width": 0.8,
-        "height": 0.8,
+        "height": 1.0,
         "thickness": 0.15,
         "visible": true,
         "h_justify": 0,
@@ -48,17 +48,17 @@
       }
     },
     "C203": {
-      "x": -6.0,
-      "y": 8.0,
+      "x": -5.0,
+      "y": 5.5,
       "rot": 90.0,
       "locked": false,
       "ref": {
         "layer": "F.Silkscreen",
-        "x": -2.45,
-        "y": 0.0,
-        "rot": 270.0,
+        "x": 0.0,
+        "y": -1.8,
+        "rot": 0.0,
         "width": 0.8,
-        "height": 0.8,
+        "height": 1.0,
         "thickness": 0.15,
         "visible": true,
         "h_justify": 0,
@@ -67,17 +67,17 @@
       }
     },
     "C204": {
-      "x": 6.0,
-      "y": 8.0,
+      "x": 5.0,
+      "y": 5.5,
       "rot": 90.0,
       "locked": false,
       "ref": {
         "layer": "F.Silkscreen",
-        "x": -2.45,
-        "y": 1.05,
-        "rot": 270.0,
+        "x": 0.0,
+        "y": 1.8,
+        "rot": 0.0,
         "width": 0.8,
-        "height": 0.8,
+        "height": 1.0,
         "thickness": 0.15,
         "visible": true,
         "h_justify": 0,
@@ -87,7 +87,7 @@
     },
     "C205": {
       "x": 16.0,
-      "y": -8.0,
+      "y": -5.5,
       "rot": 0.0,
       "locked": false,
       "ref": {
@@ -96,7 +96,7 @@
         "y": -1.75,
         "rot": 0.0,
         "width": 0.8,
-        "height": 0.8,
+        "height": 1.0,
         "thickness": 0.15,
         "visible": true,
         "h_justify": 0,
@@ -105,27 +105,8 @@
       }
     },
     "C206": {
-      "x": 28.0,
-      "y": -8.0,
-      "rot": 0.0,
-      "locked": false,
-      "ref": {
-        "layer": "F.Silkscreen",
-        "x": -2.8,
-        "y": -1.75,
-        "rot": 0.0,
-        "width": 0.8,
-        "height": 0.8,
-        "thickness": 0.15,
-        "visible": true,
-        "h_justify": 0,
-        "v_justify": 0,
-        "keep_upright": true
-      }
-    },
-    "R201": {
-      "x": 22.0,
-      "y": -2.0,
+      "x": 30.0,
+      "y": -5.5,
       "rot": 0.0,
       "locked": false,
       "ref": {
@@ -134,7 +115,26 @@
         "y": -1.75,
         "rot": 0.0,
         "width": 0.8,
-        "height": 0.8,
+        "height": 1.0,
+        "thickness": 0.15,
+        "visible": true,
+        "h_justify": 0,
+        "v_justify": 0,
+        "keep_upright": true
+      }
+    },
+    "R201": {
+      "x": 23.0,
+      "y": 0.0,
+      "rot": 0.0,
+      "locked": false,
+      "ref": {
+        "layer": "F.Silkscreen",
+        "x": 0.0,
+        "y": -1.75,
+        "rot": 0.0,
+        "width": 0.8,
+        "height": 1.0,
         "thickness": 0.15,
         "visible": true,
         "h_justify": 0,
@@ -150,10 +150,10 @@
       "ref": {
         "layer": "F.Silkscreen",
         "x": 0.0,
-        "y": -2.88,
+        "y": -2.7,
         "rot": 0.0,
         "width": 0.8,
-        "height": 0.8,
+        "height": 1.0,
         "thickness": 0.15,
         "visible": true,
         "h_justify": 0,
@@ -163,16 +163,16 @@
     },
     "U202": {
       "x": 16.0,
-      "y": -2.0,
+      "y": 0.0,
       "rot": 0.0,
       "locked": false,
       "ref": {
         "layer": "F.Silkscreen",
-        "x": -2.1,
-        "y": 2.66,
+        "x": 0.0,
+        "y": -2.85,
         "rot": 0.0,
         "width": 0.8,
-        "height": 0.8,
+        "height": 1.0,
         "thickness": 0.15,
         "visible": true,
         "h_justify": 0,
@@ -181,17 +181,17 @@
       }
     },
     "U203": {
-      "x": 28.0,
-      "y": -2.0,
+      "x": 30.0,
+      "y": 0.0,
       "rot": 0.0,
       "locked": false,
       "ref": {
         "layer": "F.Silkscreen",
-        "x": 1.05,
-        "y": -2.59,
+        "x": 0.0,
+        "y": -2.85,
         "rot": 0.0,
         "width": 0.8,
-        "height": 0.8,
+        "height": 1.0,
         "thickness": 0.15,
         "visible": true,
         "h_justify": 0,
@@ -201,16 +201,16 @@
     },
     "Y201": {
       "x": 0.0,
-      "y": 8.0,
+      "y": 5.5,
       "rot": 0.0,
       "locked": false,
       "ref": {
         "layer": "F.Silkscreen",
-        "x": -3.15,
-        "y": 1.4,
-        "rot": 90.0,
+        "x": 0.0,
+        "y": -2.55,
+        "rot": 0.0,
         "width": 0.8,
-        "height": 0.8,
+        "height": 1.0,
         "thickness": 0.15,
         "visible": true,
         "h_justify": 0,
@@ -219,8 +219,301 @@
       }
     }
   },
-  "locked_tracks": [],
-  "locked_vias": [],
+  "locked_tracks": [
+    {
+      "net": "TX_DRV",
+      "layer": "F.Cu",
+      "width": 0.2,
+      "x1": 23.83,
+      "y1": 0.0,
+      "x2": 24.78,
+      "y2": 0.0
+    },
+    {
+      "net": "TX_DRV",
+      "layer": "F.Cu",
+      "width": 0.2,
+      "x1": 24.78,
+      "y1": 0.0,
+      "x2": 25.73,
+      "y2": -0.95
+    },
+    {
+      "net": "TX_DRV",
+      "layer": "F.Cu",
+      "width": 0.2,
+      "x1": 25.73,
+      "y1": -0.95,
+      "x2": 28.86,
+      "y2": -0.95
+    },
+    {
+      "net": "TX_RAW",
+      "layer": "F.Cu",
+      "width": 0.2,
+      "x1": 17.14,
+      "y1": 0.95,
+      "x2": 21.22,
+      "y2": 0.95
+    },
+    {
+      "net": "TX_RAW",
+      "layer": "F.Cu",
+      "width": 0.2,
+      "x1": 21.22,
+      "y1": 0.95,
+      "x2": 22.17,
+      "y2": 0.0
+    },
+    {
+      "net": "TX_TONE0",
+      "layer": "F.Cu",
+      "width": 0.2,
+      "x1": 2.11,
+      "y1": -0.5,
+      "x2": 3.3,
+      "y2": -0.5
+    },
+    {
+      "net": "TX_TONE0",
+      "layer": "F.Cu",
+      "width": 0.2,
+      "x1": 3.3,
+      "y1": -0.5,
+      "x2": 4.1,
+      "y2": -1.3
+    },
+    {
+      "net": "TX_TONE0",
+      "layer": "F.Cu",
+      "width": 0.2,
+      "x1": 4.1,
+      "y1": -1.3,
+      "x2": 4.6,
+      "y2": -1.3
+    },
+    {
+      "net": "TX_TONE0",
+      "layer": "B.Cu",
+      "width": 0.2,
+      "x1": 4.6,
+      "y1": -1.3,
+      "x2": 10.0,
+      "y2": -1.3
+    },
+    {
+      "net": "TX_TONE0",
+      "layer": "B.Cu",
+      "width": 0.2,
+      "x1": 10.0,
+      "y1": -1.3,
+      "x2": 12.25,
+      "y2": 0.95
+    },
+    {
+      "net": "TX_TONE0",
+      "layer": "F.Cu",
+      "width": 0.2,
+      "x1": 12.25,
+      "y1": 0.95,
+      "x2": 14.86,
+      "y2": 0.95
+    },
+    {
+      "net": "TX_TONE1",
+      "layer": "F.Cu",
+      "width": 0.2,
+      "x1": 2.11,
+      "y1": 1.0,
+      "x2": 2.8,
+      "y2": 1.0
+    },
+    {
+      "net": "TX_TONE1",
+      "layer": "F.Cu",
+      "width": 0.2,
+      "x1": 2.8,
+      "y1": 1.0,
+      "x2": 3.5,
+      "y2": 1.7
+    },
+    {
+      "net": "TX_TONE1",
+      "layer": "F.Cu",
+      "width": 0.2,
+      "x1": 3.5,
+      "y1": 1.7,
+      "x2": 7.5,
+      "y2": 1.7
+    },
+    {
+      "net": "TX_TONE1",
+      "layer": "F.Cu",
+      "width": 0.2,
+      "x1": 7.5,
+      "y1": 1.7,
+      "x2": 10.15,
+      "y2": -0.95
+    },
+    {
+      "net": "TX_TONE1",
+      "layer": "F.Cu",
+      "width": 0.2,
+      "x1": 10.15,
+      "y1": -0.95,
+      "x2": 14.86,
+      "y2": -0.95
+    },
+    {
+      "net": "XTAL_A",
+      "layer": "F.Cu",
+      "width": 0.2,
+      "x1": -2.11,
+      "y1": -0.5,
+      "x2": -6.5,
+      "y2": -0.5
+    },
+    {
+      "net": "XTAL_A",
+      "layer": "F.Cu",
+      "width": 0.2,
+      "x1": -6.5,
+      "y1": -0.5,
+      "x2": -6.5,
+      "y2": 6.27
+    },
+    {
+      "net": "XTAL_A",
+      "layer": "F.Cu",
+      "width": 0.2,
+      "x1": -6.5,
+      "y1": 6.27,
+      "x2": -5.0,
+      "y2": 6.27
+    },
+    {
+      "net": "XTAL_A",
+      "layer": "F.Cu",
+      "width": 0.2,
+      "x1": -5.0,
+      "y1": 6.27,
+      "x2": -1.18,
+      "y2": 6.27
+    },
+    {
+      "net": "XTAL_A",
+      "layer": "F.Cu",
+      "width": 0.2,
+      "x1": -1.18,
+      "y1": 6.27,
+      "x2": -1.1,
+      "y2": 6.35
+    },
+    {
+      "net": "XTAL_B",
+      "layer": "F.Cu",
+      "width": 0.2,
+      "x1": -2.11,
+      "y1": 0.0,
+      "x2": -5.8,
+      "y2": 0.0
+    },
+    {
+      "net": "XTAL_B",
+      "layer": "F.Cu",
+      "width": 0.2,
+      "x1": -5.8,
+      "y1": 0.0,
+      "x2": -5.8,
+      "y2": 2.7
+    },
+    {
+      "net": "XTAL_B",
+      "layer": "F.Cu",
+      "width": 0.2,
+      "x1": -5.8,
+      "y1": 2.7,
+      "x2": 1.1,
+      "y2": 2.7
+    },
+    {
+      "net": "XTAL_B",
+      "layer": "F.Cu",
+      "width": 0.2,
+      "x1": 1.1,
+      "y1": 2.7,
+      "x2": 1.1,
+      "y2": 4.65
+    },
+    {
+      "net": "XTAL_B",
+      "layer": "F.Cu",
+      "width": 0.2,
+      "x1": 1.1,
+      "y1": 4.65,
+      "x2": 2.8,
+      "y2": 4.65
+    },
+    {
+      "net": "XTAL_B",
+      "layer": "F.Cu",
+      "width": 0.2,
+      "x1": 2.8,
+      "y1": 4.65,
+      "x2": 3.4,
+      "y2": 5.25
+    },
+    {
+      "net": "XTAL_B",
+      "layer": "F.Cu",
+      "width": 0.2,
+      "x1": 3.4,
+      "y1": 5.25,
+      "x2": 3.4,
+      "y2": 6.27
+    },
+    {
+      "net": "GND",
+      "layer": "F.Cu",
+      "width": 0.2,
+      "x1": 2.11,
+      "y1": 0.0,
+      "x2": 0.0,
+      "y2": 0.0
+    },
+    {
+      "net": "XTAL_B",
+      "layer": "F.Cu",
+      "width": 0.2,
+      "x1": 3.4,
+      "y1": 6.27,
+      "x2": 5.0,
+      "y2": 6.27
+    }
+  ],
+  "locked_vias": [
+    {
+      "net": "GND",
+      "x": 0.0,
+      "y": 0.0,
+      "width": 0.6,
+      "drill": 0.3
+    },
+    {
+      "net": "TX_TONE0",
+      "x": 4.6,
+      "y": -1.3,
+      "width": 0.6,
+      "drill": 0.3
+    },
+    {
+      "net": "TX_TONE0",
+      "x": 12.25,
+      "y": 0.95,
+      "width": 0.6,
+      "drill": 0.3
+    }
+  ],
   "keepouts": [],
   "silkscreen_texts": []
 }

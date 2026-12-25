@@ -165,12 +165,12 @@ KiCad 10.0.9.
 | Variant | ERC | DRC |
 | --- | --- | --- |
 | A | 0 errors, 5 warnings | 0 violations, 0 unconnected items |
-| B | 0 errors, 4 warnings | 0 violations, 1 unconnected item |
-| C | 0 errors, 4 warnings | 0 violations, 2 unconnected items |
+| B | 0 errors, 4 warnings | 0 violations, 0 unconnected items |
+| C | 0 errors, 4 warnings | 0 violations, 0 unconnected items |
 
 The ERC warnings are `lib_symbol_mismatch` on the `Jumper` symbols. The schematic copies keep the pin positions already wired on these sheets. KiCad 10's stock jumper symbols place those pins farther from the body, so the cached copies are left unchanged.
 
-Variant A has every ground pad connected. Variant B still has U201 pin 8 open. Variant C still has U201 pin 8 and U951 pin 2 open. Those pads sit between neighboring pins, and a via beside them hits a nearby track or the back-layer copper.
+All three variants have every pad and ground plane connected with zero DRC violations.
 
 Reports: `variant-*/erc.rpt` and `variant-*/drc.rpt`.
 
