@@ -2,7 +2,7 @@
 
 Complete these checklists on Variants A, B, and C before placing the single capture-board order. Each checkbox is a pass/fail check. Where a check is a judgment rather than a numeric rule, record pass, fix, or accept-risk against the stated goal.
 
-Designators, net names, and file paths match the current capture-board files. Variant scope is marked where a check does not apply to every board. `JP701` is Variant A only. `LIM_IN` and the quadrature tank (`QUAD`) are on Variants A and B only.
+Refer to modules and component roles, not board-specific reference labels. Module names follow [`hardware/modules/manifest.json`](../modules/manifest.json). Net names below are architectural signal names. Variant scope is marked where a check does not apply to every board. The IF discriminator bypass jumper is Variant A only. `LIM_IN` and the quadrature tank (`QUAD`) are on Variants A and B only.
 
 Do not place an order from these checklists alone. Passing ERC or DRC is not a substitute for the board review.
 
@@ -10,7 +10,7 @@ Do not place an order from these checklists alone. Passing ERC or DRC is not a s
 
 1. [`requirements.md`](requirements.md) — requirements, variant coverage, and board outline
 2. [`drc-and-layout.md`](drc-and-layout.md) — schematic, DRC, parity, modularity, planes, keepouts, RF layout, decoupling, and mounting holes
-3. [`clearance.md`](clearance.md) — fabrication, RF, and assembly clearance targets, plus current `.kicad_pro` rule gaps
+3. [`clearance.md`](clearance.md) — fabrication, RF, and assembly clearance targets, plus KiCad Board Setup rule checks
 4. [`electrical-rf.md`](electrical-rf.md) — electrical, RF, and circuit checks
 5. [`silkscreen.md`](silkscreen.md) — silkscreen and PCB art
 6. [`fab-and-parts.md`](fab-and-parts.md) — stackup, manufacturing outputs, and part verification
