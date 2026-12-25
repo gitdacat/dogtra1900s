@@ -356,7 +356,30 @@ def _inject_dsn_isolation_rules(dsn_text: str) -> str:
         )
 
     rebuilt = net_sec[:first_class] + "\n".join(lines).lstrip() + "\n  "
-    return dsn_text[:net_idx] + rebuilt + dsn_text[net_end:]
+    out = dsn_text[:net_idx] + rebuilt + dsn_text[net_end:]
+    # Upgrade B.Cu / inner-plane via_keepout polygons (antenna loop & tuning stubs)
+    # to full wire+via keepouts so unlocked signals never route under the loop/stubs.
+    for layer_name in ("B.Cu", "GND", "GND2"):
+        out = out.replace(
+            f'(via_keepout "" (polygon {layer_name} ',
+            f'(keepout "" (polygon {layer_name} ',
+        )
+    # Add 0.80 mm perimeter wire keepout strips on F.Cu/B.Cu inside (structure ...)
+    # so unlocked traces stay well inside the 0.60 mm-inset inner ground planes.
+    edge_strips = (
+        '    (keepout "" (polygon F.Cu 0 0 0 800 0 800 -100000 0 -100000 0 0))\n'
+        '    (keepout "" (polygon B.Cu 0 0 0 800 0 800 -100000 0 -100000 0 0))\n'
+        '    (keepout "" (polygon F.Cu 0 74200 0 75000 0 75000 -100000 74200 -100000 74200 0))\n'
+        '    (keepout "" (polygon B.Cu 0 74200 0 75000 0 75000 -100000 74200 -100000 74200 0))\n'
+        '    (keepout "" (polygon F.Cu 0 0 0 75000 0 75000 -800 0 -800 0 0))\n'
+        '    (keepout "" (polygon B.Cu 0 0 0 75000 0 75000 -800 0 -800 0 0))\n'
+        '    (keepout "" (polygon F.Cu 0 0 -99200 75000 -99200 75000 -100000 0 -100000 0 -99200))\n'
+        '    (keepout "" (polygon B.Cu 0 0 -99200 75000 -99200 75000 -100000 0 -100000 0 -99200))\n'
+    )
+    anchor = '    (via "Via[0-3]_600:300_um")'
+    if anchor in out:
+        out = out.replace(anchor, edge_strips + anchor, 1)
+    return out
 
 
 # ---------------------------------------------------------------------------
@@ -1061,7 +1084,7 @@ def _item_hits_keepout(item: pcbnew.BOARD_ITEM, keepouts: list[pcbnew.ZONE]) -> 
     half = pcbnew.ToMM(item.GetWidth()) / 2.0
     steps = max(4, int(math.hypot(x2 - x1, y2 - y1) / 0.20))
     for kz in keepouts:
-        if not kz.GetDoNotAllowTracks():
+        if not (kz.GetDoNotAllowTracks() or kz.GetDoNotAllowZoneFills()):
             continue
         for i in range(steps + 1):
             t = i / steps
@@ -1130,18 +1153,30 @@ def _unlocked_item_collides(board: pcbnew.BOARD, item: pcbnew.BOARD_ITEM, cleara
 
 
 def rip_invalid_unlocked_copper(board: pcbnew.BOARD) -> int:
-    """Remove unlocked tracks/vias that collide, enter keepouts, or cannot stay.
+    """Remove unlocked tracks/vias that collide, enter keepouts, or hug board edges.
 
     Unaffected unlocked glue routes and GND stitching vias are left in place so a
     single-module reroute does not rebuild the rest of the board.
     """
     clearance = max(board.GetDesignSettings().m_MinClearance, pcbnew.FromMM(0.15))
     keepouts = [z for z in board.Zones() if z.GetIsRuleArea()]
+    bx1, by1, bx2, by2 = _board_bounds(board)
+
+    def _near_edge(item: pcbnew.BOARD_ITEM) -> bool:
+        if item.GetClass() != "PCB_TRACK":
+            return False
+        hw = pcbnew.ToMM(item.GetWidth()) / 2.0
+        for pt in (item.GetStart(), item.GetEnd()):
+            px, py = pcbnew.ToMM(pt.x), pcbnew.ToMM(pt.y)
+            if min(px - bx1, bx2 - px, py - by1, by2 - py) - hw < 0.75:
+                return True
+        return False
+
     removed = 0
     for item in list(board.GetTracks()):
         if item.IsLocked():
             continue
-        if not (_item_hits_keepout(item, keepouts) or _unlocked_item_collides(board, item, clearance)):
+        if not (_item_hits_keepout(item, keepouts) or _near_edge(item) or _unlocked_item_collides(board, item, clearance)):
             continue
         parent = item.GetParentGroup()
         if parent is not None:
@@ -1181,10 +1216,16 @@ def lock_preserved_unlocked_copper(board: pcbnew.BOARD, rf_nets: set[str]) -> in
 
 
 def unlock_non_rf_copper(board: pcbnew.BOARD, rf_nets: set[str]) -> int:
-    """Restore unlocked state on non-RF copper after a Specctra round trip."""
+    """Restore unlocked state on non-RF glue copper after a Specctra round trip.
+
+    Module-owned locked copper inside a mod_<m> PCB_GROUP (such as dedicated IC
+    GND fanout vias) stays locked alongside all locked RF nets.
+    """
     unlocked = 0
     for item in board.GetTracks():
-        if item.GetNetname() in rf_nets:
+        parent = item.GetParentGroup()
+        in_module_grp = parent is not None and parent.GetName() != RF_LOCKED_GROUP
+        if item.GetNetname() in rf_nets or in_module_grp:
             item.SetLocked(True)
             continue
         if item.IsLocked():
@@ -1247,6 +1288,35 @@ def remove_dangling_unlocked_tracks(board: pcbnew.BOARD) -> int:
             if parent is not None:
                 parent.RemoveItem(track)
             board.Delete(track)
+            removed += 1
+            changed = True
+
+        # Also remove unlocked non-GND vias connected on fewer than 2 copper layers
+        tracks_now = [t for t in board.GetTracks() if t.GetClass() == "PCB_TRACK"]
+        doomed_vias = []
+        for via in vias:
+            if via.IsLocked() or via.GetNetname() == "GND":
+                continue
+            net = via.GetNetname()
+            vp = via.GetPosition()
+            layers_hit: set[int] = set()
+            for tr in tracks_now:
+                if tr.GetNetname() != net:
+                    continue
+                if same(tr.GetStart(), vp) or same(tr.GetEnd(), vp) or tr.HitTest(vp, pcbnew.FromMM(0.15)):
+                    layers_hit.add(tr.GetLayer())
+            for pad in pads:
+                if pad.GetNetname() == net and pad.HitTest(vp, pcbnew.FromMM(0.15)):
+                    for lid in (pcbnew.F_Cu, pcbnew.B_Cu):
+                        if pad.IsOnLayer(lid):
+                            layers_hit.add(lid)
+            if len(layers_hit) < 2:
+                doomed_vias.append(via)
+        for via in doomed_vias:
+            parent = via.GetParentGroup()
+            if parent is not None:
+                parent.RemoveItem(via)
+            board.Delete(via)
             removed += 1
             changed = True
     return removed
@@ -1896,6 +1966,26 @@ def cmd_verify_modules(manifest: dict, vkeys: list[str]) -> None:
             for diff in _compare_module_data(expected, actual):
                 errors.append(f"[{vkey}:{mname}] {diff}")
 
+        inter_rf_path = MODULES_DIR / "pcb" / "inter_rf.json"
+        if inter_rf_path.exists():
+            inter_rf_all = json.loads(inter_rf_path.read_text())
+            if vkey in inter_rf_all:
+                rf_grp = find_group(board, RF_LOCKED_GROUP)
+                if rf_grp is None:
+                    errors.append(f"[{vkey}] missing PCB_GROUP '{RF_LOCKED_GROUP}' for inter_rf.json check")
+                else:
+                    exp_spec = inter_rf_all[vkey]
+                    act_rf = _serialize_group(board, rf_grp, 0.0, 0.0)
+                    exp_rf_data = {
+                        "footprints": {},
+                        "locked_tracks": exp_spec.get("tracks", []),
+                        "locked_vias": exp_spec.get("vias", []),
+                        "keepouts": [],
+                        "silkscreen_texts": [],
+                    }
+                    for diff in _compare_module_data(exp_rf_data, act_rf):
+                        errors.append(f"[{vkey}:{RF_LOCKED_GROUP}] {diff}")
+
         title_pos = vcfg.get("board_title_pos") or manifest.get("board_title_pos")
         board_title = vcfg.get("board_title")
         if title_pos and board_title:
@@ -2007,9 +2097,11 @@ def cmd_apply_module(
         # clear superseded legacy copper for those same nets from mod_rf_locked.
         # When footprints moved, also clear stale inter_module_rf_nets copper
         # touching this module so moved inter-module RF nets are cleanly rerouted.
-        module_copper_nets = {t["net"] for t in mod_def.get("locked_tracks", [])} | {
-            v["net"] for v in mod_def.get("locked_vias", [])
-        }
+        all_rf_nets = set(manifest["locked_rf_nets"])
+        module_copper_nets = (
+            {t["net"] for t in mod_def.get("locked_tracks", [])}
+            | {v["net"] for v in mod_def.get("locked_vias", [])}
+        ) & all_rf_nets
         inter_rf_nets = set(mcfg.get("ports", [])) & set(manifest.get("inter_module_rf_nets", []))
         stale_rf_nets = set(module_copper_nets)
         if moved_positions:
