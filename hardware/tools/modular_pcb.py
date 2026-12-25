@@ -1493,8 +1493,11 @@ def cmd_apply_module(
             fp.SetPosition(pcbnew.VECTOR2I(pcbnew.FromMM(fp_x), pcbnew.FromMM(fp_y)))
             fp.SetOrientationDegrees(float(fcfg["rot"]))
             fp.SetLocked(bool(fcfg.get("locked", False)))
-            if "ref" in fcfg:
-                _apply_ref(board, fp, float(fcfg["rot"]), fcfg["ref"])
+            if "ref" not in fcfg:
+                raise ValueError(
+                    f"Module definition '{def_path.name}' footprint '{ref}' is missing required 'ref' key"
+                )
+            _apply_ref(board, fp, float(fcfg["rot"]), fcfg["ref"])
             remove_from_other_groups(board, fp, grp)
             if not grp.ContainsItem(fp):
                 grp.AddItem(fp)
@@ -1557,7 +1560,7 @@ def cmd_apply_module(
 
         # Re-create module-owned silkscreen texts
         added_texts = 0
-        for tdef in mod_def.get("silkscreen_texts", []):
+        for tdef in mod_def["silkscreen_texts"]:
             _apply_silkscreen_text(board, grp, ox, oy, tdef)
             added_texts += 1
 
