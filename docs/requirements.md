@@ -11,10 +11,9 @@ Functional, signaling, interface, power, manufacturing, and operational requirem
 
 - Provide a separate 27.195 MHz RF path. The external ESP32-C3 radio is 2.4 GHz only and cannot receive or transmit at 27.195 MHz.
 - Support a working range of about 10 metres. Kilometre-scale range is not required.
-- The transmit-power and signal-strength figures below are estimates from the capture-board design, the stored transmit SPICE model, the Si5351 and MC3361 datasheets, and the public FCC field-strength filings. They are not bench measurements.
-- Transmit uses the 3.3 V Si5351 clock, 100 Ω damping, and the printed loop, with no transmit power amplifier. Estimated 27.195 MHz drive in that path is about 5 mW. Estimated radiated power from the small loop is about 4 nW.
-- At the 10 m transmit range, the estimated field needed at the collar is about 33 dBµV/m. That figure scales the official-remote FCC field of 43.4 dBµV/m at 3 m by 1/r. A 6 dB margin raises the needed transmit field to about 39 dBµV/m. The same loop estimate gives a board field of about 32 dBµV/m at 10 m.
-- Receive range can be shorter than 10 m. At 3 m, the official-remote FCC field is about 43 dBµV/m. The MC3361 datasheet lists 2 µV typical limiting sensitivity. A 6 dB margin means receive should still decode at about 37 dBµV/m at 3 m. The direct-conversion path is the weaker receive case and may need a shorter distance.
+- Transmit must produce at least 39 dBµV/m at 10 m. That level is the official-remote field of 43.4 dBµV/m at 3 m, scaled to 10 m, plus a 6 dB margin.
+- Receive must decode a 27.195 MHz field of 37 dBµV/m. That level is 6 dB below the official-remote field of 43.4 dBµV/m at 3 m. Receive range can be shorter than 10 m.
+- If a chosen part does not meet the required transmit or receive level, a different part must be chosen.
 - Support receive first while keeping later transmit possible on the same board; transmit must stay disabled by default and unused until receive captures are decoded.
 - Isolate transmit from receive on any shared antenna path so transmit does not feed directly into the receiver.
 - Remain useful if the initial guess about the modulation or keying is wrong:
@@ -45,7 +44,7 @@ Functional, signaling, interface, power, manufacturing, and operational requirem
 - Finish the capture-board design in a single order with no reorder:
   - Order the minimum order of each variant as separate PCB + assembly orders in one checkout (variants are not paneled together).
   - Use multiple board variants (the number of variants is not fixed) so the single order covers all open questions and uncertainties in modulation, bandwidth, and receive architecture.
-  - The PCB is ordered only once. At least one board variant must cover the worst-case transmit and receive power and signal strength, including the 6 dB margin.
+  - The PCB is ordered only once. At least one board variant must meet the worst-case transmit and receive signal-strength requirements, including the 6 dB margin.
   - Keep minor differences on one board through jumpers or DNP footprints rather than extra board variants.
 - Use a 4-layer, 1.6 mm stackup within JLCPCB and PCBWay manufacturing and assembly capability. The current board size is 75 mm × 100 mm (width × height); a larger size within JLCPCB and PCBWay capability may be used if layout requires it.
 
