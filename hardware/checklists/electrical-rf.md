@@ -19,11 +19,12 @@ See [`INDEX.md`](INDEX.md) for completion order, scoring rules (`pass`/`fail` vs
 ## Clock and RF front end
 
 - [ ] **Si5351 crystal load (A, B, C)** — Confirm the fitted 25 MHz crystal in `si5351_clock` against [`hardware/parts.md`](../parts.md) and the stored crystal datasheet.
-  - **Check:** Match total effective load capacitance (`C_internal + C_ext/2 + C_stray`) to the crystal's specified `C_L`. Per the Si5351A datasheet ([`docs/reference/part-specs/`](../../docs/reference/part-specs/INDEX.md)), use internal load capacitance when it covers the crystal and stay within the datasheet limit on added external equivalent load (`C_ext/2` plus stray capacitance).
+  - **Check:** Match total effective load capacitance (`C_internal + C_ext/2 + C_stray`) to the crystal's specified `C_L`. For the fitted `10 pF` crystal, confirm the external crystal load capacitor pads remain DNP so the Si5351 internal `10 pF` load controls oscillation within the datasheet `<= 2 pF` external stray limit.
   - **Why:** Ensures reliable 25 MHz oscillator startup margin and keeps the 27.195 MHz LO/TX clocks within the frequency-accuracy and pulling-error budget.
-- [ ] **Si5351 square-wave harmonics (A, B, C)** — Confirm harmonics on the TX and LO paths (`LO_RX`, `TX_TONE0`, `TX_TONE1`) are filtered or attenuated enough for the receive and transmit circuits.
-  - **Why:** Unfiltered harmonics can leak into the receiver, spur the mixer, or radiate from the antenna.
-  - **Criteria:** `pass` if harmonic energy at the mixer and antenna is low enough for a nearby capture; `fix` if a harmonic falls in-band or overloads the front end.
+- [ ] **Si5351 square-wave harmonics (A, B, C)** — Confirm harmonics on the TX and LO paths (`LO_RX`, `TX_TONE0`, `TX_TONE1`, `TX_SW`, `TX_LPF1`, `TX_RF`) are filtered or attenuated enough for the receive and transmit circuits.
+  - **Check:** Verify the 5th-order ~35 MHz TX low-pass harmonic filter in `antenna_rf` attenuates 3rd and 5th square-wave harmonics (`81.6 MHz`, `136 MHz`) before the T/R switch and loop, and verify `LO_RX` harmonics neither desense the superhet mixer nor leak backward onto `RX_IN` / `ANT` on Variant C.
+  - **Why:** Unfiltered square-wave harmonics can radiate from the antenna, spur the mixer, or overload the envelope tap.
+  - **Criteria:** `pass` if TX harmonics at the loop are strongly attenuated (`>= 40 dB` filter stopband at 3rd harmonic) and LO harmonic energy is acceptable for nearby capture; `fix` if a harmonic falls in-band or radiates excess power.
 - [ ] **Printed 27.195 MHz loop load (A, B, C)** — Check the printed loop, fitted shunt tuning capacitor, trimmer capacitor, and pre-assembled solder-jumper-selectable fixed tuning capacitors in `antenna_rf`.
   - **Check:**
     - Confirm a complete inductive 1-turn return path from `ANT` to `GND` (not an open or single-node ring).
@@ -33,9 +34,12 @@ See [`INDEX.md`](INDEX.md) for completion order, scoring rules (`pass`/`fail` vs
   - **Criteria:** `pass` if the 1-turn `ANT`-to-`GND` loop plus pre-assembled jumper-selectable capacitors and trimmer span `27.195 MHz` with positive step overlap after eddy-current and stray loading; `fix` if resonance falls outside that pre-assembled span or requires hand-soldered DNP swaps.
 - [ ] **External wire-antenna pad strain relief (A, B, C)** — Confirm mechanical strain relief for the attached wire lead.
   - **Why:** A tugged wire can lift the pad or crack nearby loop copper.
-- [ ] **Antenna / analog SPDT switch off-isolation (A, B, C)** — Verify off-isolation at 27.195 MHz when unused clocks are disabled during receive.
-  - **Why:** Finite switch isolation can leak TX or LO energy into `RX_IN` and desense the receiver.
-  - **Criteria:** `pass` if residual leakage is below the intended receive level at bench range; `fix` if the unused path still drives the receiver.
+- [ ] **Antenna / analog SPDT switch DC blocking and isolation (A, B, C)** — Verify T/R switch operating voltages, post-switch DC blocking, and off-isolation at 27.195 MHz when unused clocks are disabled during receive.
+  - **Check:**
+    - Confirm the post-switch DC-blocking capacitor between `ANT_SW` and `ANT` eliminates DC current into the grounded 1-turn loop and keeps the T/R switch port centered inside `[0, 3.3 V]` during TX (no ESD-clamp forward biasing).
+    - Confirm Variant C's unilateral RF buffer in `rx_direct_conv` isolates `LO_RX` from leaking backward onto `RX_IN` (the `ENV_SRC` tap) and `ANT`.
+  - **Why:** A DC short into the grounded loop or ESD-clamp clipping distorts TX and stresses the switch, while backward LO leakage radiates from the antenna and desenses Variant C's envelope detector.
+  - **Criteria:** `pass` if loop DC current is zero, T/R switch swing stays within `[0, 3.3 V]`, and residual TX/LO leakage is well below receive levels at bench range; `fix` if DC shorts, clamps, or swamps the receiver.
 
 ## Receive, amplification, and demodulation
 

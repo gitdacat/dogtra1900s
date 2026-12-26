@@ -19,17 +19,18 @@ This file tracks key part selections, alternate part candidates, rejected parts,
 | ESP32-C3 header (J101) | ZX-PZ2.54-1-12PZZ, 1x12, 2.54 mm | `C7501268` | Through-hole; verify whether the chosen pre-assembly service places THT parts. |
 | 5 V fallback header (J102) | HC-PZ254-11.5L-1x2PZ, 1x2, 2.54 mm | `C27985187` | Through-hole; optional 5 V input for U101. |
 | Clock generator | SI5351A-B-GTR | `C504891` | MSOP-10. Preferred over `C529366` for stock availability. |
-| 25 MHz crystal | X322525MMB4SI | `C70582` | 10 pF load capacitance. |
+| 25 MHz crystal | X322525MMB4SI | `C70582` | 10 pF load capacitance; `C203`/`C204` external load caps are DNP so Si5351 uses internal 10 pF load. |
 | RF switch | SN74LVC1G3157DBVR | `C10426` | Three per board (antenna T/R, FSK tone select, TX enable). |
+| TX harmonic LPF inductors (L303, L304) | MLJ1608WR33JT000, 330 nH (TDK) | `C502010` | 0603 RF inductor (`Q = 35 @ 25 MHz`, `320 mΩ` DCR, `230 MHz` SRF, `500 mA`), paired with 0603 C0G `100 pF` (`C14858`) and `220 pF` (`C27675`) in a 5th-order ~35 MHz TX LPF plus `10 nF` (`C57112`) post-switch DC block `C311`. |
 | Op-amp | MCP6001T-I/OT | `C116490` | Audio bias buffer / envelope buffer. |
 | Envelope / detector diode | BAT54S | `C47546` | Dual series Schottky diode: Greinacher voltage doubler on `D401` (A, B, C); single-diode DC-biased product detector on `D901` (C). |
 | Local 3.3 V regulator (U101) | ME6211C33M5G-N | `C82942` | Active only when solder jumper JP101 selects the 5 V fallback. |
-| Envelope amplifier (Q401) | MMBT3904 | `C20526` | JLCPCB Basic SOT-23 NPN transistor biased from `+3V3_RF` (`~2.5 mA`, `330 Ω` collector load, `100 nF` coupling); replaces `GALI-21+` (`U401`) and `1 µH` choke (`L401`). |
+| Envelope / Variant C RF buffer transistor (Q401; Q901 on C) | MMBT3904 | `C20526` | JLCPCB Basic SOT-23 NPN transistor biased from `+3V3_RF` (`~2.5 mA`): `Q401` envelope amplifier on A/B/C (replaces `GALI-21+` `U401` and `L401`), plus `Q901` unilateral RF isolation buffer on C (`-20 dB` `LO_RX` backward leakage). |
 | Antenna trimmer (CV301) | JZ400HV, 8–40 pF (Knowles Voltronics) | `C3273268` | SMD 4.5 × 3.2 mm (`C_Trimmer_Voltronics_JZ`); replaces out-of-stock `C125363` (`TZB4R500AB10R00`). Pad 1 (chamfered) is rotor (`GND`), pad 2 is stator (`ANT`). |
 | Antenna tuning C0G bank (C302–C305, C309–C310) | 0603 C0G: 330 pF (`C2991685`), 22 pF (`C1653`), 33 pF (`C1663`), 220 pF (`C27675`), 68 pF (`C28262`), 100 pF (`C14858`) | See part list | Pre-assembled fixed `C302` (`330 pF`) plus 5 open-solder-jumper-selectable capacitors (`JP301`–`JP305`) covering `338–813 pF` with `CV301` (`+10 pF` min step overlap, zero loose-part soldering). |
 | Power LED | KT-0603R | `C2286` | 3.3 V rail indicator; pad 1 is cathode. |
 | Ferrite bead (FB101, FB102) | GZ1608D601TF, 600 Ω @ 100 MHz | `C1002` | JLCPCB library part (no LCSC retail page). |
-| 0 Ω jumper | 0603 0 Ω | `C21189` | `R302` transmit series link, and unfitted filter/envelope fallback footprints. |
+| 0 Ω jumper | 0603 0 Ω | `C21189` | Unfitted filter/envelope fallback footprints (`R405`, `R502`, `R507`) and `R506` audio link. |
 
 ## Alternate part candidates
 
@@ -59,15 +60,14 @@ Alternate MPN/LCSC candidates considered for filter, crystal, and antenna tuning
 
 Checked 23 Dec 2026 against LCSC / JLCPCB public pages:
 
-- **In stock when checked (26 Dec 2026):** `C20526` (`MMBT3904` Basic SOT-23), `C3273268` (`JZ400HV` `CV301` trimmer), `C1653` (22 pF Basic), `C1663` (33 pF Basic), `C28262` (68 pF), `C14858` (100 pF Basic), `C27675` (220 pF), `C2991685` (330 pF), plus previously checked `C7302`, `C504891`, `C55862935`, `C19191232`.
+- **In stock when checked (26 Dec 2026):** `C502010` (`MLJ1608WR33JT000` 330 nH 0603 RF inductor), `C124184` (`0603CG181J500NT` 180 pF 0603 C0G), `C20526` (`MMBT3904` Basic SOT-23), `C3273268` (`JZ400HV` `CV301` trimmer), `C1653` (22 pF Basic), `C1663` (33 pF Basic), `C28262` (68 pF 0603 C0G), `C14858` (100 pF Basic), `C27675` (220 pF), `C2991685` (330 pF), plus previously checked `C7302`, `C504891`, `C55862935`, `C19191232`.
 - **Listed on LCSC (stock not confirmed in-stock):** `C7501268` (1x12 through-hole header) needs stock re-checking.
 - **Out of stock when checked:** `C125363` (`TZB4R500AB10R00`, replaced by `C3273268`), `C127028` (UA31136), `C6585890` (LTC455BW), `C729172` (SA636).
 - **JLCPCB library-only part:** `C1002` ferrite bead (`GZ1608D601TF`) has no LCSC retail page.
 
 ## BOM vs LCSC listing discrepancies
 
-Checked 24 Dec 2026 against LCSC and JLCPCB catalog pages (`C305` resolved on 26 Dec 2026 with verified `220 pF` 0603 C0G `C27675`). Remaining missing LCSC entries:
+Checked 24 Dec 2026 against LCSC and JLCPCB catalog pages and updated 26 Dec 2026:
 
-- Fitted `C701` on A: `180 pF`, `C_0603_1608Metric`. Listed `C1732` is 270 pF 0805. Matching LCSC number: missing.
-- Fitted `C505` on A/B: `68 pF`, `C_0603_1608Metric`. Listed `C1790` is 100 pF 0805. Matching LCSC number: missing.
-- DNP `FL802` on B: 10.7 MHz 280 kHz, footprint `dogtra:CF_SMD_3P_7.0x3.0mm`. Listed `C42392418` is SMD-4P 3.5 × 3.1 mm. `C51932972` catalog fields conflict: LCSC and JLCPCB list SMD-4P 3.5 × 3.1 mm and ±330 kHz, while the LCSC photos show a 3-terminal body about 7 × 3 mm marked A5 and the Chinese LCSC title says 7x3x1.5, 280±50 kHz, 4P. JLCPCB `C56588728` lists SMD-3P 7x3 mm, with no frequency or bandwidth, stock 0, pre-order only, and no LCSC retail page. Neither candidate is confirmed as the matching part. Matching LCSC number: missing.
+- Resolved fitted parts: `C305` (`220 pF` 0603 C0G → `C27675`), `C505` (`68 pF` 0603 C0G → `C28262`), and `C701` (`180 pF` 0603 C0G → `C124184`). All fitted parts on Variants A, B, and C now have verified in-stock LCSC numbers matching value and footprint.
+- Remaining DNP-only discrepancy — `FL802` on B: 10.7 MHz 280 kHz, footprint `dogtra:CF_SMD_3P_7.0x3.0mm`. Listed `C42392418` is SMD-4P 3.5 × 3.1 mm. `C51932972` catalog fields conflict: LCSC and JLCPCB list SMD-4P 3.5 × 3.1 mm and ±330 kHz, while the LCSC photos show a 3-terminal body about 7 × 3 mm marked A5 and the Chinese LCSC title says 7x3x1.5, 280±50 kHz, 4P. JLCPCB `C56588728` lists SMD-3P 7x3 mm, with no frequency or bandwidth, stock 0, pre-order only, and no LCSC retail page. Neither candidate is confirmed as the matching part. Matching LCSC number: missing.

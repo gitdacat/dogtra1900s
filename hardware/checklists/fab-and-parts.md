@@ -11,7 +11,7 @@ See [`INDEX.md`](INDEX.md) for completion order, scoring rules (`pass`/`fail` vs
   - Resolve any specification conflict and record it at the use site in [`hardware/parts.md`](../parts.md) or [`docs/reference/part-specs/INDEX.md`](../../docs/reference/part-specs/INDEX.md) so a later review does not re-flag a settled conflict.
   - Do not use parts with unresolved conflicts.
   - **Why:** A catalog value, photo, or second source that disagrees with the needed package or electrical spec can put the wrong part on the board.
-- [ ] **BOM identity and footprint match (A, B, C)** — Every fitted part and every intended DNP part matches its footprint and [`hardware/parts.md`](../parts.md) (including any empty or mismatched slots recorded there):
+- [ ] **BOM identity and footprint match (A, B, C)** — Every fitted part has a verified in-stock LCSC number matching its value and footprint (zero empty LCSC fields on fitted rows; `check_bom_cpl.py` passes on A, B, and C), and every intended DNP part matches [`hardware/parts.md`](../parts.md):
   - **JLCPCB:** Confirm LCSC number, MPN, value, and package.
   - **PCBWay turnkey:** Confirm MPN, value, and package.
   - **Why:** A missing or mismatched part identity blocks assembly or places the wrong package.
