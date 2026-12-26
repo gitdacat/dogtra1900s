@@ -55,4 +55,8 @@ Functional, signaling, interface, power, manufacturing, and operational requirem
 - Treat related public Dogtra work as hints only, not as the 1900S protocol.
 - Make captures by pressing one button at a time, at multiple intensity levels, and on each dog channel.
 - Transmit only after the receive decode is solid, at low power with the collar nearby.
+- Transmit is aimed at reverse engineering. The board switches to transmit once the protocol is cracked.
+- Debugging may switch back and forth between receive and transmit a few times. Once everything is sorted out, the board stays in transmit.
+- Transmit range is 10 m. Receive range can be shorter.
+- Do not over-engineer the transmit/receive switching.
 - Never put a stimulation command on a dog while testing.
