@@ -1,6 +1,6 @@
 # Requirements
 
-Functional, signaling, interface, power, manufacturing, and operational requirements for the Dogtra 1900S capture and control hardware.
+Functional, signaling, interface, power, and manufacturing requirements for the Dogtra 1900S capture and control hardware.
 
 ## Goal
 
@@ -10,8 +10,13 @@ Functional, signaling, interface, power, manufacturing, and operational requirem
 ## RF and signaling
 
 - Provide a separate 27.195 MHz RF path. The external ESP32-C3 radio is 2.4 GHz only and cannot receive or transmit at 27.195 MHz.
-- Support a working range of about 10 metres. Kilometre-scale range is not required.
-- Support receive first while keeping later transmit possible on the same board; transmit must stay disabled by default and unused until receive captures are decoded.
+- Support a 10 m transmit range; receive range can be shorter. Kilometre-scale range is not required, so do not over-engineer signal strength beyond what is needed to meet the range with margin.
+- Precalculated conservative reference (not a separate user requirement, derived from the stored FCC transmitter filings so the sources do not need to be re-read or recalculated later, taking the safer filing in each direction to avoid a reorder):
+  - Basis: Both figures use **Peak** (active-burst carrier) field strength at 3 m rather than Average. `SWN-1900S` measured a modulated burst signal (`59.35 dBµV/m` Peak vs. `40.13 dBµV/m` Average, a `19.22 dB` gap from ~10.9% burst duty), whereas the remote in hand (`SWN-ARCHANDSFREE`) was tested with a continuous carrier (`43.40 dBµV/m` Peak vs. `42.67 dBµV/m` Average). Both directions apply the filing's FCC measurement uncertainty and the 6 dB rule of thumb, rounded to the safer side.
+  - Transmit: `17 dBµV/m` Peak at 10 m, matching the stronger transmitter filing (`SWN-1900S`, `59.35 dBµV/m` Peak at 3 m) at the 3/4-mile (`1207 m`) manual range (`-52.09 dB` to `+7.26 dBµV/m`) plus its `3.56 dB` measurement uncertainty and 6 dB margin (`16.82 dBµV/m`, rounded up; `14 dBµV/m` before measurement uncertainty). Note that FCC chamber tests omit human-body counterpoise, so extra headroom remains valuable.
+  - Receive: `22 dBµV/m` Peak at 10 m (worst case for the official transmitter within 10 m), from the weaker transmitter filing (`SWN-ARCHANDSFREE`, `43.40 dBµV/m` Peak at 3 m) scaled to 10 m (`-10.46 dB` to `32.94 dBµV/m`) minus its `4.32 dB` measurement uncertainty and 6 dB margin (`22.62 dBµV/m`, rounded down; `26 dBµV/m` at 10 m before measurement uncertainty, or `33 dBµV/m` / `37 dBµV/m` at 3 m).
+- Meet the transmit and receive range requirement, including margin, on at least one board variant in the single order; if a chosen part or antenna path cannot meet that range, replace it before ordering.
+- Support receive first while keeping later transmit possible on the same board; transmit must stay disabled by default.
 - Isolate transmit from receive on any shared antenna path so transmit does not feed directly into the receiver.
 - Remain useful if the initial guess about the modulation or keying is wrong:
   - Support decoding both FM / FSK tones and on-off keying (OOK / amplitude envelope) in software.
@@ -30,7 +35,7 @@ Functional, signaling, interface, power, manufacturing, and operational requirem
 ## Power
 
 - Keep the design low power and low budget.
-- Accept 3.3 V power and shared ground from the external ESP32-C3 board over the header; do not feed 5 V into the 3.3 V header pin.
+- Accept 3.3 V power and shared ground from the external ESP32-C3 board over the header.
 - Keep any alternate 3.3 V power source mutually exclusive with the header 3.3 V supply so two 3.3 V sources cannot be connected together.
 - Filter RF and analog 3.3 V power from digital 3.3 V noise.
 
@@ -41,18 +46,15 @@ Functional, signaling, interface, power, manufacturing, and operational requirem
 - Finish the capture-board design in a single order with no reorder:
   - Order the minimum order of each variant as separate PCB + assembly orders in one checkout (variants are not paneled together).
   - Use multiple board variants (the number of variants is not fixed) so the single order covers all open questions and uncertainties in modulation, bandwidth, and receive architecture.
+  - Ensure at least one board variant covers the worst-case transmit and receive range with margin (at least the 6 dB rule of thumb).
   - Keep minor differences on one board through jumpers or DNP footprints rather than extra board variants.
-- Use a 4-layer, 1.6 mm stackup within JLCPCB and PCBWay manufacturing and assembly capability. The current board size is 75 mm × 100 mm (width × height); a larger size within JLCPCB and PCBWay capability may be used if layout requires it.
+- Use a 4-layer, 1.6 mm stackup and a board size within JLCPCB and PCBWay manufacturing and assembly capability.
 
 ## Out of scope for the first hardware design
 
 - An I2C display and an I2C digit keypad are out of scope for the first hardware/PCB design.
 
-## Capture workflow and safety
+## Intended use
 
-- Start receive-only.
-- Measure bit length, tone spacing, and frame format from captures rather than assuming values from other Dogtra models.
-- Treat related public Dogtra work as hints only, not as the 1900S protocol.
-- Make captures by pressing one button at a time, at multiple intensity levels, and on each dog channel.
-- Transmit only after the receive decode is solid, at low power with the collar nearby.
-- Never put a stimulation command on a dog while testing.
+- The board starts in receive mode to capture and reverse-engineer the protocol, then switches to transmit once the protocol is decoded.
+- Debugging may switch back and forth between receive and transmit a few times; once verified, the board stays in transmit mode.

@@ -6,7 +6,7 @@ The work stays low budget and low power. Parts should be available from JLCPCB o
 
 ## Repository layout
 
-- [`docs/requirements.md`](docs/requirements.md) — functional, signaling, interface, power, manufacturing, scope, and safety requirements.
+- [`docs/requirements.md`](docs/requirements.md) — functional, signaling, interface, power, manufacturing, scope, and intended-use requirements.
 - [`docs/design-notes.md`](docs/design-notes.md) — unfrozen design discussion, technical notes, and open design questions.
 - [`docs/tools.md`](docs/tools.md) — developer environment, CLI tool setup, and modular layout/routing workflow (KiCad, Python, Freerouting, Git/GitHub CLI).
 - [`docs/research/`](docs/research/) — reverse-engineering and hardware research findings:
