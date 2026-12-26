@@ -3,7 +3,7 @@
 	(generator "pcbnew")
 	(generator_version "10.0")
 	(layer "F.Cu")
-	(descr "Printed 1-turn rectangular loop for 27.195 MHz, 28 x 18 mm, ANT-to-GND net-tie copper")
+	(descr "Printed 1-turn rounded-corner loop for 27.195 MHz, 28 x 18 mm (R=2.5 mm), ANT-to-GND net-tie copper")
 	(tags "antenna loop 27MHz")
 	(property "Reference" "REF**"
 		(at 0 -11.5 0)
@@ -55,7 +55,7 @@
 	(duplicate_pad_numbers_are_jumpers no)
 	(fp_line
 		(start 14 -2.5)
-		(end 14 9)
+		(end 14 6.5)
 		(stroke
 			(width 1)
 			(type solid)
@@ -63,9 +63,20 @@
 		(layer "F.Cu")
 		(uuid "11a1e301-0001-4000-8000-000000000001")
 	)
+	(fp_arc
+		(start 14 6.5)
+		(mid 13.2678 8.2678)
+		(end 11.5 9)
+		(stroke
+			(width 1)
+			(type solid)
+		)
+		(layer "F.Cu")
+		(uuid "11a1e301-0001-4000-8000-000000000011")
+	)
 	(fp_line
-		(start 14 9)
-		(end -14 9)
+		(start 11.5 9)
+		(end -11.5 9)
 		(stroke
 			(width 1)
 			(type solid)
@@ -73,9 +84,20 @@
 		(layer "F.Cu")
 		(uuid "11a1e301-0001-4000-8000-000000000002")
 	)
+	(fp_arc
+		(start -11.5 9)
+		(mid -13.2678 8.2678)
+		(end -14 6.5)
+		(stroke
+			(width 1)
+			(type solid)
+		)
+		(layer "F.Cu")
+		(uuid "11a1e301-0001-4000-8000-000000000012")
+	)
 	(fp_line
-		(start -14 9)
-		(end -14 -9)
+		(start -14 6.5)
+		(end -14 -6.5)
 		(stroke
 			(width 1)
 			(type solid)
@@ -83,9 +105,20 @@
 		(layer "F.Cu")
 		(uuid "11a1e301-0001-4000-8000-000000000003")
 	)
+	(fp_arc
+		(start -14 -6.5)
+		(mid -13.2678 -8.2678)
+		(end -11.5 -9)
+		(stroke
+			(width 1)
+			(type solid)
+		)
+		(layer "F.Cu")
+		(uuid "11a1e301-0001-4000-8000-000000000013")
+	)
 	(fp_line
-		(start -14 -9)
-		(end 14 -9)
+		(start -11.5 -9)
+		(end 11.5 -9)
 		(stroke
 			(width 1)
 			(type solid)
@@ -93,15 +126,16 @@
 		(layer "F.Cu")
 		(uuid "11a1e301-0001-4000-8000-000000000004")
 	)
-	(fp_line
-		(start 14 -9)
-		(end 14 -7.5)
+	(fp_arc
+		(start 11.5 -9)
+		(mid 13.2678 -8.2678)
+		(end 14 -6.5)
 		(stroke
 			(width 1)
 			(type solid)
 		)
 		(layer "F.Cu")
-		(uuid "11a1e301-0001-4000-8000-000000000005")
+		(uuid "11a1e301-0001-4000-8000-000000000014")
 	)
 	(fp_rect
 		(start -15.2 -10.2)
@@ -137,7 +171,7 @@
 		)
 	)
 	(pad "1" smd rect
-		(at 14 -7.5)
+		(at 14 -6.5)
 		(size 1.4 1.4)
 		(layers "F.Cu")
 		(uuid "5ab1b58c-2fbe-4258-9f2a-ff559caf05ea")
