@@ -41,7 +41,7 @@ See [`INDEX.md`](INDEX.md) for completion order, scoring rules (`pass`/`fail` vs
 - [ ] **Return-path continuity and outer-layer pours** — Maintain solid reference planes and clean outer ground stitching:
   - **Inner planes:** `In1.Cu` (`GND`) and `In2.Cu` (`GND2`) stay unbroken solid reference planes beneath RF, clock, IF feed traces, and the shunt tuning capacitor bank (for clean ground returns). The 4-layer keepouts protect the printed loop antenna and its `ANT` feed bus, where inner and back copper are intentionally cleared.
   - **Via stitching:** Ground vias stitch `F.Cu`, `In1.Cu`, `In2.Cu`, and `B.Cu` together across signal crossings and around keepout and board edges.
-  - **Outer pours:** Small gaps on `F.Cu` / `B.Cu` from normal track, pad, via, mounting-hole, and intentional antenna/tuning keepout clearances are expected. Stitch any detached or floating outer-layer `GND` island to the inner planes with ground vias, or remove it.
+  - **Outer pours:** Small gaps on `F.Cu` / `B.Cu` from normal track, pad, via, mounting-hole, and intentional antenna-loop keepout clearances are expected. Stitch any detached or floating outer-layer `GND` island to the inner planes with ground vias, or remove it.
   - **Why:** Floating islands can act as stray resonators or stubs near 27.195 MHz and shift coupling.
 
 ## Mechanical, assembly, and rework

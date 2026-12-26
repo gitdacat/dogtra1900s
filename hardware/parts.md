@@ -19,7 +19,7 @@ This file tracks key part selections, alternate part candidates, rejected parts,
 | ESP32-C3 header (J101) | ZX-PZ2.54-1-12PZZ, 1x12, 2.54 mm | `C7501268` | Through-hole; verify whether the chosen pre-assembly service places THT parts. |
 | 5 V fallback header (J102) | HC-PZ254-11.5L-1x2PZ, 1x2, 2.54 mm | `C27985187` | Through-hole; optional 5 V input for U101. |
 | Clock generator | SI5351A-B-GTR | `C504891` | MSOP-10. Preferred over `C529366` for stock availability. |
-| 25 MHz crystal | X322525MMB4SI | `C70582` | 10 pF load capacitance; `C203`/`C204` external load caps are DNP so Si5351 uses internal 10 pF load. |
+| 25 MHz crystal | X322525MMB4SI | `C70582` | 10 pF load capacitance; `C203`/`C204` external load caps are DNP so firmware selects the Si5351 internal 10 pF load (register 183). |
 | RF switch | SN74LVC1G3157DBVR | `C10426` | Three per board (antenna T/R, FSK tone select, TX enable). |
 | TX harmonic LPF inductors (L303, L304) | MLJ1608WR33JT000, 330 nH (TDK) | `C502010` | 0603 RF inductor (`Q = 15 min / ~35 typ @ 25 MHz`, `320 mΩ` DCR, `230 MHz` min SRF, `500 mA`), paired orthogonally with 0603 C0G `100 pF` (`C14858`) and `220 pF` (`C27675`) in a 5th-order ~35 MHz TX LPF, `100 Ω` TX damping `R201` (`C22775`), and `1 nF` C0G (`C163508`) post-switch DC block `C311`. |
 | RF coupling / DC-block C0G capacitor (`C311`; `C904` on C) | CL10C102JB8NNNC, 1 nF 50 V C0G 0603 (Samsung) | `C163508` | C0G 0603 capacitor for post-switch antenna DC block `C311` (low transient discharge energy, zero X7R bias/temp drift) and Variant C `RX_IN` envelope tap `C904`. |

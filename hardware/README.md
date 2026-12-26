@@ -123,12 +123,12 @@ The envelope pin is an amplitude indication. It is not a calibrated RSSI meter.
 
 Background design notes (Si5351 I2C timing, LO/IF notes, antenna sizing) are in [`docs/design-notes.md`](../docs/design-notes.md).
 
-- Si5351A clock generator with 10 pF 25 MHz crystal `Y201` (external load caps `C203`/`C204` DNP; Si5351 internal 10 pF load enabled). CLK0 is the receive local oscillator. CLK1 and CLK2 are the two later transmit tones.
+- Si5351A clock generator with 10 pF 25 MHz crystal `Y201` (external load caps `C203`/`C204` DNP; firmware must select the Si5351 internal 10 pF load in register 183). CLK0 is the receive local oscillator. CLK1 and CLK2 are the two later transmit tones.
 - `FSK_SEL` switches CLK1/CLK2 through a 74LVC1G3157, so a short bit does not have to wait for an I2C frequency write.
 - `TX_EN` enables the transmit path through `100 Ω` series damping resistor `R201` (holding Si5351A `CLK1`/`CLK2` RMS current below `8 mA` when tuned — `~5.8 mA` tuned, `~9.4 mA` detuned, thermally safe for the `50 Ω` driver) and a 5th-order ~35 MHz 0603 TX low-pass harmonic filter (`C312`/`C314` `100 pF`, `C313` `220 pF`, orthogonal `L303`/`L304` `330 nH`) before T/R switch `U301`. Default is receive. Transmit stays unused until captures are decoded.
 - Shared antenna through 74LVC1G3157 `U301` followed by post-switch `1 nF` C0G DC-blocking capacitor `C311` (`ANT_SW` to `ANT`), eliminating DC current into the grounded 1-turn loop and keeping `U301` centered inside `[0, 3.3 V]` during TX (firmware should disable `CLK1`/`CLK2` low `>= 2 µs` before deasserting `TX_EN` to eliminate TX-to-RX discharge transients into `RX_IN`).
-- Printed 27 MHz 1-turn `ANT`-to-`GND` loop (`AE301`, `28 × 18 mm` with `R = 2.5 mm` rounded corners, `498.63 mm²` area, `87.71 mm` perimeter) with rounded/mitered `ANT` bends. Ground is kept out under the printed loop on all four copper layers.
-- Pre-assembled tuning bank: trimmer `CV301` (`8–40 pF`, `JZ400HV`, `C3273268`), fixed `C302` (`330 pF`), and five pre-assembled 0603 C0G capacitors (`C303` `22 pF`, `C304` `33 pF`, `C305` `220 pF`, `C309` `68 pF`, `C310` `100 pF`) selectable via open solder jumpers `JP301`–`JP305` (`338–813 pF` total, covering `L_eff ≈ 42–101 nH` with zero loose-part soldering).
+- Printed 27 MHz 1-turn `ANT`-to-`GND` loop (`AE301`, `28 × 18 mm` outer, `1.0 mm` 1 oz trace with `R = 2.5 mm` rounded corners, `498.63 mm²` area, `87.71 mm` perimeter) with rounded/mitered `ANT` bends. Ground is kept out under the printed loop on all four copper layers. Using the Grover/Paul flat-strip rectangular-loop formula scaled for `R = 2.5 mm` rounded corners, free-space inductance is `L_0 ≈ 63.6 nH` (`C_res ≈ 539 pF` at `27.195 MHz`); accounting for `10–20%` eddy-current inductance reduction from the surrounding 4-layer ground pours outside the keepout yields `L_eff ≈ 51–57 nH` (`C_res ≈ 598–673 pF`).
+- Pre-assembled tuning bank: trimmer `CV301` (`8–40 pF`, `JZ400HV`, `C3273268`), fixed `C302` (`330 pF`), and five pre-assembled 0603 C0G capacitors (`C303` `22 pF`, `C304` `33 pF`, `C305` `220 pF`, `C309` `68 pF`, `C310` `100 pF`) selectable via open solder jumpers `JP301`–`JP305` (`338–813 pF` total, zero loose-part soldering). At `27.195 MHz`, `338–813 pF` resonates `42.1–101.3 nH` with `+10 pF` minimum step overlap, bracketing the estimated `51–57 nH` loaded loop inductance (`598–673 pF`) with margin for board/stray tolerances.
 - Through-hole wire-antenna fallback pad `J301` (`WIRE_PAD`, `2.2 mm` pad / `1.0 mm` PTH drill) paired with an adjacent `1.6 mm` NPTH strain-relief anchor hole (loop insulated wire through the NPTH hole before soldering into the PTH pad).
 - Discriminator or detector audio, a raw audio spare, and an envelope detector, all conditioned for the ESP32-C3 ADC range.
 - Test pads: 3V3, GND, SDA, SCL, AUDIO, ENV, TXEN, FSK, MUTE.
@@ -147,7 +147,7 @@ Populated by default:
 
 Unpopulated by default:
 
-- C203, C204 (Variants A, B, and C): 18 pF Si5351 external crystal load capacitors (unfitted because `Y201` is 10 pF and uses the Si5351 internal 10 pF load; `F.Paste` cleared on pads).
+- C203, C204 (Variants A, B, and C): 18 pF Si5351 external crystal load capacitors (unfitted because `Y201` is 10 pF and firmware must select the Si5351 internal 10 pF load in register 183; `F.Paste` cleared on pads).
 
 - R502 (Variants A and B): 0 Ω IF-filter bypass, if the fitted filter is too narrow.
 - R507 (Variants A and B): 0 Ω `RX_IN` envelope-detector fallback tap (routed inline on `RX_IN`).

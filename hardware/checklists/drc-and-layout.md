@@ -49,5 +49,5 @@ See [`INDEX.md`](INDEX.md) for completion order, scoring rules (`pass`/`fail` vs
   - **Check:** Confirm the unfitted transmit amplifier stage is absent from `antenna_rf`, the `envelope` bypass resistor sits inline on both `ENV_SRC` and `ENV_RF`, the Variants A and B `RX_IN` fallback tap sits inline on `RX_IN`, and retained lower-frequency IF DNP footprints (Variant A ceramic discriminator and Variants A/B IF-filter options) have negligible capacitive loading (`<< 0.01 λ_g`).
   - **Why:** An open 27.195 MHz stub adds stray capacitance and unintended coupling on the RF path.
   - **Criteria:** `pass` if 27.195 MHz DNP pads are routed inline (or removed) and IF-band DNP pads add negligible loading; `fix` if a 27.195 MHz DNP pad hangs off an RF net as a dead-end spur.
-- [ ] **Mounting-hole hardware clearance (A, B, C)** — Screw heads and standoffs clear copper, vias, SMD bodies, and the antenna/tuning keepouts (check any mounting hole beside the tuning keepout).
+- [ ] **Mounting-hole hardware clearance (A, B, C)** — Screw heads and standoffs clear copper, vias, SMD bodies, and the antenna-loop keepouts (check any mounting hole beside the loop keepout).
   - **Why:** A screw or washer can short copper, crack a nearby ceramic part, or add metal beside the loop and shift resonance.
