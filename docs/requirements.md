@@ -11,8 +11,8 @@ Functional, signaling, interface, power, manufacturing, and operational requirem
 
 - Provide a separate 27.195 MHz RF path. The external ESP32-C3 radio is 2.4 GHz only and cannot receive or transmit at 27.195 MHz.
 - Support a working range of about 10 metres. Kilometre-scale range is not required.
-- Transmit must produce at least 39 dBµV/m at 10 m. That level is the official-remote field of 43.4 dBµV/m at 3 m, scaled to 10 m, plus a 6 dB margin.
-- Receive must decode a 27.195 MHz field of 37 dBµV/m. That level is 6 dB below the official-remote field of 43.4 dBµV/m at 3 m. Receive range can be shorter than 10 m.
+- Transmit must produce at least 39 dBµV/m at the 10 m transmit range. The `SWN-ARCHANDSFREE` FCC filing lists 43.40 dBµV/m at 3 m. Scaling that filing field to 10 m and adding a modest 6 dB allowance gives 39 dBµV/m.
+- Receive must decode a 27.195 MHz field of 37 dBµV/m. The same FCC filing lists 43.40 dBµV/m at 3 m. A modest 6 dB allowance below that filing field gives 37 dBµV/m. Receive range can be shorter than 10 m.
 - If a chosen part does not meet the required transmit or receive level, a different part must be chosen.
 - Support receive first while keeping later transmit possible on the same board; transmit must stay disabled by default and unused until receive captures are decoded.
 - Isolate transmit from receive on any shared antenna path so transmit does not feed directly into the receiver.
