@@ -11,10 +11,15 @@ See [`INDEX.md`](INDEX.md) for completion order, scoring rules (`pass`/`fail` vs
   - Resolve any specification conflict and record it at the use site in [`hardware/parts.md`](../parts.md) or [`docs/reference/part-specs/INDEX.md`](../../docs/reference/part-specs/INDEX.md) so a later review does not re-flag a settled conflict.
   - Do not use parts with unresolved conflicts.
   - **Why:** A catalog value, photo, or second source that disagrees with the needed package or electrical spec can put the wrong part on the board.
-- [ ] **BOM identity and footprint match (A, B, C)** — Every fitted part and every intended DNP part matches its footprint and [`hardware/parts.md`](../parts.md) (including any empty or mismatched slots recorded there):
-  - **JLCPCB:** Confirm LCSC number, MPN, value, and package.
-  - **PCBWay turnkey:** Confirm MPN, value, and package.
-  - **Why:** A missing or mismatched part identity blocks assembly or places the wrong package.
+- [ ] **BOM identity and footprint match (A, B, C)** — Every fitted part and every retained DNP fallback footprint matches its PCB footprint and [`hardware/parts.md`](../parts.md), with zero missing part identifiers and resolved multi-source conflicts recorded at the use site:
+  - **JLCPCB:** Confirm LCSC number, MPN, value, and package (`pass`/`fail`: `0` missing LCSC numbers across all fitted parts and all retained DNP fallback footprints).
+  - **PCBWay turnkey:** Confirm MPN, value, and package (`pass`/`fail`: `0` missing MPNs across all fitted parts and all retained DNP fallback footprints).
+  - **Conflict log:** Any resolved multi-source catalog discrepancy is recorded at the use site in [`hardware/parts.md`](../parts.md) or [`docs/reference/part-specs/INDEX.md`](../../docs/reference/part-specs/INDEX.md).
+  - **Why:** A missing LCSC/MPN or mismatched part identity blocks assembly, drops fallback footprints, or places the wrong package.
+- [ ] **Unpopulated printed copper paste exclusion (A, B, C)** — Verify BOM/CPL-excluded bare copper features (printed 27.195 MHz loop pads, external wire-antenna pad, test pads, and open solder jumpers) omit `F.Paste` openings in the stencil Gerber.
+  - **Check:** Inspect `F.Paste` / top stencil Gerbers and footprint pad definitions (`exclude_from_pos_files exclude_from_bom` items) to confirm zero solder-paste apertures exist on unpopulated bare copper features.
+  - **Criteria:** `pass` if `F.Paste` has zero apertures over those bare copper features; `fail` if paste openings appear on any unpopulated copper feature.
+  - **Why:** Unwanted solder paste on test pads, open jumpers, or antenna copper causes solder beads, bridged jumpers, or detuned copper.
 - [ ] **Manufacturing exports and BOM/CPL formatting (A, B, C)** — Export and inspect Gerbers, drill files, `.gbrjob`, BOM, and CPL, and verify BOM/CPL consistency with the production-review skill in [`INDEX.md`](INDEX.md):
   - Exclude DNP footprints from CPL (`--exclude-dnp`) and mark them do-not-place on BOM upload.
   - Keep KiCad's Y-axis sign and select the fabricator's KiCad CPL import option when available.

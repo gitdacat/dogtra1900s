@@ -8,8 +8,9 @@ See [`INDEX.md`](INDEX.md) for completion order, scoring rules (`pass`/`fail` vs
   - **Why:** Assembly and debug need to identify each part, module, and mounting hole on the finished board.
 - [ ] **Header and jumper pin-label alignment (A, B, C)** — Silkscreen labels align with the physical pins they name on the MCU 3.3 V header, the separate 5 V input header, and the solder jumpers. Check those labels against the PCB.
   - **Why:** A misaligned power label can put 5 V on the wrong pin.
-- [ ] **Printed 27.195 MHz loop antenna marking (A, B, C)** — Excluded from BOM and CPL, does not look like a placed part, and still has readable loop identity text.
-  - **Criteria:** `pass` if the loop is absent from BOM and CPL, does not look like a placed part, and still has readable loop identity text.
-  - **Why:** A BOM-excluded copper feature should not look like a placed part while still remaining identifiable on the board.
+- [ ] **Printed 27.195 MHz loop antenna and printed copper features (A, B, C)** — BOM/CPL-excluded printed copper features (printed loop antenna, external wire-antenna pad, test pads, and solder jumpers) omit reference-designator silkscreen labels on `F.Silkscreen` while keeping readable functional identity text.
+  - **Check:** Inspect `F.Silkscreen` and Gerbers to verify reference-designator text is hidden/omitted on BOM/CPL-excluded copper features, while functional labels (`27MHz LOOP`, wire-pad/signal names, and test-pad/jumper function labels) remain legible and clear of exposed copper.
+  - **Criteria:** `pass` if those features are excluded from BOM and CPL, hide reference-designator silkscreen labels, do not look like placed parts, and keep readable functional identity text; `fix` if an excluded copper feature prints a reference designator or lacks clear functional identification.
+  - **Why:** Reference-designator silkscreen on bare copper features confuses assembly and inspection, whereas functional markings aid bench probing and tuning.
 - [ ] **PCB art, logos, and non-label markings (A, B, C)** — Confirm any required markings are present (and clear of pads), or confirm their absence.
   - **Why:** Prevents unexpected art from covering pads or required identification markings from being omitted.

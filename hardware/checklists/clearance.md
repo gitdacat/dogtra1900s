@@ -30,12 +30,15 @@ See [`INDEX.md`](INDEX.md) for completion order, scoring rules (`pass`/`fail` vs
 - [ ] **Antenna-loop and tuning keepouts (4 layers)** — Keepouts separate intentional `F.Cu` RF copper from prohibited copper:
   - **Allowed on `F.Cu`:** Antenna-loop keepout allows only the printed 27.195 MHz loop antenna copper itself; tuning-trace keepout allows only the intentional tuning traces, tuning solder jumpers, and tuning test pad.
   - **Prohibited on all 4 layers (`F.Cu`, `In1.Cu`, `In2.Cu`, `B.Cu`):** `GND`/power pours, vias, and any non-antenna / non-tuning tracks.
-  - **Why:** Nearby copper or vias detune the 27.195 MHz loop inductance and lower Q.
-- [ ] **RF / LO net spacing** — Keep extra spacing from unrelated signals (aim for `>= 0.3–0.5 mm`, ~2–3× trace width where space allows).
-  - **Nets:** `ANT`, `RX_IN`, `TX_RF`, `TX_SW`, `PA_IN`, `PA_OUT`, `LO_RX`, `TX_TONE0`, `TX_TONE1`.
+  - **Radial clearance to pours, vias, and hardware:** Verify adequate radial keepout clearance from loop and tuning copper to 4-layer ground pours, stitching vias, and mounting hardware.
+  - **Why:** Nearby copper, stitching vias, or hardware induce eddy currents that reduce loop inductance, detune `27.195 MHz` resonance, and lower Q.
+- [ ] **RF / LO net spacing** — Enforce numeric clearance targets from non-`GND` copper (tracks, pads, and vias):
+  - **`ANT` feed clearance (`>= 0.50 mm`, `pass`/`fail`):** `ANT` tracks maintain `>= 0.50 mm` to all non-`GND` copper (tracks, pads, and vias).
+  - **Fine-pitch clock, crystal, and RF track clearance (`>= 0.30 mm`, `pass`/`fail`):** `LO_RX`, `XTAL_A`, `XTAL_B`, `TX_TONE0`, `TX_TONE1`, `TX_RF`, `TX_SW`, `TX_RAW`, `TX_DRV`, `RX_IN`, `PA_IN`, and `PA_OUT` maintain `>= 0.30 mm` to non-`GND` copper; explicitly check fine-pitch `si5351_clock` digital breakout micro-stubs (`I2C_SCL`, `I2C_SDA`) next to clock/crystal pins.
+  - **Remaining internal RF nets (`>= 0.30 mm` target where pad pitch allows):** `RX_ANT`, `PA_BIAS`, `MC_OSC2`, `MIX_RF`, `MIX_LO`, `MIX_SUM`, `LNA_IN`, `LNA_OUT`, and `ENV_RF` keep `>= 0.30 mm` separation from unrelated non-`GND` signals wherever component pad pitch permits.
   - **Why:** Nearby digital or power copper couples noise and LO energy into the RF path.
-- [ ] **Sensitive analog / IF separation** — Separate `ADC_AUDIO`, `ADC_ENV`, `LIM_IN` (Variants A and B), and quadrature tank `QUAD` (Variants A and B) from switching digital lines (`I2C_SDA`, `I2C_SCL`, `FSK_SEL`, `TX_EN`, `RX_MUTE`).
-  - **Why:** Digital edges on those lines show up as audio or envelope noise.
+- [ ] **Sensitive analog / IF separation (`>= 0.30 mm`)** — Separate `ADC_AUDIO`, `ADC_ENV`, `ADC_SPARE`, `ADC_Q`, `ENV_SRC`, plus `MIX_OUT`, `LIM_IN`, and quadrature tank `QUAD` (Variants A and B) by `>= 0.30 mm` from switching digital lines (`I2C_SDA`, `I2C_SCL`, `FSK_SEL`, `TX_EN`, `RX_MUTE`).
+  - **Why:** Digital edges on those lines show up as audio, IF, or envelope noise.
 - [ ] **High-impedance / tuning nodes** — Keep leads short with minimal stray coupling to neighboring copper or planes on the printed loop antenna, shunt tuning capacitors, and trimmer capacitor.
   - **Why:** Extra capacitance or coupling shifts 27.195 MHz resonance and lowers loop Q.
 - [ ] **Return-path continuity and outer-layer pours** — Maintain solid reference planes and clean outer ground stitching:
@@ -74,6 +77,19 @@ Compare `.kicad_pro` Board Setup minima and defaults against the targets above. 
 - [ ] `min_text_height` vs. silkscreen text-height floor
 - [ ] `min_text_thickness` and default `silk_line_width` vs. `0.15 mm` silkscreen line-width floor
 - [ ] Confirm whether a solder-mask bridge minimum is stored
+
+## KiCad `.kicad_dru` custom DRC rule sync (A, B, C)
+
+Verify custom DRC rules in `variant-*/*.kicad_dru` and severity settings in `variant-*/*.kicad_pro` match the checklist targets across all three variants (keep rule names functional and free of component designators):
+
+- [ ] `0.50 mm` `ANT` feed clearance to all non-`GND` copper (tracks, pads, and vias)
+- [ ] `0.30 mm` fine-pitch clock/crystal/LO track clearance in `.kicad_dru` (`LO_RX`, `XTAL_A`, `XTAL_B`, `TX_TONE0`, `TX_TONE1` vs. non-`GND`, keeping the rule name designator-free if renamed)
+- [ ] `0.30 mm` wide-RF track clearance (`ANT`, `RX_IN`, `TX_RF`, `TX_SW`, `PA_IN`, `PA_OUT`, `TX_RAW`, `TX_DRV` vs. non-`GND`)
+- [ ] `0.30 mm` analog/IF-vs-digital clearance covering all analog and IF nets (`ADC_AUDIO`, `ADC_ENV`, `ADC_SPARE`, `ADC_Q`, `ENV_SRC`, `MIX_OUT`, `LIM_IN`, `QUAD`, and intermediate audio/envelope nets) against `I2C_SDA`, `I2C_SCL`, `FSK_SEL`, `TX_EN`, `RX_MUTE`
+- [ ] `0.45 mm` JLCPCB / `0.41 mm` PCBWay component hole-to-hole floor
+- [ ] `1.00 mm` pad-to-edge clearance
+- [ ] Native `F.Cu` keepout track-disallow rules (plus inner-layer and `B.Cu` keepouts)
+- [ ] `.kicad_pro` `rule_severities` do not silently downgrade any required custom or standard DRC check
 
 ## References
 
