@@ -127,9 +127,9 @@ Background design notes (Si5351 I2C timing, LO/IF notes, antenna sizing) are in 
 - `FSK_SEL` switches CLK1/CLK2 through a 74LVC1G3157, so a short bit does not have to wait for an I2C frequency write.
 - `TX_EN` enables the transmit path through a 5th-order ~35 MHz 0603 TX low-pass harmonic filter (`C312`/`C314` `100 pF`, `C313` `220 pF`, `L303`/`L304` `330 nH`) before T/R switch `U301`. Default is receive. Transmit stays unused until captures are decoded.
 - Shared antenna through 74LVC1G3157 `U301` followed by post-switch `10 nF` DC-blocking capacitor `C311` (`ANT_SW` to `ANT`), eliminating DC current into the grounded 1-turn loop and keeping `U301` centered at `+1.65 V` (inside `[0, 3.3 V]` with no ESD-clamp clipping) during TX.
-- Printed 27 MHz 1-turn `ANT`-to-`GND` loop (`AE301`). Ground is kept out under the printed loop on all four copper layers.
+- Printed 27 MHz 1-turn `ANT`-to-`GND` loop (`AE301`, `28 × 18 mm` with `R = 2.5 mm` rounded corners, `498.64 mm²` area, `87.71 mm` perimeter) with rounded/mitered `ANT` bends. Ground is kept out under the printed loop on all four copper layers.
 - Pre-assembled tuning bank: trimmer `CV301` (`8–40 pF`, `JZ400HV`, `C3273268`), fixed `C302` (`330 pF`), and five pre-assembled 0603 C0G capacitors (`C303` `22 pF`, `C304` `33 pF`, `C305` `220 pF`, `C309` `68 pF`, `C310` `100 pF`) selectable via open solder jumpers `JP301`–`JP305` (`338–813 pF` total, covering `L_eff ≈ 42–101 nH` with zero loose-part soldering).
-- Hand-solder pad J301 (`WIRE`) for an external wire antenna fallback (for example, a short ~20–40 cm or ~1 m wire if the printed loop is weak).
+- Through-hole wire-antenna fallback pad `J301` (`WIRE_PAD`, `2.2 mm` pad / `1.0 mm` PTH drill) paired with an adjacent `1.6 mm` NPTH strain-relief anchor hole (loop insulated wire through the NPTH hole before soldering into the PTH pad).
 - Discriminator or detector audio, a raw audio spare, and an envelope detector, all conditioned for the ESP32-C3 ADC range.
 - Test pads: 3V3, GND, SDA, SCL, AUDIO, ENV, TXEN, FSK, MUTE.
 - A power LED on the 3.3 V rail.
