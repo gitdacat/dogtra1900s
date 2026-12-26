@@ -1276,13 +1276,26 @@ def remove_dangling_unlocked_tracks(board: pcbnew.BOARD) -> int:
             if track.IsLocked():
                 continue
             net = track.GetNetname()
-            # Prune sub-0.01 mm zero-connectivity micro-stubs sitting inside a single pad
-            if pcbnew.ToMM(track.GetLength()) < 0.01 and any(
-                pad.GetNetname() == net
-                and pad.HitTest(track.GetStart(), 0)
-                and pad.HitTest(track.GetEnd(), 0)
-                for pad in pads
-            ):
+            # Prune sub-0.01 mm zero-connectivity micro-stubs (both inside a single pad
+            # and degenerate mid-trace artifacts, reconnecting any neighbor endpoint).
+            if pcbnew.ToMM(track.GetLength()) < 0.01:
+                s_pt, e_pt = track.GetStart(), track.GetEnd()
+                in_pad = any(
+                    pad.GetNetname() == net
+                    and pad.HitTest(s_pt, 0)
+                    and pad.HitTest(e_pt, 0)
+                    for pad in pads
+                )
+                if not in_pad:
+                    for other in tracks:
+                        if other is track or other.IsLocked() or other.GetNetname() != net:
+                            continue
+                        if other.GetLayer() != track.GetLayer():
+                            continue
+                        if other.GetStart() == s_pt:
+                            other.SetStart(e_pt)
+                        elif other.GetEnd() == s_pt:
+                            other.SetEnd(e_pt)
                 doomed.append(track)
                 continue
             ok = True

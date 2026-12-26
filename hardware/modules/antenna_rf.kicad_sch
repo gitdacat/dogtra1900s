@@ -551,7 +551,7 @@
 			(exclude_from_sim no)
 			(in_bom no)
 			(on_board yes)
-			(in_pos_files yes)
+			(in_pos_files no)
 			(duplicate_pin_numbers_are_jumpers no)
 			(property "Reference" "AE"
 				(at 0 5.08 0)
@@ -2972,7 +2972,7 @@
 		(exclude_from_sim no)
 		(in_bom no)
 		(on_board yes)
-		(in_pos_files yes)
+		(in_pos_files no)
 		(dnp no)
 		(uuid "c20cc2ad-66ca-401a-8e04-d1e9d3bee98d")
 		(property "Reference" "AE301"

@@ -20,7 +20,7 @@ The fitted A filter HCCF2-455.000-LTCAUL has a 3-page product specification that
 | C1653 | 22pF | Samsung Electro-Mechanics CL10C220JB8NNNC | fitted A/B/C | [samsung-CL-MLCC-catalog.pdf](samsung-CL-MLCC-catalog.pdf) |
 | C1656 | 27pF | Samsung Electro-Mechanics CL10C270JB8NNNC | alternate | [samsung-CL-MLCC-catalog.pdf](samsung-CL-MLCC-catalog.pdf) |
 | C1663 | 33pF | Samsung Electro-Mechanics CL10C330JB8NNNC | fitted A/B/C; DNP B (`C802`) | [samsung-CL-MLCC-catalog.pdf](samsung-CL-MLCC-catalog.pdf) |
-| C1671 | 47pF | Samsung Electro-Mechanics CL10C470JB8NNNC | fitted A/B/C | [samsung-CL-MLCC-catalog.pdf](samsung-CL-MLCC-catalog.pdf) |
+| C1671 | 47pF | Samsung Electro-Mechanics CL10C470JB8NNNC | fitted B/C; alternate A | [samsung-CL-MLCC-catalog.pdf](samsung-CL-MLCC-catalog.pdf) |
 | C2286 | LED | Hubei KENTO Elec KT-0603R | fitted A/B/C | [C2286-KT-0603R.pdf](C2286-KT-0603R.pdf) |
 | C4184 | 20k | UNI-ROYAL 0603WAF2002T5E | fitted A/B/C | [uni-royal-0603WAF.pdf](uni-royal-0603WAF.pdf) |
 | C7302 | MC3361BPG-S16-R | UTC MC3361BPG-S16-R | fitted A/B | [C7302-MC3361BPG-S16-R.pdf](C7302-MC3361BPG-S16-R.pdf) |
@@ -35,6 +35,7 @@ The fitted A filter HCCF2-455.000-LTCAUL has a 3-page product specification that
 | C21189 | 0R | UNI-ROYAL 0603WAF0000T5E | fitted A/B; DNP A/B/C | [C21189-0603WAF0000T5E.pdf](C21189-0603WAF0000T5E.pdf) |
 | C21190 | 1k | UNI-ROYAL 0603WAF1001T5E | fitted A/B/C | [uni-royal-0603WAF.pdf](uni-royal-0603WAF.pdf) |
 | C22775 | 100R | UNI-ROYAL 0603WAF1000T5E | fitted A/B/C | [uni-royal-0603WAF.pdf](uni-royal-0603WAF.pdf) |
+| C22808 | 150R | UNI-ROYAL 0603WAF1500T5E | fitted A/B/C | [uni-royal-0603WAF.pdf](uni-royal-0603WAF.pdf) |
 | C22843 | 1.5k | UNI-ROYAL 0603WAF1501T5E | fitted A | [uni-royal-0603WAF.pdf](uni-royal-0603WAF.pdf) |
 | C23138 | 330R | UNI-ROYAL 0603WAF3300T5E | fitted A/B/C | [uni-royal-0603WAF.pdf](uni-royal-0603WAF.pdf) |
 | C23162 | 4.7k | UNI-ROYAL 0603WAF4701T5E | fitted A/B/C | [uni-royal-0603WAF.pdf](uni-royal-0603WAF.pdf) |

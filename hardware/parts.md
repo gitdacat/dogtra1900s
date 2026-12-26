@@ -61,7 +61,7 @@ Alternate MPN/LCSC candidates considered for filter, crystal, and antenna tuning
 
 Checked 23 Dec 2026 against LCSC / JLCPCB public pages:
 
-- **In stock when checked (26 Dec 2026):** `C163508` (`CL10C102JB8NNNC` 1 nF 0603 C0G), `C502010` (`MLJ1608WR33JT000` 330 nH 0603 RF inductor), `C124184` (`0603CG181J500NT` 180 pF 0603 C0G), `C20526` (`MMBT3904` Basic SOT-23), `C3273268` (`JZ400HV` `CV301` trimmer), `C1653` (22 pF Basic), `C1663` (33 pF Basic), `C28262` (68 pF 0603 C0G), `C14858` (100 pF Basic), `C27675` (220 pF), `C2991685` (330 pF), plus previously checked `C7302`, `C504891`, `C55862935`, `C19191232`.
+- **In stock when checked (26 Dec 2026):** `C163508` (`CL10C102JB8NNNC` 1 nF 0603 C0G), `C22808` (`0603WAF1500T5E` 150 Ω 0603 Basic), `C502010` (`MLJ1608WR33JT000` 330 nH 0603 RF inductor), `C124184` (`0603CG181J500NT` 180 pF 0603 C0G), `C20526` (`MMBT3904` Basic SOT-23), `C3273268` (`JZ400HV` `CV301` trimmer), `C1653` (22 pF Basic), `C1663` (33 pF Basic), `C28262` (68 pF 0603 C0G), `C14858` (100 pF Basic), `C27675` (220 pF), `C2991685` (330 pF), plus previously checked `C7302`, `C504891`, `C55862935`, `C19191232`.
 - **Listed on LCSC (stock not confirmed in-stock):** `C7501268` (1x12 through-hole header) needs stock re-checking.
 - **Out of stock when checked:** `C125363` (`TZB4R500AB10R00`, replaced by `C3273268`), `C127028` (UA31136), `C6585890` (LTC455BW), `C729172` (SA636).
 - **JLCPCB library-only part:** `C1002` ferrite bead (`GZ1608D601TF`) has no LCSC retail page.

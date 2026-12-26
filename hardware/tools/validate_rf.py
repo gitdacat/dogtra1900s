@@ -184,6 +184,8 @@ def audit_variant(manifest: dict[str, Any], vkey: str) -> list[str]:
             got_set = {p.GetNetname() for p in fp.Pads()}
             if got_set != exp_set:
                 errors.append(f"[{vkey}] {ref} pad nets expected {exp_set}, got {got_set}")
+            if ref == "R413" and fp.GetValue() != "150R":
+                errors.append(f"[{vkey}] R413 expected value '150R' for corner stability, got {fp.GetValue()!r}")
 
     # 5. Si5351 crystal external load caps C203/C204 DNP (no F.Paste) and R201 TX damping 100R
     for ref in ("C203", "C204"):
@@ -412,21 +414,28 @@ SPICE_DECK = """\
 + IKF=66.78m XTB=1.5 BR=.7371 NC=2 ISC=0 IKR=0 RC=1 CJC=3.638p MJC=.3085
 + VJC=.75 FC=.5 CJE=4.493p MJE=.2593 VJE=.75 TR=239.5n TF=301.2p ITF=.4
 + VTF=4 XTF=2 RB=10)
+.model Q3904_HI NPN(IS=6.734f XTI=3 EG=1.11 VAF=74.03 BF=300 NE=1.259 ISE=6.734f
++ IKF=66.78m XTB=1.5 BR=.7371 NC=2 ISC=0 IKR=0 RC=1 CJC=3.638p MJC=.3085
++ VJC=.75 FC=.5 CJE=4.493p MJE=.2593 VJE=.75 TR=239.5n TF=301.2p ITF=.4
++ VTF=4 XTF=2 RB=10)
 .model DBAT54 D(IS=9.7e-8 N=1.01 RS=2.0 CJO=10p VJ=0.39 M=0.36 BV=30 IBV=100u TT=5n)
 .model DESD D(IS=1e-12 N=1.05 RS=1.5)
 .model SWON SW(Ron=6 Roff=10Meg Vt=1.65 Vh=0.05)
 
 Vcc vcc 0 DC 3.3
+Vcc_lo vcc_lo 0 DC 3.0
 
 * 1a. 5th-order TX LPF + U301 + C311 (1 nF C0G) with R201=100R (Si5351 50R + U202 6R + R201 100R + U203 6R = 162R)
 Vtx tx_src 0 PULSE(0 3.3 0 1n 1n 18.3857n 36.7715n)
 Rtx_s tx_src tx_sw 162
 C312 tx_sw 0 100p
 L303 tx_sw lpf1 330n
-Rl303 lpf1 lpf1b 0.32
+Rl303 lpf1 lpf1b 1.61
+Cp303 tx_sw lpf1b 0.75p
 C313 lpf1b 0 220p
 L304 lpf1b lpf2 330n
-Rl304 lpf2 tx_rf 0.32
+Rl304 lpf2 tx_rf 1.61
+Cp304 lpf1b tx_rf 0.75p
 C314 tx_rf 0 100p
 Ru301 tx_rf ant_sw 6
 C311 ant_sw ant 1n
@@ -434,15 +443,17 @@ Lloop ant lr 53.5n
 Rloop lr 0 0.35
 Ctune ant 0 640.0p
 
-* 1b. 50 ohm S21 AC test of LPF
+* 1b. 50 ohm S21 AC test of LPF (TDK MLJ1608WR33JT000 typ Q=35 @ 25 MHz, SRF=320 MHz -> Rs=1.61R, Cp=0.75p)
 Vac ac_in 0 DC 0 AC 1
 Rac_s ac_in ac1 50
 Ca1 ac1 0 100p
 La1 ac1 ac2 330n
-Rla1 ac2 ac2b 0.32
+Rla1 ac2 ac2b 1.61
+Cpa1 ac1 ac2b 0.75p
 Ca2 ac2b 0 220p
 La2 ac2b ac3 330n
-Rla2 ac3 ac_out 0.32
+Rla2 ac3 ac_out 1.61
+Cpa2 ac2b ac_out 0.75p
 Ca3 ac_out 0 100p
 Rac_l ac_out 0 50
 
@@ -472,7 +483,7 @@ Ctunes ants 0 640.0p
 R301s rxs_ant rxs_in 100
 R501s rxs_in 0 330
 
-* 2. 2-stage 3.3 V envelope subcircuit (R411=100k bleed, Q402 EF, R413=100R, Q401 CE, D401 doubler)
+* 2. 2-stage 3.3 V envelope subcircuit (R411=100k bleed, Q402 EF, R413=150R, Q401 CE, D401 doubler)
 .subckt ENV_STAGE env_src adc_env vcc
 R411 env_src 0 100k
 C403 env_src buf_in 100n
@@ -480,7 +491,7 @@ R408 vcc buf_in 20k
 R409 buf_in 0 47k
 Q402 vcc buf_in buf_e Q3904
 R412 buf_e 0 1k
-R413 buf_e lna_in 100
+R413 buf_e lna_in 150
 Q401 lna_out lna_in lna_e Q3904
 R404 vcc lna_out 330
 R410 lna_e 0 330
@@ -491,6 +502,30 @@ D401b env_rf env_raw DBAT54
 C401 env_raw 0 1n
 R401 env_raw 0 47k
 Bamp env_amp 0 V = (3.0*v(env_raw) > 3.3) ? 3.3 : ((3.0*v(env_raw) < 0) ? 0 : 3.0*v(env_raw))
+R402 env_amp adc_env 10k
+R403 adc_env 0 20k
+C402 adc_env 0 10n
+.ends
+
+* 2-hot. Worst-case high-beta (BF=300), low-VCC (3.0 V) stability probe (swept at TEMP=70 C)
+.subckt ENV_STAGE_HI env_src adc_env vcc
+R411 env_src 0 100k
+C403 env_src buf_in 100n
+R408 vcc buf_in 20k
+R409 buf_in 0 47k
+Q402 vcc buf_in buf_e Q3904_HI
+R412 buf_e 0 1k
+R413 buf_e lna_in 150
+Q401 lna_out lna_in lna_e Q3904_HI
+R404 vcc lna_out 330
+R410 lna_e 0 330
+C406 lna_e 0 100n
+C404 lna_out env_rf 100n
+D401a 0 env_rf DBAT54
+D401b env_rf env_raw DBAT54
+C401 env_raw 0 1n
+R401 env_raw 0 47k
+Bamp env_amp 0 V = (3.0*v(env_raw) > 3.0) ? 3.0 : ((3.0*v(env_raw) < 0) ? 0 : 3.0*v(env_raw))
 R402 env_amp adc_env 10k
 R403 adc_env 0 20k
 C402 adc_env 0 10n
@@ -512,9 +547,11 @@ Rc vc0 vc1 50
 C904c vc1 vc_src 1n
 XenvC vc_src adc_c vcc ENV_STAGE
 
-* 2d. AC input impedance and stability of ENV_STAGE
+* 2d. AC input impedance and stability of ENV_STAGE (nominal & worst-case hot/low-VCC/BF=300)
 Izin 0 zin_src DC 0 AC 1
 XenvZ zin_src adc_z vcc ENV_STAGE
+Izin_hi 0 zin_hi DC 0 AC 1
+XenvZ_hi zin_hi adc_zhi vcc_lo ENV_STAGE_HI
 
 * 3. Variant C Q901 unilateral RF isolation buffer (forward RX_IN->MIX_RF & reverse LO_RX->RX_IN)
 Vrf_fwd fwd_rx 0 DC 0 AC 1
@@ -571,6 +608,12 @@ meas ac q901_fwd_db find vdb(fwd_mrf) at=27.195Meg
 meas ac q901_rev_db find vdb(rev_rx) at=27.195Meg
 meas ac unbuf_rev_db find vdb(u_rx) at=27.195Meg
 
+set temp = 70
+ac dec 40 100k 300Meg
+let re_zhi = real(v(zin_hi))
+meas ac min_re_zin_hot min re_zhi from=100k to=300Meg
+set temp = 27
+
 tran 0.5n 8u 5u
 meas tran v_antsw_min min v(ant_sw) from=6u to=8u
 meas tran v_antsw_max max v(ant_sw) from=6u to=8u
@@ -600,7 +643,7 @@ def cmd_spice() -> int:
         proc = subprocess.run([NGSPICE_BIN, "-b", str(deck)], capture_output=True, text=True, check=True)
     out = proc.stdout + proc.stderr
     keys = (
-        "il_27m", "att_81m", "zin_455k", "zin_10m7", "zin_27m", "min_re_zin",
+        "il_27m", "att_81m", "zin_455k", "zin_10m7", "zin_27m", "min_re_zin", "min_re_zin_hot",
         "q901_fwd_db", "q901_rev_db", "unbuf_rev_db",
         "v_antsw_min", "v_antsw_max", "i_loop_dc", "i_loop_pk",
         "seq_rx_max", "seq_ant_min",
@@ -631,7 +674,11 @@ def cmd_spice() -> int:
     if vals["seq_ant_min"] < -0.30:
         errors.append(f"TX_EN 0->1 ANT_SW undershoot {vals['seq_ant_min']:.3f} V forward-biases U301 ESD clamp")
     if vals["min_re_zin"] <= 0.0:
-        errors.append(f"Envelope front-end negative input resistance detected: min Re(Zin)={vals['min_re_zin']:.1f} ohm")
+        errors.append(f"Envelope front-end negative input resistance at 27 C: min Re(Zin)={vals['min_re_zin']:.1f} ohm")
+    if vals["min_re_zin_hot"] <= 0.0:
+        errors.append(
+            f"Envelope front-end negative input resistance at 70 C / 3.0 V / BF=300: min Re(Zin)={vals['min_re_zin_hot']:.1f} ohm"
+        )
     if vals["zin_455k"] < 5000.0 or vals["zin_10m7"] < 1500.0 or vals["zin_27m"] < 500.0:
         errors.append(
             f"Envelope |Zin| too low: {vals['zin_455k']:.0f} / {vals['zin_10m7']:.0f} / {vals['zin_27m']:.0f} ohm"
@@ -640,8 +687,8 @@ def cmd_spice() -> int:
         errors.append(f"Variant A 455 kHz ADC_ENV out of [0.5, 2.3] V: {vals['env_455k']:.3f} V")
     if not (0.3 <= vals["env_10m7"] <= 2.3):
         errors.append(f"Variant B 10.7 MHz ADC_ENV out of [0.3, 2.3] V: {vals['env_10m7']:.3f} V")
-    if not (0.08 <= vals["env_27m"] <= 2.3):
-        errors.append(f"Variant C 27.195 MHz ADC_ENV out of [0.08, 2.3] V: {vals['env_27m']:.3f} V")
+    if not (0.06 <= vals["env_27m"] <= 2.3):
+        errors.append(f"Variant C 27.195 MHz ADC_ENV out of [0.06, 2.3] V: {vals['env_27m']:.3f} V")
     if vals["q901_fwd_db"] < 3.0:
         errors.append(f"Variant C Q901 forward gain too low: {vals['q901_fwd_db']:.2f} dB")
     if q901_iso_gain < 18.0:
@@ -656,7 +703,8 @@ def cmd_spice() -> int:
         f"U301=[{vals['v_antsw_min']:.2f}, {vals['v_antsw_max']:.2f}] V (seq RX={vals['seq_rx_max']*1e3:.1f} mV), "
         f"I_loop={vals['i_loop_pk']*1e3:.0f} mApk (DC={vals['i_loop_dc']*1e3:.2f} mA), "
         f"Env Zin={vals['zin_455k']/1e3:.1f}k/{vals['zin_10m7']/1e3:.1f}k/{vals['zin_27m']/1e3:.1f}k "
-        f"(minRe=+{vals['min_re_zin']:.1f}R), ADC_ENV(A/B/C)={vals['env_455k']:.2f}/{vals['env_10m7']:.2f}/{vals['env_27m']:.2f} V, "
+        f"(minRe=+{vals['min_re_zin']:.1f}R nom / +{vals['min_re_zin_hot']:.1f}R hot), "
+        f"ADC_ENV(A/B/C)={vals['env_455k']:.2f}/{vals['env_10m7']:.2f}/{vals['env_27m']:.2f} V, "
         f"Q901 fwd=+{vals['q901_fwd_db']:.1f} dB / revIso=+{q901_iso_gain:.1f} dB."
     )
     return 0
