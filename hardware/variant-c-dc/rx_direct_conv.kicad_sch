@@ -1728,7 +1728,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "Value" "1nF"
+		(property "Value" "47pF"
 			(at 292.1 82.55 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1762,7 +1762,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "LCSC" "C1588"
+		(property "LCSC" "C1671"
 			(at 292.1 76.2 0)
 			(hide yes)
 			(show_name no)

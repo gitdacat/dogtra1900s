@@ -22,14 +22,14 @@ This file tracks key part selections, alternate part candidates, rejected parts,
 | 25 MHz crystal | X322525MMB4SI | `C70582` | 10 pF load capacitance. |
 | RF switch | SN74LVC1G3157DBVR | `C10426` | Three per board (antenna T/R, FSK tone select, TX enable). |
 | Op-amp | MCP6001T-I/OT | `C116490` | Audio bias buffer / envelope buffer. |
-| Envelope / detector diode | BAT54S | `C47546` | Dual series Schottky diode. |
+| Envelope / detector diode | BAT54S | `C47546` | Dual series Schottky diode: Greinacher voltage doubler on `D401` (A, B, C); single-diode DC-biased product detector on `D901` (C). |
 | Local 3.3 V regulator (U101) | ME6211C33M5G-N | `C82942` | Active only when solder jumper JP101 selects the 5 V fallback. |
-| RF / envelope amplifier (U401, DNP U302) | GALI-21+ | `C3193259` | Fitted as U401 envelope amplifier; unfitted as U302 transmit amplifier. |
+| Envelope amplifier (Q401) | MMBT3904 | `C20526` | JLCPCB Basic SOT-23 NPN transistor biased from `+3V3_RF` (`~2.5 mA`, `330 Ω` collector load, `100 nF` coupling); replaces `GALI-21+` (`U401`) and `1 µH` choke (`L401`). |
 | Antenna trimmer (CV301) | JZ400HV, 8–40 pF (Knowles Voltronics) | `C3273268` | SMD 4.5 × 3.2 mm (`C_Trimmer_Voltronics_JZ`); replaces out-of-stock `C125363` (`TZB4R500AB10R00`). Pad 1 (chamfered) is rotor (`GND`), pad 2 is stator (`ANT`). |
 | Antenna tuning C0G bank (C302–C305, C309–C310) | 0603 C0G: 330 pF (`C2991685`), 22 pF (`C1653`), 33 pF (`C1663`), 220 pF (`C27675`), 68 pF (`C28262`), 100 pF (`C14858`) | See part list | Pre-assembled fixed `C302` (`330 pF`) plus 5 open-solder-jumper-selectable capacitors (`JP301`–`JP305`) covering `338–813 pF` with `CV301` (`+10 pF` min step overlap, zero loose-part soldering). |
 | Power LED | KT-0603R | `C2286` | 3.3 V rail indicator; pad 1 is cathode. |
 | Ferrite bead (FB101, FB102) | GZ1608D601TF, 600 Ω @ 100 MHz | `C1002` | JLCPCB library part (no LCSC retail page). |
-| 0 Ω jumper | 0603 0 Ω | `C21189` | `R302` transmit bypass, and unfitted filter/envelope fallback footprints. |
+| 0 Ω jumper | 0603 0 Ω | `C21189` | `R302` transmit series link, and unfitted filter/envelope fallback footprints. |
 
 ## Alternate part candidates
 
@@ -53,12 +53,13 @@ Alternate MPN/LCSC candidates considered for filter, crystal, and antenna tuning
 | SA612A | `C1526039` | Requires ~4.5 V supply; the capture boards are 3.3 V. |
 | SA636 | `C729172` | Out of stock / discontinued. |
 | SN74CBT3253 | `C424399` | 5 V part; unsuitable for a 3.3 V board. |
+| GALI-21+ | `C3193259` | Requires 3.0–4.1 V (typical 3.5 V at 40 mA) biased through a drop resistor from a higher supply (`>= 7 V`); cannot be biased from 3.3 V and its 40 mA draw burdens the external ESP32-C3 3.3 V regulator. Replaced by `MMBT3904` (`C20526`) in `envelope` and removed from the transmit path (`U302`). |
 
 ## Availability notes
 
 Checked 23 Dec 2026 against LCSC / JLCPCB public pages:
 
-- **In stock when checked (26 Dec 2026):** `C3273268` (`JZ400HV` `CV301` trimmer), `C1653` (22 pF Basic), `C1663` (33 pF Basic), `C28262` (68 pF), `C14858` (100 pF Basic), `C27675` (220 pF), `C2991685` (330 pF), plus previously checked `C7302`, `C504891`, `C55862935`, `C19191232`.
+- **In stock when checked (26 Dec 2026):** `C20526` (`MMBT3904` Basic SOT-23), `C3273268` (`JZ400HV` `CV301` trimmer), `C1653` (22 pF Basic), `C1663` (33 pF Basic), `C28262` (68 pF), `C14858` (100 pF Basic), `C27675` (220 pF), `C2991685` (330 pF), plus previously checked `C7302`, `C504891`, `C55862935`, `C19191232`.
 - **Listed on LCSC (stock not confirmed in-stock):** `C7501268` (1x12 through-hole header) needs stock re-checking.
 - **Out of stock when checked:** `C125363` (`TZB4R500AB10R00`, replaced by `C3273268`), `C127028` (UA31136), `C6585890` (LTC455BW), `C729172` (SA636).
 - **JLCPCB library-only part:** `C1002` ferrite bead (`GZ1608D601TF`) has no LCSC retail page.

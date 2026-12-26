@@ -113,7 +113,7 @@ MC3361B pin 13 is Scan Control, not RSSI. The datasheet gives scan low as 0 to 0
 | Pin | A and B | C |
 | --- | --- | --- |
 | AUDIO | Filtered discriminator audio, AC-coupled and biased at 1.10 V. Typical filtered audio is 800 mVpp, so the header sits near 0.70 to 1.50 V. | Product-detector audio, AC-coupled, attenuated, and biased at 1.10 V. The series resistor keeps a large detector swing inside 0 to 2.5 V. |
-| ENV | Default tap is LIM_IN, after the mixer and IF filter. A GALI-21 amplifier feeds the BAT54S detector, then an op-amp and a 10 kOhm / 20 kOhm divider. R507 is the RX_IN fallback and is open by default. R405 bypasses the amplifier and is open by default. The divider keeps the header at or below 2.20 V. | Same amplifier, detector, and divider, tapping RX_IN. |
+| ENV | Default tap is `LIM_IN` (`10 nF` `C507`), after the mixer and IF filter. A 3.3 V `MMBT3904` common-emitter stage (`Q401`, `~2.5 mA` on `+3V3_RF`, `100 nF` coupling) feeds the `BAT54S` Greinacher voltage-doubler detector (`D401`), then an op-amp (`U402`) and a 10 kOhm / 20 kOhm divider. `R507` is the `RX_IN` fallback and is open by default. `R405` bypasses `Q401` inline and is open by default. The divider keeps the header at or below 2.20 V. | Same 3.3 V `MMBT3904` stage, `BAT54S` voltage-doubler detector, and divider, tapping `RX_IN` through `47 pF` (`C904`) to avoid loading the 27.195 MHz tank. |
 | SPARE | Raw pin-9 audio, AC-coupled and biased at 1.10 V. Typical pin-9 audio is 1.4 Vpp, so the header sits near 0.40 to 1.80 V. | Detector audio, AC-coupled, attenuated, and biased at 1.10 V. |
 | Q | Unused, biased at 1.10 V by 20 kOhm / 10 kOhm. | Unused, biased at 1.10 V. |
 
@@ -142,18 +142,17 @@ Populated by default:
 
 - Variant A: FL701 = HCCF2-455.000-LTCAUL, 17.5 kHz, C55862935. The footprint lands input and output on the top corners and ground on the bottom center. L701 = 680 µH quadrature inductor.
 - Variant B: FL801 = HCCF3-10.700-LTCVS3L, 180 kHz, C19191232. L801 = 4.7 µH quadrature inductor.
-- Variant A and B: BAT54S envelope detector D401 on the amplified `LIM_IN` path. R507 is the `RX_IN` fallback and is open by default.
-- Variant C: no MC3361 and no ceramic IF filter. D901 and D401 are BAT54S, with pin 1 as the anode and pin 3 as the cathode.
+- Variant A and B: `MMBT3904` 3.3 V envelope amplifier (`Q401`) and `BAT54S` Greinacher voltage-doubler detector (`D401`: pin 1 to `GND`, pin 3 to `ENV_RF`, pin 2 to `ENV_RAW`) on the `LIM_IN` path (`10 nF` `C507`). `R507` is the `RX_IN` fallback and is open by default.
+- Variant C: no MC3361 and no ceramic IF filter. `D401` is wired as the same `BAT54S` Greinacher voltage doubler on the `47 pF` (`C904`) `RX_IN` tap; `D901` intentionally ties pins 2 and 3 as a single-diode product detector because `LO_RX` supplies DC bias through `R901`/`R904`.
 
 Unpopulated by default:
 
 - R502 (Variants A and B): 0 Ω IF-filter bypass, if the fitted filter is too narrow.
-- R507 (Variants A and B): 0 Ω `RX_IN` envelope-detector fallback tap.
-- R405: 0 Ω envelope-amplifier bypass.
+- R507 (Variants A and B): 0 Ω `RX_IN` envelope-detector fallback tap (routed inline on `RX_IN`).
+- R405: 0 Ω envelope-amplifier bypass (routed inline on `ENV_RF`).
 - Variant A FL702: ceramic discriminator, unfitted. Pad 3 is the audio output and reaches the audio path only if JP701 is bridged.
 - Variant A C702 and Variant B C802: alternate quadrature capacitor (100 pF on A, 33 pF on B).
-- Variant B FL802: 280 kHz 10.7 MHz filter footprint.
-- U302 GALI-21 transmit amplifier and its bias/coupling parts (C306, C307, C308, L302, R303). R302 is the fitted 0 ohm bypass. Remove R302 before using U302.
+- Variant B FL802: 280 kHz 10.7 MHz filter footprint (pad 1 routed inline on `MIX_OUT`).
 
 ## ERC and DRC
 
