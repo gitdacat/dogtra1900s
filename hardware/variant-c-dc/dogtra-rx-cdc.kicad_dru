@@ -1,6 +1,7 @@
 (version 1)
 
 (rule "component_hole_to_hole"
+    (severity error)
     (constraint hole_to_hole (min 0.45mm))
     (condition "A.Type == 'Pad' && B.Type == 'Pad'")
 )
@@ -22,17 +23,17 @@
 
 (rule "rf_wide_track_clearance"
     (constraint clearance (min 0.30mm))
-    (condition "A.Type == 'Track' && B.Type == 'Track' && (A.NetName == 'ANT' || A.NetName == 'ANT_SW' || A.NetName == 'RX_IN' || A.NetName == 'TX_RF' || A.NetName == 'TX_LPF1' || A.NetName == 'TX_SW' || A.NetName == 'TX_RAW' || A.NetName == 'TX_DRV' || A.NetName == 'LNA_IN' || A.NetName == 'LNA_E' || A.NetName == 'LNA_OUT' || A.NetName == 'ENV_RF' || A.NetName == 'BUF_IN' || A.NetName == 'BUF_E' || A.NetName == 'BUF_OUT' || A.NetName == 'MIX_RF' || A.NetName == 'MIX_LO' || A.NetName == 'MIX_SUM') && B.NetName != 'GND'")
+    (condition "(A.Type == 'Track' || A.Type == 'Via' || A.Type == 'Pad') && (B.Type == 'Track' || B.Type == 'Via') && (A.NetName == 'ANT' || A.NetName == 'ANT_SW' || A.NetName == 'TUNE_A' || A.NetName == 'TUNE_B' || A.NetName == 'TUNE_C' || A.NetName == 'TUNE_D' || A.NetName == 'TUNE_E' || A.NetName == 'RX_ANT' || A.NetName == 'RX_IN' || A.NetName == 'TX_RF' || A.NetName == 'TX_LPF1' || A.NetName == 'TX_SW' || A.NetName == 'TX_RAW' || A.NetName == 'TX_DRV' || A.NetName == 'MC_OSC2' || A.NetName == 'ENV_BUF_IN' || A.NetName == 'ENV_BUF_E' || A.NetName == 'LNA_IN' || A.NetName == 'LNA_E' || A.NetName == 'LNA_OUT' || A.NetName == 'ENV_RF' || A.NetName == 'BUF_IN' || A.NetName == 'BUF_E' || A.NetName == 'BUF_OUT' || A.NetName == 'MIX_RF' || A.NetName == 'MIX_LO' || A.NetName == 'MIX_SUM') && B.NetName != 'GND'")
 )
 
 (rule "rf_clock_track_clearance"
     (constraint clearance (min 0.30mm))
-    (condition "A.Type == 'Track' && B.Type == 'Track' && (A.NetName == 'LO_RX' || A.NetName == 'XTAL_A' || A.NetName == 'XTAL_B' || A.NetName == 'TX_TONE0' || A.NetName == 'TX_TONE1') && B.NetName != 'GND'")
+    (condition "(A.Type == 'Track' || A.Type == 'Via') && (B.Type == 'Track' || B.Type == 'Via') && (A.NetName == 'LO_RX' || A.NetName == 'XTAL_A' || A.NetName == 'XTAL_B' || A.NetName == 'TX_TONE0' || A.NetName == 'TX_TONE1') && B.NetName != 'GND'")
 )
 
 (rule "analog_if_vs_digital"
     (constraint clearance (min 0.30mm))
-    (condition "A.Type == 'Track' && B.Type == 'Track' && (A.NetName == 'ADC_AUDIO' || A.NetName == 'ADC_SPARE' || A.NetName == 'ADC_Q' || A.NetName == 'AUDIO_RAW' || A.NetName == 'AUDIO_FILT' || A.NetName == 'AUDIO_AC' || A.NetName == 'AUDIO_BIAS' || A.NetName == 'ADC_ENV' || A.NetName == 'ENV_SRC' || A.NetName == 'ENV_RAW' || A.NetName == 'ENV_AMP' || A.NetName == 'LIM_IN' || A.NetName == 'MIX_OUT' || A.NetName == 'QUAD') && (B.NetName == 'I2C_SDA' || B.NetName == 'I2C_SCL' || B.NetName == 'FSK_SEL' || B.NetName == 'TX_EN' || B.NetName == 'RX_MUTE')")
+    (condition "(A.Type == 'Track' || A.Type == 'Via' || A.Type == 'Pad') && (B.Type == 'Track' || B.Type == 'Via') && (A.NetName == 'ADC_AUDIO' || A.NetName == 'ADC_SPARE' || A.NetName == 'ADC_Q' || A.NetName == 'AUDIO_RAW' || A.NetName == 'AUDIO_FILT' || A.NetName == 'AUDIO_AC' || A.NetName == 'AUDIO_BIAS' || A.NetName == 'ADC_ENV' || A.NetName == 'ENV_SRC' || A.NetName == 'ENV_RAW' || A.NetName == 'ENV_AMP' || A.NetName == 'LIM_IN' || A.NetName == 'MIX_OUT' || A.NetName == 'QUAD') && (B.NetName == 'I2C_SDA' || B.NetName == 'I2C_SCL' || B.NetName == 'FSK_SEL' || B.NetName == 'TX_EN' || B.NetName == 'RX_MUTE')")
 )
 
 (rule "ant_feed_clearance"

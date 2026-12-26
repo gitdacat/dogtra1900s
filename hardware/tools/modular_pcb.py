@@ -256,8 +256,10 @@ def sync_mounting_hole_keepouts(board: pcbnew.BOARD, radius_mm: float = 2.50) ->
 
 
 RF_WIDE_ISOLATION_NETS = {
-    "ANT", "ANT_SW", "RX_IN", "TX_RF", "TX_LPF1", "TX_SW", "TX_RAW", "TX_DRV",
-    "LNA_IN", "LNA_E", "LNA_OUT", "ENV_RF",
+    "ANT", "ANT_SW", "TUNE_A", "TUNE_B", "TUNE_C", "TUNE_D", "TUNE_E",
+    "RX_ANT", "RX_IN", "TX_RF", "TX_LPF1", "TX_SW", "TX_RAW", "TX_DRV",
+    "MC_OSC2",
+    "ENV_BUF_IN", "ENV_BUF_E", "LNA_IN", "LNA_E", "LNA_OUT", "ENV_RF",
     "BUF_IN", "BUF_E", "BUF_OUT", "MIX_RF", "MIX_LO", "MIX_SUM",
 }
 ANALOG_IF_ISOLATION_NETS = {
@@ -783,10 +785,14 @@ def export_bom_from_schematic(sch_path: Path, bom_path: Path) -> None:
         value = _unq(_find_child(comp, "value")[1])
         fp_node = _find_child(comp, "footprint")
         footprint = _unq(fp_node[1]) if fp_node else ""
-        dnp = any(
-            _find_child(p, "name") is not None and _unq(_find_child(p, "name")[1]) == "dnp"
+        props = {
+            _unq(_find_child(p, "name")[1])
             for p in _find_children(comp, "property")
-        )
+            if _find_child(p, "name") is not None
+        }
+        dnp = "dnp" in props
+        if "exclude_from_bom" in props and not dnp:
+            continue
         lcsc = ""
         fields = _find_child(comp, "fields")
         if fields:
@@ -919,6 +925,10 @@ def _via_clear(
                 if math.hypot(px - x, py - y) < via_drill_r + hole_clr + drill_r + 0.25:
                     return False
             if pad.GetNetname() == ignore_net:
+                # Never place an untented GND via inside an SMD pad's solder-mask aperture
+                if pad.GetAttribute() == pcbnew.PAD_ATTRIB_SMD:
+                    if _dist_point_rect(x, y, rx1, ry1, rx2, ry2) < via_r + 0.08:
+                        return False
                 continue
             if _dist_point_rect(x, y, rx1, ry1, rx2, ry2) < via_r + clearance:
                 return False
@@ -1093,7 +1103,11 @@ def _item_hits_keepout(item: pcbnew.BOARD_ITEM, keepouts: list[pcbnew.ZONE]) -> 
     for kz in keepouts:
         if not kz.GetLayerSet().Contains(layer):
             continue
-        if not (kz.GetDoNotAllowTracks() or kz.GetDoNotAllowZoneFills()):
+        is_fcu_loop_keepout = (
+            str(kz.GetZoneName()) == "loop_keepout_fcu"
+            and item.GetNetname() not in ("ANT", "GND")
+        )
+        if not (kz.GetDoNotAllowTracks() or is_fcu_loop_keepout):
             continue
         for i in range(steps + 1):
             t = i / steps
@@ -1233,8 +1247,8 @@ def unlock_non_rf_copper(board: pcbnew.BOARD, rf_nets: set[str]) -> int:
     unlocked = 0
     for item in board.GetTracks():
         parent = item.GetParentGroup()
-        in_module_grp = parent is not None and parent.GetName() != RF_LOCKED_GROUP
-        if item.GetNetname() in rf_nets or in_module_grp:
+        in_locked_grp = parent is not None
+        if item.GetNetname() in rf_nets or in_locked_grp:
             item.SetLocked(True)
             continue
         if item.IsLocked():
@@ -1265,8 +1279,8 @@ def remove_dangling_unlocked_tracks(board: pcbnew.BOARD) -> int:
             # Prune sub-0.01 mm zero-connectivity micro-stubs sitting inside a single pad
             if pcbnew.ToMM(track.GetLength()) < 0.01 and any(
                 pad.GetNetname() == net
-                and pad.HitTest(track.GetStart(), pcbnew.FromMM(0.05))
-                and pad.HitTest(track.GetEnd(), pcbnew.FromMM(0.05))
+                and pad.HitTest(track.GetStart(), 0)
+                and pad.HitTest(track.GetEnd(), 0)
                 for pad in pads
             ):
                 doomed.append(track)

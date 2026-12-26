@@ -30,9 +30,9 @@ When modifying any hardware area below, re-run the matching checklist sections a
 | --- | --- | --- |
 | Printed loop, tuning bank, or wire pad (`antenna_rf`) | [`electrical-rf.md`](electrical-rf.md), [`clearance.md`](clearance.md), [`fab-and-parts.md`](fab-and-parts.md), [`silkscreen.md`](silkscreen.md) | `modular_pcb.py verify-modules`, `modular_pcb.py build`, `validate_rf.py all` |
 | Keepouts or custom DRC rules (`.kicad_dru`, `antenna_rf`) | [`clearance.md`](clearance.md), [`drc-and-layout.md`](drc-and-layout.md) | `modular_pcb.py verify-modules`, `validate_rf.py keepout-proof` |
-| Envelope, TX LPF, DC block, or Variant C detector (`envelope`, `antenna_rf`, `rx_direct_conv`) | [`electrical-rf.md`](electrical-rf.md), [`drc-and-layout.md`](drc-and-layout.md), [`fab-and-parts.md`](fab-and-parts.md) | `modular_pcb.py build`, `validate_rf.py all`, `check_bom_cpl.py` |
-| Clock or crystal load (`si5351_clock`) | [`electrical-rf.md`](electrical-rf.md), [`clearance.md`](clearance.md), [`fab-and-parts.md`](fab-and-parts.md) | `modular_pcb.py build`, `validate_rf.py audit`, `check_bom_cpl.py` |
-| BOM, LCSC, or DNP changes (any module) | [`fab-and-parts.md`](fab-and-parts.md), [`ordering.md`](ordering.md) | `modular_pcb.py build`, `validate_rf.py audit`, `check_bom_cpl.py` |
+| Envelope, TX LPF, DC block, or Variant C detector (`envelope`, `antenna_rf`, `rx_direct_conv`) | [`electrical-rf.md`](electrical-rf.md), [`drc-and-layout.md`](drc-and-layout.md), [`fab-and-parts.md`](fab-and-parts.md) | `modular_pcb.py build`, `validate_rf.py all`, `.agents/skills/jlc-production-review/scripts/check_bom_cpl.py` |
+| Clock or crystal load (`si5351_clock`) | [`electrical-rf.md`](electrical-rf.md), [`clearance.md`](clearance.md), [`fab-and-parts.md`](fab-and-parts.md) | `modular_pcb.py build`, `validate_rf.py audit`, `.agents/skills/jlc-production-review/scripts/check_bom_cpl.py` |
+| BOM, LCSC, or DNP changes (any module) | [`fab-and-parts.md`](fab-and-parts.md), [`ordering.md`](ordering.md) | `modular_pcb.py build`, `validate_rf.py audit`, `.agents/skills/jlc-production-review/scripts/check_bom_cpl.py` |
 | Checklist prose edits (`hardware/checklists/*.md`) | [`INDEX.md`](INDEX.md) | `python3 hardware/tools/check_checklists.py` |
 
 ## Related repository documents

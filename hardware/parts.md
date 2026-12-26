@@ -21,11 +21,12 @@ This file tracks key part selections, alternate part candidates, rejected parts,
 | Clock generator | SI5351A-B-GTR | `C504891` | MSOP-10. Preferred over `C529366` for stock availability. |
 | 25 MHz crystal | X322525MMB4SI | `C70582` | 10 pF load capacitance; `C203`/`C204` external load caps are DNP so Si5351 uses internal 10 pF load. |
 | RF switch | SN74LVC1G3157DBVR | `C10426` | Three per board (antenna T/R, FSK tone select, TX enable). |
-| TX harmonic LPF inductors (L303, L304) | MLJ1608WR33JT000, 330 nH (TDK) | `C502010` | 0603 RF inductor (`Q = 35 @ 25 MHz`, `320 mΩ` DCR, `230 MHz` SRF, `500 mA`), paired with 0603 C0G `100 pF` (`C14858`) and `220 pF` (`C27675`) in a 5th-order ~35 MHz TX LPF plus `10 nF` (`C57112`) post-switch DC block `C311`. |
+| TX harmonic LPF inductors (L303, L304) | MLJ1608WR33JT000, 330 nH (TDK) | `C502010` | 0603 RF inductor (`Q = 15 min / ~35 typ @ 25 MHz`, `320 mΩ` DCR, `230 MHz` min SRF, `500 mA`), paired orthogonally with 0603 C0G `100 pF` (`C14858`) and `220 pF` (`C27675`) in a 5th-order ~35 MHz TX LPF, `100 Ω` TX damping `R201` (`C22775`), and `1 nF` C0G (`C163508`) post-switch DC block `C311`. |
+| RF coupling / DC-block C0G capacitor (`C311`; `C904` on C) | CL10C102JB8NNNC, 1 nF 50 V C0G 0603 (Samsung) | `C163508` | C0G 0603 capacitor for post-switch antenna DC block `C311` (low transient discharge energy, zero X7R bias/temp drift) and Variant C `RX_IN` envelope tap `C904`. |
 | Op-amp | MCP6001T-I/OT | `C116490` | Audio bias buffer / envelope buffer. |
 | Envelope / detector diode | BAT54S | `C47546` | Dual series Schottky diode: Greinacher voltage doubler on `D401` (A, B, C); single-diode DC-biased product detector on `D901` (C). |
 | Local 3.3 V regulator (U101) | ME6211C33M5G-N | `C82942` | Active only when solder jumper JP101 selects the 5 V fallback. |
-| Envelope / Variant C RF buffer transistor (Q401; Q901 on C) | MMBT3904 | `C20526` | JLCPCB Basic SOT-23 NPN transistor biased from `+3V3_RF` (`~2.5 mA`): `Q401` envelope amplifier on A/B/C (replaces `GALI-21+` `U401` and `L401`), plus `Q901` unilateral RF isolation buffer on C (`-20 dB` `LO_RX` backward leakage). |
+| Envelope / Variant C RF buffer transistor (`Q401`, `Q402`; `Q901` on C) | MMBT3904 | `C20526` | JLCPCB Basic SOT-23 NPN transistor biased from `+3V3_RF`: `Q402` high-`Z_in` emitter-follower buffer + `Q401` common-emitter envelope amplifier on A/B/C (replaces `GALI-21+` `U401` and `L401`), plus `Q901` unilateral RF isolation buffer on C (`-20 dB` `LO_RX` backward leakage). |
 | Antenna trimmer (CV301) | JZ400HV, 8–40 pF (Knowles Voltronics) | `C3273268` | SMD 4.5 × 3.2 mm (`C_Trimmer_Voltronics_JZ`); replaces out-of-stock `C125363` (`TZB4R500AB10R00`). Pad 1 (chamfered) is rotor (`GND`), pad 2 is stator (`ANT`). |
 | Antenna tuning C0G bank (C302–C305, C309–C310) | 0603 C0G: 330 pF (`C2991685`), 22 pF (`C1653`), 33 pF (`C1663`), 220 pF (`C27675`), 68 pF (`C28262`), 100 pF (`C14858`) | See part list | Pre-assembled fixed `C302` (`330 pF`) plus 5 open-solder-jumper-selectable capacitors (`JP301`–`JP305`) covering `338–813 pF` with `CV301` (`+10 pF` min step overlap, zero loose-part soldering). |
 | Power LED | KT-0603R | `C2286` | 3.3 V rail indicator; pad 1 is cathode. |
@@ -60,7 +61,7 @@ Alternate MPN/LCSC candidates considered for filter, crystal, and antenna tuning
 
 Checked 23 Dec 2026 against LCSC / JLCPCB public pages:
 
-- **In stock when checked (26 Dec 2026):** `C502010` (`MLJ1608WR33JT000` 330 nH 0603 RF inductor), `C124184` (`0603CG181J500NT` 180 pF 0603 C0G), `C20526` (`MMBT3904` Basic SOT-23), `C3273268` (`JZ400HV` `CV301` trimmer), `C1653` (22 pF Basic), `C1663` (33 pF Basic), `C28262` (68 pF 0603 C0G), `C14858` (100 pF Basic), `C27675` (220 pF), `C2991685` (330 pF), plus previously checked `C7302`, `C504891`, `C55862935`, `C19191232`.
+- **In stock when checked (26 Dec 2026):** `C163508` (`CL10C102JB8NNNC` 1 nF 0603 C0G), `C502010` (`MLJ1608WR33JT000` 330 nH 0603 RF inductor), `C124184` (`0603CG181J500NT` 180 pF 0603 C0G), `C20526` (`MMBT3904` Basic SOT-23), `C3273268` (`JZ400HV` `CV301` trimmer), `C1653` (22 pF Basic), `C1663` (33 pF Basic), `C28262` (68 pF 0603 C0G), `C14858` (100 pF Basic), `C27675` (220 pF), `C2991685` (330 pF), plus previously checked `C7302`, `C504891`, `C55862935`, `C19191232`.
 - **Listed on LCSC (stock not confirmed in-stock):** `C7501268` (1x12 through-hole header) needs stock re-checking.
 - **Out of stock when checked:** `C125363` (`TZB4R500AB10R00`, replaced by `C3273268`), `C127028` (UA31136), `C6585890` (LTC455BW), `C729172` (SA636).
 - **JLCPCB library-only part:** `C1002` ferrite bead (`GZ1608D601TF`) has no LCSC retail page.
