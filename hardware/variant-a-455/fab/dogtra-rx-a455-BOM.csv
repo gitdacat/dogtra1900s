@@ -4,17 +4,20 @@ Comment,Designator,Footprint,LCSC,Qty,DNP
 1uF,C103,Capacitor_SMD:C_0603_1608Metric,C15849,1,
 10uF,"C104,C106,C108,C109",Capacitor_SMD:C_0603_1608Metric,C19702,4,
 18pF,"C203,C204",Capacitor_SMD:C_0603_1608Metric,C1647,2,
-47pF,C302,Capacitor_SMD:C_0603_1608Metric,C1671,1,
-27pF,C303,Capacitor_SMD:C_0603_1608Metric,C1656,1,DNP
-100pF,"C304,C702",Capacitor_SMD:C_0603_1608Metric,C14858,2,DNP
-220pF,C305,Capacitor_SMD:C_0603_1608Metric,,1,DNP
+330pF,C302,Capacitor_SMD:C_0603_1608Metric,C2991685,1,
+22pF,C303,Capacitor_SMD:C_0603_1608Metric,C1653,1,
+33pF,C304,Capacitor_SMD:C_0603_1608Metric,C1663,1,
+220pF,C305,Capacitor_SMD:C_0603_1608Metric,C27675,1,
 1nF,"C306,C307",Capacitor_SMD:C_0603_1608Metric,C1588,2,DNP
 100nF,C308,Capacitor_SMD:C_0603_1608Metric,C14663,1,DNP
+68pF,C309,Capacitor_SMD:C_0603_1608Metric,C28262,1,
+100pF,C310,Capacitor_SMD:C_0603_1608Metric,C14858,1,
 1nF,"C401,C403,C404,C506,C507",Capacitor_SMD:C_0603_1608Metric,C1588,5,
 10nF,"C402,C602,C605",Capacitor_SMD:C_0603_1608Metric,C57112,3,
 68pF,C505,Capacitor_SMD:C_0603_1608Metric,,1,
 180pF,C701,Capacitor_SMD:C_0603_1608Metric,,1,
-7-50pF,CV301,Capacitor_SMD:C_Trimmer_Murata_TZB4-A,C125363,1,
+100pF,C702,Capacitor_SMD:C_0603_1608Metric,C14858,1,DNP
+8-40pF,CV301,Capacitor_SMD:C_Trimmer_Voltronics_JZ,C3273268,1,
 LED,D101,LED_SMD:LED_0603_1608Metric,C2286,1,
 BAT54S,D401,Package_TO_SOT_SMD:SOT-23,C47546,1,
 600R@100MHz,"FB101,FB102",Inductor_SMD:L_0603_1608Metric,C1002,2,
@@ -24,11 +27,13 @@ ESP32-C3 3V3,J101,Connector_PinHeader_2.54mm:PinHeader_1x12_P2.54mm_Vertical,C75
 5V IN,J102,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,C27985187,1,
 WIRE_ANT,J301,dogtra:WIRE_PAD,,1,
 3V3 SEL,JP101,Jumper:SolderJumper-3_P1.3mm_Bridged12_Pad1.0x1.5mm,,1,
-TUNE1,JP301,Jumper:SolderJumper-2_P1.3mm_Open_Pad1.0x1.5mm,,1,
-TUNE2,JP302,Jumper:SolderJumper-2_P1.3mm_Open_Pad1.0x1.5mm,,1,
-TUNE3,JP303,Jumper:SolderJumper-2_P1.3mm_Open_Pad1.0x1.5mm,,1,
+TUNE_22P,JP301,Jumper:SolderJumper-2_P1.3mm_Open_Pad1.0x1.5mm,,1,
+TUNE_33P,JP302,Jumper:SolderJumper-2_P1.3mm_Open_Pad1.0x1.5mm,,1,
+TUNE_220P,JP303,Jumper:SolderJumper-2_P1.3mm_Open_Pad1.0x1.5mm,,1,
+TUNE_68P,JP304,Jumper:SolderJumper-2_P1.3mm_Open_Pad1.0x1.5mm,,1,
+TUNE_100P,JP305,Jumper:SolderJumper-2_P1.3mm_Open_Pad1.0x1.5mm,,1,
 DISC,JP701,Jumper:SolderJumper-2_P1.3mm_Open_Pad1.0x1.5mm,,1,
-1uH,"L301,L302",Inductor_SMD:L_0603_1608Metric,C395005,2,DNP
+1uH,L302,Inductor_SMD:L_0603_1608Metric,C395005,1,DNP
 1uH,L401,Inductor_SMD:L_0603_1608Metric,C395005,1,
 680uH,L701,dogtra:L_4.5x4.0mm,C724310,1,
 10k,"R101,R102,R402,R407,R504,R601,R603,R604,R606,R608",Resistor_SMD:R_0603_1608Metric,C25804,10,

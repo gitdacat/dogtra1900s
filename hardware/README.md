@@ -127,9 +127,8 @@ Background design notes (Si5351 I2C timing, LO/IF notes, antenna sizing) are in 
 - `FSK_SEL` switches CLK1/CLK2 through a 74LVC1G3157, so a short bit does not have to wait for an I2C frequency write.
 - `TX_EN` enables the transmit path. Default is receive. Transmit stays unused until captures are decoded.
 - Shared antenna through a 74LVC1G3157 so transmit does not feed straight into the receiver.
-- Printed 27 MHz loop. Ground is kept out under the loop and under the printed tuning traces on all four copper layers.
-- Trimmer CV301, 7 to 50 pF, in parallel with the loading capacitors. C304 100 pF and C305 220 pF are unfitted pads for a larger load.
-- Printed tuning traces JP301, JP302, and JP303, open by default. Bridge one jumper to add that section.
+- Printed 27 MHz 1-turn `ANT`-to-`GND` loop (`AE301`). Ground is kept out under the printed loop on all four copper layers.
+- Pre-assembled tuning bank: trimmer `CV301` (`8–40 pF`, `JZ400HV`, `C3273268`), fixed `C302` (`330 pF`), and five pre-assembled 0603 C0G capacitors (`C303` `22 pF`, `C304` `33 pF`, `C305` `220 pF`, `C309` `68 pF`, `C310` `100 pF`) selectable via open solder jumpers `JP301`–`JP305` (`338–813 pF` total, covering `L_eff ≈ 42–101 nH` with zero loose-part soldering).
 - Hand-solder pad J301 (`WIRE`) for an external wire antenna fallback (for example, a short ~20–40 cm or ~1 m wire if the printed loop is weak).
 - Discriminator or detector audio, a raw audio spare, and an envelope detector, all conditioned for the ESP32-C3 ADC range.
 - Test pads: 3V3, GND, SDA, SCL, AUDIO, ENV, TXEN, FSK, MUTE.
@@ -149,8 +148,6 @@ Populated by default:
 Unpopulated by default:
 
 - R502 (Variants A and B): 0 Ω IF-filter bypass, if the fitted filter is too narrow.
-- C303, C304, C305: alternate antenna loading capacitors (27 pF, 100 pF, 220 pF).
-- L301: optional antenna shunt inductor.
 - R507 (Variants A and B): 0 Ω `RX_IN` envelope-detector fallback tap.
 - R405: 0 Ω envelope-amplifier bypass.
 - Variant A FL702: ceramic discriminator, unfitted. Pad 3 is the audio output and reaches the audio path only if JP701 is bridged.
@@ -164,9 +161,9 @@ KiCad 10.0.9.
 
 | Variant | ERC | DRC |
 | --- | --- | --- |
-| A | 0 errors, 5 warnings | 0 violations, 0 unconnected items |
-| B | 0 errors, 4 warnings | 0 violations, 0 unconnected items |
-| C | 0 errors, 4 warnings | 0 violations, 0 unconnected items |
+| A | 0 errors, 7 warnings | 0 violations, 0 unconnected items |
+| B | 0 errors, 6 warnings | 0 violations, 0 unconnected items |
+| C | 0 errors, 6 warnings | 0 violations, 0 unconnected items |
 
 The ERC warnings are `lib_symbol_mismatch` on the `Jumper` symbols. The schematic copies keep the pin positions already wired on these sheets. KiCad 10's stock jumper symbols place those pins farther from the body, so the cached copies are left unchanged.
 

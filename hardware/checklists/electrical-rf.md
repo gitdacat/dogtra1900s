@@ -24,10 +24,13 @@ See [`INDEX.md`](INDEX.md) for completion order, scoring rules (`pass`/`fail` vs
 - [ ] **Si5351 square-wave harmonics (A, B, C)** — Confirm harmonics on the TX and LO paths (`LO_RX`, `TX_TONE0`, `TX_TONE1`) are filtered or attenuated enough for the receive and transmit circuits.
   - **Why:** Unfiltered harmonics can leak into the receiver, spur the mixer, or radiate from the antenna.
   - **Criteria:** `pass` if harmonic energy at the mixer and antenna is low enough for a nearby capture; `fix` if a harmonic falls in-band or overloads the front end.
-- [ ] **Printed 27.195 MHz loop load (A, B, C)** — Check the fitted shunt tuning capacitor, trimmer capacitor, unfitted alternate shunt tuning capacitors, optional shunt inductor, and any DNP jumper options that change the load in `antenna_rf`.
-  - **Check:** Confirm loop inductance, resonance capacitance range, and loading from copper, clearance/keepout gaps, nearby wire, and grounding.
-  - **Why:** The small printed loop must tune onto 27.195 MHz after stray capacitance is included.
-  - **Criteria:** `pass` if the trimmer plus fitted and DNP loads cover that range; `fix` if resonance sits outside the trimmer span.
+- [ ] **Printed 27.195 MHz loop load (A, B, C)** — Check the printed loop, fitted shunt tuning capacitor, trimmer capacitor, and pre-assembled solder-jumper-selectable fixed tuning capacitors in `antenna_rf`.
+  - **Check:**
+    - Confirm a complete inductive 1-turn return path from `ANT` to `GND` (not an open or single-node ring).
+    - Quantify 4-layer ground-pour eddy-current inductance reduction and keepout proximity loading alongside nearby wire and ground stray capacitance.
+    - Verify pre-assembled solder-jumper-selectable fixed capacitor coverage (`TUNE_A`, `TUNE_B`, `TUNE_C`, `TUNE_D`, `TUNE_E`) plus the trimmer capacitor span `27.195 MHz` resonance without requiring loose DNP parts to be hand-soldered later.
+  - **Why:** A small printed loop with eddy-current inductance reduction must tune onto `27.195 MHz` using only built-in pre-assembled tuning options and the trimmer.
+  - **Criteria:** `pass` if the 1-turn `ANT`-to-`GND` loop plus pre-assembled jumper-selectable capacitors and trimmer span `27.195 MHz` with positive step overlap after eddy-current and stray loading; `fix` if resonance falls outside that pre-assembled span or requires hand-soldered DNP swaps.
 - [ ] **External wire-antenna pad strain relief (A, B, C)** — Confirm mechanical strain relief for the attached wire lead.
   - **Why:** A tugged wire can lift the pad or crack nearby loop copper.
 - [ ] **Antenna / analog SPDT switch off-isolation (A, B, C)** — Verify off-isolation at 27.195 MHz when unused clocks are disabled during receive.
