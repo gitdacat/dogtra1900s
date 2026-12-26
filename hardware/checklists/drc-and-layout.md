@@ -15,6 +15,8 @@ See [`INDEX.md`](INDEX.md) for completion order, scoring rules (`pass`/`fail` vs
   - **Why:** Ensures the PCB matches the schematic described by the BOM and assembly files.
 - [ ] **Module sync passes (A, B, C)** — Run `python3 hardware/tools/modular_pcb.py verify-modules` and confirm every variant matches its module definitions with RF/LO/crystal/tuning/IF copper locked.
   - **Why:** Keeps shared RF copper deliberate and out of the autorouter.
+- [ ] **Automated RF, keepout, SPICE, and checklist regression checks pass (A, B, C)** — Run `python3 hardware/tools/validate_rf.py all` (using KiCad's bundled Python) and `python3 hardware/tools/check_checklists.py`.
+  - **Why:** Re-verifies loop geometry, paste exclusion, strain relief, 3.3 V envelope/doubler biasing, TX LPF/DC block, keepout rogue-track blocking on `F.Cu` and `B.Cu`, and designator-free checklist lint in one non-mutating pass.
 
 ## Manual checks
 
@@ -24,8 +26,8 @@ See [`INDEX.md`](INDEX.md) for completion order, scoring rules (`pass`/`fail` vs
 - [ ] **Locked RF copper and autorouter boundaries (A, B, C)** — Deliberate RF, LO, crystal, loop, and tuning tracks and vias are locked with `SetLocked(True)` and placed in their module `PCB_GROUP` (`mod_*` or `mod_rf_locked`).
   - **Check:** Specctra DSN exports `(type fix)` from `item.IsLocked()`, not from group membership alone. Reusable shared RF copper lives in `hardware/modules/pcb/*.json` rather than remaining unlocked for autorouting; autorouting runs only on remaining unlocked non-RF nets.
   - **Why:** Unlocked RF copper can be rerouted into longer or noisier paths.
-- [ ] **Antenna-loop and tuning keepouts (A, B, C)** — Meet the keepout rules in [`clearance.md`](clearance.md).
-  - **Check:** Verify keepout settings in `hardware/modules/pcb/antenna_rf.json` and on each PCB; keepouts must block tracks as well as vias and zone fills.
+- [ ] **Antenna-loop keepouts (A, B, C)** — Meet the split 4-layer keepout rules in [`clearance.md`](clearance.md).
+  - **Check:** Verify `hardware/modules/pcb/antenna_rf.json` defines `loop_keepout_planes_back` (`In1.Cu`/`In2.Cu`/`B.Cu`, `no_tracks: true`) and `loop_keepout_fcu` (`F.Cu`, enforced by `.kicad_dru` rule `loop_keepout_fcu_no_rogue_tracks`), and verify `validate_rf.py keepout-proof` passes.
 - [ ] **Clearances and `.kicad_pro` rule minima (A, B, C)** — Meet the targets and KiCad Board Setup rule checks in [`clearance.md`](clearance.md).
   - **Why:** DRC minima looser than the fabrication floor will not catch a fab reject.
 - [ ] **Part-to-part SMD spacing (A, B, C)** — Check component spacing against fabricator guidance:

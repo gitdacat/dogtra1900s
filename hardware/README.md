@@ -24,7 +24,7 @@ The ESP32-C3 radio is 2.4 GHz only. It does not receive or transmit 27.195 MHz.
 - `variant-a-455/`, `variant-b-10m7/`, `variant-c-dc/` — KiCad 10 projects, hierarchical root schematics, variant-specific sub-sheets, PCBs, `erc.rpt` / `drc.rpt` reports, and `fab/` manufacturing outputs for each variant.
 - [`lib/`](lib/) — custom KiCad symbol (`dogtra.kicad_sym`) and footprint (`dogtra.pretty/`) libraries shared across variants.
 - [`renders/`](renders/) — top and bottom 3D board renders (`*-top.png`, `*-bottom.png`).
-- [`tools/`](tools/) — incremental modular PCB CLI ([`modular_pcb.py`](tools/modular_pcb.py)).
+- [`tools/`](tools/) — incremental modular PCB CLI ([`modular_pcb.py`](tools/modular_pcb.py)), non-mutating RF/keepout/SPICE validator ([`validate_rf.py`](tools/validate_rf.py)), and checklist linter ([`check_checklists.py`](tools/check_checklists.py)).
 - [`erc-drc-summary.json`](erc-drc-summary.json) — combined ERC/DRC output summary updated per variant by `modular_pcb.py build`.
 
 ## Modular structure
@@ -59,7 +59,7 @@ The boards are 4 copper layers and 1.6 mm thick, matching the JLCPCB `JLC04161H-
 | L3 | In2.Cu | 0.5 oz or 1 oz | Ground plane, named GND2 |
 | L4 | B.Cu | 1 oz | Bottom signal |
 
-Ground is poured on all four copper layers. The keepout under the printed loop and the printed tuning traces is on F.Cu, In1.Cu, In2.Cu, and B.Cu, so the inner planes do not sit under the antenna.
+Ground is poured on all four copper layers. Split 4-layer keepouts under the printed loop (`loop_keepout_planes_back` on `In1.Cu`/`In2.Cu`/`B.Cu` with `no_tracks: true`, plus `loop_keepout_fcu` on `F.Cu` enforced by `.kicad_dru` rule `loop_keepout_fcu_no_rogue_tracks`) keep ground planes, vias, and non-antenna tracks out of the loop area on all four layers.
 
 ## Variants
 

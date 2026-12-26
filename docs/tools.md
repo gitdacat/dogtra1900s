@@ -100,7 +100,7 @@ python3 hardware/tools/modular_pcb.py route-unlocked --variant a455 --import-ses
 python3 hardware/tools/modular_pcb.py build --variant a455
 ```
 
-5. **Verification and review gates:** Changes are checked per variant with `modular_pcb.py verify-modules` and `modular_pcb.py build --variant <v>` (or `kicad-cli sch erc` and `kicad-cli pcb drc --severity-all`), optional batch `ngspice -b` checks on analog/RF stages, and **Grok Build** board reviews.
+5. **Verification and review gates:** Changes are checked per variant with `modular_pcb.py verify-modules`, `modular_pcb.py build --variant <v>` (which runs ERC, DRC against each variant's custom `.kicad_dru`, BOM/CPL, Gerbers, and renders), `hardware/tools/validate_rf.py all` (non-mutating RF/keepout/SPICE regression validator), `hardware/tools/check_checklists.py` (designator-free checklist linter), and **Grok Build** board reviews.
 
 ## Optional tools
 
