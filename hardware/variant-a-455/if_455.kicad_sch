@@ -1476,7 +1476,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "LCSC" ""
+		(property "LCSC" "C124184"
 			(at 292.1 38.1 0)
 			(hide yes)
 			(show_name no)

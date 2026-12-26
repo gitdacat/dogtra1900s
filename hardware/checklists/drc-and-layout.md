@@ -40,7 +40,7 @@ See [`INDEX.md`](INDEX.md) for completion order, scoring rules (`pass`/`fail` vs
   - **Why:** A long supply loop lets switching current modulate the RF and analog rails.
   - **Criteria:** `pass` if each capacitor is at the pin pair it serves; `fix` if it sits on the far side of the IC or shares a long common feed.
 - [ ] **RF, LO, and IF feed traces (A, B, C)** — Keep feed traces short, over an unbroken ground reference, and clear of clocks, I2C, and digital control lines:
-  - **Nets:** `RX_IN`, `LO_RX`, `TX_RF`, `TX_SW`, `LNA_IN`, `LNA_E`, `LNA_OUT`, `ENV_RF`, plus `MIX_OUT` and `LIM_IN` on Variants A and B. Keep them separate from the printed loop and tuning copper (`ANT` / tuning nets), which intentionally stay inside their keepouts with no inner plane.
+  - **Nets:** `RX_IN`, `LO_RX`, `ANT_SW`, `TX_SW`, `TX_LPF1`, `TX_RF`, `LNA_IN`, `LNA_E`, `LNA_OUT`, `ENV_RF`, plus `MIX_OUT` and `LIM_IN` on Variants A and B and `BUF_IN`, `BUF_E`, `BUF_OUT`, `MIX_RF`, `MIX_LO`, `MIX_SUM` on Variant C. Keep them separate from the printed loop and tuning copper (`ANT` / tuning nets), which intentionally stay inside their keepouts with no inner plane.
   - **Why:** Extra length and nearby digital edges add loss, coupling, and LO leakage into the receive path.
   - **Criteria:** `pass` if feed nets take the short path over solid `GND`/`GND2`; `fix` if they run beside `I2C_SDA`, `I2C_SCL`, `FSK_SEL`, `TX_EN`, or `RX_MUTE` without extra spacing.
 - [ ] **No open stubs on RF DNP footprints (A, B, C)** — Retained DNP pads on RF nets stay inline or electrically negligible rather than leaving 27.195 MHz open stubs.

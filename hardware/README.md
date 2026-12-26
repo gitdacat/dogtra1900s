@@ -123,10 +123,10 @@ The envelope pin is an amplitude indication. It is not a calibrated RSSI meter.
 
 Background design notes (Si5351 I2C timing, LO/IF notes, antenna sizing) are in [`docs/design-notes.md`](../docs/design-notes.md).
 
-- Si5351A clock generator. CLK0 is the receive local oscillator. CLK1 and CLK2 are the two later transmit tones.
+- Si5351A clock generator with 10 pF 25 MHz crystal `Y201` (external load caps `C203`/`C204` DNP; Si5351 internal 10 pF load enabled). CLK0 is the receive local oscillator. CLK1 and CLK2 are the two later transmit tones.
 - `FSK_SEL` switches CLK1/CLK2 through a 74LVC1G3157, so a short bit does not have to wait for an I2C frequency write.
-- `TX_EN` enables the transmit path. Default is receive. Transmit stays unused until captures are decoded.
-- Shared antenna through a 74LVC1G3157 so transmit does not feed straight into the receiver.
+- `TX_EN` enables the transmit path through a 5th-order ~35 MHz 0603 TX low-pass harmonic filter (`C312`/`C314` `100 pF`, `C313` `220 pF`, `L303`/`L304` `330 nH`) before T/R switch `U301`. Default is receive. Transmit stays unused until captures are decoded.
+- Shared antenna through 74LVC1G3157 `U301` followed by post-switch `10 nF` DC-blocking capacitor `C311` (`ANT_SW` to `ANT`), eliminating DC current into the grounded 1-turn loop and keeping `U301` centered at `+1.65 V` (inside `[0, 3.3 V]` with no ESD-clamp clipping) during TX.
 - Printed 27 MHz 1-turn `ANT`-to-`GND` loop (`AE301`). Ground is kept out under the printed loop on all four copper layers.
 - Pre-assembled tuning bank: trimmer `CV301` (`8–40 pF`, `JZ400HV`, `C3273268`), fixed `C302` (`330 pF`), and five pre-assembled 0603 C0G capacitors (`C303` `22 pF`, `C304` `33 pF`, `C305` `220 pF`, `C309` `68 pF`, `C310` `100 pF`) selectable via open solder jumpers `JP301`–`JP305` (`338–813 pF` total, covering `L_eff ≈ 42–101 nH` with zero loose-part soldering).
 - Hand-solder pad J301 (`WIRE`) for an external wire antenna fallback (for example, a short ~20–40 cm or ~1 m wire if the printed loop is weak).
@@ -143,9 +143,11 @@ Populated by default:
 - Variant A: FL701 = HCCF2-455.000-LTCAUL, 17.5 kHz, C55862935. The footprint lands input and output on the top corners and ground on the bottom center. L701 = 680 µH quadrature inductor.
 - Variant B: FL801 = HCCF3-10.700-LTCVS3L, 180 kHz, C19191232. L801 = 4.7 µH quadrature inductor.
 - Variant A and B: `MMBT3904` 3.3 V envelope amplifier (`Q401`) and `BAT54S` Greinacher voltage-doubler detector (`D401`: pin 1 to `GND`, pin 3 to `ENV_RF`, pin 2 to `ENV_RAW`) on the `LIM_IN` path (`10 nF` `C507`). `R507` is the `RX_IN` fallback and is open by default.
-- Variant C: no MC3361 and no ceramic IF filter. `D401` is wired as the same `BAT54S` Greinacher voltage doubler on the `47 pF` (`C904`) `RX_IN` tap; `D901` intentionally ties pins 2 and 3 as a single-diode product detector because `LO_RX` supplies DC bias through `R901`/`R904`.
+- Variant C: no MC3361 and no ceramic IF filter. `Q901` (`MMBT3904`, `R905`–`R908`, `C902`/`C905`) provides unilateral RF buffering from `RX_IN` into the diode mixer, reducing backward `LO_RX` leakage onto `RX_IN` and `ANT` by ~20 dB. `D401` is wired as the same `BAT54S` Greinacher voltage doubler on the `47 pF` (`C904`) `RX_IN` tap; `D901` intentionally ties pins 2 and 3 as a single-diode product detector because `LO_RX` supplies DC bias through `R901`/`R904`.
 
 Unpopulated by default:
+
+- C203, C204 (Variants A, B, and C): 18 pF Si5351 external crystal load capacitors (unfitted because `Y201` is 10 pF and uses the Si5351 internal 10 pF load).
 
 - R502 (Variants A and B): 0 Ω IF-filter bypass, if the fitted filter is too narrow.
 - R507 (Variants A and B): 0 Ω `RX_IN` envelope-detector fallback tap (routed inline on `RX_IN`).
