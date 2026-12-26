@@ -2436,7 +2436,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "Value" "22R"
+		(property "Value" "100R"
 			(at 228.6 82.55 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2470,7 +2470,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "LCSC" "C23345"
+		(property "LCSC" "C22775"
 			(at 228.6 76.2 0)
 			(hide yes)
 			(show_name no)

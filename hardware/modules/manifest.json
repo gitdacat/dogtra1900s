@@ -36,6 +36,8 @@
     "MIX_LO",
     "MIX_SUM",
     "ENV_SRC",
+    "ENV_BUF_IN",
+    "ENV_BUF_E",
     "LNA_IN",
     "LNA_E",
     "LNA_OUT",
@@ -380,6 +382,11 @@
       "pcb_def": "modules/pcb/envelope.json",
       "refs": [
         "C403",
+        "R411",
+        "Q402",
+        "R412",
+        "R413",
+        "C407",
         "Q401",
         "R408",
         "R409",
@@ -400,6 +407,8 @@
         "C402"
       ],
       "internal_rf_nets": [
+        "ENV_BUF_IN",
+        "ENV_BUF_E",
         "LNA_IN",
         "LNA_E",
         "LNA_OUT",

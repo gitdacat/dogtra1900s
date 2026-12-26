@@ -27,21 +27,21 @@ See [`INDEX.md`](INDEX.md) for completion order, scoring rules (`pass`/`fail` vs
 
 ## Signal, RF, and grounding (27.195 MHz + IF + digital)
 
-- [ ] **Antenna-loop and tuning keepouts (4 layers)** — Keepouts separate intentional `F.Cu` RF copper from prohibited copper:
-  - **Allowed on `F.Cu`:** Antenna-loop keepout allows only the printed 27.195 MHz loop antenna copper itself; tuning-trace keepout allows only the intentional tuning traces, tuning solder jumpers, and tuning test pad.
-  - **Prohibited on all 4 layers (`F.Cu`, `In1.Cu`, `In2.Cu`, `B.Cu`):** `GND`/power pours, vias, and any non-antenna / non-tuning tracks.
-  - **Why:** Nearby copper or vias detune the 27.195 MHz loop inductance and lower Q.
-- [ ] **RF / LO net spacing** — Keep extra spacing from unrelated signals (aim for `>= 0.3–0.5 mm`, ~2–3× trace width where space allows).
-  - **Nets:** `ANT`, `RX_IN`, `TX_RF`, `TX_SW`, `PA_IN`, `PA_OUT`, `LO_RX`, `TX_TONE0`, `TX_TONE1`.
+- [ ] **Antenna-loop keepouts (4 layers)** — Split 4-layer rule areas in `antenna_rf` separate intentional `F.Cu` loop copper from prohibited copper and are enforced by DRC:
+  - **`loop_keepout_planes_back` (`In1.Cu`, `In2.Cu`, `B.Cu`):** `no_tracks`, `no_vias`, and `no_zone_fills` enabled so KiCad DRC and Specctra export natively block all tracks, vias, and pours under the loop.
+  - **`loop_keepout_fcu` (`F.Cu`):** `no_vias` and `no_zone_fills` enabled, paired with custom `.kicad_dru` rule `loop_keepout_fcu_no_rogue_tracks` (`disallow track` for any `F.Cu` track other than `ANT` or `GND`), while Specctra export upgrades `F.Cu` to a full wire keepout for unlocked routing.
+  - **Why:** Nearby copper, vias, or rogue tracks detune the 27.195 MHz loop inductance and lower Q.
+- [ ] **RF / LO net spacing (enforced by `.kicad_dru`)** — Maintain `>= 0.30 mm` clearance from unrelated non-`GND` tracks and vias (`rf_wide_track_clearance` checking RF tracks, vias, and pads; `rf_clock_track_clearance` checking clock tracks and vias) and `>= 0.50 mm` around `ANT` (`ant_feed_clearance`).
+  - **Nets:** `ANT`, `ANT_SW`, `TUNE_A`–`TUNE_E`, `RX_ANT`, `RX_IN`, `TX_SW`, `TX_LPF1`, `TX_RF`, `TX_RAW`, `TX_DRV`, `LO_RX`, `XTAL_A`, `XTAL_B`, `TX_TONE0`, `TX_TONE1`, `MC_OSC2`, `ENV_BUF_IN`, `ENV_BUF_E`, `LNA_IN`, `LNA_E`, `LNA_OUT`, `ENV_RF`, plus `BUF_IN`, `BUF_E`, `BUF_OUT`, `MIX_RF`, `MIX_LO`, `MIX_SUM` on Variant C.
   - **Why:** Nearby digital or power copper couples noise and LO energy into the RF path.
-- [ ] **Sensitive analog / IF separation** — Separate `ADC_AUDIO`, `ADC_ENV`, `LIM_IN` (Variants A and B), and quadrature tank `QUAD` (Variants A and B) from switching digital lines (`I2C_SDA`, `I2C_SCL`, `FSK_SEL`, `TX_EN`, `RX_MUTE`).
+- [ ] **Sensitive analog / IF separation (enforced by `.kicad_dru`)** — Maintain `>= 0.30 mm` spacing (`analog_if_vs_digital`, checking analog/IF tracks, vias, and pads against digital tracks and vias) between `ADC_AUDIO`, `ADC_ENV`, `ADC_SPARE`, `ADC_Q`, `AUDIO_*`, `ENV_*`, `LIM_IN` (Variants A and B), `MIX_OUT` (Variants A and B), and `QUAD` (Variants A and B) and switching digital lines (`I2C_SDA`, `I2C_SCL`, `FSK_SEL`, `TX_EN`, `RX_MUTE`).
   - **Why:** Digital edges on those lines show up as audio or envelope noise.
-- [ ] **High-impedance / tuning nodes** — Keep leads short with minimal stray coupling to neighboring copper or planes on the printed loop antenna, shunt tuning capacitors, and trimmer capacitor.
+- [ ] **High-impedance / tuning nodes** — Keep leads short with minimal stray coupling to neighboring copper on the printed loop antenna, shunt tuning capacitors, and trimmer capacitor.
   - **Why:** Extra capacitance or coupling shifts 27.195 MHz resonance and lowers loop Q.
 - [ ] **Return-path continuity and outer-layer pours** — Maintain solid reference planes and clean outer ground stitching:
-  - **Inner planes:** `In1.Cu` (`GND`) and `In2.Cu` (`GND2`) stay unbroken solid reference planes beneath RF, clock, and IF feed traces, with no split planes or unrelated slots directly under those traces (broken inner planes disrupt return current). The printed loop and tuning copper intentionally stay inside their keepouts with no inner plane.
+  - **Inner planes:** `In1.Cu` (`GND`) and `In2.Cu` (`GND2`) stay unbroken solid reference planes beneath RF, clock, IF feed traces, and the shunt tuning capacitor bank (for clean ground returns). The 4-layer keepouts protect the printed loop antenna and its `ANT` feed bus, where inner and back copper are intentionally cleared.
   - **Via stitching:** Ground vias stitch `F.Cu`, `In1.Cu`, `In2.Cu`, and `B.Cu` together across signal crossings and around keepout and board edges.
-  - **Outer pours:** Small gaps on `F.Cu` / `B.Cu` from normal track, pad, via, mounting-hole, and intentional antenna/tuning keepout clearances are expected. Stitch any detached or floating outer-layer `GND` island to the inner planes with ground vias, or remove it.
+  - **Outer pours:** Small gaps on `F.Cu` / `B.Cu` from normal track, pad, via, mounting-hole, and intentional antenna-loop keepout clearances are expected. Stitch any detached or floating outer-layer `GND` island to the inner planes with ground vias, or remove it.
   - **Why:** Floating islands can act as stray resonators or stubs near 27.195 MHz and shift coupling.
 
 ## Mechanical, assembly, and rework
@@ -74,6 +74,7 @@ Compare `.kicad_pro` Board Setup minima and defaults against the targets above. 
 - [ ] `min_text_height` vs. silkscreen text-height floor
 - [ ] `min_text_thickness` and default `silk_line_width` vs. `0.15 mm` silkscreen line-width floor
 - [ ] Confirm whether a solder-mask bridge minimum is stored
+- [ ] Confirm custom `.kicad_dru` enforces all 9 automated rules across A, B, and C: `component_hole_to_hole` (`0.45 mm`), `via_hole_clearance` (`0.25 mm`), `pth_hole_clearance` (`0.30 mm`), `pad_edge_clearance` (`1.00 mm`), `rf_wide_track_clearance` (`0.30 mm`), `rf_clock_track_clearance` (`0.30 mm`), `analog_if_vs_digital` (`0.30 mm`, including `ADC_SPARE` and `ADC_Q`), `ant_feed_clearance` (`0.50 mm`), and `loop_keepout_fcu_no_rogue_tracks` (`disallow track`).
 
 ## References
 

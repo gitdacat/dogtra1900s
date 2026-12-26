@@ -551,7 +551,7 @@
 			(exclude_from_sim no)
 			(in_bom no)
 			(on_board yes)
-			(in_pos_files yes)
+			(in_pos_files no)
 			(duplicate_pin_numbers_are_jumpers no)
 			(property "Reference" "AE"
 				(at 0 5.08 0)
@@ -2639,7 +2639,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "Value" "10nF"
+		(property "Value" "1nF"
 			(at 355.6 44.45 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2673,7 +2673,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "LCSC" "C57112"
+		(property "LCSC" "C163508"
 			(at 355.6 38.1 0)
 			(hide yes)
 			(show_name no)
@@ -2972,7 +2972,7 @@
 		(exclude_from_sim no)
 		(in_bom no)
 		(on_board yes)
-		(in_pos_files yes)
+		(in_pos_files no)
 		(dnp no)
 		(uuid "c20cc2ad-66ca-401a-8e04-d1e9d3bee98d")
 		(property "Reference" "AE301"
@@ -3565,9 +3565,9 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
-		(in_pos_files yes)
+		(in_pos_files no)
 		(dnp no)
 		(uuid "761948b2-cd2e-4301-b0ad-dcae86fa2ac3")
 		(property "Reference" "J301"
@@ -3649,9 +3649,9 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
-		(in_pos_files yes)
+		(in_pos_files no)
 		(dnp no)
 		(uuid "cca2839e-5918-4f30-a4af-505abd2079d3")
 		(property "Reference" "JP301"
@@ -3734,9 +3734,9 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
-		(in_pos_files yes)
+		(in_pos_files no)
 		(dnp no)
 		(uuid "9efd37a4-5d96-414a-871d-6058c8ec4340")
 		(property "Reference" "JP302"
@@ -3819,9 +3819,9 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
-		(in_pos_files yes)
+		(in_pos_files no)
 		(dnp no)
 		(uuid "5f78fd7d-5dab-4c07-a1cd-23ee97b6766f")
 		(property "Reference" "JP303"
@@ -3906,7 +3906,7 @@
 		(exclude_from_sim no)
 		(in_bom no)
 		(on_board yes)
-		(in_pos_files yes)
+		(in_pos_files no)
 		(dnp no)
 		(uuid "4b14af74-7f3f-442e-97f4-330c98375282")
 		(property "Reference" "TP301"
@@ -4073,9 +4073,9 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
-		(in_pos_files yes)
+		(in_pos_files no)
 		(dnp no)
 		(uuid "11000304-0003-4000-8000-000000000001")
 		(property "Reference" "JP304"
@@ -4158,9 +4158,9 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
-		(in_pos_files yes)
+		(in_pos_files no)
 		(dnp no)
 		(uuid "11000305-0003-4000-8000-000000000001")
 		(property "Reference" "JP305"

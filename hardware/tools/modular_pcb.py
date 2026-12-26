@@ -256,11 +256,16 @@ def sync_mounting_hole_keepouts(board: pcbnew.BOARD, radius_mm: float = 2.50) ->
 
 
 RF_WIDE_ISOLATION_NETS = {
-    "ANT", "RX_IN", "TX_RF", "TX_SW", "PA_IN", "PA_OUT", "TX_RAW", "TX_DRV",
+    "ANT", "ANT_SW", "TUNE_A", "TUNE_B", "TUNE_C", "TUNE_D", "TUNE_E",
+    "RX_ANT", "RX_IN", "TX_RF", "TX_LPF1", "TX_SW", "TX_RAW", "TX_DRV",
+    "MC_OSC2",
+    "ENV_BUF_IN", "ENV_BUF_E", "LNA_IN", "LNA_E", "LNA_OUT", "ENV_RF",
+    "BUF_IN", "BUF_E", "BUF_OUT", "MIX_RF", "MIX_LO", "MIX_SUM",
 }
 ANALOG_IF_ISOLATION_NETS = {
-    "ADC_AUDIO", "AUDIO_RAW", "AUDIO_FILT", "AUDIO_AC", "AUDIO_BIAS",
-    "ADC_ENV", "ENV_SRC", "ENV_RAW", "ENV_AMP", "LIM_IN", "MIX_OUT", "QUAD",
+    "ADC_AUDIO", "ADC_SPARE", "ADC_Q", "AUDIO_RAW", "AUDIO_FILT", "AUDIO_AC",
+    "AUDIO_BIAS", "ADC_ENV", "ENV_SRC", "ENV_RAW", "ENV_AMP", "LIM_IN",
+    "MIX_OUT", "QUAD",
 }
 
 
@@ -357,13 +362,13 @@ def _inject_dsn_isolation_rules(dsn_text: str) -> str:
 
     rebuilt = net_sec[:first_class] + "\n".join(lines).lstrip() + "\n  "
     out = dsn_text[:net_idx] + rebuilt + dsn_text[net_end:]
-    # Upgrade B.Cu / inner-plane via_keepout polygons (antenna loop & tuning stubs)
-    # to full wire+via keepouts so unlocked signals never route under the loop/stubs.
-    for layer_name in ("B.Cu", "GND", "GND2"):
-        out = out.replace(
-            f'(via_keepout "" (polygon {layer_name} ',
-            f'(keepout "" (polygon {layer_name} ',
-        )
+    # Upgrade all 4-layer antenna via_keepout polygons (named or unnamed) to full
+    # wire+via keepouts so Freerouting never routes unlocked signals inside the loop.
+    out = re.sub(
+        r'\(via_keepout\s+"([^"]*)"\s+\(polygon\s+(F\.Cu|B\.Cu|GND|GND2)\b',
+        r'(keepout "\1" (polygon \2',
+        out,
+    )
     # Add 0.80 mm perimeter wire keepout strips on F.Cu/B.Cu inside (structure ...)
     # so unlocked traces stay well inside the 0.60 mm-inset inner ground planes.
     edge_strips = (
@@ -780,10 +785,14 @@ def export_bom_from_schematic(sch_path: Path, bom_path: Path) -> None:
         value = _unq(_find_child(comp, "value")[1])
         fp_node = _find_child(comp, "footprint")
         footprint = _unq(fp_node[1]) if fp_node else ""
-        dnp = any(
-            _find_child(p, "name") is not None and _unq(_find_child(p, "name")[1]) == "dnp"
+        props = {
+            _unq(_find_child(p, "name")[1])
             for p in _find_children(comp, "property")
-        )
+            if _find_child(p, "name") is not None
+        }
+        dnp = "dnp" in props
+        if "exclude_from_bom" in props and not dnp:
+            continue
         lcsc = ""
         fields = _find_child(comp, "fields")
         if fields:
@@ -916,6 +925,10 @@ def _via_clear(
                 if math.hypot(px - x, py - y) < via_drill_r + hole_clr + drill_r + 0.25:
                     return False
             if pad.GetNetname() == ignore_net:
+                # Never place an untented GND via inside an SMD pad's solder-mask aperture
+                if pad.GetAttribute() == pcbnew.PAD_ATTRIB_SMD:
+                    if _dist_point_rect(x, y, rx1, ry1, rx2, ry2) < via_r + 0.08:
+                        return False
                 continue
             if _dist_point_rect(x, y, rx1, ry1, rx2, ry2) < via_r + clearance:
                 return False
@@ -1085,9 +1098,16 @@ def _item_hits_keepout(item: pcbnew.BOARD_ITEM, keepouts: list[pcbnew.ZONE]) -> 
     x1, y1 = pcbnew.ToMM(start.x), pcbnew.ToMM(start.y)
     x2, y2 = pcbnew.ToMM(end.x), pcbnew.ToMM(end.y)
     half = pcbnew.ToMM(item.GetWidth()) / 2.0
+    layer = item.GetLayer()
     steps = max(4, int(math.hypot(x2 - x1, y2 - y1) / 0.20))
     for kz in keepouts:
-        if not (kz.GetDoNotAllowTracks() or kz.GetDoNotAllowZoneFills()):
+        if not kz.GetLayerSet().Contains(layer):
+            continue
+        is_fcu_loop_keepout = (
+            str(kz.GetZoneName()) == "loop_keepout_fcu"
+            and item.GetNetname() not in ("ANT", "GND")
+        )
+        if not (kz.GetDoNotAllowTracks() or is_fcu_loop_keepout):
             continue
         for i in range(steps + 1):
             t = i / steps
@@ -1227,8 +1247,8 @@ def unlock_non_rf_copper(board: pcbnew.BOARD, rf_nets: set[str]) -> int:
     unlocked = 0
     for item in board.GetTracks():
         parent = item.GetParentGroup()
-        in_module_grp = parent is not None and parent.GetName() != RF_LOCKED_GROUP
-        if item.GetNetname() in rf_nets or in_module_grp:
+        in_locked_grp = parent is not None
+        if item.GetNetname() in rf_nets or in_locked_grp:
             item.SetLocked(True)
             continue
         if item.IsLocked():
@@ -1256,6 +1276,28 @@ def remove_dangling_unlocked_tracks(board: pcbnew.BOARD) -> int:
             if track.IsLocked():
                 continue
             net = track.GetNetname()
+            # Prune sub-0.01 mm zero-connectivity micro-stubs (both inside a single pad
+            # and degenerate mid-trace artifacts, reconnecting any neighbor endpoint).
+            if pcbnew.ToMM(track.GetLength()) < 0.01:
+                s_pt, e_pt = track.GetStart(), track.GetEnd()
+                in_pad = any(
+                    pad.GetNetname() == net
+                    and pad.HitTest(s_pt, 0)
+                    and pad.HitTest(e_pt, 0)
+                    for pad in pads
+                )
+                if not in_pad:
+                    for other in tracks:
+                        if other is track or other.IsLocked() or other.GetNetname() != net:
+                            continue
+                        if other.GetLayer() != track.GetLayer():
+                            continue
+                        if other.GetStart() == s_pt:
+                            other.SetStart(e_pt)
+                        elif other.GetEnd() == s_pt:
+                            other.SetEnd(e_pt)
+                doomed.append(track)
+                continue
             ok = True
             for end in (track.GetStart(), track.GetEnd()):
                 hit = False
@@ -1712,7 +1754,7 @@ def _serialize_group(board: pcbnew.BOARD, grp: pcbnew.PCB_GROUP, ox: float, oy: 
                 for idx in range(poly.PointCount()):
                     pt = poly.CPoint(idx)
                     pts.append([round(pcbnew.ToMM(pt.x) - ox, 4), round(pcbnew.ToMM(pt.y) - oy, 4)])
-            keepouts.append({
+            kentry: dict = {
                 "layers": layers,
                 "outline": pts,
                 "no_tracks": bool(z.GetDoNotAllowTracks()),
@@ -1720,11 +1762,15 @@ def _serialize_group(board: pcbnew.BOARD, grp: pcbnew.PCB_GROUP, ox: float, oy: 
                 "no_zone_fills": bool(z.GetDoNotAllowZoneFills()),
                 "no_pads": bool(z.GetDoNotAllowPads()),
                 "no_footprints": bool(z.GetDoNotAllowFootprints()),
-            })
+            }
+            zname = str(z.GetZoneName()).strip()
+            if zname:
+                kentry["name"] = zname
+            keepouts.append(kentry)
 
     locked_tracks.sort(key=lambda t: (t["net"], t["layer"], t["x1"], t["y1"], t["x2"], t["y2"]))
     locked_vias.sort(key=lambda v: (v["net"], v["x"], v["y"]))
-    keepouts.sort(key=lambda k: (k["outline"][0] if k["outline"] else [0, 0]))
+    keepouts.sort(key=lambda k: (k["outline"][0] if k["outline"] else [0, 0], k["layers"], k.get("name", "")))
     silkscreen_texts.sort(key=_silkscreen_text_sort_key)
 
     return {
@@ -2162,6 +2208,8 @@ def cmd_apply_module(
         for kdef in mod_def.get("keepouts", []):
             zone = pcbnew.ZONE(board)
             zone.SetIsRuleArea(True)
+            if kdef.get("name"):
+                zone.SetZoneName(str(kdef["name"]))
             zone.SetDoNotAllowTracks(bool(kdef["no_tracks"]))
             zone.SetDoNotAllowVias(bool(kdef["no_vias"]))
             zone.SetDoNotAllowZoneFills(bool(kdef["no_zone_fills"]))
