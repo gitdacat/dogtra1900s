@@ -39,12 +39,12 @@ See [`INDEX.md`](INDEX.md) for completion order, scoring rules (`pass`/`fail` vs
 
 ## Receive, amplification, and demodulation
 
-- [ ] **MMIC envelope-amplifier bias from 3.3 V (A, B, C; plus unfitted TX stage if kept)** — Check the amplifier and bias/coupling network in `envelope` (and the unfitted transmit amplifier stage if that option is kept).
-  - **Why:** 3.3 V is below the GALI-21+ typical 3.5 V operating voltage at 40 mA (`3.0–4.1 V` min–max; Mini-Circuits' required `R_bias` table starts at `7 V` Vcc), leaving negative headroom for `R_bias` at 3.3 V.
+- [ ] **Envelope-amplifier bias from 3.3 V (A, B, C)** — Check the 3.3 V common-emitter NPN stage and coupling network in `envelope` (and confirm no unbiasable 3.3 V MMIC stage remains in `envelope` or `antenna_rf`).
+  - **Why:** The capture boards run from 3.3 V by default (`+3V3_RF`) with the separate 5 V header unpowered; a high-headroom 40 mA MMIC cannot hold bias from 3.3 V and would overburden the external ESP32-C3 3.3 V regulator.
   - **Check:**
-    - Operating point (bias current, gain, and linearity across corners on a 3.3 V rail) and extra supply current against the external ESP32-C3 board's 3.3 V regulator budget.
-    - Coupling-capacitor reactance (`X_C << 50 Ω`) and RF bias-choke reactance (`X_L >> 50 Ω`) at each variant's operating frequency — `455 kHz` (Variant A), `10.7 MHz` (Variant B), and `27.195 MHz` (Variant C, and the unfitted transmit amplifier option if kept) — to avoid insertion loss, low-frequency roll-off, or AC shorting of the output.
-  - **Criteria:** `pass` if bias current, gain, linearity, supply current, and coupling/choke impedance are acceptable at 3.3 V; otherwise record the stuffing decision (including keep-DNP for the unfitted transmit stage).
+    - Operating point on `+3V3_RF` (`~2.5 mA` collector current, adequate collector voltage headroom, and stable gain across `455 kHz`, `10.7 MHz`, and `27.195 MHz`) against the external ESP32-C3 board's 3.3 V regulator budget.
+    - Stage coupling-capacitor reactance (`100 nF`, `X_C << Z_in` down to `455 kHz`) and variant tap values (`10 nF` from `LIM_IN` on Variants A and B; `47 pF` from `RX_IN` on Variant C so the stage does not detune or overload the 27.195 MHz input tank).
+  - **Criteria:** `pass` if the 3.3 V NPN stage meets bias headroom, supply-current budget, flat gain, and light front-end loading on all three variants without requiring `+5V`; `fix` if any variant loses sensitivity or loads its tap.
 - [ ] **MC3361 mixer input match (Variants A, B) and image rejection (Variant B)** — Check the mixer series resistor, mixer input capacitor, and antenna-path series resistor on Variants A and B; on Variant B only, decide whether 10.7 MHz image rejection or preselection is required.
   - **Why:** A poor match loses signal into the mixer. Variant B's 10.7 MHz IF places the image 21.4 MHz away from 27.195 MHz (near `5.8 MHz` for low-side LO or `48.6 MHz` for high-side LO), so out-of-band energy near the image can fold into the IF if preselection is weak.
   - **Criteria:** `pass` if the match is acceptable for a nearby bench capture; `fix` or add preselection if image energy would swamp the intended signal.
@@ -53,5 +53,5 @@ See [`INDEX.md`](INDEX.md) for completion order, scoring rules (`pass`/`fail` vs
 - [ ] **Ceramic discriminator stuffing (Variant A)** — Check bandwidth and amplitude against the receive path (the discriminator reaches the audio path only if the IF discriminator bypass jumper is bridged).
   - **Why:** A discriminator narrower than the received tone spacing, or with too little audio amplitude, cannot recover FSK.
   - **Criteria:** `pass` if the chosen stuffing recovers the intended audio; otherwise record the stuffing decision (keep-DNP, a wider-bandwidth LCSC part, or leaving the footprint unfitted).
-- [ ] **BAT54S Schottky dual-diode configuration (A, B, C; direct-conversion on C)** — Confirm whether the shorted second diode on the envelope detector (A, B, C) and the direct-conversion detector (Variant C only) is intentional single-diode use versus a dual-diode or doubler option.
-  - **Why:** Shorting the second diode is valid only if a single detector diode is the intended circuit; otherwise the unused diode or doubler option is discarded without a recorded decision.
+- [ ] **BAT54S Schottky dual-diode configuration (A, B, C; direct-conversion on C)** — Confirm the `envelope` detector uses both series diodes as a Greinacher voltage doubler (anode to `GND`, midpoint to `ENV_RF`, cathode to `ENV_RAW`), and confirm Variant C's direct-conversion product detector in `rx_direct_conv` intentionally uses single-diode wiring under `LO_RX` DC bias.
+  - **Why:** Behind the output coupling capacitor in `envelope`, wiring the first diode from `GND` to `ENV_RF` provides the required DC clamping return and doubles low-signal amplitude; in `rx_direct_conv`, `LO_RX` carries DC bias so tying the anode to ground would short the LO bias path.

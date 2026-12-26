@@ -40,12 +40,12 @@ See [`INDEX.md`](INDEX.md) for completion order, scoring rules (`pass`/`fail` vs
   - **Why:** A long supply loop lets switching current modulate the RF and analog rails.
   - **Criteria:** `pass` if each capacitor is at the pin pair it serves; `fix` if it sits on the far side of the IC or shares a long common feed.
 - [ ] **RF, LO, and IF feed traces (A, B, C)** — Keep feed traces short, over an unbroken ground reference, and clear of clocks, I2C, and digital control lines:
-  - **Nets:** `RX_IN`, `LO_RX`, `TX_RF`, `TX_SW`, `PA_IN`, `PA_OUT`, plus `MIX_OUT` and `LIM_IN` on Variants A and B. Keep them separate from the printed loop and tuning copper (`ANT` / tuning nets), which intentionally stay inside their keepouts with no inner plane.
+  - **Nets:** `RX_IN`, `LO_RX`, `TX_RF`, `TX_SW`, `LNA_IN`, `LNA_E`, `LNA_OUT`, `ENV_RF`, plus `MIX_OUT` and `LIM_IN` on Variants A and B. Keep them separate from the printed loop and tuning copper (`ANT` / tuning nets), which intentionally stay inside their keepouts with no inner plane.
   - **Why:** Extra length and nearby digital edges add loss, coupling, and LO leakage into the receive path.
   - **Criteria:** `pass` if feed nets take the short path over solid `GND`/`GND2`; `fix` if they run beside `I2C_SDA`, `I2C_SCL`, `FSK_SEL`, `TX_EN`, or `RX_MUTE` without extra spacing.
-- [ ] **No open stubs on RF DNP footprints (A, B, C)** — DNP pads on RF nets stay in the circuit path rather than leaving open stubs.
-  - **Check:** Variant A ceramic discriminator, Variants A and B IF-filter bypass resistor, unfitted shunt tuning capacitors, and unfitted transmit amplifier stage with its bias/coupling pads.
-  - **Why:** An open RF stub acts as an unterminated transmission line that can resonate or pick up 27.195 MHz energy.
-  - **Criteria:** `pass` if the RF net continues through or past the DNP pads; `fix` if a pad hangs off the net as a dead-end spur.
+- [ ] **No open stubs on RF DNP footprints (A, B, C)** — Retained DNP pads on RF nets stay inline or electrically negligible rather than leaving 27.195 MHz open stubs.
+  - **Check:** Confirm the unfitted transmit amplifier stage is absent from `antenna_rf`, the `envelope` bypass resistor sits inline on `ENV_RF`, the Variants A and B `RX_IN` fallback tap sits inline on `RX_IN`, and retained lower-frequency IF DNP footprints (Variant A ceramic discriminator and Variants A/B IF-filter options) have negligible capacitive loading (`<< 0.01 λ_g`).
+  - **Why:** An open 27.195 MHz stub adds stray capacitance and unintended coupling on the RF path.
+  - **Criteria:** `pass` if 27.195 MHz DNP pads are routed inline (or removed) and IF-band DNP pads add negligible loading; `fix` if a 27.195 MHz DNP pad hangs off an RF net as a dead-end spur.
 - [ ] **Mounting-hole hardware clearance (A, B, C)** — Screw heads and standoffs clear copper, vias, SMD bodies, and the antenna/tuning keepouts (check any mounting hole beside the tuning keepout).
   - **Why:** A screw or washer can short copper, crack a nearby ceramic part, or add metal beside the loop and shift resonance.

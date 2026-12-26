@@ -23,9 +23,6 @@
     "TX_DRV",
     "TX_SW",
     "TX_RF",
-    "PA_IN",
-    "PA_OUT",
-    "PA_BIAS",
     "MIX_OUT",
     "LIM_IN",
     "QUAD",
@@ -35,6 +32,7 @@
     "MIX_SUM",
     "ENV_SRC",
     "LNA_IN",
+    "LNA_E",
     "LNA_OUT",
     "ENV_RF"
   ],
@@ -321,12 +319,6 @@
       "pcb_def": "modules/pcb/antenna_rf.json",
       "refs": [
         "R302",
-        "C306",
-        "U302",
-        "R303",
-        "L302",
-        "C307",
-        "C308",
         "U301",
         "C301",
         "R301",
@@ -354,10 +346,7 @@
         "TUNE_D",
         "TUNE_E",
         "RX_ANT",
-        "TX_RF",
-        "PA_IN",
-        "PA_OUT",
-        "PA_BIAS"
+        "TX_RF"
       ],
       "ports": [
         "TX_SW",
@@ -379,9 +368,12 @@
       "pcb_def": "modules/pcb/envelope.json",
       "refs": [
         "C403",
-        "U401",
+        "Q401",
+        "R408",
+        "R409",
+        "R410",
+        "C406",
         "R404",
-        "L401",
         "C404",
         "R405",
         "D401",
@@ -397,6 +389,7 @@
       ],
       "internal_rf_nets": [
         "LNA_IN",
+        "LNA_E",
         "LNA_OUT",
         "ENV_RF"
       ],
