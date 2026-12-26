@@ -1,4 +1,4 @@
-ERC report (2026-12-26T00:54:32, Encoding UTF8)
+ERC report (2026-12-26T10:28:51, Encoding UTF8)
 Report includes: Errors, Warnings, Exclusions
 
 ***** Sheet /
@@ -10,7 +10,13 @@ Report includes: Errors, Warnings, Exclusions
     @(38.10 mm, 152.40 mm): Symbol JP301 [SolderJumper_2_Open]
 [lib_symbol_mismatch]: Symbol 'SolderJumper_2_Open' doesn't match copy in library 'Jumper'
     ; warning
+    @(38.10 mm, 190.50 mm): Symbol JP304 [SolderJumper_2_Open]
+[lib_symbol_mismatch]: Symbol 'SolderJumper_2_Open' doesn't match copy in library 'Jumper'
+    ; warning
     @(101.60 mm, 152.40 mm): Symbol JP302 [SolderJumper_2_Open]
+[lib_symbol_mismatch]: Symbol 'SolderJumper_2_Open' doesn't match copy in library 'Jumper'
+    ; warning
+    @(101.60 mm, 190.50 mm): Symbol JP305 [SolderJumper_2_Open]
 [lib_symbol_mismatch]: Symbol 'SolderJumper_2_Open' doesn't match copy in library 'Jumper'
     ; warning
     @(165.10 mm, 152.40 mm): Symbol JP303 [SolderJumper_2_Open]
@@ -27,7 +33,7 @@ Report includes: Errors, Warnings, Exclusions
 
 ***** Sheet /Envelope Detector/
 
- ** ERC messages: 4  Errors 0  Warnings 4
+ ** ERC messages: 6  Errors 0  Warnings 6
 
  ** Ignored checks:
     - Global label only appears once in the schematic
