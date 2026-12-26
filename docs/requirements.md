@@ -33,7 +33,7 @@ Functional, signaling, interface, power, manufacturing, and operational requirem
 ## Power
 
 - Keep the design low power and low budget.
-- Accept 3.3 V power and shared ground from the external ESP32-C3 board over the header; do not feed 5 V into the 3.3 V header pin.
+- Accept 3.3 V power and shared ground from the external ESP32-C3 board over the header.
 - Keep any alternate 3.3 V power source mutually exclusive with the header 3.3 V supply so two 3.3 V sources cannot be connected together.
 - Filter RF and analog 3.3 V power from digital 3.3 V noise.
 
