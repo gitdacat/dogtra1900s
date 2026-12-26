@@ -46,7 +46,7 @@ Functional, signaling, interface, power, manufacturing, and operational requirem
   - Use multiple board variants (the number of variants is not fixed) so the single order covers all open questions and uncertainties in modulation, bandwidth, and receive architecture.
   - The PCB is ordered only once. At least one board variant must meet the worst-case transmit and receive range, including the 6 dB rule of thumb.
   - Keep minor differences on one board through jumpers or DNP footprints rather than extra board variants.
-- Use a 4-layer, 1.6 mm stackup within JLCPCB and PCBWay manufacturing and assembly capability. The current board size is 75 mm × 100 mm (width × height); a larger size within JLCPCB and PCBWay capability may be used if layout requires it.
+- Use a 4-layer, 1.6 mm stackup and a board size within JLCPCB and PCBWay manufacturing and assembly capability.
 
 ## Out of scope for the first hardware design
 
