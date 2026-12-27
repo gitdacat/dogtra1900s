@@ -14,6 +14,7 @@ The work stays low budget and low power. Parts should be available from JLCPCB o
 - Existing issues can be assigned to milestones without asking. Propose any new issue or checklist before creating it, create it only after approval, and associate every new issue with a milestone.
 - Record issue dependencies only in GitHub's native `blocked-by` metadata (`gh issue edit <n> --add-blocked-by <m>`), never as duplicate or bidirectional text inside issue descriptions. Not every issue has a dependency; add one only when an upstream issue genuinely blocks the work.
 - One problem per issue. Do not combine several problems into one ticket.
+- When an issue still has remaining problems, open GitHub issues to track any of those remaining problems that are not already tracked, and close the original issue. Do not hold the original issue open indefinitely. This is the default workflow. Opening those tracking issues still follows the rules above: propose each new issue, create it only after approval, associate it with a milestone, and keep one problem per issue.
 - Issues are trackers, not complete solutions. Do not over-specify the solution in an issue; when adding exploration notes, state only roughly what needs to be investigated.
 - Issue and pull request text describes the problem objectively. Do not name people, and do not write who said what.
 - Use Grok Build when possible. A review of the boards is for Grok Build, not for the coordinator to do instead. A brainstorm checklist written for Grok Build to review is not itself the review.
