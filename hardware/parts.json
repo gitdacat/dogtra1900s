@@ -1,0 +1,526 @@
+{
+  "version": 1,
+  "parts": {
+    "C1002": {
+      "mpn": "GZ1608D601TF",
+      "manufacturer": "Sunlord",
+      "spec": "600R +/-25% @ 100MHz, 0.45R max DCR, 200mA, 0603 ferrite bead",
+      "value": "600R@100MHz",
+      "footprint": "Inductor_SMD:L_0603_1608Metric",
+      "datasheet": "C1002-GZ1608D601TF.pdf",
+      "verified": false,
+      "note": "JLCPCB SMT library-only part (no LCSC retail page); verify against JLCPCB library and Sunlord GZ datasheet (#108)."
+    },
+    "C1588": {
+      "mpn": "CL10B102KB8NNNC",
+      "manufacturer": "Samsung Electro-Mechanics",
+      "spec": "1nF +/-10% 50V X7R 0603 MLCC",
+      "value": "1nF",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "datasheet": "samsung-CL-MLCC-catalog.pdf",
+      "verified": false,
+      "note": "Shares '1nF' value/comment with C0G capacitor C163508 (#113)."
+    },
+    "C1647": {
+      "mpn": "CL10C180JB8NNNC",
+      "manufacturer": "Samsung Electro-Mechanics",
+      "spec": "18pF +/-5% 50V C0G 0603 MLCC",
+      "value": "18pF",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "datasheet": "samsung-CL-MLCC-catalog.pdf",
+      "verified": false,
+      "note": "DNP C203/C204 value exceeds Si5351A external crystal load cap limits (#115)."
+    },
+    "C1653": {
+      "mpn": "CL10C220JB8NNNC",
+      "manufacturer": "Samsung Electro-Mechanics",
+      "spec": "22pF +/-5% 50V C0G 0603 MLCC",
+      "value": "22pF",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "datasheet": "samsung-CL-MLCC-catalog.pdf",
+      "verified": false
+    },
+    "C1663": {
+      "mpn": "CL10C330JB8NNNC",
+      "manufacturer": "Samsung Electro-Mechanics",
+      "spec": "33pF +/-5% 50V C0G 0603 MLCC",
+      "value": "33pF",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "datasheet": "samsung-CL-MLCC-catalog.pdf",
+      "verified": false
+    },
+    "C1671": {
+      "mpn": "CL10C470JB8NNNC",
+      "manufacturer": "Samsung Electro-Mechanics",
+      "spec": "47pF +/-5% 50V C0G 0603 MLCC",
+      "value": "47pF",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "datasheet": "samsung-CL-MLCC-catalog.pdf",
+      "verified": false
+    },
+    "C2286": {
+      "mpn": "KT-0603R",
+      "manufacturer": "Hubei KENTO Elec",
+      "spec": "Red LED 615-630nm, Vf 1.8-2.4V @ 20mA, If max 25mA, 0603 (datasheet pin 1=anode; KiCad pad 1=cathode)",
+      "value": "LED",
+      "footprint": "LED_SMD:LED_0603_1608Metric",
+      "datasheet": "C2286-KT-0603R.pdf",
+      "datasheet_exact": false,
+      "verified": false,
+      "note": "Stored PDF titles '(0603-0.6 red)' without printing KT-0603R; confirm MPN and cathode orientation in assembly preview (#108)."
+    },
+    "C4184": {
+      "mpn": "0603WAF2002T5E",
+      "manufacturer": "UNI-ROYAL",
+      "spec": "20kR +/-1% 1/10W 75V 0603 thick-film resistor",
+      "value": "20k",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "datasheet": "uni-royal-0603WAF.pdf",
+      "verified": false
+    },
+    "C7302": {
+      "mpn": "MC3361BPG-S16-R",
+      "manufacturer": "UTC",
+      "spec": "Low-voltage narrowband FM IF IC, 2.5-7.0V, SOP-16 (SOIC-16 3.9x9.9mm)",
+      "value": "MC3361BPG-S16-R",
+      "footprint": "Package_SO:SOIC-16_3.9x9.9mm_P1.27mm",
+      "datasheet": "C7302-MC3361BPG-S16-R.pdf",
+      "verified": false
+    },
+    "C10426": {
+      "mpn": "SN74LVC1G3157DBVR",
+      "manufacturer": "Texas Instruments",
+      "spec": "SPDT analog switch, 1.65-5.5V, ~7-9R Ron @ 3V, 300MHz BW, SOT-23-6 (DBV)",
+      "value": "SN74LVC1G3157",
+      "footprint": "Package_TO_SOT_SMD:SOT-23-6",
+      "datasheet": "C10426-SN74LVC1G3157DBVR.pdf",
+      "verified": false
+    },
+    "C14663": {
+      "mpn": "CC0603KRX7R9BB104",
+      "manufacturer": "YAGEO",
+      "spec": "100nF +/-10% 50V X7R 0603 MLCC",
+      "value": "100nF",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "datasheet": "C14663-CC0603KRX7R9BB104.pdf",
+      "verified": false
+    },
+    "C14858": {
+      "mpn": "CL10C101JB8NNNC",
+      "manufacturer": "Samsung Electro-Mechanics",
+      "spec": "100pF +/-5% 50V C0G 0603 MLCC",
+      "value": "100pF",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "datasheet": "samsung-CL-MLCC-catalog.pdf",
+      "verified": false
+    },
+    "C15849": {
+      "mpn": "CL10A105KB8NNNC",
+      "manufacturer": "Samsung Electro-Mechanics",
+      "spec": "1uF +/-10% 50V X5R 0603 MLCC",
+      "value": "1uF",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "datasheet": "samsung-CL-MLCC-catalog.pdf",
+      "verified": false
+    },
+    "C15850": {
+      "mpn": "CL21A106KAYNNNE",
+      "manufacturer": "Samsung Electro-Mechanics",
+      "spec": "10uF +/-10% 25V X5R 0805 MLCC",
+      "value": "10uF0805",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "datasheet": "samsung-CL-MLCC-catalog.pdf",
+      "verified": false
+    },
+    "C19702": {
+      "mpn": "CL10A106KP8NNNC",
+      "manufacturer": "Samsung Electro-Mechanics",
+      "spec": "10uF +/-10% 10V X5R 0603 MLCC",
+      "value": "10uF",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "datasheet": "samsung-CL-MLCC-catalog.pdf",
+      "datasheet_exact": false,
+      "verified": false,
+      "note": "Stored 2015 catalog lists CL10A106MP8NNN (+/-20%) rather than KP8NNNC (+/-10%); confirm current datasheet online (#108)."
+    },
+    "C20526": {
+      "mpn": "MMBT3904",
+      "manufacturer": "Jiangsu Changjing Electronics Technology",
+      "spec": "NPN BJT, Vceo 40V, Ic 200mA, hFE 100-300, fT >=300MHz, SOT-23 (1=B, 2=E, 3=C)",
+      "value": "MMBT3904",
+      "footprint": "Package_TO_SOT_SMD:SOT-23",
+      "datasheet": "C20526-MMBT3904.pdf",
+      "verified": false
+    },
+    "C21189": {
+      "mpn": "0603WAF0000T5E",
+      "manufacturer": "UNI-ROYAL",
+      "spec": "0R jumper (<50mR max, 1A rated), 0603",
+      "value": "0R",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "datasheet": "C21189-0603WAF0000T5E.pdf",
+      "verified": false
+    },
+    "C21190": {
+      "mpn": "0603WAF1001T5E",
+      "manufacturer": "UNI-ROYAL",
+      "spec": "1kR +/-1% 1/10W 75V 0603 thick-film resistor",
+      "value": "1k",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "datasheet": "uni-royal-0603WAF.pdf",
+      "verified": false
+    },
+    "C22775": {
+      "mpn": "0603WAF1000T5E",
+      "manufacturer": "UNI-ROYAL",
+      "spec": "100R +/-1% 1/10W 75V 0603 thick-film resistor",
+      "value": "100R",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "datasheet": "uni-royal-0603WAF.pdf",
+      "verified": false
+    },
+    "C22808": {
+      "mpn": "0603WAF1500T5E",
+      "manufacturer": "UNI-ROYAL",
+      "spec": "150R +/-1% 1/10W 75V 0603 thick-film resistor",
+      "value": "150R",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "datasheet": "uni-royal-0603WAF.pdf",
+      "verified": false
+    },
+    "C22843": {
+      "mpn": "0603WAF1501T5E",
+      "manufacturer": "UNI-ROYAL",
+      "spec": "1.5kR +/-1% 1/10W 75V 0603 thick-film resistor",
+      "value": "1.5k",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "datasheet": "uni-royal-0603WAF.pdf",
+      "verified": false
+    },
+    "C23138": {
+      "mpn": "0603WAF3300T5E",
+      "manufacturer": "UNI-ROYAL",
+      "spec": "330R +/-1% 1/10W 75V 0603 thick-film resistor",
+      "value": "330R",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "datasheet": "uni-royal-0603WAF.pdf",
+      "verified": false
+    },
+    "C23162": {
+      "mpn": "0603WAF4701T5E",
+      "manufacturer": "UNI-ROYAL",
+      "spec": "4.7kR +/-1% 1/10W 75V 0603 thick-film resistor",
+      "value": "4.7k",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "datasheet": "uni-royal-0603WAF.pdf",
+      "verified": false
+    },
+    "C23231": {
+      "mpn": "0603WAF6802T5E",
+      "manufacturer": "UNI-ROYAL",
+      "spec": "68kR +/-1% 1/10W 75V 0603 thick-film resistor",
+      "value": "68k",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "datasheet": "uni-royal-0603WAF.pdf",
+      "verified": false
+    },
+    "C25803": {
+      "mpn": "0603WAF1003T5E",
+      "manufacturer": "UNI-ROYAL",
+      "spec": "100kR +/-1% 1/10W 75V 0603 thick-film resistor",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "datasheet": "uni-royal-0603WAF.pdf",
+      "verified": false
+    },
+    "C25804": {
+      "mpn": "0603WAF1002T5E",
+      "manufacturer": "UNI-ROYAL",
+      "spec": "10kR +/-1% 1/10W 75V 0603 thick-film resistor",
+      "value": "10k",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "datasheet": "uni-royal-0603WAF.pdf",
+      "verified": false
+    },
+    "C25819": {
+      "mpn": "0603WAF4702T5E",
+      "manufacturer": "UNI-ROYAL",
+      "spec": "47kR +/-1% 1/10W 75V 0603 thick-film resistor",
+      "value": "47k",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "datasheet": "uni-royal-0603WAF.pdf",
+      "verified": false
+    },
+    "C27675": {
+      "mpn": "CL10C221JB8NNNC",
+      "manufacturer": "Samsung Electro-Mechanics",
+      "spec": "220pF +/-5% 50V C0G 0603 MLCC",
+      "value": "220pF",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "datasheet": "samsung-CL-MLCC-catalog.pdf",
+      "verified": false
+    },
+    "C28262": {
+      "mpn": "CL10C680JB8NNNC",
+      "manufacturer": "Samsung Electro-Mechanics",
+      "spec": "68pF +/-5% 50V C0G 0603 MLCC",
+      "value": "68pF",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "datasheet": "samsung-CL-MLCC-catalog.pdf",
+      "verified": false
+    },
+    "C47546": {
+      "mpn": "BAT54S,215",
+      "manufacturer": "Nexperia",
+      "spec": "Dual series Schottky diode, Vr 30V, If 200mA, Cd <=10pF, SOT-23 (1=A1, 2=K2, 3=K1/A2)",
+      "value": "BAT54S",
+      "footprint": "Package_TO_SOT_SMD:SOT-23",
+      "datasheet": "C47546-BAT54S215.pdf",
+      "verified": false
+    },
+    "C57112": {
+      "mpn": "0603B103K500NT",
+      "manufacturer": "FH",
+      "spec": "10nF +/-10% 50V X7R 0603 MLCC",
+      "value": "10nF",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "datasheet": "fh-general-MLCC.pdf",
+      "verified": false
+    },
+    "C70582": {
+      "mpn": "X322525MMB4SI",
+      "manufacturer": "YXC Crystal Oscillators",
+      "spec": "25MHz crystal, 10pF CL (LCSC listing; series PDF lists 10pF/20pF/specify), <=50R ESR, 3.2x2.5mm 4-pad SMD",
+      "value": "25MHz",
+      "footprint": "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm",
+      "datasheet": "yxc-YSX321SL.pdf",
+      "datasheet_exact": false,
+      "verified": false,
+      "note": "Stored yxc-YSX321SL.pdf is a series sheet without X322525MMB4SI; confirm 10pF CL and ppm tolerance online (#108)."
+    },
+    "C82942": {
+      "mpn": "ME6211C33M5G-N",
+      "manufacturer": "MICRONE",
+      "spec": "3.3V +/-2% 500mA LDO, Vin 2.0-6.0V (6.5V abs max), SOT-23-5 (1=VIN, 2=VSS, 3=CE, 4=NC, 5=VOUT)",
+      "value": "ME6211C33M5G-N",
+      "footprint": "Package_TO_SOT_SMD:SOT-23-5",
+      "datasheet": "C82942-ME6211C33M5G-N.pdf",
+      "verified": false
+    },
+    "C116490": {
+      "mpn": "MCP6001T-I/OT",
+      "manufacturer": "Microchip Technology",
+      "spec": "1MHz rail-to-rail op-amp, 1.8-6.0V, 100uA Iq, SOT-23-5 (1=VOUT, 2=VSS, 3=VIN+, 4=VIN-, 5=VDD)",
+      "value": "MCP6001T-I/OT",
+      "footprint": "Package_TO_SOT_SMD:SOT-23-5",
+      "datasheet": "C116490-MCP6001T-I-OT.pdf",
+      "verified": false
+    },
+    "C124184": {
+      "mpn": "0603CG181J500NT",
+      "manufacturer": "FH",
+      "spec": "180pF +/-5% 50V C0G 0603 MLCC",
+      "value": "180pF",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "datasheet": "fh-general-MLCC.pdf",
+      "verified": false
+    },
+    "C163508": {
+      "mpn": "CL10C102JB8NNNC",
+      "manufacturer": "Samsung Electro-Mechanics",
+      "spec": "1nF +/-5% 50V C0G 0603 MLCC",
+      "value": "1nF",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "datasheet": "samsung-CL-MLCC-catalog.pdf",
+      "verified": false,
+      "note": "Shares '1nF' value/comment with X7R capacitor C1588 (#113)."
+    },
+    "C395005": {
+      "mpn": "CMP160808UE1R0MT",
+      "manufacturer": "FH",
+      "spec": "1.0uH +/-20% (1MHz test), 0.30R max DCR, 75MHz min SRF, 150mA, 0603 multilayer ferrite power inductor",
+      "value": "1uH",
+      "footprint": "Inductor_SMD:L_0603_1608Metric",
+      "datasheet": "C395005-CMP160808UE1R0MT.pdf",
+      "verified": false,
+      "note": "+/-20% ferrite power inductor on Variant C 27.195MHz RX_IN shunt (#112)."
+    },
+    "C502010": {
+      "mpn": "MLJ1608WR33JT000",
+      "manufacturer": "TDK",
+      "spec": "330nH +/-5% RF inductor, Q >=15 @ 25MHz, 230MHz min SRF, 0.32R max DCR, 500mA, 0603",
+      "value": "330nH",
+      "footprint": "Inductor_SMD:L_0603_1608Metric",
+      "datasheet": "C502010-MLJ1608WR33JT000.pdf",
+      "verified": false
+    },
+    "C504891": {
+      "mpn": "SI5351A-B-GTR",
+      "manufacturer": "Silicon Labs",
+      "spec": "I2C programmable 3-output CMOS clock generator, 2.5kHz-200MHz, 3.3V, 10-MSOP",
+      "value": "SI5351A-B-GTR",
+      "footprint": "Package_SO:MSOP-10_3x3mm_P0.5mm",
+      "datasheet": "C504891-SI5351A-B-GTR.pdf",
+      "verified": false
+    },
+    "C724310": {
+      "mpn": "YP0403-681M",
+      "manufacturer": "YJYCOIN",
+      "spec": "680uH +/-20% (100kHz test), 10.0R max DCR, 180mA, 4.5x4.0x3.2mm unshielded power inductor",
+      "value": "680uH",
+      "footprint": "dogtra:L_4.5x4.0mm",
+      "datasheet": "C724310-YP0403-681M.pdf",
+      "verified": false,
+      "note": "+/-20% tolerance shifts 455kHz quadrature tank and land pattern F=4.5mm disagrees with dogtra:L_4.5x4.0mm (#114)."
+    },
+    "C2921054": {
+      "mpn": "WI0603LD4R7KST-C-HF",
+      "manufacturer": "DDY",
+      "spec": "4.7uH +/-10% (7.9MHz test), Q typ 16, SRF typ 51MHz, 0.97R max DCR, 420mA, 1.80x1.25x1.10mm max wirewound 0603",
+      "value": "4.7uH",
+      "footprint": "Inductor_SMD:L_0603_1608Metric",
+      "datasheet": "C2921054-WI0603LD4R7KST-C-HF.pdf",
+      "verified": false,
+      "note": "+/-10% tolerance shifts 10.7MHz quadrature tank and 1.02mm pad width exceeds L_0603_1608Metric (#116)."
+    },
+    "C2991685": {
+      "mpn": "0603CG331J101NT",
+      "manufacturer": "FH",
+      "spec": "330pF +/-5% 100V C0G 0603 MLCC",
+      "value": "330pF",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "datasheet": "fh-general-MLCC.pdf",
+      "datasheet_exact": false,
+      "verified": false
+    },
+    "C3273268": {
+      "mpn": "JZ400HV",
+      "manufacturer": "Knowles Voltronics",
+      "spec": "8.0-40.0pF (+100%/-0% max), 350VDC, SRF 0.60GHz, 4.5x3.2x1.5mm SMD ceramic trimmer (pad 1 rotor=GND, pad 2 stator=ANT)",
+      "value": "8-40pF",
+      "footprint": "Capacitor_SMD:C_Trimmer_Voltronics_JZ",
+      "datasheet": "C3273268-JZ400HV.pdf",
+      "verified": false
+    },
+    "C7501268": {
+      "mpn": "ZX-PZ2.54-1-12PZZ",
+      "manufacturer": "Megastar",
+      "spec": "1x12 2.54mm vertical THT pin header, 3A, PA6T, 1.02mm recommended drill",
+      "value": "ESP32-C3 3V3",
+      "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x12_P2.54mm_Vertical",
+      "datasheet": "C7501268-ZX-PZ2.54-1-12PZZ.pdf",
+      "verified": false
+    },
+    "C19186009": {
+      "mpn": "HCCD1-455.000-CDBC28L",
+      "manufacturer": "HCI",
+      "spec": "455kHz +/-4kHz ceramic discriminator (DNP fallback on Variant A)",
+      "value": "CDBC455 DNP",
+      "footprint": "dogtra:CF_SMD_3P_6.2x6.0mm",
+      "datasheet": "C19186009-HCCD1-455.000-CDBC28L.pdf",
+      "datasheet_exact": false,
+      "verified": false,
+      "note": "Collinear pads disagree with HCCD1 triangular SMD drawing; CDBC28L absent from stored PDF; +/-4kHz BW narrower than 8.27kHz (#111, #15)."
+    },
+    "C19191232": {
+      "mpn": "HCCF3-10.700-LTCVS3L",
+      "manufacturer": "HCI",
+      "spec": "10.7MHz 180+/-40kHz ceramic IF filter, 330R, 7.0x3.0mm 3-pin SMD (per LCSC listing; series PDF only)",
+      "value": "HCCF3-10.7 180kHz",
+      "footprint": "dogtra:CF_SMD_3P_7.0x3.0mm",
+      "datasheet": "C19191232-HCCF3-10.700-LTCVS3L.pdf",
+      "datasheet_exact": false,
+      "verified": false,
+      "note": "Stored HCCF3 PDF covers both 3P 7.0x3.0mm and 4P 3.45x3.10mm without naming LTCVS3L (#110)."
+    },
+    "C27985187": {
+      "mpn": "HC-PZ254-11.5L-1x2PZ",
+      "manufacturer": "Hong Cheng",
+      "spec": "1x2 2.54mm vertical THT pin header, 3A, PA6T, 1.02mm recommended drill",
+      "value": "5V IN",
+      "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical",
+      "datasheet": "C27985187-HC-PZ254-11.5L-1x2PZ.pdf",
+      "verified": false
+    },
+    "C55862935": {
+      "mpn": "HCCF2-455.000-LTCAUL",
+      "manufacturer": "HCI",
+      "spec": "455+/-2kHz ceramic IF filter, >=+/-17.5kHz @ 6dB, <=5.0dB IL, 1.5kR, 6.5x6.0x4.0mm 3-pin SMD (1=IN, 2=OUT, 3=GND)",
+      "value": "HCCF2-455 17.5kHz",
+      "footprint": "dogtra:CF_LTC455U_3P",
+      "datasheet": "C55862935-HCCF2-455.000-LTCAUL.pdf",
+      "verified": false
+    }
+  },
+  "blacklist": {
+    "C1604": {
+      "mpn": "0603B222K500NT",
+      "reason": "Listing is 2.2nF X7R 0603, not 220pF C0G.",
+      "issue": "#54",
+      "replaced_by": "C27675"
+    },
+    "C1732": {
+      "mpn": "0805B271K500NT",
+      "reason": "Listing is 270pF X7R 0805, matching neither 180pF nor 0603.",
+      "issue": "#54",
+      "replaced_by": "C124184"
+    },
+    "C1790": {
+      "mpn": "CL21C101JBANNNC",
+      "reason": "Listing is 100pF C0G 0805, matching neither 68pF nor 0603.",
+      "issue": "#54",
+      "replaced_by": "C28262"
+    },
+    "C125363": {
+      "mpn": "TZB4R500AB10R00",
+      "reason": "Out of stock on LCSC/JLCPCB.",
+      "replaced_by": "C3273268"
+    },
+    "C127028": {
+      "mpn": "UA31136G-P16-R",
+      "reason": "Out of stock; TSSOP-16 package is not a drop-in match for SOIC-16 MC3361.",
+      "replaced_by": "C7302"
+    },
+    "C424399": {
+      "mpn": "SN74CBT3253",
+      "reason": "5V part; unsuitable for a 3.3V board.",
+      "replaced_by": "C10426"
+    },
+    "C529366": {
+      "mpn": "SI5351A-B-GT",
+      "reason": "Mixed or out-of-stock availability on LCSC.",
+      "replaced_by": "C504891"
+    },
+    "C729172": {
+      "mpn": "SA636",
+      "reason": "Out of stock / discontinued."
+    },
+    "C1526039": {
+      "mpn": "SA612A",
+      "reason": "Requires ~4.5V supply; capture boards are 3.3V."
+    },
+    "C3193259": {
+      "mpn": "GALI-21+",
+      "reason": "Requires >=7V supply with bias resistor for 3.5V @ 40mA; incompatible with 3.3V rail and ESP32-C3 regulator budget.",
+      "replaced_by": "C20526"
+    },
+    "C42392418": {
+      "mpn": "HCCF3-10.700-F280IL03A5L",
+      "reason": "SMD-4P 3.5x3.1mm package does not match Variant B FL802 3-pin 7.0x3.0mm footprint.",
+      "for": "b107:FL802",
+      "issue": "#74"
+    },
+    "C51932972": {
+      "mpn": "HCCF3-10.700-F280IL03A5L",
+      "reason": "Unresolved conflict: LCSC/JLCPCB tables say SMD-4P 3.5x3.1mm +/-330kHz while photos show 3-pin 7x3mm marked A5 and Chinese title says 7x3x1.5 280+/-50kHz 4P.",
+      "for": "b107:FL802",
+      "issue": "#74"
+    },
+    "C56588728": {
+      "mpn": "unknown",
+      "reason": "Missing frequency and bandwidth specifications, zero stock, pre-order only, and no LCSC retail page.",
+      "for": "b107:FL802",
+      "issue": "#74"
+    }
+  }
+}

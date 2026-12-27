@@ -100,7 +100,34 @@ python3 hardware/tools/modular_pcb.py route-unlocked --variant a455 --import-ses
 python3 hardware/tools/modular_pcb.py build --variant a455
 ```
 
-5. **Verification and review gates:** Changes are checked per variant with `modular_pcb.py verify-modules`, `modular_pcb.py build --variant <v>` (which runs ERC, DRC against each variant's custom `.kicad_dru`, BOM/CPL, Gerbers, and renders), `hardware/tools/validate_rf.py all` (non-mutating RF/keepout/SPICE regression validator), `hardware/tools/check_checklists.py` (designator-free checklist linter), and **Grok Build** board reviews.
+5. **Verification and review gates:** Changes are checked per variant with `modular_pcb.py verify-modules`, `modular_pcb.py build --variant <v>` (which runs ERC, DRC against each variant's custom `.kicad_dru`, BOM/CPL, Gerbers, and renders), `python3 hardware/tools/check_parts.py check` (part specification registry, conflict visibility, and blacklist DRC), `hardware/tools/validate_rf.py all` (non-mutating RF/keepout/SPICE regression validator), `hardware/tools/check_checklists.py` (designator-free checklist linter), and **Grok Build** board reviews.
+
+## Part verification and blacklisting workflow
+
+[`hardware/parts.json`](../hardware/parts.json) stores the design-scoped part registry (active parts across Variants A, B, and C, verification sources, settled source conflicts, and optional notes) plus the blacklist of forbidden LCSC numbers and MPNs. Use `hardware/tools/check_parts.py` (standard-library Python 3; no `pcbnew` required; checks KiCad files read-only without mutating `.kicad_sch` or `.kicad_pcb`) to enforce it:
+
+```sh
+# Lint/DRC all variants (fails on blacklisted/unregistered parts, value/footprint mismatches,
+# unverified conflict records, verified claims lacking >=2 independent online source groups,
+# missing datasheets, schematic/PCB/BOM drift, or stale hardware/parts.md)
+python3 hardware/tools/check_parts.py check
+
+# Lint a single variant, or enforce the strict pre-order gate (fails on warnings too)
+python3 hardware/tools/check_parts.py check --variant a455
+python3 hardware/tools/check_parts.py check --strict
+
+# Regenerate the use-site, conflict, and blacklist tables in hardware/parts.md
+python3 hardware/tools/check_parts.py sync
+
+# Inspect spec, use sites, sources, settled conflicts, notes, or blacklist status
+python3 hardware/tools/check_parts.py show C1002
+python3 hardware/tools/check_parts.py show FL802
+
+# Blacklist a bad, unresolvable, or excessive-tolerance part
+python3 hardware/tools/check_parts.py blacklist --lcsc <C#> --reason "<reason>" --issue "#<N>"
+```
+
+See [`hardware/parts.md`](../hardware/parts.md#part-verification-conflict-resolution-and-blacklisting-workflow) for verification rules and conflict-resolution details.
 
 ## Optional tools
 
