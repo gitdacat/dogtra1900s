@@ -100,7 +100,34 @@ python3 hardware/tools/modular_pcb.py route-unlocked --variant a455 --import-ses
 python3 hardware/tools/modular_pcb.py build --variant a455
 ```
 
-5. **Verification and review gates:** Changes are checked per variant with `modular_pcb.py verify-modules`, `modular_pcb.py build --variant <v>` (which runs ERC, DRC against each variant's custom `.kicad_dru`, BOM/CPL, Gerbers, and renders), `hardware/tools/validate_rf.py all` (non-mutating RF/keepout/SPICE regression validator), `hardware/tools/check_checklists.py` (designator-free checklist linter), and **Grok Build** board reviews.
+5. **Verification and review gates:** Changes are checked per variant with `modular_pcb.py verify-modules`, `modular_pcb.py build --variant <v>` (which runs ERC, DRC against each variant's custom `.kicad_dru`, BOM/CPL, Gerbers, and renders), `python3 hardware/tools/check_parts.py check` (part specification registry, conflict visibility, and blacklist DRC), `hardware/tools/validate_rf.py all` (non-mutating RF/keepout/SPICE regression validator), `hardware/tools/check_checklists.py` (designator-free checklist linter), and **Grok Build** board reviews.
+
+## Part verification and blacklisting workflow
+
+[`hardware/parts.json`](../hardware/parts.json) stores the design-scoped part registry (all active parts across Variants A, B, and C, their online-verification state, settled source conflicts, and local audit flags) plus the blacklist of forbidden LCSC numbers and MPNs. Use `hardware/tools/check_parts.py` (standard-library Python 3; no `pcbnew` required) to enforce it:
+
+```sh
+# Lint/DRC all variants (fails on blacklisted/unregistered parts, spec/footprint mismatches,
+# unresolved conflicts, missing datasheets, BOM/schematic drift, or unsynced metadata)
+python3 hardware/tools/check_parts.py check
+
+# Lint a single variant, or enforce the strict pre-order gate (fails on warnings too)
+python3 hardware/tools/check_parts.py check --variant a455
+python3 hardware/tools/check_parts.py check --strict
+
+# Sync hidden symbol properties (MPN, Part_Status, Part_Note) into .kicad_sch files
+# and regenerate the use-site/conflict/blacklist tables in hardware/parts.md
+python3 hardware/tools/check_parts.py sync
+
+# Inspect spec, use sites, settled conflicts, flags, or blacklist status for an LCSC/refdes/MPN
+python3 hardware/tools/check_parts.py show C1002
+python3 hardware/tools/check_parts.py show L701
+
+# Blacklist a bad, unresolvable, or excessive-tolerance part
+python3 hardware/tools/check_parts.py blacklist --lcsc <C#> --reason "<reason>" --issue "#<N>"
+```
+
+See [`hardware/parts.md`](../hardware/parts.md#part-verification-conflict-resolution-and-blacklisting-workflow) for verification state definitions and conflict-resolution rules.
 
 ## Optional tools
 

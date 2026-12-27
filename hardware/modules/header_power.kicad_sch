@@ -3580,6 +3580,24 @@
 				(font (size 1.27 1.27))
 			)
 		)
+		(property "MPN" "ZX-PZ2.54-1-12PZZ"
+			(at 38.1 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 38.1 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
 		(pin "1" (uuid "7a6c9b4c-b7c6-4d2a-a525-1616ed9f163f"))
 		(pin "2" (uuid "73f164cd-e190-4740-863c-05bd1a766d04"))
 		(pin "3" (uuid "189dfed9-8414-4ab2-a8ca-42b31df64f39"))
@@ -3675,6 +3693,24 @@
 				(font (size 1.27 1.27))
 			)
 		)
+		(property "MPN" "HC-PZ254-11.5L-1x2PZ"
+			(at 101.6 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 101.6 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
 		(pin "1" (uuid "ca44c8cd-fed3-4549-9f28-30fe15c2366c"))
 		(pin "2" (uuid "f676a20e-cd39-458a-89e6-49159d84cb56"))
 		(instances
@@ -3752,6 +3788,24 @@
 			)
 		)
 		(property "LCSC" "C82942"
+			(at 165.1 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "MPN" "ME6211C33M5G-N"
+			(at 165.1 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Part_Status" "unverified"
 			(at 165.1 38.1 0)
 			(hide yes)
 			(show_name no)
@@ -3934,6 +3988,33 @@
 				(font (size 1.27 1.27))
 			)
 		)
+		(property "MPN" "GZ1608D601TF"
+			(at 292.1 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Part_Status" "unverified, conflict-note"
+			(at 292.1 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Part_Note" "Conflict resolved: C1002 is a JLCPCB SMT library-only part number; verify against JLCPCB SMT parts library and Sunlord GZ series datasheet rather than LCSC retail search."
+			(at 292.1 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
 		(pin "1" (uuid "8909ccef-b289-4f6d-b1c7-b32c662f0197"))
 		(pin "2" (uuid "d9820f2f-6868-49f4-8fcb-dcc73f171551"))
 		(instances
@@ -4011,6 +4092,33 @@
 			)
 		)
 		(property "LCSC" "C1002"
+			(at 355.6 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "MPN" "GZ1608D601TF"
+			(at 355.6 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Part_Status" "unverified, conflict-note"
+			(at 355.6 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Part_Note" "Conflict resolved: C1002 is a JLCPCB SMT library-only part number; verify against JLCPCB SMT parts library and Sunlord GZ series datasheet rather than LCSC retail search."
 			(at 355.6 38.1 0)
 			(hide yes)
 			(show_name no)
@@ -4104,6 +4212,33 @@
 				(font (size 1.27 1.27))
 			)
 		)
+		(property "MPN" "KT-0603R"
+			(at 38.1 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Part_Status" "unverified, ds:series, flagged"
+			(at 38.1 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Part_Note" "Flag (#108): Stored PDF titles '(0603-0.6 red)' without printing ordering code KT-0603R; verify MPN and cathode polarity in assembly preview."
+			(at 38.1 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
 		(pin "1" (uuid "8cac448d-3189-4c94-bf27-9e5111b5547b"))
 		(pin "2" (uuid "efa50f10-a064-470f-b377-8d4dae6a627b"))
 		(instances
@@ -4181,6 +4316,24 @@
 			)
 		)
 		(property "LCSC" "C15850"
+			(at 101.6 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "MPN" "CL21A106KAYNNNE"
+			(at 101.6 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Part_Status" "unverified"
 			(at 101.6 114.3 0)
 			(hide yes)
 			(show_name no)
@@ -4274,6 +4427,24 @@
 				(font (size 1.27 1.27))
 			)
 		)
+		(property "MPN" "CC0603KRX7R9BB104"
+			(at 165.1 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 165.1 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
 		(pin "1" (uuid "5cb64b50-d793-4e72-889b-1d283ac94231"))
 		(pin "2" (uuid "0b04fa5a-cc27-47ab-b2ed-f024d5b26c78"))
 		(instances
@@ -4351,6 +4522,24 @@
 			)
 		)
 		(property "LCSC" "C15849"
+			(at 228.6 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "MPN" "CL10A105KB8NNNC"
+			(at 228.6 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Part_Status" "unverified"
 			(at 228.6 114.3 0)
 			(hide yes)
 			(show_name no)
@@ -4444,6 +4633,33 @@
 				(font (size 1.27 1.27))
 			)
 		)
+		(property "MPN" "CL10A106KP8NNNC"
+			(at 292.1 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Part_Status" "unverified, ds:series, flagged"
+			(at 292.1 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Part_Note" "Flag (#108): Stored 2015 Samsung CL catalog lists CL10A106MP8NNN (+/-20%) rather than CL10A106KP8NNNC (+/-10%); verify tolerance and current datasheet online."
+			(at 292.1 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
 		(pin "1" (uuid "24f6db9d-bcf7-4b8b-8a2b-42044d89f860"))
 		(pin "2" (uuid "d845796c-0e99-4452-b07e-d001d3135926"))
 		(instances
@@ -4521,6 +4737,24 @@
 			)
 		)
 		(property "LCSC" "C14663"
+			(at 355.6 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "MPN" "CC0603KRX7R9BB104"
+			(at 355.6 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Part_Status" "unverified"
 			(at 355.6 114.3 0)
 			(hide yes)
 			(show_name no)
@@ -4614,6 +4848,33 @@
 				(font (size 1.27 1.27))
 			)
 		)
+		(property "MPN" "CL10A106KP8NNNC"
+			(at 38.1 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Part_Status" "unverified, ds:series, flagged"
+			(at 38.1 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Part_Note" "Flag (#108): Stored 2015 Samsung CL catalog lists CL10A106MP8NNN (+/-20%) rather than CL10A106KP8NNNC (+/-10%); verify tolerance and current datasheet online."
+			(at 38.1 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
 		(pin "1" (uuid "bbb33d7c-768e-4450-bc9c-3c964470c5f4"))
 		(pin "2" (uuid "a061a632-aecb-46a3-936f-8f23a3e1cfa6"))
 		(instances
@@ -4691,6 +4952,24 @@
 			)
 		)
 		(property "LCSC" "C14663"
+			(at 101.6 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "MPN" "CC0603KRX7R9BB104"
+			(at 101.6 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Part_Status" "unverified"
 			(at 101.6 152.4 0)
 			(hide yes)
 			(show_name no)
@@ -4784,6 +5063,33 @@
 				(font (size 1.27 1.27))
 			)
 		)
+		(property "MPN" "CL10A106KP8NNNC"
+			(at 165.1 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Part_Status" "unverified, ds:series, flagged"
+			(at 165.1 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Part_Note" "Flag (#108): Stored 2015 Samsung CL catalog lists CL10A106MP8NNN (+/-20%) rather than CL10A106KP8NNNC (+/-10%); verify tolerance and current datasheet online."
+			(at 165.1 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
 		(pin "1" (uuid "43f49f6a-af4b-4c50-be79-dcd5f4b710ea"))
 		(pin "2" (uuid "2638228e-5f94-47ef-892d-c2de5b193cbe"))
 		(instances
@@ -4861,6 +5167,33 @@
 			)
 		)
 		(property "LCSC" "C19702"
+			(at 228.6 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "MPN" "CL10A106KP8NNNC"
+			(at 228.6 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Part_Status" "unverified, ds:series, flagged"
+			(at 228.6 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Part_Note" "Flag (#108): Stored 2015 Samsung CL catalog lists CL10A106MP8NNN (+/-20%) rather than CL10A106KP8NNNC (+/-10%); verify tolerance and current datasheet online."
 			(at 228.6 152.4 0)
 			(hide yes)
 			(show_name no)
@@ -4954,6 +5287,24 @@
 				(font (size 1.27 1.27))
 			)
 		)
+		(property "MPN" "CC0603KRX7R9BB104"
+			(at 292.1 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 292.1 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
 		(pin "1" (uuid "af3c7f01-b807-4666-8466-f967b02293c9"))
 		(pin "2" (uuid "841dd9d4-f446-4d7c-bbe2-4b851914a592"))
 		(instances
@@ -5031,6 +5382,24 @@
 			)
 		)
 		(property "LCSC" "C25804"
+			(at 355.6 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "MPN" "0603WAF1002T5E"
+			(at 355.6 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Part_Status" "unverified"
 			(at 355.6 152.4 0)
 			(hide yes)
 			(show_name no)
@@ -5124,6 +5493,24 @@
 				(font (size 1.27 1.27))
 			)
 		)
+		(property "MPN" "0603WAF1002T5E"
+			(at 38.1 190.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 38.1 190.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
 		(pin "1" (uuid "8876ca38-9292-48a2-967e-8dfbb1c607dc"))
 		(pin "2" (uuid "8bda0275-5694-4693-8544-5f35bffccbf0"))
 		(instances
@@ -5201,6 +5588,24 @@
 			)
 		)
 		(property "LCSC" "C23162"
+			(at 101.6 190.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "MPN" "0603WAF4701T5E"
+			(at 101.6 190.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Part_Status" "unverified"
 			(at 101.6 190.5 0)
 			(hide yes)
 			(show_name no)
@@ -5294,6 +5699,24 @@
 				(font (size 1.27 1.27))
 			)
 		)
+		(property "MPN" "0603WAF4701T5E"
+			(at 165.1 190.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 165.1 190.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
 		(pin "1" (uuid "50eea50e-81ee-4126-8e67-7afeae096e29"))
 		(pin "2" (uuid "b2ad680b-14e0-4af5-a3a7-380d91367bbf"))
 		(instances
@@ -5371,6 +5794,24 @@
 			)
 		)
 		(property "LCSC" "C21190"
+			(at 228.6 190.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "MPN" "0603WAF1001T5E"
+			(at 228.6 190.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Part_Status" "unverified"
 			(at 228.6 190.5 0)
 			(hide yes)
 			(show_name no)

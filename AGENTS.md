@@ -67,6 +67,10 @@ kicad-cli pcb drc -o hardware/variant-a-455/drc.rpt --severity-all --exit-code-v
 python3 -m py_compile hardware/tools/modular_pcb.py
 /Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3 -c "import pcbnew; print(pcbnew.Version())"
 
+# Part specification linter, use-site sync, and blacklist DRC (add --variant a455 for single variant; --strict for pre-order gate)
+python3 hardware/tools/check_parts.py check
+python3 hardware/tools/check_parts.py sync
+
 # Optional single SPICE deck check
 ngspice -b <deck>.cir
 ```

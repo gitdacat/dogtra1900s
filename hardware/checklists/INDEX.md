@@ -32,14 +32,14 @@ When modifying any hardware area below, re-run the matching checklist sections a
 | Keepouts or custom DRC rules (`.kicad_dru`, `antenna_rf`) | [`clearance.md`](clearance.md), [`drc-and-layout.md`](drc-and-layout.md) | `modular_pcb.py verify-modules`, `validate_rf.py keepout-proof` |
 | Envelope, TX LPF, DC block, or Variant C detector (`envelope`, `antenna_rf`, `rx_direct_conv`) | [`electrical-rf.md`](electrical-rf.md), [`drc-and-layout.md`](drc-and-layout.md), [`fab-and-parts.md`](fab-and-parts.md) | `modular_pcb.py build`, `validate_rf.py all`, `.agents/skills/jlc-production-review/scripts/check_bom_cpl.py` |
 | Clock or crystal load (`si5351_clock`) | [`electrical-rf.md`](electrical-rf.md), [`clearance.md`](clearance.md), [`fab-and-parts.md`](fab-and-parts.md) | `modular_pcb.py build`, `validate_rf.py audit`, `.agents/skills/jlc-production-review/scripts/check_bom_cpl.py` |
-| BOM, LCSC, or DNP changes (any module) | [`fab-and-parts.md`](fab-and-parts.md), [`ordering.md`](ordering.md) | `modular_pcb.py build`, `validate_rf.py audit`, `.agents/skills/jlc-production-review/scripts/check_bom_cpl.py` |
+| BOM, LCSC, or DNP changes (any module) | [`fab-and-parts.md`](fab-and-parts.md), [`ordering.md`](ordering.md) | `python3 hardware/tools/check_parts.py check`, `modular_pcb.py build`, `validate_rf.py audit`, `.agents/skills/jlc-production-review/scripts/check_bom_cpl.py` |
 | Checklist prose edits (`hardware/checklists/*.md`) | [`INDEX.md`](INDEX.md) | `python3 hardware/tools/check_checklists.py` |
 
 ## Related repository documents
 
 - [`docs/requirements.md`](../../docs/requirements.md) — functional, interface, power, and manufacturing requirements
 - [`hardware/README.md`](../README.md) — variants, stackup, stuffing, ERC/DRC status, and fabrication files
-- [`hardware/parts.md`](../parts.md) — part selection, availability, and BOM/LCSC discrepancies
+- [`hardware/parts.md`](../parts.md) and [`hardware/parts.json`](../parts.json) — part verification workflow, active registry, settled conflicts, blacklist, and availability notes
 - [`docs/tools.md`](../../docs/tools.md) — KiCad CLI commands and modular layout workflow
 - [`docs/reference/part-specs/`](../../docs/reference/part-specs/INDEX.md) — stored datasheets
 - [`AGENTS.md`](../../AGENTS.md) — verification commands and repository rules

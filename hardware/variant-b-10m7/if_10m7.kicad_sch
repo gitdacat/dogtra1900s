@@ -877,6 +877,33 @@
 				(font (size 1.27 1.27))
 			)
 		)
+		(property "MPN" "HCCF3-10.700-LTCVS3L"
+			(at 38.1 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Part_Status" "unverified, ds:series, flagged"
+			(at 38.1 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Part_Note" "Flag (#110): Stored HCCF3 PDF covers both 7.0x3.0mm 3P and 3.45x3.10mm 4P packages without naming HCCF3-10.700-LTCVS3L; exact package and bandwidth are unconfirmed by datasheet."
+			(at 38.1 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
 		(pin "1" (uuid "741eff67-0276-47f9-b15c-966259a0c079"))
 		(pin "2" (uuid "73b6058b-17fd-429a-b4fc-41f7e7028a19"))
 		(pin "3" (uuid "39e75a7b-f4c0-41bc-bb7a-b136b900d05b"))
@@ -1025,6 +1052,24 @@
 				(font (size 1.27 1.27))
 			)
 		)
+		(property "MPN" "0603WAF3300T5E"
+			(at 165.1 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 165.1 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
 		(pin "1" (uuid "384d3f0b-4c8a-4353-b73d-f2ca12db0297"))
 		(pin "2" (uuid "25b4d063-00e8-4089-9423-0cd7602c3f94"))
 		(instances
@@ -1090,6 +1135,24 @@
 			)
 		)
 		(property "LCSC" "C23138"
+			(at 228.6 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "MPN" "0603WAF3300T5E"
+			(at 228.6 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Part_Status" "unverified"
 			(at 228.6 38.1 0)
 			(hide yes)
 			(show_name no)
@@ -1171,6 +1234,33 @@
 				(font (size 1.27 1.27))
 			)
 		)
+		(property "MPN" "WI0603LD4R7KST-C-HF"
+			(at 292.1 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Part_Status" "unverified, flagged"
+			(at 292.1 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Part_Note" "Flag (#116): Variant B L801 +/-10% inductor shifts 10.7MHz quadrature tank ~+/-535kHz (> +/-180kHz IF BW); 1.80x1.25mm max body (1.02mm pad width) exceeds L_0603_1608Metric pad width (0.95mm)."
+			(at 292.1 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
 		(pin "1" (uuid "f03791d0-963c-4c1c-aa15-19d7b0de71b8"))
 		(pin "2" (uuid "2795494f-e0cc-4c83-91a0-e79f6b7c5db0"))
 		(instances
@@ -1244,6 +1334,24 @@
 				(font (size 1.27 1.27))
 			)
 		)
+		(property "MPN" "CL10C470JB8NNNC"
+			(at 38.1 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 38.1 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
 		(pin "1" (uuid "5b3e51d1-fb43-4ca2-ba65-a41a6088c1ec"))
 		(pin "2" (uuid "31ce258c-8b11-432d-9a07-915b8897b692"))
 		(instances
@@ -1309,6 +1417,24 @@
 			)
 		)
 		(property "LCSC" "C1663"
+			(at 101.6 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "MPN" "CL10C330JB8NNNC"
+			(at 101.6 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Part_Status" "unverified"
 			(at 101.6 76.2 0)
 			(hide yes)
 			(show_name no)

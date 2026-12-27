@@ -1785,6 +1785,24 @@
 				(font (size 1.27 1.27))
 			)
 		)
+		(property "MPN" "SI5351A-B-GTR"
+			(at 38.1 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 38.1 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
 		(pin "2" (uuid "61d18236-20b7-4dca-a2de-03d72445bb24"))
 		(pin "3" (uuid "aadcb133-06ed-4037-a018-6d4ae0b6a137"))
 		(pin "4" (uuid "441d37c2-00bc-478f-9f5c-e91e2a4a4d73"))
@@ -1878,6 +1896,24 @@
 				(font (size 1.27 1.27))
 			)
 		)
+		(property "MPN" "CC0603KRX7R9BB104"
+			(at 101.6 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 101.6 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
 		(pin "1" (uuid "d687951b-8013-4db2-b4ab-aa4ea5e3a95c"))
 		(pin "2" (uuid "ee28f219-673d-4bc3-a089-e274da255ad8"))
 		(instances
@@ -1963,6 +1999,24 @@
 				(font (size 1.27 1.27))
 			)
 		)
+		(property "MPN" "CC0603KRX7R9BB104"
+			(at 165.1 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 165.1 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
 		(pin "1" (uuid "41637303-769b-48da-88dc-5bd41afec2f5"))
 		(pin "2" (uuid "26938536-afa2-4246-b24a-11ce2b74f03b"))
 		(instances
@@ -2040,6 +2094,33 @@
 			)
 		)
 		(property "LCSC" "C70582"
+			(at 228.6 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "MPN" "X322525MMB4SI"
+			(at 228.6 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Part_Status" "unverified, ds:series, flagged"
+			(at 228.6 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Part_Note" "Flag (#108): Stored yxc-YSX321SL.pdf is a series sheet ('10pF, 20pF, or specify') and does not name X322525MMB4SI; confirm 10pF CL and ppm tolerance online."
 			(at 228.6 38.1 0)
 			(hide yes)
 			(show_name no)
@@ -2135,6 +2216,33 @@
 				(font (size 1.27 1.27))
 			)
 		)
+		(property "MPN" "CL10C180JB8NNNC"
+			(at 292.1 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Part_Status" "unverified, flagged"
+			(at 292.1 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Part_Note" "Flag (#115): DNP C203/C204 specify 18pF, exceeding Si5351A datasheet crystal load limits (6-12pF total; <=4pF external caps when used)."
+			(at 292.1 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
 		(pin "1" (uuid "06abab25-f9c5-4584-b389-b9f615b1f8ca"))
 		(pin "2" (uuid "c46bbbbf-65c0-4f92-9c53-9121def399de"))
 		(instances
@@ -2220,6 +2328,33 @@
 				(font (size 1.27 1.27))
 			)
 		)
+		(property "MPN" "CL10C180JB8NNNC"
+			(at 38.1 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Part_Status" "unverified, flagged"
+			(at 38.1 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Part_Note" "Flag (#115): DNP C203/C204 specify 18pF, exceeding Si5351A datasheet crystal load limits (6-12pF total; <=4pF external caps when used)."
+			(at 38.1 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
 		(pin "1" (uuid "dfe3ab31-d6b8-4203-ab92-e77ac38323ae"))
 		(pin "2" (uuid "ab2e6789-080e-4a9e-9c4b-676c9e91541b"))
 		(instances
@@ -2297,6 +2432,24 @@
 			)
 		)
 		(property "LCSC" "C10426"
+			(at 101.6 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "MPN" "SN74LVC1G3157DBVR"
+			(at 101.6 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Part_Status" "unverified"
 			(at 101.6 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -2394,6 +2547,24 @@
 				(font (size 1.27 1.27))
 			)
 		)
+		(property "MPN" "CC0603KRX7R9BB104"
+			(at 165.1 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 165.1 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
 		(pin "1" (uuid "49ac4dd7-3039-45a3-bb35-ed866ea82965"))
 		(pin "2" (uuid "ea7949c6-95e4-43b4-b0a0-b0e32f48c95e"))
 		(instances
@@ -2471,6 +2642,24 @@
 			)
 		)
 		(property "LCSC" "C22775"
+			(at 228.6 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "MPN" "0603WAF1000T5E"
+			(at 228.6 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Part_Status" "unverified"
 			(at 228.6 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -2564,6 +2753,24 @@
 				(font (size 1.27 1.27))
 			)
 		)
+		(property "MPN" "SN74LVC1G3157DBVR"
+			(at 292.1 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 292.1 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
 		(pin "1" (uuid "f27915ae-8ef2-4d4e-bcaf-595aca020a3c"))
 		(pin "2" (uuid "ebd2dbe9-60fd-4627-aebc-6de3fabb4ec2"))
 		(pin "3" (uuid "d2f6955d-5880-44fd-8a08-9709243fbc5e"))
@@ -2645,6 +2852,24 @@
 			)
 		)
 		(property "LCSC" "C14663"
+			(at 38.1 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "MPN" "CC0603KRX7R9BB104"
+			(at 38.1 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Part_Status" "unverified"
 			(at 38.1 114.3 0)
 			(hide yes)
 			(show_name no)
