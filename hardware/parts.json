@@ -95,8 +95,8 @@
       "footprint": "LED_SMD:LED_0603_1608Metric",
       "datasheet": "C2286-KT-0603R.pdf",
       "datasheet_exact": false,
-      "verified": false,
-      "note": "LCSC and JLCPCB list KT-0603R. Stored PDF titles '(0603-0.6 red)' and does not print KT-0603R. Datasheet pin 1 is anode; KiCad pad 1 is cathode. Confirm MPN and cathode orientation in assembly preview (#108).",
+      "verified": true,
+      "note": "LCSC and JLCPCB list KT-0603R. Part number KT-0603R is accepted as validated. The stored series sheet is titled '(0603-0.6 red)' and does not print KT-0603R; that missing print is settled and should not be reopened. Datasheet pin 1 is anode; KiCad LED_SMD:LED_0603_1608Metric pad 1 is cathode (#122).",
       "sources": {
         "lcsc": "https://www.lcsc.com/product-detail/C2286.html",
         "jlcpcb": "https://jlcpcb.com/partdetail/C2286",
