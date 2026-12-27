@@ -45,7 +45,8 @@ VALID_ONLINE_STATUSES = {
 }
 VALID_DATASHEET_MATCHES = {"exact", "series", "missing"}
 LOCAL_ONLY_SOURCES = {"local_datasheet"}
-# Recognized independent online verification sources mapped to their independence group.
+# Recognized independent primary online verification sources mapped to their independence group.
+# Aggregators (such as Octopart) are excluded because they can mirror a single distributor listing.
 # LCSC and JLCPCB share the same underlying catalog for standard parts, so verifying a part
 # requires >=2 distinct groups (for example, lcsc + manufacturer_datasheet or jlcpcb + digikey).
 ONLINE_SOURCE_GROUPS: dict[str, str] = {
@@ -60,7 +61,6 @@ ONLINE_SOURCE_GROUPS: dict[str, str] = {
     "newark": "farnell",
     "arrow": "arrow",
     "tme": "tme",
-    "octopart": "octopart",
     "rs": "rs",
 }
 VALID_SOURCES = LOCAL_ONLY_SOURCES | set(ONLINE_SOURCE_GROUPS.keys())
