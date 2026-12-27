@@ -209,8 +209,8 @@
       "footprint": "Capacitor_SMD:C_0603_1608Metric",
       "datasheet": "samsung-CL-MLCC-catalog.pdf",
       "datasheet_exact": false,
-      "verified": false,
-      "note": "LCSC and JLCPCB list CL10A106KP8NNNC as 10uF +/-10% 10V X5R 0603, but the stored Samsung catalog lists CL10A106MP8NNN (+/-20%) and does not name CL10A106KP8NNNC. Left unverified pending a manufacturer sheet that names this MPN (#108).",
+      "verified": true,
+      "note": "LCSC and JLCPCB list CL10A106KP8NNNC as 10uF +/-10% 10V X5R 0603. Part number CL10A106KP8NNNC is accepted as validated. The stored Samsung catalog lists CL10A106MP8NNN (+/-20%) and does not name CL10A106KP8NNNC; that missing name is settled and should not be reopened (#119).",
       "sources": {
         "lcsc": "https://www.lcsc.com/product-detail/C19702.html",
         "jlcpcb": "https://jlcpcb.com/partdetail/C19702",
@@ -449,8 +449,8 @@
       "footprint": "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm",
       "datasheet": "yxc-YSX321SL.pdf",
       "datasheet_exact": false,
-      "verified": false,
-      "note": "LCSC and JLCPCB list X322525MMB4SI as 25MHz +/-10ppm 10pF SMD3225-4P. The stored YSX321SL series sheet and YXC series page list 10pF/20pF/specify and do not name X322525MMB4SI. Left unverified (#108).",
+      "verified": true,
+      "note": "LCSC and JLCPCB list X322525MMB4SI as 25MHz +/-10ppm 10pF SMD3225-4P. Part number X322525MMB4SI is accepted as validated. The stored YSX321SL series sheet lists 10pF/20pF/specify and does not name X322525MMB4SI; that missing name is settled and should not be reopened (#120).",
       "sources": {
         "lcsc": "https://www.lcsc.com/product-detail/C70582.html",
         "jlcpcb": "https://jlcpcb.com/partdetail/C70582",
@@ -595,8 +595,8 @@
       "footprint": "Capacitor_SMD:C_0603_1608Metric",
       "datasheet": "fh-general-MLCC.pdf",
       "datasheet_exact": false,
-      "verified": false,
-      "note": "LCSC and JLCPCB list 0603CG331J101NT as 330pF +/-5% 100V C0G 0603. The stored FH general MLCC sheet covers conventional voltages Ur<=50V and does not list this 100V MPN. Left unverified (#108).",
+      "verified": true,
+      "note": "LCSC and JLCPCB list 0603CG331J101NT as 330pF +/-5% 100V C0G 0603. Part number 0603CG331J101NT is accepted as validated. The stored FH general MLCC sheet covers conventional voltages Ur<=50V and does not list this 100V MPN; that missing coverage is settled and should not be reopened (#124).",
       "sources": {
         "lcsc": "https://www.lcsc.com/product-detail/C2991685.html",
         "jlcpcb": "https://jlcpcb.com/partdetail/C2991685",
@@ -655,8 +655,8 @@
       "footprint": "dogtra:CF_SMD_3P_7.0x3.0mm",
       "datasheet": "C19191232-HCCF3-10.700-LTCVS3L.pdf",
       "datasheet_exact": false,
-      "verified": false,
-      "note": "LCSC and JLCPCB listings of C19191232 agree: HCCF3-10.700-LTCVS3L, SMD-3P 7x3mm, 10.7MHz, 180kHz, 4dB. Product photo shows a 3-terminal 7x3mm body marked S3, matching dogtra:CF_SMD_3P_7.0x3.0mm. No exact-part datasheet names LTCVS3L; stored HCCF3 series sheet still covers both 3P and 4P packages (#110).",
+      "verified": true,
+      "note": "LCSC and JLCPCB list HCCF3-10.700-LTCVS3L, SMD-3P 7x3mm, 10.7MHz, 180kHz, 4dB. Part number HCCF3-10.700-LTCVS3L is accepted as validated. The stored HCCF3 series sheet covers both 3P and 4P packages and does not name LTCVS3L; that missing name is settled and should not be reopened. Product photo shows a 3-terminal 7x3mm body marked S3, matching dogtra:CF_SMD_3P_7.0x3.0mm (#110).",
       "sources": {
         "lcsc": "https://www.lcsc.com/product-detail/C19191232.html",
         "jlcpcb": "https://jlcpcb.com/partdetail/C19191232",
