@@ -74,7 +74,7 @@ The fitted A filter HCCF2-455.000-LTCAUL has a 3-page product specification that
 
 ## Exact-part datasheet not found
 
-Checked LCSC, JLCPCB, Hangjing/HCI product pages, and the manufacturer series PDFs those catalogs attach. No product specification that names the exact ordering code was found for the five parts below. Alternate copies found on LCSC, the manufacturer site, and distributor mirrors are the same series sheets already stored, or another series sheet that still does not name the exact part. Those files were not replaced.
+Checked LCSC, JLCPCB, Hangjing/HCI product pages, and the manufacturer series PDFs those catalogs attach. Rechecked 27 Dec 2026: LCSC still attaches the same series PDFs already stored, and no product specification that names the exact ordering code was found for the five parts below. Alternate copies found on LCSC, the manufacturer site, and distributor mirrors are the same series sheets already stored, or another series sheet that still does not name the exact part. Those files were not replaced.
 
 The fitted A filter `HCCF2-455.000-LTCAUL` already has its own 3-page specification that names the model.
 
@@ -95,6 +95,6 @@ LCSC catalog pages list bandwidth and insertion loss for these ordering codes. T
 | `AE301` printed 27.195 MHz loop antenna | PCB copper feature. No purchased part and no manufacturer datasheet. |
 | `J301` wire-antenna pad | PCB through-hole pad + NPTH strain-relief hole. No purchased part and no manufacturer datasheet. |
 | `JP101`, `JP301`, `JP302`, `JP303`, `JP304`, `JP305`, `JP701` solder jumpers | PCB copper jumpers. No purchased part and no manufacturer datasheet. |
-| DNP `FL802` 10.7 MHz 280 kHz, B | Listed LCSC `C42392418` is HCI `HCCF3-10.700-F280IL03A5L`, SMD-4P 3.5 × 3.1 mm. The `FL802` footprint is 3-pin 7.0 × 3.0 mm. `C51932972` and JLCPCB `C56588728` are not confirmed matches: catalog package, pin count, and bandwidth fields conflict, and the stored HCCF3 series sheet does not name those ordering codes. Matching LCSC number and matching public spec: missing. |
+| DNP `FL802` 10.7 MHz 280 kHz, B | Listed LCSC `C42392418` is HCI `HCCF3-10.700-F280IL03A5L`, SMD-4P 3.5 × 3.1 mm. The `FL802` footprint is 3-pin 7.0 × 3.0 mm. `C51932972` stays blacklisted because listings of that same LCSC number disagree. JLCPCB `C56588728` is not a confirmed match: catalog package is SMD-3P 7x3 mm, with no frequency or bandwidth, stock 0, and no LCSC retail page. Matching LCSC number and matching public spec: missing. |
 
 Parts checked and rejected for the design (listed in [hardware/parts.md](../../../hardware/parts.md)) are not stored in this folder beyond superseded/rejected reference sheets already retained above.

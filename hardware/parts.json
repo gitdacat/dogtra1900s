@@ -8,8 +8,12 @@
       "value": "600R@100MHz",
       "footprint": "Inductor_SMD:L_0603_1608Metric",
       "datasheet": "C1002-GZ1608D601TF.pdf",
-      "verified": false,
-      "note": "JLCPCB SMT library-only part (no LCSC retail page); verify against JLCPCB library and Sunlord GZ datasheet (#108)."
+      "verified": true,
+      "note": "JLCPCB library lists GZ1608D601TF 600 ohm +/-25% @ 100 MHz, 450 mOhm DCR, 200 mA, 0603. No LCSC retail page. Sunlord GZ series sheet covers GZ1608.",
+      "sources": {
+        "jlcpcb": "https://jlcpcb.com/partdetail/C1002",
+        "manufacturer_datasheet": "docs/reference/part-specs/C1002-GZ1608D601TF.pdf"
+      }
     },
     "C1588": {
       "mpn": "CL10B102KB8NNNC",
@@ -18,8 +22,13 @@
       "value": "1nF",
       "footprint": "Capacitor_SMD:C_0603_1608Metric",
       "datasheet": "samsung-CL-MLCC-catalog.pdf",
-      "verified": false,
-      "note": "Shares '1nF' value/comment with C0G capacitor C163508 (#113)."
+      "verified": true,
+      "note": "Shares '1nF' value/comment with C0G capacitor C163508 (#113).",
+      "sources": {
+        "lcsc": "https://www.lcsc.com/product-detail/C1588.html",
+        "jlcpcb": "https://jlcpcb.com/partdetail/C1588",
+        "manufacturer_datasheet": "docs/reference/part-specs/samsung-CL-MLCC-catalog.pdf"
+      }
     },
     "C1647": {
       "mpn": "CL10C180JB8NNNC",
@@ -28,8 +37,13 @@
       "value": "18pF",
       "footprint": "Capacitor_SMD:C_0603_1608Metric",
       "datasheet": "samsung-CL-MLCC-catalog.pdf",
-      "verified": false,
-      "note": "DNP C203/C204 value exceeds Si5351A external crystal load cap limits (#115)."
+      "verified": true,
+      "note": "DNP C203/C204 value exceeds Si5351A external crystal load cap limits (#115).",
+      "sources": {
+        "lcsc": "https://www.lcsc.com/product-detail/C1647.html",
+        "jlcpcb": "https://jlcpcb.com/partdetail/C1647",
+        "manufacturer_datasheet": "docs/reference/part-specs/samsung-CL-MLCC-catalog.pdf"
+      }
     },
     "C1653": {
       "mpn": "CL10C220JB8NNNC",
@@ -38,7 +52,12 @@
       "value": "22pF",
       "footprint": "Capacitor_SMD:C_0603_1608Metric",
       "datasheet": "samsung-CL-MLCC-catalog.pdf",
-      "verified": false
+      "verified": true,
+      "sources": {
+        "lcsc": "https://www.lcsc.com/product-detail/C1653.html",
+        "jlcpcb": "https://jlcpcb.com/partdetail/C1653",
+        "manufacturer_datasheet": "docs/reference/part-specs/samsung-CL-MLCC-catalog.pdf"
+      }
     },
     "C1663": {
       "mpn": "CL10C330JB8NNNC",
@@ -47,7 +66,12 @@
       "value": "33pF",
       "footprint": "Capacitor_SMD:C_0603_1608Metric",
       "datasheet": "samsung-CL-MLCC-catalog.pdf",
-      "verified": false
+      "verified": true,
+      "sources": {
+        "lcsc": "https://www.lcsc.com/product-detail/C1663.html",
+        "jlcpcb": "https://jlcpcb.com/partdetail/C1663",
+        "manufacturer_datasheet": "docs/reference/part-specs/samsung-CL-MLCC-catalog.pdf"
+      }
     },
     "C1671": {
       "mpn": "CL10C470JB8NNNC",
@@ -56,7 +80,12 @@
       "value": "47pF",
       "footprint": "Capacitor_SMD:C_0603_1608Metric",
       "datasheet": "samsung-CL-MLCC-catalog.pdf",
-      "verified": false
+      "verified": true,
+      "sources": {
+        "lcsc": "https://www.lcsc.com/product-detail/C1671.html",
+        "jlcpcb": "https://jlcpcb.com/partdetail/C1671",
+        "manufacturer_datasheet": "docs/reference/part-specs/samsung-CL-MLCC-catalog.pdf"
+      }
     },
     "C2286": {
       "mpn": "KT-0603R",
@@ -66,8 +95,13 @@
       "footprint": "LED_SMD:LED_0603_1608Metric",
       "datasheet": "C2286-KT-0603R.pdf",
       "datasheet_exact": false,
-      "verified": false,
-      "note": "Stored PDF titles '(0603-0.6 red)' without printing KT-0603R; confirm MPN and cathode orientation in assembly preview (#108)."
+      "verified": true,
+      "note": "LCSC and JLCPCB list KT-0603R. Stored PDF is the 0603-0.6 red LED sheet: dominant 615-630 nm, peak 625-645 nm, Vf 1.8-2.4 V. LCSC lists both peak 645 nm and wavelength 615-630 nm, matching those two datasheet fields.",
+      "sources": {
+        "lcsc": "https://www.lcsc.com/product-detail/C2286.html",
+        "jlcpcb": "https://jlcpcb.com/partdetail/C2286",
+        "manufacturer_datasheet": "docs/reference/part-specs/C2286-KT-0603R.pdf"
+      }
     },
     "C4184": {
       "mpn": "0603WAF2002T5E",
@@ -76,7 +110,12 @@
       "value": "20k",
       "footprint": "Resistor_SMD:R_0603_1608Metric",
       "datasheet": "uni-royal-0603WAF.pdf",
-      "verified": false
+      "verified": true,
+      "sources": {
+        "lcsc": "https://www.lcsc.com/product-detail/C4184.html",
+        "jlcpcb": "https://jlcpcb.com/partdetail/C4184",
+        "manufacturer_datasheet": "docs/reference/part-specs/uni-royal-0603WAF.pdf"
+      }
     },
     "C7302": {
       "mpn": "MC3361BPG-S16-R",
@@ -85,7 +124,12 @@
       "value": "MC3361BPG-S16-R",
       "footprint": "Package_SO:SOIC-16_3.9x9.9mm_P1.27mm",
       "datasheet": "C7302-MC3361BPG-S16-R.pdf",
-      "verified": false
+      "verified": true,
+      "sources": {
+        "lcsc": "https://www.lcsc.com/product-detail/C7302.html",
+        "jlcpcb": "https://jlcpcb.com/partdetail/C7302",
+        "manufacturer_datasheet": "docs/reference/part-specs/C7302-MC3361BPG-S16-R.pdf"
+      }
     },
     "C10426": {
       "mpn": "SN74LVC1G3157DBVR",
@@ -94,7 +138,12 @@
       "value": "SN74LVC1G3157",
       "footprint": "Package_TO_SOT_SMD:SOT-23-6",
       "datasheet": "C10426-SN74LVC1G3157DBVR.pdf",
-      "verified": false
+      "verified": true,
+      "sources": {
+        "lcsc": "https://www.lcsc.com/product-detail/C10426.html",
+        "jlcpcb": "https://jlcpcb.com/partdetail/C10426",
+        "manufacturer_datasheet": "docs/reference/part-specs/C10426-SN74LVC1G3157DBVR.pdf"
+      }
     },
     "C14663": {
       "mpn": "CC0603KRX7R9BB104",
@@ -103,7 +152,12 @@
       "value": "100nF",
       "footprint": "Capacitor_SMD:C_0603_1608Metric",
       "datasheet": "C14663-CC0603KRX7R9BB104.pdf",
-      "verified": false
+      "verified": true,
+      "sources": {
+        "lcsc": "https://www.lcsc.com/product-detail/C14663.html",
+        "jlcpcb": "https://jlcpcb.com/partdetail/C14663",
+        "manufacturer_datasheet": "docs/reference/part-specs/C14663-CC0603KRX7R9BB104.pdf"
+      }
     },
     "C14858": {
       "mpn": "CL10C101JB8NNNC",
@@ -112,7 +166,12 @@
       "value": "100pF",
       "footprint": "Capacitor_SMD:C_0603_1608Metric",
       "datasheet": "samsung-CL-MLCC-catalog.pdf",
-      "verified": false
+      "verified": true,
+      "sources": {
+        "lcsc": "https://www.lcsc.com/product-detail/C14858.html",
+        "jlcpcb": "https://jlcpcb.com/partdetail/C14858",
+        "manufacturer_datasheet": "docs/reference/part-specs/samsung-CL-MLCC-catalog.pdf"
+      }
     },
     "C15849": {
       "mpn": "CL10A105KB8NNNC",
@@ -121,7 +180,12 @@
       "value": "1uF",
       "footprint": "Capacitor_SMD:C_0603_1608Metric",
       "datasheet": "samsung-CL-MLCC-catalog.pdf",
-      "verified": false
+      "verified": true,
+      "sources": {
+        "lcsc": "https://www.lcsc.com/product-detail/C15849.html",
+        "jlcpcb": "https://jlcpcb.com/partdetail/C15849",
+        "manufacturer_datasheet": "docs/reference/part-specs/samsung-CL-MLCC-catalog.pdf"
+      }
     },
     "C15850": {
       "mpn": "CL21A106KAYNNNE",
@@ -130,7 +194,12 @@
       "value": "10uF0805",
       "footprint": "Capacitor_SMD:C_0805_2012Metric",
       "datasheet": "samsung-CL-MLCC-catalog.pdf",
-      "verified": false
+      "verified": true,
+      "sources": {
+        "lcsc": "https://www.lcsc.com/product-detail/C15850.html",
+        "jlcpcb": "https://jlcpcb.com/partdetail/C15850",
+        "manufacturer_datasheet": "docs/reference/part-specs/samsung-CL-MLCC-catalog.pdf"
+      }
     },
     "C19702": {
       "mpn": "CL10A106KP8NNNC",
@@ -141,7 +210,12 @@
       "datasheet": "samsung-CL-MLCC-catalog.pdf",
       "datasheet_exact": false,
       "verified": false,
-      "note": "Stored 2015 catalog lists CL10A106MP8NNN (+/-20%) rather than KP8NNNC (+/-10%); confirm current datasheet online (#108)."
+      "note": "LCSC and JLCPCB list CL10A106KP8NNNC as 10uF +/-10% 10V X5R 0603, but the stored Samsung catalog lists CL10A106MP8NNN (+/-20%) and does not name CL10A106KP8NNNC. Left unverified pending a manufacturer sheet that names this MPN (#108).",
+      "sources": {
+        "lcsc": "https://www.lcsc.com/product-detail/C19702.html",
+        "jlcpcb": "https://jlcpcb.com/partdetail/C19702",
+        "manufacturer_datasheet": "docs/reference/part-specs/samsung-CL-MLCC-catalog.pdf"
+      }
     },
     "C20526": {
       "mpn": "MMBT3904",
@@ -150,7 +224,12 @@
       "value": "MMBT3904",
       "footprint": "Package_TO_SOT_SMD:SOT-23",
       "datasheet": "C20526-MMBT3904.pdf",
-      "verified": false
+      "verified": true,
+      "sources": {
+        "lcsc": "https://www.lcsc.com/product-detail/C20526.html",
+        "jlcpcb": "https://jlcpcb.com/partdetail/C20526",
+        "manufacturer_datasheet": "docs/reference/part-specs/C20526-MMBT3904.pdf"
+      }
     },
     "C21189": {
       "mpn": "0603WAF0000T5E",
@@ -159,7 +238,12 @@
       "value": "0R",
       "footprint": "Resistor_SMD:R_0603_1608Metric",
       "datasheet": "C21189-0603WAF0000T5E.pdf",
-      "verified": false
+      "verified": true,
+      "sources": {
+        "lcsc": "https://www.lcsc.com/product-detail/C21189.html",
+        "jlcpcb": "https://jlcpcb.com/partdetail/C21189",
+        "manufacturer_datasheet": "docs/reference/part-specs/C21189-0603WAF0000T5E.pdf"
+      }
     },
     "C21190": {
       "mpn": "0603WAF1001T5E",
@@ -168,7 +252,12 @@
       "value": "1k",
       "footprint": "Resistor_SMD:R_0603_1608Metric",
       "datasheet": "uni-royal-0603WAF.pdf",
-      "verified": false
+      "verified": true,
+      "sources": {
+        "lcsc": "https://www.lcsc.com/product-detail/C21190.html",
+        "jlcpcb": "https://jlcpcb.com/partdetail/C21190",
+        "manufacturer_datasheet": "docs/reference/part-specs/uni-royal-0603WAF.pdf"
+      }
     },
     "C22775": {
       "mpn": "0603WAF1000T5E",
@@ -177,7 +266,12 @@
       "value": "100R",
       "footprint": "Resistor_SMD:R_0603_1608Metric",
       "datasheet": "uni-royal-0603WAF.pdf",
-      "verified": false
+      "verified": true,
+      "sources": {
+        "lcsc": "https://www.lcsc.com/product-detail/C22775.html",
+        "jlcpcb": "https://jlcpcb.com/partdetail/C22775",
+        "manufacturer_datasheet": "docs/reference/part-specs/uni-royal-0603WAF.pdf"
+      }
     },
     "C22808": {
       "mpn": "0603WAF1500T5E",
@@ -186,7 +280,12 @@
       "value": "150R",
       "footprint": "Resistor_SMD:R_0603_1608Metric",
       "datasheet": "uni-royal-0603WAF.pdf",
-      "verified": false
+      "verified": true,
+      "sources": {
+        "lcsc": "https://www.lcsc.com/product-detail/C22808.html",
+        "jlcpcb": "https://jlcpcb.com/partdetail/C22808",
+        "manufacturer_datasheet": "docs/reference/part-specs/uni-royal-0603WAF.pdf"
+      }
     },
     "C22843": {
       "mpn": "0603WAF1501T5E",
@@ -195,7 +294,12 @@
       "value": "1.5k",
       "footprint": "Resistor_SMD:R_0603_1608Metric",
       "datasheet": "uni-royal-0603WAF.pdf",
-      "verified": false
+      "verified": true,
+      "sources": {
+        "lcsc": "https://www.lcsc.com/product-detail/C22843.html",
+        "jlcpcb": "https://jlcpcb.com/partdetail/C22843",
+        "manufacturer_datasheet": "docs/reference/part-specs/uni-royal-0603WAF.pdf"
+      }
     },
     "C23138": {
       "mpn": "0603WAF3300T5E",
@@ -204,7 +308,12 @@
       "value": "330R",
       "footprint": "Resistor_SMD:R_0603_1608Metric",
       "datasheet": "uni-royal-0603WAF.pdf",
-      "verified": false
+      "verified": true,
+      "sources": {
+        "lcsc": "https://www.lcsc.com/product-detail/C23138.html",
+        "jlcpcb": "https://jlcpcb.com/partdetail/C23138",
+        "manufacturer_datasheet": "docs/reference/part-specs/uni-royal-0603WAF.pdf"
+      }
     },
     "C23162": {
       "mpn": "0603WAF4701T5E",
@@ -213,7 +322,12 @@
       "value": "4.7k",
       "footprint": "Resistor_SMD:R_0603_1608Metric",
       "datasheet": "uni-royal-0603WAF.pdf",
-      "verified": false
+      "verified": true,
+      "sources": {
+        "lcsc": "https://www.lcsc.com/product-detail/C23162.html",
+        "jlcpcb": "https://jlcpcb.com/partdetail/C23162",
+        "manufacturer_datasheet": "docs/reference/part-specs/uni-royal-0603WAF.pdf"
+      }
     },
     "C23231": {
       "mpn": "0603WAF6802T5E",
@@ -222,7 +336,12 @@
       "value": "68k",
       "footprint": "Resistor_SMD:R_0603_1608Metric",
       "datasheet": "uni-royal-0603WAF.pdf",
-      "verified": false
+      "verified": true,
+      "sources": {
+        "lcsc": "https://www.lcsc.com/product-detail/C23231.html",
+        "jlcpcb": "https://jlcpcb.com/partdetail/C23231",
+        "manufacturer_datasheet": "docs/reference/part-specs/uni-royal-0603WAF.pdf"
+      }
     },
     "C25803": {
       "mpn": "0603WAF1003T5E",
@@ -231,7 +350,12 @@
       "value": "100k",
       "footprint": "Resistor_SMD:R_0603_1608Metric",
       "datasheet": "uni-royal-0603WAF.pdf",
-      "verified": false
+      "verified": true,
+      "sources": {
+        "lcsc": "https://www.lcsc.com/product-detail/C25803.html",
+        "jlcpcb": "https://jlcpcb.com/partdetail/C25803",
+        "manufacturer_datasheet": "docs/reference/part-specs/uni-royal-0603WAF.pdf"
+      }
     },
     "C25804": {
       "mpn": "0603WAF1002T5E",
@@ -240,7 +364,12 @@
       "value": "10k",
       "footprint": "Resistor_SMD:R_0603_1608Metric",
       "datasheet": "uni-royal-0603WAF.pdf",
-      "verified": false
+      "verified": true,
+      "sources": {
+        "lcsc": "https://www.lcsc.com/product-detail/C25804.html",
+        "jlcpcb": "https://jlcpcb.com/partdetail/C25804",
+        "manufacturer_datasheet": "docs/reference/part-specs/uni-royal-0603WAF.pdf"
+      }
     },
     "C25819": {
       "mpn": "0603WAF4702T5E",
@@ -249,7 +378,12 @@
       "value": "47k",
       "footprint": "Resistor_SMD:R_0603_1608Metric",
       "datasheet": "uni-royal-0603WAF.pdf",
-      "verified": false
+      "verified": true,
+      "sources": {
+        "lcsc": "https://www.lcsc.com/product-detail/C25819.html",
+        "jlcpcb": "https://jlcpcb.com/partdetail/C25819",
+        "manufacturer_datasheet": "docs/reference/part-specs/uni-royal-0603WAF.pdf"
+      }
     },
     "C27675": {
       "mpn": "CL10C221JB8NNNC",
@@ -258,7 +392,12 @@
       "value": "220pF",
       "footprint": "Capacitor_SMD:C_0603_1608Metric",
       "datasheet": "samsung-CL-MLCC-catalog.pdf",
-      "verified": false
+      "verified": true,
+      "sources": {
+        "lcsc": "https://www.lcsc.com/product-detail/C27675.html",
+        "jlcpcb": "https://jlcpcb.com/partdetail/C27675",
+        "manufacturer_datasheet": "docs/reference/part-specs/samsung-CL-MLCC-catalog.pdf"
+      }
     },
     "C28262": {
       "mpn": "CL10C680JB8NNNC",
@@ -267,7 +406,12 @@
       "value": "68pF",
       "footprint": "Capacitor_SMD:C_0603_1608Metric",
       "datasheet": "samsung-CL-MLCC-catalog.pdf",
-      "verified": false
+      "verified": true,
+      "sources": {
+        "lcsc": "https://www.lcsc.com/product-detail/C28262.html",
+        "jlcpcb": "https://jlcpcb.com/partdetail/C28262",
+        "manufacturer_datasheet": "docs/reference/part-specs/samsung-CL-MLCC-catalog.pdf"
+      }
     },
     "C47546": {
       "mpn": "BAT54S,215",
@@ -276,7 +420,12 @@
       "value": "BAT54S",
       "footprint": "Package_TO_SOT_SMD:SOT-23",
       "datasheet": "C47546-BAT54S215.pdf",
-      "verified": false
+      "verified": true,
+      "sources": {
+        "lcsc": "https://www.lcsc.com/product-detail/C47546.html",
+        "jlcpcb": "https://jlcpcb.com/partdetail/C47546",
+        "manufacturer_datasheet": "docs/reference/part-specs/C47546-BAT54S215.pdf"
+      }
     },
     "C57112": {
       "mpn": "0603B103K500NT",
@@ -285,7 +434,12 @@
       "value": "10nF",
       "footprint": "Capacitor_SMD:C_0603_1608Metric",
       "datasheet": "fh-general-MLCC.pdf",
-      "verified": false
+      "verified": true,
+      "sources": {
+        "lcsc": "https://www.lcsc.com/product-detail/C57112.html",
+        "jlcpcb": "https://jlcpcb.com/partdetail/C57112",
+        "manufacturer_datasheet": "docs/reference/part-specs/fh-general-MLCC.pdf"
+      }
     },
     "C70582": {
       "mpn": "X322525MMB4SI",
@@ -296,7 +450,12 @@
       "datasheet": "yxc-YSX321SL.pdf",
       "datasheet_exact": false,
       "verified": false,
-      "note": "Stored yxc-YSX321SL.pdf is a series sheet without X322525MMB4SI; confirm 10pF CL and ppm tolerance online (#108)."
+      "note": "LCSC and JLCPCB list X322525MMB4SI as 25MHz +/-10ppm 10pF SMD3225-4P. The stored YSX321SL series sheet and YXC series page list 10pF/20pF/specify and do not name X322525MMB4SI. Left unverified (#108).",
+      "sources": {
+        "lcsc": "https://www.lcsc.com/product-detail/C70582.html",
+        "jlcpcb": "https://jlcpcb.com/partdetail/C70582",
+        "manufacturer_datasheet": "docs/reference/part-specs/yxc-YSX321SL.pdf"
+      }
     },
     "C82942": {
       "mpn": "ME6211C33M5G-N",
@@ -305,7 +464,12 @@
       "value": "ME6211C33M5G-N",
       "footprint": "Package_TO_SOT_SMD:SOT-23-5",
       "datasheet": "C82942-ME6211C33M5G-N.pdf",
-      "verified": false
+      "verified": true,
+      "sources": {
+        "lcsc": "https://www.lcsc.com/product-detail/C82942.html",
+        "jlcpcb": "https://jlcpcb.com/partdetail/C82942",
+        "manufacturer_datasheet": "docs/reference/part-specs/C82942-ME6211C33M5G-N.pdf"
+      }
     },
     "C116490": {
       "mpn": "MCP6001T-I/OT",
@@ -314,7 +478,12 @@
       "value": "MCP6001T-I/OT",
       "footprint": "Package_TO_SOT_SMD:SOT-23-5",
       "datasheet": "C116490-MCP6001T-I-OT.pdf",
-      "verified": false
+      "verified": true,
+      "sources": {
+        "lcsc": "https://www.lcsc.com/product-detail/C116490.html",
+        "jlcpcb": "https://jlcpcb.com/partdetail/C116490",
+        "manufacturer_datasheet": "docs/reference/part-specs/C116490-MCP6001T-I-OT.pdf"
+      }
     },
     "C124184": {
       "mpn": "0603CG181J500NT",
@@ -323,7 +492,12 @@
       "value": "180pF",
       "footprint": "Capacitor_SMD:C_0603_1608Metric",
       "datasheet": "fh-general-MLCC.pdf",
-      "verified": false
+      "verified": true,
+      "sources": {
+        "lcsc": "https://www.lcsc.com/product-detail/C124184.html",
+        "jlcpcb": "https://jlcpcb.com/partdetail/C124184",
+        "manufacturer_datasheet": "docs/reference/part-specs/fh-general-MLCC.pdf"
+      }
     },
     "C163508": {
       "mpn": "CL10C102JB8NNNC",
@@ -332,8 +506,13 @@
       "value": "1nF",
       "footprint": "Capacitor_SMD:C_0603_1608Metric",
       "datasheet": "samsung-CL-MLCC-catalog.pdf",
-      "verified": false,
-      "note": "Shares '1nF' value/comment with X7R capacitor C1588 (#113)."
+      "verified": true,
+      "note": "Shares '1nF' value/comment with X7R capacitor C1588 (#113).",
+      "sources": {
+        "lcsc": "https://www.lcsc.com/product-detail/C163508.html",
+        "jlcpcb": "https://jlcpcb.com/partdetail/C163508",
+        "manufacturer_datasheet": "docs/reference/part-specs/samsung-CL-MLCC-catalog.pdf"
+      }
     },
     "C395005": {
       "mpn": "CMP160808UE1R0MT",
@@ -342,8 +521,13 @@
       "value": "1uH",
       "footprint": "Inductor_SMD:L_0603_1608Metric",
       "datasheet": "C395005-CMP160808UE1R0MT.pdf",
-      "verified": false,
-      "note": "+/-20% ferrite power inductor on Variant C 27.195MHz RX_IN shunt (#112)."
+      "verified": true,
+      "note": "LCSC and JLCPCB list CMP160808UE1R0MT 1.0uH +/-20% 0603 power inductor. Datasheet gives 75 MHz min SRF and no Q at 27 MHz. No orderable 1uH 0603 replacement with a very similar spec and specified Q at 27 MHz was confirmed (#112).",
+      "sources": {
+        "lcsc": "https://www.lcsc.com/product-detail/C395005.html",
+        "jlcpcb": "https://jlcpcb.com/partdetail/C395005",
+        "manufacturer_datasheet": "docs/reference/part-specs/C395005-CMP160808UE1R0MT.pdf"
+      }
     },
     "C502010": {
       "mpn": "MLJ1608WR33JT000",
@@ -352,7 +536,12 @@
       "value": "330nH",
       "footprint": "Inductor_SMD:L_0603_1608Metric",
       "datasheet": "C502010-MLJ1608WR33JT000.pdf",
-      "verified": false
+      "verified": true,
+      "sources": {
+        "lcsc": "https://www.lcsc.com/product-detail/C502010.html",
+        "jlcpcb": "https://jlcpcb.com/partdetail/C502010",
+        "manufacturer_datasheet": "docs/reference/part-specs/C502010-MLJ1608WR33JT000.pdf"
+      }
     },
     "C504891": {
       "mpn": "SI5351A-B-GTR",
@@ -361,7 +550,12 @@
       "value": "SI5351A-B-GTR",
       "footprint": "Package_SO:MSOP-10_3x3mm_P0.5mm",
       "datasheet": "C504891-SI5351A-B-GTR.pdf",
-      "verified": false
+      "verified": true,
+      "sources": {
+        "lcsc": "https://www.lcsc.com/product-detail/C504891.html",
+        "jlcpcb": "https://jlcpcb.com/partdetail/C504891",
+        "manufacturer_datasheet": "docs/reference/part-specs/C504891-SI5351A-B-GTR.pdf"
+      }
     },
     "C724310": {
       "mpn": "YP0403-681M",
@@ -370,8 +564,13 @@
       "value": "680uH",
       "footprint": "dogtra:L_4.5x4.0mm",
       "datasheet": "C724310-YP0403-681M.pdf",
-      "verified": false,
-      "note": "+/-20% tolerance shifts 455kHz quadrature tank and land pattern F=4.5mm disagrees with dogtra:L_4.5x4.0mm (#114)."
+      "verified": true,
+      "note": "LCSC and JLCPCB list YP0403-681M 680uH +/-20% SMD 4.5x4mm. Datasheet land pattern F=4.5 mm disagrees with dogtra:L_4.5x4.0mm. No orderable 680uH replacement with a matching land pattern was confirmed (#114).",
+      "sources": {
+        "lcsc": "https://www.lcsc.com/product-detail/C724310.html",
+        "jlcpcb": "https://jlcpcb.com/partdetail/C724310",
+        "manufacturer_datasheet": "docs/reference/part-specs/C724310-YP0403-681M.pdf"
+      }
     },
     "C2921054": {
       "mpn": "WI0603LD4R7KST-C-HF",
@@ -380,8 +579,13 @@
       "value": "4.7uH",
       "footprint": "Inductor_SMD:L_0603_1608Metric",
       "datasheet": "C2921054-WI0603LD4R7KST-C-HF.pdf",
-      "verified": false,
-      "note": "+/-10% tolerance shifts 10.7MHz quadrature tank and 1.02mm pad width exceeds L_0603_1608Metric (#116)."
+      "verified": true,
+      "note": "LCSC and JLCPCB list WI0603LD4R7KST-C-HF 4.7uH +/-10% 0603. Datasheet pad width 1.02 mm exceeds L_0603_1608Metric 0.95 mm. No orderable tighter-tolerance 4.7uH 0603 with a matching land pattern was confirmed (#116).",
+      "sources": {
+        "lcsc": "https://www.lcsc.com/product-detail/C2921054.html",
+        "jlcpcb": "https://jlcpcb.com/partdetail/C2921054",
+        "manufacturer_datasheet": "docs/reference/part-specs/C2921054-WI0603LD4R7KST-C-HF.pdf"
+      }
     },
     "C2991685": {
       "mpn": "0603CG331J101NT",
@@ -391,7 +595,12 @@
       "footprint": "Capacitor_SMD:C_0603_1608Metric",
       "datasheet": "fh-general-MLCC.pdf",
       "datasheet_exact": false,
-      "verified": false
+      "verified": true,
+      "sources": {
+        "lcsc": "https://www.lcsc.com/product-detail/C2991685.html",
+        "jlcpcb": "https://jlcpcb.com/partdetail/C2991685",
+        "manufacturer_datasheet": "docs/reference/part-specs/fh-general-MLCC.pdf"
+      }
     },
     "C3273268": {
       "mpn": "JZ400HV",
@@ -400,7 +609,12 @@
       "value": "8-40pF",
       "footprint": "Capacitor_SMD:C_Trimmer_Voltronics_JZ",
       "datasheet": "C3273268-JZ400HV.pdf",
-      "verified": false
+      "verified": true,
+      "sources": {
+        "lcsc": "https://www.lcsc.com/product-detail/C3273268.html",
+        "jlcpcb": "https://jlcpcb.com/partdetail/C3273268",
+        "manufacturer_datasheet": "docs/reference/part-specs/C3273268-JZ400HV.pdf"
+      }
     },
     "C7501268": {
       "mpn": "ZX-PZ2.54-1-12PZZ",
@@ -409,7 +623,12 @@
       "value": "ESP32-C3 3V3",
       "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x12_P2.54mm_Vertical",
       "datasheet": "C7501268-ZX-PZ2.54-1-12PZZ.pdf",
-      "verified": false
+      "verified": true,
+      "sources": {
+        "lcsc": "https://www.lcsc.com/product-detail/C7501268.html",
+        "jlcpcb": "https://jlcpcb.com/partdetail/C7501268",
+        "manufacturer_datasheet": "docs/reference/part-specs/C7501268-ZX-PZ2.54-1-12PZZ.pdf"
+      }
     },
     "C19186009": {
       "mpn": "HCCD1-455.000-CDBC28L",
@@ -420,7 +639,12 @@
       "datasheet": "C19186009-HCCD1-455.000-CDBC28L.pdf",
       "datasheet_exact": false,
       "verified": false,
-      "note": "Collinear pads disagree with HCCD1 triangular SMD drawing; CDBC28L absent from stored PDF; +/-4kHz BW narrower than 8.27kHz (#111, #15)."
+      "note": "LCSC and JLCPCB listings of C19186009 agree: HCCD1-455.000-CDBC28L, SMD-3P 6.2x6mm, 455kHz, 4kHz. Product photo shows three terminals in a triangular layout. Board footprint dogtra:CF_SMD_3P_6.2x6.0mm places three collinear pads and does not match that layout. No exact-part drawing names CDBC28L (#111).",
+      "sources": {
+        "lcsc": "https://www.lcsc.com/product-detail/C19186009.html",
+        "jlcpcb": "https://jlcpcb.com/partdetail/C19186009",
+        "manufacturer_datasheet": "docs/reference/part-specs/C19186009-HCCD1-455.000-CDBC28L.pdf"
+      }
     },
     "C19191232": {
       "mpn": "HCCF3-10.700-LTCVS3L",
@@ -431,7 +655,12 @@
       "datasheet": "C19191232-HCCF3-10.700-LTCVS3L.pdf",
       "datasheet_exact": false,
       "verified": false,
-      "note": "Stored HCCF3 PDF covers both 3P 7.0x3.0mm and 4P 3.45x3.10mm without naming LTCVS3L (#110)."
+      "note": "LCSC and JLCPCB listings of C19191232 agree: HCCF3-10.700-LTCVS3L, SMD-3P 7x3mm, 10.7MHz, 180kHz, 4dB. Product photo shows a 3-terminal 7x3mm body marked S3, matching dogtra:CF_SMD_3P_7.0x3.0mm. No exact-part datasheet names LTCVS3L; stored HCCF3 series sheet still covers both 3P and 4P packages (#110).",
+      "sources": {
+        "lcsc": "https://www.lcsc.com/product-detail/C19191232.html",
+        "jlcpcb": "https://jlcpcb.com/partdetail/C19191232",
+        "manufacturer_datasheet": "docs/reference/part-specs/C19191232-HCCF3-10.700-LTCVS3L.pdf"
+      }
     },
     "C27985187": {
       "mpn": "HC-PZ254-11.5L-1x2PZ",
@@ -440,7 +669,12 @@
       "value": "5V IN",
       "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical",
       "datasheet": "C27985187-HC-PZ254-11.5L-1x2PZ.pdf",
-      "verified": false
+      "verified": true,
+      "sources": {
+        "lcsc": "https://www.lcsc.com/product-detail/C27985187.html",
+        "jlcpcb": "https://jlcpcb.com/partdetail/C27985187",
+        "manufacturer_datasheet": "docs/reference/part-specs/C27985187-HC-PZ254-11.5L-1x2PZ.pdf"
+      }
     },
     "C55862935": {
       "mpn": "HCCF2-455.000-LTCAUL",
@@ -449,7 +683,21 @@
       "value": "HCCF2-455 17.5kHz",
       "footprint": "dogtra:CF_LTC455U_3P",
       "datasheet": "C55862935-HCCF2-455.000-LTCAUL.pdf",
-      "verified": false
+      "verified": true,
+      "sources": {
+        "lcsc": "https://www.lcsc.com/product-detail/C55862935.html",
+        "jlcpcb": "https://jlcpcb.com/partdetail/C55862935",
+        "manufacturer_datasheet": "docs/reference/part-specs/C55862935-HCCF2-455.000-LTCAUL.pdf"
+      },
+      "note": "Exact-part datasheet names HCCF2-455.000-LTCAUL. Catalog SMD-4P field conflicts with the 3-pin drawing and photo; conflict recorded and resolved.",
+      "conflict": {
+        "sources": {
+          "lcsc": "Catalog package field SMD-4P, 6.5x6mm; product photo of C55862935 shows three terminals.",
+          "jlcpcb": "Catalog package field SMD-4P, 6.5x6mm.",
+          "manufacturer_datasheet": "HCCF2-455.000-LTCAUL drawing shows 3 pins (1 input, 2 output, 3 ground) and size 6.5x6.0x4.0 mm."
+        },
+        "resolution": "Treat C55862935 as the 3-pin 6.5x6.0 mm filter named on the exact-part datasheet and shown in the LCSC product photo. The LCSC/JLCPCB SMD-4P package field is a catalog error. Board footprint dogtra:CF_LTC455U_3P matches the 3-pin drawing."
+      }
     }
   },
   "blacklist": {
