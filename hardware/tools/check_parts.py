@@ -762,6 +762,9 @@ def render_parts_md(registry: dict[str, Any], all_vkeys: list[str], sch_all: dic
             details.append("Sources: " + ", ".join(str(s) for s in raw_sources))
         if isinstance(p.get("conflict"), dict) and p["conflict"].get("resolution"):
             details.append(f"Conflict resolved: {p['conflict']['resolution']}")
+            csources = p["conflict"].get("sources")
+            if isinstance(csources, dict) and csources:
+                details.append("Conflict sources: " + "; ".join(f"{k}: {v}" for k, v in csources.items()))
         if p.get("note"):
             details.append(str(p["note"]).strip())
         lines.append(
