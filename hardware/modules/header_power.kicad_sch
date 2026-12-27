@@ -3997,7 +3997,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "Part_Status" "unverified, conflict-note"
+		(property "Part_Status" "unverified, flagged"
 			(at 292.1 38.1 0)
 			(hide yes)
 			(show_name no)
@@ -4006,7 +4006,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "Part_Note" "Conflict resolved: C1002 is a JLCPCB SMT library-only part number; verify against JLCPCB SMT parts library and Sunlord GZ series datasheet rather than LCSC retail search."
+		(property "Part_Note" "Flag (#108): C1002 has no LCSC retail product page (JLCPCB SMT library-only listing); verify against JLCPCB SMT parts library and Sunlord GZ series datasheet during online check."
 			(at 292.1 38.1 0)
 			(hide yes)
 			(show_name no)
@@ -4109,7 +4109,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "Part_Status" "unverified, conflict-note"
+		(property "Part_Status" "unverified, flagged"
 			(at 355.6 38.1 0)
 			(hide yes)
 			(show_name no)
@@ -4118,7 +4118,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "Part_Note" "Conflict resolved: C1002 is a JLCPCB SMT library-only part number; verify against JLCPCB SMT parts library and Sunlord GZ series datasheet rather than LCSC retail search."
+		(property "Part_Note" "Flag (#108): C1002 has no LCSC retail product page (JLCPCB SMT library-only listing); verify against JLCPCB SMT parts library and Sunlord GZ series datasheet during online check."
 			(at 355.6 38.1 0)
 			(hide yes)
 			(show_name no)

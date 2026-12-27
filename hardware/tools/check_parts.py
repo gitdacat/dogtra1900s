@@ -7,11 +7,11 @@ conflicts, local audit flags, and blacklisted parts across Dogtra 1900S
 capture-board variants.
 
 Subcommands:
-  check      Validate hardware/parts.json, schematics, BOM CSVs, local
-             datasheets, and synced use-site metadata (default).
+  check      Validate hardware/parts.json, schematics, PCB footprints, BOM CSVs,
+             local datasheets, and synced use-site metadata (default).
   sync       Write canonical hidden properties (MPN, Part_Status, Part_Note)
-             into .kicad_sch symbols and update the generated registry tables
-             in hardware/parts.md.
+             into .kicad_sch symbols and .kicad_pcb footprints, and update the
+             generated registry tables in hardware/parts.md.
   blacklist  Mark an LCSC number (or MPN) as blacklisted in hardware/parts.json.
   show       Inspect canonical specs, use sites, conflicts, flags, or blacklist
              status for an LCSC number, reference designator, or MPN.
@@ -24,6 +24,7 @@ import csv
 import json
 import re
 import sys
+import uuid
 from collections import defaultdict
 from dataclasses import dataclass
 from pathlib import Path
@@ -43,9 +44,11 @@ VALID_ONLINE_STATUSES = {
     "conflict_unresolved",
 }
 VALID_DATASHEET_MATCHES = {"exact", "series", "missing"}
+LOCAL_ONLY_SOURCES = {"local_datasheet"}
 LCSC_RE = re.compile(r"^C[0-9]+$")
 NON_PART_REF_PREFIXES = ("TP", "AE", "H", "#")
 SYNCED_PROPS = ("MPN", "Part_Status", "Part_Note")
+USE_SITE_SYNCED_PROPS = ("Part_Status", "Part_Note")
 
 BEGIN_MARKER = "<!-- BEGIN GENERATED PART REGISTRY (managed by hardware/tools/check_parts.py sync) -->"
 END_MARKER = "<!-- END GENERATED PART REGISTRY -->"
@@ -91,6 +94,28 @@ class SchSymbol:
     dnp: bool
     in_bom: bool
     at_xy: tuple[str, str]
+    prop_spans: dict[str, tuple[int, int]]
+    last_prop_end: int
+    prop_indent: str
+
+
+@dataclass
+class PcbFootprint:
+    pcb_path: Path
+    start: int
+    end: int
+    fp_id: str
+    layer: str
+    fp_uuid: str
+    ref: str
+    value: str
+    lcsc: str
+    has_lcsc_prop: bool
+    mpn: str
+    part_status: str
+    part_note: str
+    dnp: bool
+    exclude_from_bom: bool
     prop_spans: dict[str, tuple[int, int]]
     last_prop_end: int
     prop_indent: str
@@ -330,6 +355,94 @@ def parse_schematic_symbols(sch_path: Path, module: str) -> list[SchSymbol]:
     return parse_schematic_symbols_from_text(sch_path.read_text(encoding="utf-8"), sch_path, module)
 
 
+def parse_pcb_footprints_from_text(text: str, pcb_path: Path) -> list[PcbFootprint]:
+    """Parse placed footprint instances from KiCad 10 `.kicad_pcb` text."""
+    root_start = text.find("(")
+    if root_start < 0:
+        raise ValueError(f"Empty or invalid PCB file: {pcb_path}")
+    root_end = _find_matching_paren(text, root_start)
+
+    footprints: list[PcbFootprint] = []
+    for c_start, c_end, head in _iter_direct_children(text, root_start, root_end):
+        if head != "footprint":
+            continue
+        fp_toks = _scan_sexp_tokens(text, c_start, c_end, limit=3)
+        fp_id = fp_toks[1][0] if len(fp_toks) >= 2 else ""
+
+        props: dict[str, str] = {}
+        prop_spans: dict[str, tuple[int, int]] = {}
+        last_prop_end = c_start
+        prop_indent = "\t\t"
+        layer = "F.Cu"
+        fp_uuid = ""
+        dnp = False
+        exclude_from_bom = False
+
+        for ch_start, ch_end, ch_head in _iter_direct_children(text, c_start, c_end):
+            if ch_head == "layer":
+                toks = _scan_sexp_tokens(text, ch_start, ch_end, limit=2)
+                if len(toks) >= 2:
+                    layer = toks[1][0]
+            elif ch_head == "uuid":
+                toks = _scan_sexp_tokens(text, ch_start, ch_end, limit=2)
+                if len(toks) >= 2:
+                    fp_uuid = toks[1][0]
+            elif ch_head == "attr":
+                toks = _scan_sexp_tokens(text, ch_start, ch_end, limit=12)
+                attr_words = {t[0] for t in toks[1:]}
+                dnp = "dnp" in attr_words
+                exclude_from_bom = "exclude_from_bom" in attr_words
+            elif ch_head == "property":
+                toks = _scan_sexp_tokens(text, ch_start, ch_end, limit=4)
+                if len(toks) >= 4 and toks[1][0] == "private" and not toks[1][3]:
+                    pname, pval = toks[2][0], toks[3][0]
+                elif len(toks) >= 3:
+                    pname, pval = toks[1][0], toks[2][0]
+                else:
+                    continue
+                props[pname] = pval
+                prop_spans[pname] = (ch_start, ch_end)
+                if ch_end > last_prop_end:
+                    last_prop_end = ch_end
+                line_start = text.rfind("\n", 0, ch_start)
+                if line_start >= 0:
+                    indent_candidate = text[line_start + 1 : ch_start]
+                    if indent_candidate and indent_candidate.isspace():
+                        prop_indent = indent_candidate
+
+        ref = props.get("Reference", "")
+        if not ref or ref.startswith("#"):
+            continue
+        footprints.append(
+            PcbFootprint(
+                pcb_path=pcb_path,
+                start=c_start,
+                end=c_end,
+                fp_id=fp_id,
+                layer=layer,
+                fp_uuid=fp_uuid,
+                ref=ref,
+                value=props.get("Value", ""),
+                lcsc=props.get("LCSC", "").strip(),
+                has_lcsc_prop="LCSC" in props,
+                mpn=props.get("MPN", "").strip(),
+                part_status=props.get("Part_Status", "").strip(),
+                part_note=props.get("Part_Note", "").strip(),
+                dnp=dnp,
+                exclude_from_bom=exclude_from_bom,
+                prop_spans=prop_spans,
+                last_prop_end=last_prop_end,
+                prop_indent=prop_indent,
+            )
+        )
+    return footprints
+
+
+def parse_pcb_footprints(pcb_path: Path) -> list[PcbFootprint]:
+    """Parse placed footprint instances from a KiCad 10 `.kicad_pcb` file."""
+    return parse_pcb_footprints_from_text(pcb_path.read_text(encoding="utf-8"), pcb_path)
+
+
 def load_json(path: Path, label: str) -> dict[str, Any]:
     if not path.exists():
         raise FileNotFoundError(f"{label} not found: {path}")
@@ -374,6 +487,51 @@ def collect_variant_schematics(
             syms.extend(parsed_cache[sch_path])
         per_variant[vkey] = syms
     return per_variant
+
+
+def collect_variant_pcbs(
+    manifest: dict[str, Any],
+    hardware_dir: Path,
+    vkeys: list[str],
+) -> dict[str, list[PcbFootprint]]:
+    """Load placed footprints per variant from each variant's `.kicad_pcb`."""
+    per_variant: dict[str, list[PcbFootprint]] = {}
+    for vkey in vkeys:
+        vcfg = manifest["variants"][vkey]
+        pcb_path = hardware_dir / vcfg["folder"] / f"{vcfg['stem']}.kicad_pcb"
+        if not pcb_path.exists():
+            raise FileNotFoundError(f"PCB file not found for {vkey}: {pcb_path}")
+        per_variant[vkey] = parse_pcb_footprints(pcb_path)
+    return per_variant
+
+
+def map_schematic_variants(
+    manifest: dict[str, Any],
+    hardware_dir: Path,
+) -> dict[Path, list[str]]:
+    """Return owning variant keys for every root and module `.kicad_sch` path."""
+    owners: dict[Path, list[str]] = defaultdict(list)
+    for vkey, vcfg in manifest["variants"].items():
+        root_sch = (hardware_dir / vcfg["folder"] / f"{vcfg['stem']}.kicad_sch").resolve()
+        if root_sch.exists() and vkey not in owners[root_sch]:
+            owners[root_sch].append(vkey)
+        for mname in vcfg["modules"]:
+            sch_path = (hardware_dir / manifest["modules"][mname]["sch_file"]).resolve()
+            if vkey not in owners[sch_path]:
+                owners[sch_path].append(vkey)
+    return dict(owners)
+
+
+def _footprint_matches(pcb_fp_id: str, expected_fp: str) -> bool:
+    """Compare a PCB footprint id against a library-qualified KiCad footprint name.
+
+    Pre-existing board footprints may omit the library prefix (`C_0603_1608Metric`
+    vs `Capacitor_SMD:C_0603_1608Metric`); compare exact string when prefixed,
+    otherwise compare the footprint basename.
+    """
+    if ":" in pcb_fp_id:
+        return pcb_fp_id == expected_fp
+    return pcb_fp_id == expected_fp.split(":", 1)[-1]
 
 
 def collect_variant_boms(
@@ -439,10 +597,12 @@ def format_part_status(part: dict[str, Any]) -> str:
 
 def format_part_note(part: dict[str, Any]) -> str:
     notes: list[str] = []
+    status = str(part.get("online_verification", "unverified"))
+    conflict_prefix = "Conflict unresolved" if status == "conflict_unresolved" else "Conflict resolved"
     for conflict in part.get("conflicts", []):
         res = str(conflict.get("resolution", "")).strip()
         if res:
-            notes.append(f"Conflict resolved: {res}")
+            notes.append(f"{conflict_prefix}: {res}")
     for flag in part.get("flags", []):
         text = str(flag.get("note", "")).strip()
         issue = str(flag.get("issue", "")).strip()
@@ -450,6 +610,57 @@ def format_part_note(part: dict[str, Any]) -> str:
             prefix = f"Flag ({issue})" if issue else "Flag"
             notes.append(f"{prefix}: {text}")
     return " | ".join(notes)
+
+
+def index_use_site_notes(registry: dict[str, Any]) -> dict[tuple[str, str], dict[str, Any]]:
+    """Index `use_site_notes` entries by `(variant, ref)`."""
+    raw = registry.get("use_site_notes", {})
+    if not isinstance(raw, dict):
+        return {}
+    indexed: dict[tuple[str, str], dict[str, Any]] = {}
+    for entry in raw.values():
+        if not isinstance(entry, dict):
+            continue
+        vkey = str(entry.get("variant", "")).strip()
+        ref = str(entry.get("ref", "")).strip()
+        if vkey and ref:
+            indexed[(vkey, ref)] = entry
+    return indexed
+
+
+def format_use_site_status(entry: dict[str, Any]) -> str:
+    return str(entry.get("status", "")).strip()
+
+
+def format_use_site_note(entry: dict[str, Any]) -> str:
+    status = format_use_site_status(entry)
+    note = str(entry.get("note", "")).strip()
+    issue = str(entry.get("issue", "")).strip()
+    label = "Unresolved conflict" if status.startswith("conflict_unresolved") else "Use-site note"
+    prefix = f"{label} ({issue})" if issue else label
+    return f"{prefix}: {note}" if note else ""
+
+
+def resolve_use_site_note_for_sch(
+    sch_variants: list[str],
+    ref: str,
+    notes_index: dict[tuple[str, str], dict[str, Any]],
+) -> dict[str, Any] | None:
+    """Resolve a unique `use_site_notes` entry for a symbol across variants sharing one `.kicad_sch`."""
+    matched: list[dict[str, Any]] = []
+    for vkey in sch_variants:
+        entry = notes_index.get((vkey, ref))
+        if entry is not None:
+            matched.append(entry)
+    if not matched:
+        return None
+    first_pair = (format_use_site_status(matched[0]), format_use_site_note(matched[0]))
+    for other in matched[1:]:
+        if (format_use_site_status(other), format_use_site_note(other)) != first_pair:
+            raise ValueError(
+                f"Conflicting use_site_notes across variants {sch_variants} for shared symbol '{ref}'."
+            )
+    return matched[0]
 
 
 def _format_use_sites_cell(
@@ -492,11 +703,17 @@ def render_parts_markdown_block(
 ) -> str:
     """Render the generated Design Part Registry and Blacklist tables for hardware/parts.md."""
     parts = registry.get("parts", {})
+    use_site_notes = registry.get("use_site_notes", {})
     blacklist = registry.get("blacklist", {})
+
+    summary_parts = [f"{len(parts)} active parts"]
+    if use_site_notes:
+        summary_parts.append(f"{len(use_site_notes)} use-site note(s)")
+    summary_parts.append(f"{len(blacklist)} blacklisted entries")
 
     lines: list[str] = [
         BEGIN_MARKER,
-        f"<!-- Registry summary: {len(parts)} active parts, {len(blacklist)} blacklisted entries -->",
+        f"<!-- Registry summary: {', '.join(summary_parts)} -->",
         "",
         "### Active design parts (use sites, verification, and conflicts)",
         "",
@@ -522,6 +739,41 @@ def render_parts_markdown_block(
         lines.append(
             f"| `{lcsc}` | `{mpn}` | {spec} | {uses} | {ds_cell} | {status} | {note_cell} |"
         )
+
+    if isinstance(use_site_notes, dict) and use_site_notes:
+        sch_lookup: dict[tuple[str, str], SchSymbol] = {}
+        for vkey in all_vkeys:
+            for sym in sch_by_variant[vkey]:
+                sch_lookup[(vkey, sym.ref)] = sym
+
+        lines.extend(
+            [
+                "",
+                "### Unassigned / DNP use-site notes",
+                "",
+                "| Use site | Value | Footprint | Status | Blacklisted candidates | Issue | Note |",
+                "| --- | --- | --- | --- | --- | --- | --- |",
+            ]
+        )
+        for ukey in sorted(use_site_notes.keys()):
+            entry = use_site_notes[ukey]
+            if not isinstance(entry, dict):
+                continue
+            vkey = str(entry.get("variant", "")).strip()
+            ref = str(entry.get("ref", "")).strip()
+            vlabel = VARIANT_LABELS.get(vkey, vkey)
+            sym = sch_lookup.get((vkey, ref))
+            ref_disp = f"{ref} (DNP)" if (sym and sym.dnp) else ref
+            val_cell = f"`{_escape_md_cell(sym.value)}`" if sym else "—"
+            fp_cell = f"`{_escape_md_cell(sym.footprint)}`" if sym else "—"
+            status_cell = f"`{_escape_md_cell(format_use_site_status(entry))}`"
+            cands = [str(c).strip() for c in entry.get("candidates_blacklisted", []) if str(c).strip()]
+            cands_cell = ", ".join(f"`{c}`" for c in cands) if cands else "—"
+            issue_cell = str(entry.get("issue", "")).strip() or "—"
+            note_cell = _escape_md_cell(str(entry.get("note", ""))) or "—"
+            lines.append(
+                f"| {vlabel}: `{ref_disp}` | {val_cell} | {fp_cell} | {status_cell} | {cands_cell} | {issue_cell} | {note_cell} |"
+            )
 
     lines.extend(
         [
@@ -579,6 +831,41 @@ def _build_kicad10_property(name: str, value: str, at_xy: tuple[str, str], inden
     )
 
 
+def _pcb_property_uuid(vkey: str, fp: PcbFootprint, prop_name: str) -> str:
+    """Derive a deterministic RFC 4122 UUID for a synced KiCad 10 PCB footprint property."""
+    try:
+        ns = uuid.UUID(fp.fp_uuid)
+    except ValueError:
+        ns = uuid.NAMESPACE_URL
+    return str(uuid.uuid5(ns, f"dogtra1900s:pcb-prop:{vkey}:{fp.ref}:{prop_name}"))
+
+
+def _build_kicad10_pcb_property(
+    name: str,
+    value: str,
+    fp_layer: str,
+    prop_uuid: str,
+    indent: str,
+) -> str:
+    inner = indent + "\t"
+    fab_layer = "B.Fab" if fp_layer == "B.Cu" else "F.Fab"
+    escaped_name = _escape_kicad_string(name)
+    escaped_val = _escape_kicad_string(value)
+    return (
+        f'\n{indent}(property "{escaped_name}" "{escaped_val}"\n'
+        f"{inner}(at 0 0 0)\n"
+        f'{inner}(layer "{fab_layer}")\n'
+        f"{inner}(hide yes)\n"
+        f'{inner}(uuid "{prop_uuid}")\n'
+        f"{inner}(effects\n"
+        f"{inner}\t(font\n"
+        f"{inner}\t\t(size 1.27 1.27)\n"
+        f"{inner}\t)\n"
+        f"{inner})\n"
+        f"{indent})"
+    )
+
+
 def _remove_property_span(text: str, prop_start: int, prop_end: int) -> tuple[int, int]:
     """Expand `(prop_start, prop_end + 1)` backwards to include its leading newline + indent."""
     line_start = text.rfind("\n", 0, prop_start)
@@ -592,29 +879,45 @@ def compute_synced_schematic_text(
     sch_path: Path,
     module: str,
     registry: dict[str, Any],
+    sch_variants: list[str] | None = None,
 ) -> tuple[str, int]:
     """Compute updated `.kicad_sch` text with synced MPN, Part_Status, and Part_Note properties."""
     symbols = parse_schematic_symbols_from_text(text, sch_path, module)
     parts = registry.get("parts", {})
+    notes_index = index_use_site_notes(registry)
+    owners = sch_variants or []
 
     # Collect surgical edits as `(replace_start, replace_end, replacement_text)` and apply back-to-front.
     edits: list[tuple[int, int, str]] = []
     updated_symbols = 0
 
     for sym in symbols:
-        if not sym.lcsc or sym.lcsc not in parts:
+        desired: dict[str, str] | None = None
+        prop_order: tuple[str, ...] = SYNCED_PROPS
+
+        if sym.lcsc and sym.lcsc in parts:
+            part = parts[sym.lcsc]
+            desired = {
+                "MPN": str(part.get("mpn", "")),
+                "Part_Status": format_part_status(part),
+                "Part_Note": format_part_note(part),
+            }
+        elif not sym.lcsc:
+            uentry = resolve_use_site_note_for_sch(owners, sym.ref, notes_index)
+            if uentry is not None:
+                prop_order = USE_SITE_SYNCED_PROPS
+                desired = {
+                    "Part_Status": format_use_site_status(uentry),
+                    "Part_Note": format_use_site_note(uentry),
+                }
+
+        if desired is None:
             continue
-        part = parts[sym.lcsc]
-        desired: dict[str, str] = {
-            "MPN": str(part.get("mpn", "")),
-            "Part_Status": format_part_status(part),
-            "Part_Note": format_part_note(part),
-        }
 
         sym_changed = False
         inserts: list[str] = []
 
-        for pname in SYNCED_PROPS:
+        for pname in prop_order:
             target_val = desired[pname]
             existing = sym.prop_spans.get(pname)
             if pname == "Part_Note" and not target_val:
@@ -654,16 +957,125 @@ def sync_schematic_file(
     sch_path: Path,
     module: str,
     registry: dict[str, Any],
+    sch_variants: list[str] | None = None,
     dry_run: bool = False,
 ) -> tuple[bool, int]:
     """Sync canonical MPN, Part_Status, and Part_Note properties into one `.kicad_sch` file."""
     text = sch_path.read_text(encoding="utf-8")
-    new_text, updated_symbols = compute_synced_schematic_text(text, sch_path, module, registry)
+    new_text, updated_symbols = compute_synced_schematic_text(
+        text, sch_path, module, registry, sch_variants=sch_variants
+    )
     if new_text == text:
         return (False, 0)
     if not dry_run:
         sch_path.write_text(new_text, encoding="utf-8")
     return (True, updated_symbols)
+
+
+def compute_synced_pcb_text(
+    text: str,
+    pcb_path: Path,
+    vkey: str,
+    sch_symbols: list[SchSymbol],
+    registry: dict[str, Any],
+) -> tuple[str, int]:
+    """Compute updated `.kicad_pcb` text with synced hidden MPN, Part_Status, and Part_Note properties."""
+    footprints = parse_pcb_footprints_from_text(text, pcb_path)
+    parts = registry.get("parts", {})
+    notes_index = index_use_site_notes(registry)
+    sch_by_ref = {s.ref: s for s in sch_symbols}
+
+    edits: list[tuple[int, int, str]] = []
+    updated_fps = 0
+
+    for fp in footprints:
+        if is_non_purchased_copper(fp.ref, fp.fp_id, not fp.exclude_from_bom, fp.dnp):
+            continue
+        sym = sch_by_ref.get(fp.ref)
+        # Do not silently mask PCB vs schematic LCSC drift; let `check` flag it.
+        if fp.has_lcsc_prop and sym is not None and fp.lcsc != sym.lcsc:
+            continue
+
+        effective_lcsc = fp.lcsc if fp.has_lcsc_prop else (sym.lcsc if sym is not None else "")
+        desired: dict[str, str] | None = None
+        prop_order: tuple[str, ...] = SYNCED_PROPS
+
+        if effective_lcsc and effective_lcsc in parts:
+            part = parts[effective_lcsc]
+            desired = {
+                "MPN": str(part.get("mpn", "")),
+                "Part_Status": format_part_status(part),
+                "Part_Note": format_part_note(part),
+            }
+        elif not effective_lcsc:
+            uentry = notes_index.get((vkey, fp.ref))
+            if uentry is not None:
+                prop_order = USE_SITE_SYNCED_PROPS
+                desired = {
+                    "Part_Status": format_use_site_status(uentry),
+                    "Part_Note": format_use_site_note(uentry),
+                }
+
+        if desired is None:
+            continue
+
+        fp_changed = False
+        inserts: list[str] = []
+
+        for pname in prop_order:
+            target_val = desired[pname]
+            existing = fp.prop_spans.get(pname)
+            if pname == "Part_Note" and not target_val:
+                if existing is not None:
+                    rm_start, rm_end = _remove_property_span(text, existing[0], existing[1])
+                    edits.append((rm_start, rm_end, ""))
+                    fp_changed = True
+                continue
+
+            if existing is not None:
+                p_start, p_end = existing
+                old_block = text[p_start : p_end + 1]
+                new_block = _update_property_value_in_block(old_block, pname, target_val)
+                if new_block != old_block:
+                    edits.append((p_start, p_end + 1, new_block))
+                    fp_changed = True
+            else:
+                prop_uuid = _pcb_property_uuid(vkey, fp, pname)
+                inserts.append(
+                    _build_kicad10_pcb_property(pname, target_val, fp.layer, prop_uuid, fp.prop_indent)
+                )
+                fp_changed = True
+
+        if inserts:
+            edits.append((fp.last_prop_end + 1, fp.last_prop_end + 1, "".join(inserts)))
+        if fp_changed:
+            updated_fps += 1
+
+    if not edits:
+        return (text, 0)
+
+    edits.sort(key=lambda e: (e[0], e[1]), reverse=True)
+    new_text = text
+    for start, end, repl in edits:
+        new_text = new_text[:start] + repl + new_text[end:]
+    return (new_text, updated_fps)
+
+
+def sync_pcb_file(
+    pcb_path: Path,
+    vkey: str,
+    sch_symbols: list[SchSymbol],
+    registry: dict[str, Any],
+    dry_run: bool = False,
+) -> tuple[bool, int]:
+    """Sync canonical MPN, Part_Status, and Part_Note properties into one `.kicad_pcb` file."""
+    text = pcb_path.read_text(encoding="utf-8")
+    new_text, updated_fps = compute_synced_pcb_text(text, pcb_path, vkey, sch_symbols, registry)
+    if new_text == text:
+        return (False, 0)
+    if not dry_run:
+        pcb_path.write_text(new_text, encoding="utf-8")
+    return (True, updated_fps)
 
 
 def sync_parts_markdown(
@@ -725,10 +1137,10 @@ def validate_all(
         )
         return diags
 
-    # Build blacklist lookup sets (both LCSC/key and exact MPNs where non-generic).
+    # Build blacklist lookup sets (both LCSC/key and exact MPNs where known).
     blacklisted_keys = set(blacklist.keys())
-    blacklisted_mpns: dict[str, str] = {}
-    for bkey, bentry in blacklist.items():
+    blacklisted_mpns: dict[str, list[str]] = defaultdict(list)
+    for bkey, bentry in sorted(blacklist.items(), key=lambda kv: _lcsc_sort_key(kv[0])):
         if not isinstance(bentry, dict) or not str(bentry.get("reason", "")).strip():
             diags.append(
                 Diagnostic(
@@ -741,8 +1153,8 @@ def validate_all(
             )
             continue
         bmpn = str(bentry.get("mpn", "")).strip()
-        if bmpn and not bmpn.lower().startswith("unknown") and "(" not in bmpn:
-            blacklisted_mpns[bmpn.upper()] = bkey
+        if bmpn and not bmpn.lower().startswith("unknown"):
+            blacklisted_mpns[bmpn.upper()].append(bkey)
 
     # Check overlap between active parts and blacklist.
     for overlap in sorted(set(parts.keys()) & blacklisted_keys, key=_lcsc_sort_key):
@@ -784,14 +1196,14 @@ def validate_all(
                 Diagnostic("error", "schema-error", parts_rel, lcsc, f"Entry '{lcsc}' is missing 'mpn'.")
             )
         elif mpn.upper() in blacklisted_mpns:
-            bkey = blacklisted_mpns[mpn.upper()]
+            bkeys = ", ".join(blacklisted_mpns[mpn.upper()])
             diags.append(
                 Diagnostic(
                     "error",
                     "blacklisted-part",
                     parts_rel,
                     lcsc,
-                    f"Active part '{lcsc}' uses blacklisted MPN '{mpn}' (blacklisted under '{bkey}').",
+                    f"Active part '{lcsc}' uses blacklisted MPN '{mpn}' (blacklisted under '{bkeys}').",
                 )
             )
 
@@ -827,6 +1239,33 @@ def validate_all(
                 )
             )
 
+        sources_checked = entry.get("sources_checked", [])
+        if not isinstance(sources_checked, list) or any(
+            not isinstance(s, str) or not s.strip() for s in sources_checked
+        ):
+            diags.append(
+                Diagnostic(
+                    "error",
+                    "schema-error",
+                    parts_rel,
+                    lcsc,
+                    f"'sources_checked' for '{lcsc}' must be a list of non-empty strings.",
+                )
+            )
+        elif status in ("verified", "conflict_resolved"):
+            distinct_sources = {s.strip().lower() for s in sources_checked}
+            online_sources = [s for s in distinct_sources if s not in LOCAL_ONLY_SOURCES]
+            if len(online_sources) < 2:
+                diags.append(
+                    Diagnostic(
+                        "error",
+                        "unverified-sources",
+                        parts_rel,
+                        lcsc,
+                        f"Part '{lcsc}' is marked '{status}' but 'sources_checked' must list >=2 distinct online sources (excluding 'local_datasheet'); found {sources_checked}.",
+                    )
+                )
+
         conflicts = entry.get("conflicts", [])
         if not isinstance(conflicts, list):
             diags.append(
@@ -843,18 +1282,36 @@ def validate_all(
                         f"Part '{lcsc}' is marked 'conflict_resolved' with no conflict record.",
                     )
                 )
+            if conflicts and status not in ("conflict_resolved", "conflict_unresolved"):
+                diags.append(
+                    Diagnostic(
+                        "error",
+                        "unresolved-conflict",
+                        parts_rel,
+                        lcsc,
+                        f"Part '{lcsc}' records specification conflict(s) but online_verification is '{status}'; set 'conflict_resolved' or 'conflict_unresolved'.",
+                    )
+                )
             for idx, conflict in enumerate(conflicts, start=1):
                 sources = conflict.get("sources") if isinstance(conflict, dict) else None
                 res = str(conflict.get("resolution", "")).strip() if isinstance(conflict, dict) else ""
                 rspec = str(conflict.get("resolved_spec", "")).strip() if isinstance(conflict, dict) else ""
-                if not isinstance(sources, dict) or len(sources) < 2 or not res or not rspec:
+                valid_sources = (
+                    isinstance(sources, dict)
+                    and len(sources) >= 2
+                    and all(
+                        isinstance(sk, str) and sk.strip() and isinstance(sv, str) and sv.strip()
+                        for sk, sv in sources.items()
+                    )
+                )
+                if not valid_sources or (status != "conflict_unresolved" and (not res or not rspec)):
                     diags.append(
                         Diagnostic(
                             "error",
                             "unresolved-conflict",
                             parts_rel,
                             lcsc,
-                            f"Conflict #{idx} on '{lcsc}' must record >=2 sources, 'resolution', and 'resolved_spec'.",
+                            f"Conflict #{idx} on '{lcsc}' must record >=2 non-empty sources, 'resolution', and 'resolved_spec'.",
                         )
                     )
 
@@ -932,6 +1389,112 @@ def validate_all(
     all_vkeys = list(manifest["variants"].keys())
     sch_all = collect_variant_schematics(manifest, hardware_dir, all_vkeys)
     bom_all = collect_variant_boms(manifest, hardware_dir, all_vkeys)
+    pcb_all = collect_variant_pcbs(manifest, hardware_dir, selected_variants)
+
+    # Validate optional use_site_notes (for empty-LCSC / DNP use sites such as FL802).
+    use_site_notes_raw = registry.get("use_site_notes", {})
+    notes_index: dict[tuple[str, str], dict[str, Any]] = {}
+    if not isinstance(use_site_notes_raw, dict):
+        diags.append(
+            Diagnostic(
+                "error",
+                "schema-error",
+                parts_rel,
+                "use_site_notes",
+                "'use_site_notes' in parts.json must be an object.",
+            )
+        )
+    else:
+        sch_lookup_all: dict[tuple[str, str], SchSymbol] = {
+            (vk, sym.ref): sym for vk in all_vkeys for sym in sch_all[vk]
+        }
+        for ukey, uentry in sorted(use_site_notes_raw.items()):
+            if not isinstance(uentry, dict):
+                diags.append(
+                    Diagnostic("error", "schema-error", parts_rel, ukey, f"use_site_notes['{ukey}'] must be an object.")
+                )
+                continue
+            uvk = str(uentry.get("variant", "")).strip()
+            uref = str(uentry.get("ref", "")).strip()
+            ustatus = format_use_site_status(uentry)
+            unote = str(uentry.get("note", "")).strip()
+            if uvk not in all_vkeys or not uref or not ustatus or not unote:
+                diags.append(
+                    Diagnostic(
+                        "error",
+                        "schema-error",
+                        parts_rel,
+                        ukey,
+                        f"use_site_notes['{ukey}'] must define valid 'variant', 'ref', 'status', and 'note'.",
+                    )
+                )
+                continue
+            if ukey != f"{uvk}:{uref}":
+                diags.append(
+                    Diagnostic(
+                        "error",
+                        "schema-error",
+                        parts_rel,
+                        ukey,
+                        f"use_site_notes key '{ukey}' must match '{uvk}:{uref}'.",
+                    )
+                )
+            cands = uentry.get("candidates_blacklisted", [])
+            if not isinstance(cands, list):
+                diags.append(
+                    Diagnostic(
+                        "error",
+                        "schema-error",
+                        parts_rel,
+                        ukey,
+                        f"'candidates_blacklisted' for '{ukey}' must be a list.",
+                    )
+                )
+            else:
+                for cand in cands:
+                    cand_s = str(cand).strip()
+                    if cand_s not in blacklisted_keys:
+                        diags.append(
+                            Diagnostic(
+                                "error",
+                                "schema-error",
+                                parts_rel,
+                                cand_s or ukey,
+                                f"use_site_notes['{ukey}'] lists candidate '{cand_s}' that is not in 'blacklist'.",
+                            )
+                        )
+            notes_index[(uvk, uref)] = uentry
+            sym = sch_lookup_all.get((uvk, uref))
+            if sym is None:
+                diags.append(
+                    Diagnostic(
+                        "warning",
+                        "unused-registry-part",
+                        parts_rel,
+                        ukey,
+                        f"use_site_notes['{ukey}'] does not match any symbol in variant '{uvk}'.",
+                    )
+                )
+            elif sym.lcsc:
+                diags.append(
+                    Diagnostic(
+                        "error",
+                        "stale-use-site-note",
+                        parts_rel,
+                        ukey,
+                        f"Symbol {uvk}:{uref} now has LCSC '{sym.lcsc}'; track notes on parts['{sym.lcsc}'] and remove use_site_notes['{ukey}'].",
+                    )
+                )
+            elif not sym.dnp and ustatus.startswith("conflict_unresolved"):
+                diags.append(
+                    Diagnostic(
+                        "error",
+                        "unresolved-conflict",
+                        parts_rel,
+                        ukey,
+                        f"Fitted symbol {uvk}:{uref} has unresolved use-site conflict '{ustatus}': {unote}",
+                    )
+                )
 
     used_lcsc_all: set[str] = set()
     for vkey in all_vkeys:
@@ -952,7 +1515,7 @@ def validate_all(
                 )
             )
 
-    # Validate each selected variant's schematics and BOM CSV.
+    # Validate each selected variant's schematics, PCB footprints, and BOM CSV.
     checked_sch_symbols: set[tuple[Path, str]] = set()
     for vkey in selected_variants:
         vlabel = VARIANT_LABELS.get(vkey, vkey)
@@ -985,8 +1548,9 @@ def validate_all(
             # Check blacklisted MPN or Value even if LCSC is blank or changed.
             for candidate in (sym.mpn, sym.value):
                 if candidate and candidate.upper() in blacklisted_mpns:
-                    bkey = blacklisted_mpns[candidate.upper()]
-                    reason = blacklist[bkey]["reason"]
+                    bkeys_list = blacklisted_mpns[candidate.upper()]
+                    bkeys_str = ", ".join(bkeys_list)
+                    reason = blacklist[bkeys_list[0]]["reason"]
                     if not already_checked:
                         diags.append(
                             Diagnostic(
@@ -994,20 +1558,28 @@ def validate_all(
                                 "blacklisted-part",
                                 loc,
                                 candidate,
-                                f"Schematic symbol {sym.ref} uses blacklisted part '{candidate}' ({bkey}): {reason}",
+                                f"Schematic symbol {sym.ref} uses blacklisted part '{candidate}' ({bkeys_str}): {reason}",
                             )
                         )
 
             if not sym.lcsc:
                 if not already_checked:
+                    uentry = notes_index.get((vkey, sym.ref))
                     if sym.dnp:
+                        detail = ""
+                        if uentry is not None:
+                            uissue = str(uentry.get("issue", "")).strip()
+                            ucands = ", ".join(str(c) for c in uentry.get("candidates_blacklisted", []))
+                            issue_tag = f" {uissue}" if uissue else ""
+                            cands_tag = f"; blacklisted candidates: {ucands}" if ucands else ""
+                            detail = f" [{format_use_site_status(uentry)}{issue_tag}{cands_tag}]"
                         diags.append(
                             Diagnostic(
                                 "warning",
                                 "missing-dnp-lcsc",
                                 loc,
                                 sym.ref,
-                                f"DNP symbol {sym.ref} ({sym.value}) has an empty LCSC field.",
+                                f"DNP symbol {sym.ref} ({sym.value}) has an empty LCSC field{detail}.",
                             )
                         )
                     else:
@@ -1020,6 +1592,19 @@ def validate_all(
                                 f"Fitted symbol {sym.ref} ({sym.value}) has an empty LCSC field.",
                             )
                         )
+                    if uentry is not None:
+                        exp_status = format_use_site_status(uentry)
+                        exp_note = format_use_site_note(uentry)
+                        if sym.part_status != exp_status or sym.part_note != exp_note:
+                            diags.append(
+                                Diagnostic(
+                                    "error",
+                                    "unsynced-schematic",
+                                    loc,
+                                    sym.ref,
+                                    f"Symbol {sym.ref} use-site note properties out of sync with parts.json; run 'check_parts.py sync'.",
+                                )
+                            )
                 continue
 
             if sym.lcsc in blacklisted_keys:
@@ -1105,11 +1690,207 @@ def validate_all(
                     )
                 )
 
+        # Validate PCB footprints against blacklist, registry, and schematic.
+        pcb_by_ref: dict[str, PcbFootprint] = {}
+        for fp in pcb_all[vkey]:
+            pcb_by_ref[fp.ref] = fp
+            ploc = f"{_rel_display(fp.pcb_path)} ({fp.ref})"
+
+            if fp.lcsc in blacklisted_keys:
+                reason = blacklist[fp.lcsc]["reason"]
+                diags.append(
+                    Diagnostic(
+                        "error",
+                        "blacklisted-part",
+                        ploc,
+                        fp.lcsc,
+                        f"PCB footprint {fp.ref} uses blacklisted LCSC '{fp.lcsc}': {reason}",
+                    )
+                )
+
+            for candidate in (fp.mpn, fp.value):
+                if candidate and candidate.upper() in blacklisted_mpns:
+                    bkeys_list = blacklisted_mpns[candidate.upper()]
+                    bkeys_str = ", ".join(bkeys_list)
+                    reason = blacklist[bkeys_list[0]]["reason"]
+                    diags.append(
+                        Diagnostic(
+                            "error",
+                            "blacklisted-part",
+                            ploc,
+                            candidate,
+                            f"PCB footprint {fp.ref} uses blacklisted part '{candidate}' ({bkeys_str}): {reason}",
+                        )
+                    )
+
+            if is_non_purchased_copper(fp.ref, fp.fp_id, not fp.exclude_from_bom, fp.dnp):
+                continue
+
+            if "SolderJumper" in fp.fp_id:
+                if fp.lcsc and fp.lcsc not in blacklisted_keys and fp.lcsc not in parts:
+                    diags.append(
+                        Diagnostic(
+                            "error",
+                            "unregistered-part",
+                            ploc,
+                            fp.lcsc,
+                            f"PCB footprint {fp.ref} references unregistered LCSC '{fp.lcsc}'.",
+                        )
+                    )
+                continue
+
+            if fp.lcsc and fp.lcsc not in blacklisted_keys and fp.lcsc not in parts:
+                diags.append(
+                    Diagnostic(
+                        "error",
+                        "unregistered-part",
+                        ploc,
+                        fp.lcsc,
+                        f"PCB footprint {fp.ref} references unregistered LCSC '{fp.lcsc}'. Add it to hardware/parts.json.",
+                    )
+                )
+
+            sym = sch_by_ref.get(fp.ref)
+            if sym is None:
+                diags.append(
+                    Diagnostic(
+                        "error",
+                        "pcb-schematic-mismatch",
+                        ploc,
+                        fp.ref,
+                        f"PCB footprint {fp.ref} is not found in schematic for variant {vlabel}.",
+                    )
+                )
+                continue
+
+            if fp.value != sym.value:
+                diags.append(
+                    Diagnostic(
+                        "error",
+                        "pcb-schematic-mismatch",
+                        ploc,
+                        fp.ref,
+                        f"PCB footprint {fp.ref} Value '{fp.value}' disagrees with schematic '{sym.value}'.",
+                    )
+                )
+            if not _footprint_matches(fp.fp_id, sym.footprint):
+                diags.append(
+                    Diagnostic(
+                        "error",
+                        "pcb-schematic-mismatch",
+                        ploc,
+                        fp.ref,
+                        f"PCB footprint {fp.ref} '{fp.fp_id}' disagrees with schematic '{sym.footprint}'.",
+                    )
+                )
+            if fp.dnp != sym.dnp:
+                diags.append(
+                    Diagnostic(
+                        "error",
+                        "pcb-schematic-mismatch",
+                        ploc,
+                        fp.ref,
+                        f"PCB footprint {fp.ref} DNP={fp.dnp} disagrees with schematic DNP={sym.dnp}.",
+                    )
+                )
+            if fp.has_lcsc_prop and fp.lcsc != sym.lcsc:
+                diags.append(
+                    Diagnostic(
+                        "error",
+                        "pcb-schematic-mismatch",
+                        ploc,
+                        fp.ref,
+                        f"PCB footprint {fp.ref} LCSC '{fp.lcsc}' disagrees with schematic '{sym.lcsc}'.",
+                    )
+                )
+
+            effective_lcsc = fp.lcsc if fp.has_lcsc_prop else sym.lcsc
+            if effective_lcsc in parts:
+                part = parts[effective_lcsc]
+                exp_vals = list(part.get("expected_values", []))
+                exp_fps = list(part.get("expected_footprints", []))
+                if exp_vals and fp.value not in exp_vals:
+                    diags.append(
+                        Diagnostic(
+                            "error",
+                            "value-mismatch",
+                            ploc,
+                            fp.value,
+                            f"PCB footprint {fp.ref} ({effective_lcsc}) value '{fp.value}' disagrees with expected {exp_vals}.",
+                        )
+                    )
+                if exp_fps and not any(_footprint_matches(fp.fp_id, efp) for efp in exp_fps):
+                    diags.append(
+                        Diagnostic(
+                            "error",
+                            "footprint-mismatch",
+                            ploc,
+                            fp.fp_id,
+                            f"PCB footprint {fp.ref} ({effective_lcsc}) footprint '{fp.fp_id}' disagrees with expected {exp_fps}.",
+                        )
+                    )
+                exp_mpn = str(part.get("mpn", ""))
+                exp_status = format_part_status(part)
+                exp_note = format_part_note(part)
+                if fp.mpn != exp_mpn or fp.part_status != exp_status or fp.part_note != exp_note:
+                    diags.append(
+                        Diagnostic(
+                            "error",
+                            "unsynced-pcb",
+                            ploc,
+                            fp.ref,
+                            f"PCB footprint {fp.ref} ({effective_lcsc}) hidden properties out of sync with parts.json; run 'check_parts.py sync'.",
+                        )
+                    )
+            elif not effective_lcsc:
+                uentry = notes_index.get((vkey, fp.ref))
+                if uentry is not None:
+                    exp_status = format_use_site_status(uentry)
+                    exp_note = format_use_site_note(uentry)
+                    if fp.part_status != exp_status or fp.part_note != exp_note:
+                        diags.append(
+                            Diagnostic(
+                                "error",
+                                "unsynced-pcb",
+                                ploc,
+                                fp.ref,
+                                f"PCB footprint {fp.ref} use-site note properties out of sync with parts.json; run 'check_parts.py sync'.",
+                            )
+                        )
+
+        for ref, sym in sorted(sch_by_ref.items(), key=lambda kv: _ref_sort_key(kv[0])):
+            if is_non_purchased_copper(sym.ref, sym.footprint, sym.in_bom, sym.dnp):
+                continue
+            if ref not in pcb_by_ref:
+                diags.append(
+                    Diagnostic(
+                        "error",
+                        "pcb-schematic-mismatch",
+                        f"variant {vlabel} ({ref})",
+                        ref,
+                        f"Schematic component {ref} is missing from variant {vlabel} PCB.",
+                    )
+                )
+
         # Cross-check committed BOM CSV against schematic and registry.
         bom_by_ref: dict[str, BomItem] = {}
         for item in bom_all[vkey]:
             bom_by_ref[item.ref] = item
             bloc = f"{_rel_display(item.bom_path)}:{item.line} ({item.ref})"
+
+            if item.comment and item.comment.upper() in blacklisted_mpns:
+                bkeys_list = blacklisted_mpns[item.comment.upper()]
+                bkeys_str = ", ".join(bkeys_list)
+                reason = blacklist[bkeys_list[0]]["reason"]
+                diags.append(
+                    Diagnostic(
+                        "error",
+                        "blacklisted-part",
+                        bloc,
+                        item.comment,
+                        f"BOM row for {item.ref} uses blacklisted part '{item.comment}' ({bkeys_str}): {reason}",
+                    )
+                )
 
             if item.lcsc in blacklisted_keys:
                 reason = blacklist[item.lcsc]["reason"]
@@ -1164,6 +1945,24 @@ def validate_all(
                         bloc,
                         item.ref,
                         f"Non-DNP BOM row {item.ref} ({item.comment}) has an empty LCSC field.",
+                    )
+                )
+            elif item.dnp:
+                uentry = notes_index.get((vkey, item.ref))
+                detail = ""
+                if uentry is not None:
+                    uissue = str(uentry.get("issue", "")).strip()
+                    ucands = ", ".join(str(c) for c in uentry.get("candidates_blacklisted", []))
+                    issue_tag = f" {uissue}" if uissue else ""
+                    cands_tag = f"; blacklisted candidates: {ucands}" if ucands else ""
+                    detail = f" [{format_use_site_status(uentry)}{issue_tag}{cands_tag}]"
+                diags.append(
+                    Diagnostic(
+                        "warning",
+                        "missing-dnp-lcsc",
+                        bloc,
+                        item.ref,
+                        f"DNP BOM row {item.ref} ({item.comment}) has an empty LCSC field{detail}.",
                     )
                 )
 
@@ -1301,11 +2100,14 @@ def cmd_sync(args: argparse.Namespace) -> int:
     manifest = load_json(args.manifest, "Module manifest")
     hardware_dir = args.manifest.resolve().parents[1]
     selected = resolve_variants(manifest, args.variant)
+    all_vkeys = list(manifest["variants"].keys())
 
     changed_files: list[str] = []
     total_syms = 0
+    total_fps = 0
 
     if not args.no_schematics:
+        sch_owners = map_schematic_variants(manifest, hardware_dir)
         target_schs: list[tuple[Path, str]] = []
         seen_paths: set[Path] = set()
         for vkey in selected:
@@ -1321,21 +2123,40 @@ def cmd_sync(args: argparse.Namespace) -> int:
                     target_schs.append((sch_path, mname))
 
         for sch_path, module in target_schs:
-            changed, sym_count = sync_schematic_file(sch_path, module, registry, dry_run=args.dry_run)
+            owners = sch_owners.get(sch_path.resolve(), [])
+            changed, sym_count = sync_schematic_file(
+                sch_path, module, registry, sch_variants=owners, dry_run=args.dry_run
+            )
             if changed:
                 changed_files.append(_rel_display(sch_path))
                 total_syms += sym_count
 
+    # Load schematics after schematic sync so PCB sync and parts.md see current schematic state.
+    sch_all = collect_variant_schematics(manifest, hardware_dir, all_vkeys)
+
+    if not args.no_pcbs:
+        for vkey in selected:
+            vcfg = manifest["variants"][vkey]
+            pcb_path = hardware_dir / vcfg["folder"] / f"{vcfg['stem']}.kicad_pcb"
+            if pcb_path.exists():
+                changed, fp_count = sync_pcb_file(
+                    pcb_path, vkey, sch_all[vkey], registry, dry_run=args.dry_run
+                )
+                if changed:
+                    changed_files.append(_rel_display(pcb_path))
+                    total_fps += fp_count
+
     if not args.no_parts_md:
-        all_vkeys = list(manifest["variants"].keys())
-        sch_all = collect_variant_schematics(manifest, hardware_dir, all_vkeys)
         rendered = render_parts_markdown_block(registry, all_vkeys, sch_all)
         if sync_parts_markdown(args.parts_md, rendered, dry_run=args.dry_run):
             changed_files.append(_rel_display(args.parts_md))
 
     verb = "Would update" if args.dry_run else "Updated"
     if changed_files:
-        print(f"{verb} {len(changed_files)} file(s) ({total_syms} schematic symbol(s)):")
+        print(
+            f"{verb} {len(changed_files)} file(s) "
+            f"({total_syms} schematic symbol(s), {total_fps} PCB footprint(s)):"
+        )
         for f in changed_files:
             print(f"  - {f}")
     else:
@@ -1384,15 +2205,26 @@ def cmd_blacklist(args: argparse.Namespace) -> int:
     origin = " (moved from active parts)" if moved_from_active else ""
     print(f"{action} {key} ({mpn or 'unknown'}){origin}: {args.reason.strip()}")
 
-    # Report any current board use sites impacted by this blacklist entry.
+    # Report any current board use sites (schematic or PCB) impacted by this blacklist entry.
     all_vkeys = list(manifest["variants"].keys())
     sch_all = collect_variant_schematics(manifest, hardware_dir, all_vkeys)
+    pcb_all = collect_variant_pcbs(manifest, hardware_dir, all_vkeys)
     hits: list[str] = []
+    seen_hits: set[str] = set()
     for vkey in all_vkeys:
         vlabel = VARIANT_LABELS.get(vkey, vkey)
         for sym in sch_all[vkey]:
             if (lcsc and sym.lcsc == lcsc) or (mpn and mpn.upper() in (sym.mpn.upper(), sym.value.upper())):
-                hits.append(f"{vlabel}:{sym.ref}")
+                tag = f"{vlabel}:{sym.ref}"
+                if tag not in seen_hits:
+                    seen_hits.add(tag)
+                    hits.append(tag)
+        for fp in pcb_all[vkey]:
+            if (lcsc and fp.lcsc == lcsc) or (mpn and mpn.upper() in (fp.mpn.upper(), fp.value.upper())):
+                tag = f"{vlabel}:{fp.ref}"
+                if tag not in seen_hits:
+                    seen_hits.add(tag)
+                    hits.append(tag)
     if hits:
         print(f"Impacted board use sites (will fail 'check_parts.py check'): {', '.join(hits)}")
     return 0
@@ -1407,19 +2239,31 @@ def cmd_show(args: argparse.Namespace) -> int:
 
     query = args.target.strip()
     parts = registry.get("parts", {})
+    use_site_notes = registry.get("use_site_notes", {})
+    notes_index = index_use_site_notes(registry)
     blacklist = registry.get("blacklist", {})
 
-    # Resolve reference designator queries (e.g. FL801, L701, C311).
+    # Resolve reference designator queries (e.g. FL801, FL802, L701, C311) or variant:ref (e.g. b107:FL802).
     ref_matches: list[tuple[str, SchSymbol]] = []
-    for vkey in all_vkeys:
-        for sym in sch_all[vkey]:
-            if sym.ref.upper() == query.upper():
-                ref_matches.append((vkey, sym))
+    if ":" in query:
+        qv, qref = query.split(":", 1)
+        for vkey in all_vkeys:
+            if vkey.lower() == qv.lower() or VARIANT_LABELS.get(vkey, "").lower() == qv.lower():
+                for sym in sch_all[vkey]:
+                    if sym.ref.upper() == qref.upper():
+                        ref_matches.append((vkey, sym))
+    else:
+        for vkey in all_vkeys:
+            for sym in sch_all[vkey]:
+                if sym.ref.upper() == query.upper():
+                    ref_matches.append((vkey, sym))
 
     matched_keys: list[str] = []
+    printed_use_site = False
     if query.upper() in parts or query.upper() in blacklist:
         matched_keys.append(query.upper())
     elif ref_matches:
+        printed_use_site = True
         for vkey, sym in ref_matches:
             vlabel = VARIANT_LABELS.get(vkey, vkey)
             print(
@@ -1428,6 +2272,18 @@ def cmd_show(args: argparse.Namespace) -> int:
             )
             if sym.lcsc and sym.lcsc not in matched_keys:
                 matched_keys.append(sym.lcsc)
+            uentry = notes_index.get((vkey, sym.ref))
+            if uentry is not None:
+                print(f"  Use-site status: {format_use_site_status(uentry)}")
+                if uentry.get("issue"):
+                    print(f"  Issue:           {uentry.get('issue')}")
+                print(f"  Note:            {uentry.get('note', '')}")
+                cands = [str(c).strip() for c in uentry.get("candidates_blacklisted", []) if str(c).strip()]
+                if cands:
+                    print(f"  Blacklisted candidates: {', '.join(cands)}")
+                    for cand in cands:
+                        if cand not in matched_keys:
+                            matched_keys.append(cand)
         if not matched_keys:
             return 0
     else:
@@ -1439,8 +2295,27 @@ def cmd_show(args: argparse.Namespace) -> int:
             if q_low in str(entry.get("mpn", "")).lower() or q_low in str(entry.get("reason", "")).lower():
                 if k not in matched_keys:
                     matched_keys.append(k)
+        for ukey, uentry in (use_site_notes.items() if isinstance(use_site_notes, dict) else []):
+            if not isinstance(uentry, dict):
+                continue
+            if (
+                q_low in ukey.lower()
+                or q_low in str(uentry.get("note", "")).lower()
+                or q_low in str(uentry.get("status", "")).lower()
+            ):
+                printed_use_site = True
+                print(f"[{ukey}] USE-SITE NOTE — {format_use_site_status(uentry)}")
+                if uentry.get("issue"):
+                    print(f"  Issue:         {uentry.get('issue')}")
+                print(f"  Note:          {uentry.get('note', '')}")
+                cands = [str(c).strip() for c in uentry.get("candidates_blacklisted", []) if str(c).strip()]
+                if cands:
+                    print(f"  Blacklisted candidates: {', '.join(cands)}")
+                    for cand in cands:
+                        if cand not in matched_keys:
+                            matched_keys.append(cand)
 
-    if not matched_keys:
+    if not matched_keys and not printed_use_site:
         print(f"No matching part, blacklist entry, or designator found for '{query}'.", file=sys.stderr)
         return 1
 
@@ -1502,7 +2377,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     sub = parser.add_subparsers(dest="command")
 
-    p_check = sub.add_parser("check", help="Lint/DRC parts, schematics, BOMs, datasheets, and blacklist")
+    p_check = sub.add_parser("check", help="Lint/DRC parts, schematics, PCB footprints, BOMs, datasheets, and blacklist")
     p_check.add_argument("--variant", choices=["a455", "b107", "cdc"], help="Check a single variant")
     p_check.add_argument(
         "--strict",
@@ -1512,10 +2387,14 @@ def build_parser() -> argparse.ArgumentParser:
     p_check.add_argument("--json", action="store_true", help="Emit machine-readable JSON output")
     p_check.add_argument("--no-parts-md", action="store_true", help="Skip checking hardware/parts.md sync")
 
-    p_sync = sub.add_parser("sync", help="Sync canonical part metadata into .kicad_sch files and hardware/parts.md")
-    p_sync.add_argument("--variant", choices=["a455", "b107", "cdc"], help="Sync schematics for a single variant")
+    p_sync = sub.add_parser(
+        "sync",
+        help="Sync canonical hidden part metadata into .kicad_sch files, .kicad_pcb footprints, and hardware/parts.md",
+    )
+    p_sync.add_argument("--variant", choices=["a455", "b107", "cdc"], help="Sync schematics and PCB for a single variant")
     p_sync.add_argument("--dry-run", action="store_true", help="Report planned changes without writing files")
     p_sync.add_argument("--no-schematics", action="store_true", help="Skip updating .kicad_sch symbol properties")
+    p_sync.add_argument("--no-pcbs", action="store_true", help="Skip updating .kicad_pcb footprint properties")
     p_sync.add_argument("--no-parts-md", action="store_true", help="Skip updating hardware/parts.md")
 
     p_bl = sub.add_parser("blacklist", help="Mark a part as bad/blacklisted in hardware/parts.json")

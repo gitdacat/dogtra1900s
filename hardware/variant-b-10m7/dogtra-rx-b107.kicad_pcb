@@ -24659,6 +24659,28 @@
 				)
 			)
 		)
+		(property "MPN" "CL10C221JB8NNNC"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a9c2eded-acf4-5f73-bcf6-18154606007b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "60de061f-5afe-56d0-bdca-e57f1603d031")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -24855,6 +24877,28 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "0603WAF4702T5E"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a3e6bce8-bf7c-5d56-ac23-7be1b87947a0")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "87a3f800-7a5a-5728-8742-efd4f5fcf4aa")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -25095,6 +25139,28 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "17391c41-2ba6-4d15-8063-9f39b9dfe89e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "MLJ1608WR33JT000"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2dd7f031-8eae-5eea-8b89-3b932a48fae2")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1aaab364-353a-5f18-9a77-cc25b01a2b3d")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -25413,6 +25479,39 @@
 				)
 			)
 		)
+		(property "MPN" "CL10A106KP8NNNC"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "bfb433b5-2f4f-5423-bd3a-b6406d5ffb76")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified, ds:series, flagged"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ec30001a-47d8-5f0a-88a1-a5da21c66f65")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Note" "Flag (#108): Stored 2015 Samsung CL catalog lists CL10A106MP8NNN (+/-20%) rather than CL10A106KP8NNNC (+/-10%); verify tolerance and current datasheet online."
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c5d4c780-4c6c-5408-ac72-d114e2e2484d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -25549,6 +25648,28 @@
 				)
 			)
 		)
+		(property "Part_Status" "conflict_unresolved_dnp"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e542904e-6198-59dc-9c10-c38a3ce6066f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Note" "Unresolved conflict (#74): No confirmed 3-pin 7.0x3.0mm 10.7MHz 280kHz part; candidates C42392418 (wrong 4P package), C51932972 (conflicting LCSC/JLCPCB tables vs photos/Chinese title), and C56588728 (missing freq/BW, 0 stock, pre-order only) are blacklisted."
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0b3b64bc-4445-5e54-9b60-3993d5641e01")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(attr smd dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
@@ -25645,6 +25766,28 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "CC0603KRX7R9BB104"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "628b4529-67b2-5d80-9e38-736770c20998")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c9896a18-50d3-51f9-91d0-6c468fd02928")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -25781,6 +25924,28 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "0603WAF1002T5E"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "12ce07f0-af2c-5644-95ff-f57d51af1eb8")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d0b460e4-8bac-5be3-b7d6-9a19ba369c07")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -26179,6 +26344,28 @@
 				)
 			)
 		)
+		(property "MPN" "CL10C101JB8NNNC"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3ab34e7d-3072-5583-8a8b-ee907f72d25b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "05496d90-768f-58b0-835c-26bc28d2e7fb")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -26315,6 +26502,28 @@
 				)
 			)
 		)
+		(property "MPN" "CC0603KRX7R9BB104"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c1fa4648-4d75-5d8f-ba4c-ad0836da75d4")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "186edb71-b845-5f02-aafe-d84d738fbd62")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -26448,6 +26657,39 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "WI0603LD4R7KST-C-HF"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ff637fd9-10e5-510a-88b1-2dd602de38c3")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified, flagged"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3369f6d5-9908-5eb9-9927-21da820a7160")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Note" "Flag (#116): Variant B L801 +/-10% inductor shifts 10.7MHz quadrature tank ~+/-535kHz (> +/-180kHz IF BW); 1.80x1.25mm max body (1.02mm pad width) exceeds L_0603_1608Metric pad width (0.95mm)."
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c6e03baf-a5a0-5347-9076-31ced2ce6b6b")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -26625,6 +26867,28 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "cc1073ce-5376-437c-be66-b8fc35472630")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "MMBT3904"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7b4c7ef0-6bf4-5a48-aa52-5f253083e6af")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "03cb5435-53fd-57ff-b2eb-76d508830c27")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -26988,6 +27252,28 @@
 				)
 			)
 		)
+		(property "MPN" "0603WAF2002T5E"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f72f258f-8ad4-55f3-8832-be241bb26d22")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "099bc05e-292b-55d1-a499-264a808b9e08")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -27121,6 +27407,28 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "0603B103K500NT"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "432c3d1b-4089-57ca-aa5a-9c73c7987a15")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7590297f-b687-5256-bf13-aa3a2df6978d")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -27260,6 +27568,28 @@
 				)
 			)
 		)
+		(property "MPN" "0603WAF2002T5E"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5090b48c-9fc5-5031-831f-a8a96bba8a44")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ce2c9e18-b98d-57d7-8bb1-aaa11ccb034c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -27393,6 +27723,28 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "0603WAF1002T5E"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d3e99c33-4ca4-549c-98f6-43cfe8fc084d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ccf5dd80-a7fd-5680-9f8a-164b924b3b5a")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -27628,6 +27980,28 @@
 				)
 			)
 		)
+		(property "MPN" "0603WAF2002T5E"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e6393e04-f3be-5585-8deb-77a63e88ca6f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c1610f17-afb1-5ae0-848f-5865cddc2d0a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -27802,6 +28176,28 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "19cc4af9-02ac-4f84-aada-7cb57bcb99c5")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "MMBT3904"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ae9fb3f6-50e8-52cb-96a9-237f9d6b0e6c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d7249b25-85c6-5bae-a05c-03f4ec26157f")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -28165,6 +28561,28 @@
 				)
 			)
 		)
+		(property "MPN" "0603WAF2002T5E"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c4c63312-ed0d-567d-a687-4f19f4de2a68")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "96c680c6-7462-5d51-858b-c43c54e3f6a0")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -28298,6 +28716,39 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "KT-0603R"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a183a30d-9f3d-5c14-abfa-123a1cf870ad")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified, ds:series, flagged"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "163d3f55-9dbd-5e27-95e7-774c202ab37e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Note" "Flag (#108): Stored PDF titles '(0603-0.6 red)' without printing ordering code KT-0603R; verify MPN and cathode polarity in assembly preview."
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a8e33a1e-3274-5187-88eb-af5259af16d5")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -28486,6 +28937,39 @@
 				)
 			)
 		)
+		(property "MPN" "CL10A106KP8NNNC"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ba162d63-bfa1-5b3a-a2ab-1bfabff6cbac")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified, ds:series, flagged"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ce6e61b2-1ac4-5c2d-96c5-b15bf447ae78")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Note" "Flag (#108): Stored 2015 Samsung CL catalog lists CL10A106MP8NNN (+/-20%) rather than CL10A106KP8NNNC (+/-10%); verify tolerance and current datasheet online."
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a42701b8-b9f0-5e98-baa5-25db7dc58e9b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -28622,6 +29106,28 @@
 				)
 			)
 		)
+		(property "MPN" "CC0603KRX7R9BB104"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b91d6c73-834c-57b6-bed5-b12104b75513")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "71b47101-e4bf-5ec5-a4e8-5fcc60c0d56a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -28755,6 +29261,28 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "CL21A106KAYNNNE"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2beedeeb-b124-5c99-ac27-bdfe16229f5f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e5b15b6f-b78f-5857-8035-c8ec4026385f")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -28900,6 +29428,28 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "16829cb7-c3e5-4c5e-83c7-5534e56e0c92")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL10C680JB8NNNC"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0236ca96-6f9d-5607-9399-6bf4ef3ae368")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e99dea31-ef99-5a29-95fa-a5fa0b5100b5")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -29063,6 +29613,28 @@
 				)
 			)
 		)
+		(property "MPN" "CL10C680JB8NNNC"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "bfd0fbe7-52c8-58c2-a5b0-4981fba5cf75")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c7d1651a-ebb2-5453-be65-af5039eddaea")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -29196,6 +29768,28 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "CC0603KRX7R9BB104"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "fec3a5e7-b786-515f-ae34-d86c746033e1")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "60834f74-19d5-5533-84b6-ca6b44869b4e")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -29379,6 +29973,28 @@
 				)
 			)
 		)
+		(property "MPN" "0603WAF3300T5E"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "80359911-dbba-5740-ab94-eba28098add2")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b1bc5733-a356-55f2-9a0a-4b5bbfe6c705")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/44000410-0003-4000-8000-000000000001")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -29554,6 +30170,28 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "d0c89ac1-2503-41c8-9a85-25e5ad8e9039")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL10C221JB8NNNC"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "53f0505c-dad3-5bfd-b5ab-002c812c3565")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f1c151ac-79b3-5516-97f2-b4f403279ebd")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -29760,6 +30398,39 @@
 				)
 			)
 		)
+		(property "MPN" "GZ1608D601TF"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5220b5d6-a756-51f2-8a15-da8eaa299aa2")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified, flagged"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "817e2acf-4320-5149-a330-fa508290e8f5")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Note" "Flag (#108): C1002 has no LCSC retail product page (JLCPCB SMT library-only listing); verify against JLCPCB SMT parts library and Sunlord GZ series datasheet during online check."
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "88091d80-dc44-5a7f-acfa-173f5235dea5")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -29893,6 +30564,28 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "ME6211C33M5G-N"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1a1cd4ec-4fd7-51b5-b5d3-001204b6325d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8546ba80-df2a-5124-895d-217716d4674d")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -30264,6 +30957,28 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "MCP6001T-I/OT"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "fd313702-8f74-5d09-9e03-8da0d89006f6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2970a208-5ea7-5e92-bed1-71678bf60119")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -30825,6 +31540,28 @@
 				)
 			)
 		)
+		(property "MPN" "0603CG331J101NT"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "204d1fae-da3d-5473-b781-638d253f8895")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified, ds:series"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "efb8c72f-32e7-5b93-a2b9-df9c3ef57494")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -31005,6 +31742,28 @@
 				)
 			)
 		)
+		(property "MPN" "0603WAF1003T5E"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "343e782b-373a-5eee-911c-0633f583f1dd")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "efb9dad2-2a1b-5f4f-bdd8-c673e032aac0")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/c89beb75-7b77-48bc-9eb2-0306109fc155")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -31138,6 +31897,39 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "X322525MMB4SI"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1c9bdb34-2158-559d-a7ed-2b44a011292e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified, ds:series, flagged"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b091943e-35c1-5010-9cb6-a28b63dd3906")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Note" "Flag (#108): Stored yxc-YSX321SL.pdf is a series sheet ('10pF, 20pF, or specify') and does not name X322525MMB4SI; confirm 10pF CL and ppm tolerance online."
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9a1ce23c-0681-5401-bb7a-8efefa3b2148")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -31469,6 +32261,28 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "0603WAF6802T5E"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "71c8765a-13cf-5c3d-b34b-f5468fd1a88b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5474f739-a092-5bd4-8eb8-2f4201b6f18e")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -31997,6 +32811,28 @@
 				)
 			)
 		)
+		(property "MPN" "0603WAF1002T5E"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a0c0cc83-a130-56c5-87eb-4f3547e3c777")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "aa21394f-f6cb-5a32-8cc5-bf7663a70fa1")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -32229,6 +33065,28 @@
 				)
 			)
 		)
+		(property "MPN" "CC0603KRX7R9BB104"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "fa6e330f-b39f-5486-9fb1-691201c04b0c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "bdbcb264-6142-54f5-8fb7-fdcae986e64e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -32362,6 +33220,28 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "0603WAF0000T5E"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b7469494-70d4-512e-a87a-8f8152de462f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "985b6d83-3c79-56b5-a885-df1d6eaf6c8e")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -32507,6 +33387,28 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "b93d90e9-4c9f-4460-9baa-fdd72c8e7516")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "BAT54S,215"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3ae1f87f-39ff-58bc-a131-35790211b09a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "030424e8-083c-583c-8ef5-16631f2886ac")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -32869,6 +33771,28 @@
 				)
 			)
 		)
+		(property "MPN" "0603B103K500NT"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "51020349-91c9-5985-9d32-5bb9168ad8a8")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "90cfd017-fc33-542f-a188-0372850d045d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -33010,6 +33934,28 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "1e3ea600-1057-4d30-a1a3-f9271db16665")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL10C330JB8NNNC"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "87fe429d-311d-548d-b577-d692c3c778b5")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "30904dee-6dba-5053-bd9c-88b2a9519ba3")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -33226,6 +34172,28 @@
 				)
 			)
 		)
+		(property "MPN" "0603WAF1003T5E"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e51dc43d-9ec7-533f-aa46-caffcf2fed54")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c997aaa2-a565-5d1d-b713-1cb35ca69139")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -33359,6 +34327,28 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "CC0603KRX7R9BB104"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6d882baf-e4f8-5a9b-bc71-094cc0497f4f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4a9fd311-67db-5b1d-a917-2653be7e926f")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -33498,6 +34488,39 @@
 				)
 			)
 		)
+		(property "MPN" "HCCF3-10.700-LTCVS3L"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4549b0ca-ead5-59f9-bf21-091ad70c6232")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified, ds:series, flagged"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4e2b4c80-fcad-589f-8a65-fc79c9adb009")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Note" "Flag (#110): Stored HCCF3 PDF covers both 7.0x3.0mm 3P and 3.45x3.10mm 4P packages without naming HCCF3-10.700-LTCVS3L; exact package and bandwidth are unconfirmed by datasheet."
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "589593ed-7b12-5830-989d-e0e6995ddac7")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
@@ -33594,6 +34617,28 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "0603WAF0000T5E"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d1452819-c1a5-5e59-9df8-1cc5a56d70b2")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5ccf5d53-f459-5656-9779-57399cfc9ccd")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -33777,6 +34822,28 @@
 				)
 			)
 		)
+		(property "MPN" "MLJ1608WR33JT000"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e956c40a-422f-58ae-aa09-d4982c6dd8bb")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "bfe93a50-ad2c-599b-af3d-a3b2e4c38652")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/33000304-0003-4000-8000-000000000001")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -33911,6 +34978,28 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "0603WAF1001T5E"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b0744b8c-12fd-59a1-9ac6-b6f10214f77a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "17b3cff4-12d8-52dc-a689-859b5e5b6cb3")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -34088,6 +35177,28 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "d5098865-ffb5-4195-ad8d-30a1f8fc301a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CC0603KRX7R9BB104"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4e5285f1-ceaa-50d7-8058-f86869e1394a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5483f10f-24d7-576c-899c-5464c7ca78c6")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -34275,6 +35386,28 @@
 				)
 			)
 		)
+		(property "MPN" "0603WAF2002T5E"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d93ec5b4-a29f-59b7-a2e9-20b0be4d7b7b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4212e263-03d7-5526-89aa-7d5ea9589f92")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/c89beb75-7b77-48bc-9eb2-0306109fc155")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -34450,6 +35583,28 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "8f806a3c-e8d6-40a1-9315-09492188719e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL10C101JB8NNNC"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5842465c-7ef0-5831-b3db-4589cd51683d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "30d02b46-adfc-5c42-85d9-73752d77da7d")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -34637,6 +35792,39 @@
 				)
 			)
 		)
+		(property "MPN" "CL10C102JB8NNNC"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8e4dbb5a-9bb0-5d01-b8ac-d16354352d0a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified, flagged"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6931f4cb-0194-5c45-8553-4cade128e138")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Note" "Flag (#113): Shares schematic value / BOM comment '1nF' with X7R capacitor C1588 on the same 0603 footprint."
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "efb6c607-894e-5ad3-bbaf-3439c8da8175")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/33000311-0003-4000-8000-000000000001")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -34774,6 +35962,28 @@
 				)
 			)
 		)
+		(property "MPN" "0603WAF1002T5E"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "96bc1b9f-342b-5e78-bc17-6291bbaa6f00")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "97eb3022-9831-5e66-97eb-2c72c7271154")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -34907,6 +36117,28 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "SN74LVC1G3157DBVR"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5c568442-f57b-5513-bf15-8b894eccc113")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "99d92703-98de-5922-9b92-2767a1c1c54e")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -35240,6 +36472,28 @@
 				)
 			)
 		)
+		(property "MPN" "CC0603KRX7R9BB104"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6c677e43-e681-5532-9548-fbd8caf4ad85")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "fd673531-b4ec-5125-b247-c347c743f2fb")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -35387,6 +36641,28 @@
 				)
 			)
 		)
+		(property "MPN" "CL10C220JB8NNNC"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "367f0a4d-9d59-5a4b-9959-60bfa923caab")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b3c8e719-184c-597e-b96a-12ded3918f5d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -35520,6 +36796,28 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "CC0603KRX7R9BB104"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "fa189460-0327-53ac-bb9c-bdfb6b8d1f72")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "253e8656-a540-5e61-8dc9-db413b82484b")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -35659,6 +36957,28 @@
 				)
 			)
 		)
+		(property "MPN" "0603WAF1002T5E"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c41b817c-4432-5471-99e5-51293d29c45f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "50c098c9-01e1-578c-995b-2b41b03e4738")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -35792,6 +37112,28 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "CC0603KRX7R9BB104"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6ca07111-76a5-5e56-870f-22d72f77213e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5eeafc42-c756-5a38-a486-c10b0680db82")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -35931,6 +37273,39 @@
 				)
 			)
 		)
+		(property "MPN" "CL10B102KB8NNNC"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6302f829-a2d9-5b41-b741-1f1d9f8a1d40")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified, flagged"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0e4464e7-06ce-5bcd-860c-119faa39f222")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Note" "Flag (#113): Shares schematic value / BOM comment '1nF' with C0G RF capacitor C163508 on the same 0603 footprint."
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "dfc1a400-9340-58cb-9c44-0425c0b150e5")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -36064,6 +37439,28 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "CC0603KRX7R9BB104"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "62e1afca-376a-5a84-b3f8-5aae22b66da0")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ad8154a6-a5ae-5bd2-8cb2-efeb11870622")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -36201,6 +37598,28 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "HC-PZ254-11.5L-1x2PZ"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "189f403c-d0b0-5f17-bd8a-b7f171dc050b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9753c95e-b051-55fc-aed7-324a2549bbc6")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -36421,6 +37840,28 @@
 				)
 			)
 		)
+		(property "MPN" "CC0603KRX7R9BB104"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5c24e2cf-fec5-553d-b2b4-df5c58fd66ef")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d3e9859b-0606-5c0c-9ddd-a179efdbcf51")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -36554,6 +37995,28 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "0603WAF1002T5E"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "38bbfa53-1b04-5b41-886d-b500c3d5694c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "94f72ad4-0f47-55ed-8d75-51d695522469")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -36693,6 +38156,28 @@
 				)
 			)
 		)
+		(property "MPN" "CL10A105KB8NNNC"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e3548c23-05dd-53d7-99c2-10c923fd4224")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5045c082-3446-5e12-955b-b371700dc048")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -36829,6 +38314,28 @@
 				)
 			)
 		)
+		(property "MPN" "CC0603KRX7R9BB104"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "564ef4ee-3057-544a-b6dc-f4a6d520a534")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "bc8dd842-1863-5cf8-ae11-68aa9b2dab79")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -36962,6 +38469,28 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "SI5351A-B-GTR"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5116f859-987c-53c1-b58b-3234388f68ab")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0ebf9e67-1bd1-5b0b-8852-a0a74890e9cc")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -37339,6 +38868,39 @@
 				)
 			)
 		)
+		(property "MPN" "CL10C180JB8NNNC"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "edd4da46-c77b-5995-a432-dfd3e3269ed3")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified, flagged"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b53fd941-c3f2-52cc-b42b-faa9a012961b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Note" "Flag (#115): DNP C203/C204 specify 18pF, exceeding Si5351A datasheet crystal load limits (6-12pF total; <=4pF external caps when used)."
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "cb07b7b8-b28f-5de6-9373-bba05a320b6c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(attr smd exclude_from_bom dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -37487,6 +39049,28 @@
 				)
 			)
 		)
+		(property "MPN" "0603WAF3300T5E"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e7f444a6-0127-5eed-ac67-ad5cc39f5518")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9e463720-1f40-5665-9725-381fcab83e13")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -37623,6 +39207,39 @@
 				)
 			)
 		)
+		(property "MPN" "GZ1608D601TF"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9f5d70a9-f67b-5495-9ad7-4121a492f209")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified, flagged"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3dfcad9b-4d4c-5212-965c-9490e0f96176")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Note" "Flag (#108): C1002 has no LCSC retail product page (JLCPCB SMT library-only listing); verify against JLCPCB SMT parts library and Sunlord GZ series datasheet during online check."
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "00d6b14b-5e30-57c2-97dc-4ce7d4855a88")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -37756,6 +39373,28 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "CL10C330JB8NNNC"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "aee2334e-6a34-5e52-8b65-ad5fa78512c7")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "70d938ca-201b-5735-a353-39ef815567b5")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -37933,6 +39572,28 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "ec043cb4-8879-483c-9c6c-5c1957f951cd")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0603WAF1500T5E"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4942d8cf-5204-5322-866d-57c82c9cea76")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0d3430c4-b6e8-5f6b-987b-c11a5415d6c7")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -38120,6 +39781,28 @@
 				)
 			)
 		)
+		(property "MPN" "0603WAF1001T5E"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "fa489a4e-5257-5af5-9665-edc48b5d7ec3")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "616fbd9f-5434-50ce-80de-20ff887b54e1")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/c89beb75-7b77-48bc-9eb2-0306109fc155")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -38295,6 +39978,28 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "7c6e531f-f33f-4466-8f1a-28d0b5ffcd67")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0603WAF4702T5E"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b757efda-de60-5ad3-8a9d-d00ccda1134a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "59595802-84ba-5757-ae39-7110fd3b887b")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -38501,6 +40206,28 @@
 				)
 			)
 		)
+		(property "MPN" "0603WAF2002T5E"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "760523c8-7bc5-5ba5-a603-6061a27afec9")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b15169cb-0760-5fe5-9497-201ae2d30de1")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -38634,6 +40361,28 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "0603WAF1002T5E"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "378c5489-41c0-576f-a09c-132692794ea2")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1f1c39f9-ef1c-51bb-9649-7f737303c07f")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -38785,6 +40534,39 @@
 				)
 			)
 		)
+		(property "MPN" "CL10C180JB8NNNC"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "914bb167-3a5c-587d-8324-47dca3f9cb30")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified, flagged"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c2c3059c-cd3c-5eb7-9ede-e06a594b761b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Note" "Flag (#115): DNP C203/C204 specify 18pF, exceeding Si5351A datasheet crystal load limits (6-12pF total; <=4pF external caps when used)."
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "622f58eb-8201-574f-82ac-1beb6bd74e8b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(attr smd exclude_from_bom dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -38918,6 +40700,28 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "MCP6001T-I/OT"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3b9e091d-b290-53e4-868c-0b451ef2c855")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f5be4710-9300-52d4-bb53-5a4f1ce1c6ed")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -39293,6 +41097,28 @@
 				)
 			)
 		)
+		(property "MPN" "0603WAF1002T5E"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "30d0105b-d9a2-5694-a61e-c97c55a741de")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f6f0019b-3e4a-555a-8b71-a63cbb657c5e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -39429,6 +41255,28 @@
 				)
 			)
 		)
+		(property "MPN" "0603WAF3300T5E"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2930582c-c4e1-5d2d-992f-cff641b97734")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "41b52f94-b368-5eb3-8f08-6660df09b4f6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -39562,6 +41410,28 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "MC3361BPG-S16-R"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6121df0a-c434-5fdd-83df-745ead6650b9")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7353cc2b-07c3-56c9-b390-cc33ce6ccdfa")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -39975,6 +41845,28 @@
 				)
 			)
 		)
+		(property "MPN" "CC0603KRX7R9BB104"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "176868aa-4e1e-5d93-8ac9-50a965b6b09b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8c50de7f-c6a6-5341-8698-22a728093e01")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -40108,6 +42000,28 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "0603WAF0000T5E"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f16eb8eb-c1c4-5d44-a757-0a70fc45e53e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6d9176e9-e3ab-5be5-9d02-81820f00c75d")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -40247,6 +42161,28 @@
 				)
 			)
 		)
+		(property "MPN" "0603WAF1002T5E"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "812c071e-431b-5db1-93bb-0b3d7a4e58f7")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b18b9415-039b-5f3c-9142-bf7d243f8ae6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -40380,6 +42316,28 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "CL10C470JB8NNNC"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "99eeaab9-e1a2-597a-a9b9-02eb1e335de2")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7210d86a-7882-581d-96dd-c98f22c59c40")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -40519,6 +42477,39 @@
 				)
 			)
 		)
+		(property "MPN" "CL10B102KB8NNNC"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2d8afd27-a79b-5a36-b6f0-eb19e9fe84b6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified, flagged"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a540065f-0754-5300-a7ab-23aa39379b44")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Note" "Flag (#113): Shares schematic value / BOM comment '1nF' with C0G RF capacitor C163508 on the same 0603 footprint."
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "11825f5a-b32f-507a-8a67-8cc386f15ac8")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -40652,6 +42643,28 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "0603WAF1000T5E"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9d0766d0-a81a-504b-a9eb-e7713fd825d3")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2524c19a-b51e-58fd-bee6-49d206784fc2")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -40797,6 +42810,28 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "fe463180-7d3e-4543-b3f8-e0956f5b9b7b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "SN74LVC1G3157DBVR"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "98be65cc-75a1-5c28-8a38-26d4b66e2324")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "348fe0f8-1c4a-549d-b75f-6691408ac0d6")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -41229,6 +43264,39 @@
 				)
 			)
 		)
+		(property "MPN" "CL10A106KP8NNNC"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d44abb12-bf5d-5a35-9201-81f07e7a81e0")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified, ds:series, flagged"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e395b5f9-04e5-59e0-8bbc-438795431ec5")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Note" "Flag (#108): Stored 2015 Samsung CL catalog lists CL10A106MP8NNN (+/-20%) rather than CL10A106KP8NNNC (+/-10%); verify tolerance and current datasheet online."
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "297f3ba1-3fe1-5820-9238-d2d0282d8f60")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -41403,6 +43471,28 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "a293c21a-7444-41e8-a0d4-66708bbc963a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CC0603KRX7R9BB104"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "db33615d-913c-5fc3-bb95-e8b2b219831b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "81c0a1c9-910f-5bd2-a9a8-82adb9940c66")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -41621,6 +43711,28 @@
 				)
 			)
 		)
+		(property "MPN" "CC0603KRX7R9BB104"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "35bb62e7-08b6-5207-b403-28da082f1db4")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5c8d25d2-1080-5409-920f-da9c56b8693e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -41769,6 +43881,28 @@
 				)
 			)
 		)
+		(property "MPN" "0603B103K500NT"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f844a29b-e804-5a2d-bbf3-2442d035a631")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7adbb3e6-3c44-5660-89e5-df6f375052fb")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -41902,6 +44036,28 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "CC0603KRX7R9BB104"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "bc522f8d-e161-5b63-9420-b972147404e9")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9b05bdd0-0856-548a-b6c2-7013c3f6f1f0")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -42079,6 +44235,28 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "2147278e-037d-4baf-98b3-b265a0993c51")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL10C101JB8NNNC"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4cbdf9f0-1b26-5ba6-8aca-e83ab0527322")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "96bf31b3-9b58-53b0-aa05-7a5097e73376")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -42285,6 +44463,28 @@
 				)
 			)
 		)
+		(property "MPN" "0603WAF3300T5E"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7f0d997e-4652-5f9d-839c-5037e3edc0b5")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "885a4d52-d83e-57fb-a020-2dfa21556486")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -42418,6 +44618,28 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "CC0603KRX7R9BB104"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1c546f3d-4fbd-58af-940b-e93fdcd1cea5")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0b45c95b-703e-5fc7-b675-521acf544d58")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -42563,6 +44785,28 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "7415b2ae-7ff2-41ba-8402-7185ae2c2c66")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CC0603KRX7R9BB104"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a6398a6e-755b-5d40-a683-9d4c1d3cc1bd")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "905dd2ec-d395-525a-8380-1ba6cf9d3531")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -42716,6 +44960,28 @@
 				)
 			)
 		)
+		(property "MPN" "0603WAF1000T5E"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1bf3c0a2-8d14-51ed-b512-3b47d90be230")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1709615f-0c6f-576d-8edd-6c0f7b2641e7")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -42850,6 +45116,28 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "ZX-PZ2.54-1-12PZZ"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "37c7d8e4-8678-5ebf-b64a-d106e298f27a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "36e4aa1a-cd65-5df7-8ec1-d1cbf4ec914b")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -43160,6 +45448,28 @@
 				)
 			)
 		)
+		(property "MPN" "CC0603KRX7R9BB104"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c1431793-faea-577c-b700-5c33505ddb8b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f6ebd43b-18e3-5304-a17a-bf155c26a94e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -43293,6 +45603,28 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "0603WAF4701T5E"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "387a2d6d-3745-5086-b1e9-be46f97a5019")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e825be81-058f-5c07-8158-31bdc3e5b1b0")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -43607,6 +45939,28 @@
 				)
 			)
 		)
+		(property "MPN" "0603WAF3300T5E"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9bacc9ba-b083-52ad-919b-683873b338a3")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "774a817a-39ec-57f4-a7d9-f0bc0f4555ce")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -43743,6 +46097,28 @@
 				)
 			)
 		)
+		(property "MPN" "0603B103K500NT"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e41d8aa4-59c1-5707-8b30-8a158071c627")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "407a2956-2ed8-54f1-b6ff-479d561d6857")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -43876,6 +46252,28 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "SN74LVC1G3157DBVR"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "cd3cda8a-40dc-5b1a-a658-e15f4d590780")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3c6d1c40-1b73-5825-973c-2654d054a617")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -44209,6 +46607,28 @@
 				)
 			)
 		)
+		(property "MPN" "0603WAF1002T5E"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c2f17095-2895-584e-976a-39d94390dacd")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "67dff393-2b74-5d8a-aee1-94263c3e243e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -44342,6 +46762,28 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "CC0603KRX7R9BB104"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ba768ef8-efd6-5c96-8327-5eb7bdb127dd")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "264750aa-cbde-56ce-bc14-6d278f83d0c4")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -44481,6 +46923,28 @@
 				)
 			)
 		)
+		(property "MPN" "0603WAF4701T5E"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e0f53eea-db51-5967-96fd-24f5b266303e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8a3f5091-dbaf-55dd-a4dd-0b1e0dae5d0b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -44614,6 +47078,39 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "CL10A106KP8NNNC"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a4b78914-8bcc-5290-985a-e3beaf4ab4bf")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified, ds:series, flagged"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6cf99d58-5229-5bfb-9858-d3e7baba91af")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Note" "Flag (#108): Stored 2015 Samsung CL catalog lists CL10A106MP8NNN (+/-20%) rather than CL10A106KP8NNNC (+/-10%); verify tolerance and current datasheet online."
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "dcb56b69-79a8-54c7-9cf3-4696f29a34b5")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -44831,6 +47328,28 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "f40dbf2e-dbcc-4be2-8b63-63678c09a995")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "JZ400HV"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f0bc0a45-773f-55a7-a2ef-e4b47bc74d4a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3e301b04-a436-566b-8ee7-de283f489bbf")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -45128,6 +47647,28 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "0603WAF0000T5E"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "69cb969d-c279-5211-a2d0-793e7d06eb92")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Status" "unverified"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e3be49b6-3ed0-546d-bafc-6416f1f745c2")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)

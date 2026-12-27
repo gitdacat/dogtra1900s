@@ -6,13 +6,13 @@ This file documents the part verification workflow, key part selections, alterna
 
 ## Part verification, conflict resolution, and blacklisting workflow
 
-[`hardware/parts.json`](parts.json) is the design-scoped source of truth for every purchased part used across Variants A, B, and C plus all blacklisted parts. [`hardware/tools/check_parts.py`](tools/check_parts.py) enforces it across schematics, BOM CSVs, local datasheets, and this file.
+[`hardware/parts.json`](parts.json) is the design-scoped source of truth for every purchased part used across Variants A, B, and C, unassigned/DNP use-site notes, and all blacklisted parts. [`hardware/tools/check_parts.py`](tools/check_parts.py) enforces it across schematics, PCB footprints, BOM CSVs, local datasheets, and this file.
 
 ### Verification states (`online_verification`)
 
-- **`unverified`** — Initial state for existing parts not yet checked against independent online databases (LCSC, JLCPCB/PCBWay, and current manufacturer datasheets). Reported as a warning by `check_parts.py check` and as a failure by `check_parts.py check --strict`.
-- **`verified`** — Confirmed across independent online sources and the stored datasheet with matching electrical specs, tolerance, and package/footprint.
-- **`conflict_resolved`** — Sources disagreed (for example, a JLCPCB library-only listing vs. LCSC retail, or conflicting catalog text vs. manufacturer datasheet), the correct specification was confirmed, and both the conflicting source readings and the resolution are recorded in `conflicts` inside `hardware/parts.json`.
+- **`unverified`** — Initial state for existing parts not yet checked against independent online databases (LCSC, JLCPCB/PCBWay, and current manufacturer datasheets). Must not carry `conflicts` entries (record open pre-check notes in `flags`). Reported as a warning by `check_parts.py check` and as a failure by `check_parts.py check --strict`.
+- **`verified`** — Confirmed across at least two distinct online sources recorded in `sources_checked` (excluding `local_datasheet`) and the stored datasheet with matching electrical specs, tolerance, and package/footprint, with no specification conflicts.
+- **`conflict_resolved`** — Sources disagreed (for example, a JLCPCB library-only listing vs. LCSC retail, or conflicting catalog text vs. manufacturer datasheet), the correct specification was confirmed across at least two distinct online sources recorded in `sources_checked`, and both the conflicting source readings and the resolution are recorded in `conflicts` inside `hardware/parts.json`.
 - **`conflict_unresolved`** — Sources disagree and the correct specification has not been confirmed. Fails `check_parts.py check`; parts with unresolved conflicts must not be used.
 
 ### Workflow steps
@@ -20,11 +20,11 @@ This file documents the part verification workflow, key part selections, alterna
 1. **Inspect a part or use site** before modifying a schematic or reviewing a board:
    ```sh
    python3 hardware/tools/check_parts.py show C1002
-   python3 hardware/tools/check_parts.py show FL801
+   python3 hardware/tools/check_parts.py show FL802
    ```
-2. **Add or update a part** in [`hardware/parts.json`](parts.json) with its MPN, manufacturer, required spec (including tolerance/dielectric/ratings), `expected_values`, `expected_footprints`, stored `datasheet` filename, `datasheet_match` (`exact`, `series`, or `missing`), and `online_verification`.
-3. **Resolve and record source conflicts** in the part's `conflicts` list (`sources`, `resolution`, `resolved_spec`) and set `online_verification` to `"conflict_resolved"` so a later review does not re-flag a settled conflict.
-4. **Sync use sites** so specs, verification state, settled conflicts, and active audit flags are visible both on each schematic symbol (hidden `MPN`, `Part_Status`, and `Part_Note` properties) and in the generated tables below:
+2. **Add or update a part** in [`hardware/parts.json`](parts.json) with its MPN, manufacturer, required spec (including tolerance/dielectric/ratings), `expected_values`, `expected_footprints`, stored `datasheet` filename, `datasheet_match` (`exact`, `series`, or `missing`), `online_verification`, and `sources_checked`. For empty-LCSC DNP footprints whose candidate listings are conflicted or blacklisted, record a `use_site_notes` entry keyed by `<variant>:<ref>`.
+3. **Resolve and record source conflicts** in the part's `conflicts` list (`sources`, `resolution`, `resolved_spec`), list the independent online sources in `sources_checked`, and set `online_verification` to `"conflict_resolved"` so a later review does not re-flag a settled conflict.
+4. **Sync use sites** so canonical metadata (`MPN`, `Part_Status`, and `Part_Note`) is stored on each schematic symbol and PCB footprint as hidden KiCad properties (inspectable in KiCad's Properties dialog and Symbol Fields Table without cluttering the schematic sheet) and surfaced in the generated tables below and via `check_parts.py show <ref>`:
    ```sh
    python3 hardware/tools/check_parts.py sync
    ```
@@ -35,8 +35,9 @@ This file documents the part verification workflow, key part selections, alterna
    ```
 6. **Lint / DRC the design** after edits and before ordering:
    ```sh
-   # Fails (exit 1) on blacklisted parts, unregistered parts, spec/footprint mismatches,
-   # unresolved conflicts, missing PDFs, BOM/schematic drift, or unsynced use sites
+   # Fails (exit 1) on blacklisted parts (by LCSC or MPN), unregistered parts, spec/footprint
+   # mismatches, unresolved or uncoupled conflicts, unverified status claims without >=2 online
+   # sources, missing PDFs, schematic/PCB/BOM drift, or unsynced use-site metadata
    python3 hardware/tools/check_parts.py check
 
    # Single-variant check
@@ -52,13 +53,13 @@ This file documents the part verification workflow, key part selections, alterna
 Generated from [`hardware/parts.json`](parts.json) and the variant schematics by `python3 hardware/tools/check_parts.py sync`. Do not edit between the generated markers by hand.
 
 <!-- BEGIN GENERATED PART REGISTRY (managed by hardware/tools/check_parts.py sync) -->
-<!-- Registry summary: 48 active parts, 13 blacklisted entries -->
+<!-- Registry summary: 48 active parts, 1 use-site note(s), 13 blacklisted entries -->
 
 ### Active design parts (use sites, verification, and conflicts)
 
 | LCSC | MPN | Spec | Use sites (A / B / C) | Datasheet | Online status | Conflicts / Flags |
 | --- | --- | --- | --- | --- | --- | --- |
-| `C1002` | `GZ1608D601TF` | 600R +/-25% @ 100MHz, 0.45R max DCR, 200mA, 0603 ferrite bead | A/B/C: `FB101, FB102` | [C1002-GZ1608D601TF.pdf](../docs/reference/part-specs/C1002-GZ1608D601TF.pdf) | `unverified` | Conflict resolved: C1002 is a JLCPCB SMT library-only part number; verify against JLCPCB SMT parts library and Sunlord GZ series datasheet rather than LCSC retail search. |
+| `C1002` | `GZ1608D601TF` | 600R +/-25% @ 100MHz, 0.45R max DCR, 200mA, 0603 ferrite bead | A/B/C: `FB101, FB102` | [C1002-GZ1608D601TF.pdf](../docs/reference/part-specs/C1002-GZ1608D601TF.pdf) | `unverified` | Flag (#108): C1002 has no LCSC retail product page (JLCPCB SMT library-only listing); verify against JLCPCB SMT parts library and Sunlord GZ series datasheet during online check. |
 | `C1588` | `CL10B102KB8NNNC` | 1nF +/-10% 50V X7R 0603 MLCC | A/B: `C401, C506`; C: `C401, C903, C905` | [samsung-CL-MLCC-catalog.pdf](../docs/reference/part-specs/samsung-CL-MLCC-catalog.pdf) | `unverified` | Flag (#113): Shares schematic value / BOM comment '1nF' with C0G RF capacitor C163508 on the same 0603 footprint. |
 | `C1647` | `CL10C180JB8NNNC` | 18pF +/-5% 50V C0G 0603 MLCC | A/B/C: `C203 (DNP), C204 (DNP)` | [samsung-CL-MLCC-catalog.pdf](../docs/reference/part-specs/samsung-CL-MLCC-catalog.pdf) | `unverified` | Flag (#115): DNP C203/C204 specify 18pF, exceeding Si5351A datasheet crystal load limits (6-12pF total; <=4pF external caps when used). |
 | `C1653` | `CL10C220JB8NNNC` | 22pF +/-5% 50V C0G 0603 MLCC | A/B/C: `C303` | [samsung-CL-MLCC-catalog.pdf](../docs/reference/part-specs/samsung-CL-MLCC-catalog.pdf) | `unverified` | — |
@@ -107,6 +108,12 @@ Generated from [`hardware/parts.json`](parts.json) and the variant schematics by
 | `C27985187` | `HC-PZ254-11.5L-1x2PZ` | 1x2 2.54mm vertical THT pin header, 3A, PA6T, 1.02mm recommended drill | A/B/C: `J102` | [C27985187-HC-PZ254-11.5L-1x2PZ.pdf](../docs/reference/part-specs/C27985187-HC-PZ254-11.5L-1x2PZ.pdf) | `unverified` | — |
 | `C55862935` | `HCCF2-455.000-LTCAUL` | 455+/-2kHz ceramic IF filter, >=+/-17.5kHz @ 6dB, <=5.0dB IL, 1.5kR, 6.5x6.0x4.0mm 3-pin SMD (1=IN, 2=OUT, 3=GND) | A: `FL701` | [C55862935-HCCF2-455.000-LTCAUL.pdf](../docs/reference/part-specs/C55862935-HCCF2-455.000-LTCAUL.pdf) | `unverified` | — |
 
+### Unassigned / DNP use-site notes
+
+| Use site | Value | Footprint | Status | Blacklisted candidates | Issue | Note |
+| --- | --- | --- | --- | --- | --- | --- |
+| B: `FL802 (DNP)` | `10.7MHz 280kHz DNP` | `dogtra:CF_SMD_3P_7.0x3.0mm` | `conflict_unresolved_dnp` | `C42392418`, `C51932972`, `C56588728` | #74 | No confirmed 3-pin 7.0x3.0mm 10.7MHz 280kHz part; candidates C42392418 (wrong 4P package), C51932972 (conflicting LCSC/JLCPCB tables vs photos/Chinese title), and C56588728 (missing freq/BW, 0 stock, pre-order only) are blacklisted. |
+
 ### Blacklisted parts
 
 | LCSC / Key | MPN | Reason | Issue | Replaced by |
@@ -122,8 +129,8 @@ Generated from [`hardware/parts.json`](parts.json) and the variant schematics by
 | `C1526039` | `SA612A` | Requires ~4.5V supply; capture boards are 3.3V. | — | — |
 | `C3193259` | `GALI-21+` | Requires >=7V supply with bias resistor for 3.5V @ 40mA; incompatible with 3.3V rail and ESP32-C3 regulator budget. | — | `C20526` |
 | `C42392418` | `HCCF3-10.700-F280IL03A5L` | SMD-4P 3.5x3.1mm package does not match Variant B FL802 3-pin 7.0x3.0mm footprint. | #74 | — |
-| `C51932972` | `HCCF3-10.700-F280IL03A5L (conflicting listing)` | Unresolved source conflict: LCSC/JLCPCB tables say SMD-4P 3.5x3.1mm +/-330kHz while photos show 3-pin 7x3mm marked A5 and Chinese title says 7x3x1.5 280+/-50kHz 4P. | #74 | — |
-| `C56588728` | `unknown (JLCPCB-only listing)` | Missing frequency and bandwidth specifications, zero stock, pre-order only, and no LCSC retail page. | #74 | — |
+| `C51932972` | `HCCF3-10.700-F280IL03A5L` | Unresolved source conflict: LCSC/JLCPCB tables say SMD-4P 3.5x3.1mm +/-330kHz while photos show 3-pin 7x3mm marked A5 and Chinese title says 7x3x1.5 280+/-50kHz 4P. | #74 | — |
+| `C56588728` | `unknown` | Missing frequency and bandwidth specifications, zero stock, pre-order only, and no LCSC retail page. | #74 | — |
 <!-- END GENERATED PART REGISTRY -->
 
 ## Key parts by variant

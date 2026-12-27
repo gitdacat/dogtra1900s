@@ -978,6 +978,24 @@
 				(font (size 1.27 1.27))
 			)
 		)
+		(property "Part_Status" "conflict_unresolved_dnp"
+			(at 101.6 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Part_Note" "Unresolved conflict (#74): No confirmed 3-pin 7.0x3.0mm 10.7MHz 280kHz part; candidates C42392418 (wrong 4P package), C51932972 (conflicting LCSC/JLCPCB tables vs photos/Chinese title), and C56588728 (missing freq/BW, 0 stock, pre-order only) are blacklisted."
+			(at 101.6 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
 		(pin "1" (uuid "4b7d259d-fd50-4b01-a67a-39a257d734d5"))
 		(pin "2" (uuid "68789e36-2c79-481c-aba5-10fd55a623e8"))
 		(pin "3" (uuid "146fd70c-c7e3-4f92-ac06-92a8cfd1b9d4"))

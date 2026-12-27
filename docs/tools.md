@@ -104,24 +104,25 @@ python3 hardware/tools/modular_pcb.py build --variant a455
 
 ## Part verification and blacklisting workflow
 
-[`hardware/parts.json`](../hardware/parts.json) stores the design-scoped part registry (all active parts across Variants A, B, and C, their online-verification state, settled source conflicts, and local audit flags) plus the blacklist of forbidden LCSC numbers and MPNs. Use `hardware/tools/check_parts.py` (standard-library Python 3; no `pcbnew` required) to enforce it:
+[`hardware/parts.json`](../hardware/parts.json) stores the design-scoped part registry (all active parts across Variants A, B, and C, their online-verification state, settled source conflicts, local audit flags, and unassigned/DNP use-site notes) plus the blacklist of forbidden LCSC numbers and MPNs. Use `hardware/tools/check_parts.py` (standard-library Python 3; no `pcbnew` required) to enforce it:
 
 ```sh
 # Lint/DRC all variants (fails on blacklisted/unregistered parts, spec/footprint mismatches,
-# unresolved conflicts, missing datasheets, BOM/schematic drift, or unsynced metadata)
+# unresolved or uncoupled conflicts, unverified status claims without >=2 online sources,
+# missing datasheets, schematic/PCB/BOM drift, or unsynced metadata)
 python3 hardware/tools/check_parts.py check
 
 # Lint a single variant, or enforce the strict pre-order gate (fails on warnings too)
 python3 hardware/tools/check_parts.py check --variant a455
 python3 hardware/tools/check_parts.py check --strict
 
-# Sync hidden symbol properties (MPN, Part_Status, Part_Note) into .kicad_sch files
-# and regenerate the use-site/conflict/blacklist tables in hardware/parts.md
+# Sync hidden properties (MPN, Part_Status, Part_Note) into .kicad_sch symbols and .kicad_pcb
+# footprints (inspectable in KiCad Properties / Symbol Fields Table) and regenerate hardware/parts.md
 python3 hardware/tools/check_parts.py sync
 
 # Inspect spec, use sites, settled conflicts, flags, or blacklist status for an LCSC/refdes/MPN
 python3 hardware/tools/check_parts.py show C1002
-python3 hardware/tools/check_parts.py show L701
+python3 hardware/tools/check_parts.py show FL802
 
 # Blacklist a bad, unresolvable, or excessive-tolerance part
 python3 hardware/tools/check_parts.py blacklist --lcsc <C#> --reason "<reason>" --issue "#<N>"

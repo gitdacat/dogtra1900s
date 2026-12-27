@@ -18,17 +18,14 @@
       "sources_checked": [
         "local_datasheet"
       ],
-      "conflicts": [
+      "conflicts": [],
+      "flags": [
         {
-          "sources": {
-            "lcsc_retail": "No LCSC retail product page for C1002",
-            "jlcpcb_library": "Sunlord GZ1608D601TF, 600R @ 100MHz, 0603"
-          },
-          "resolution": "C1002 is a JLCPCB SMT library-only part number; verify against JLCPCB SMT parts library and Sunlord GZ series datasheet rather than LCSC retail search.",
-          "resolved_spec": "Sunlord GZ1608D601TF, 600R +/-25% @ 100MHz, 0603"
+          "rule": "jlcpcb-library-only",
+          "note": "C1002 has no LCSC retail product page (JLCPCB SMT library-only listing); verify against JLCPCB SMT parts library and Sunlord GZ series datasheet during online check.",
+          "issue": "#108"
         }
-      ],
-      "flags": []
+      ]
     },
     "C1588": {
       "mpn": "CL10B102KB8NNNC",
@@ -990,6 +987,20 @@
       "flags": []
     }
   },
+  "use_site_notes": {
+    "b107:FL802": {
+      "variant": "b107",
+      "ref": "FL802",
+      "status": "conflict_unresolved_dnp",
+      "candidates_blacklisted": [
+        "C42392418",
+        "C51932972",
+        "C56588728"
+      ],
+      "note": "No confirmed 3-pin 7.0x3.0mm 10.7MHz 280kHz part; candidates C42392418 (wrong 4P package), C51932972 (conflicting LCSC/JLCPCB tables vs photos/Chinese title), and C56588728 (missing freq/BW, 0 stock, pre-order only) are blacklisted.",
+      "issue": "#74"
+    }
+  },
   "blacklist": {
     "C1604": {
       "mpn": "0603B222K500NT",
@@ -1058,13 +1069,13 @@
       "replaced_by": ""
     },
     "C51932972": {
-      "mpn": "HCCF3-10.700-F280IL03A5L (conflicting listing)",
+      "mpn": "HCCF3-10.700-F280IL03A5L",
       "reason": "Unresolved source conflict: LCSC/JLCPCB tables say SMD-4P 3.5x3.1mm +/-330kHz while photos show 3-pin 7x3mm marked A5 and Chinese title says 7x3x1.5 280+/-50kHz 4P.",
       "issue": "#74",
       "replaced_by": ""
     },
     "C56588728": {
-      "mpn": "unknown (JLCPCB-only listing)",
+      "mpn": "unknown",
       "reason": "Missing frequency and bandwidth specifications, zero stock, pre-order only, and no LCSC retail page.",
       "issue": "#74",
       "replaced_by": ""
