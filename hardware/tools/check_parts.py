@@ -45,9 +45,30 @@ VALID_ONLINE_STATUSES = {
 }
 VALID_DATASHEET_MATCHES = {"exact", "series", "missing"}
 LOCAL_ONLY_SOURCES = {"local_datasheet"}
+# Recognized independent online verification sources mapped to their independence group.
+# LCSC and JLCPCB share the same underlying catalog for standard parts, so verifying a part
+# requires >=2 distinct groups (for example, lcsc + manufacturer_datasheet or jlcpcb + digikey).
+ONLINE_SOURCE_GROUPS: dict[str, str] = {
+    "lcsc": "lcsc_jlcpcb",
+    "jlcpcb": "lcsc_jlcpcb",
+    "pcbway": "pcbway",
+    "manufacturer_datasheet": "manufacturer",
+    "manufacturer_page": "manufacturer",
+    "digikey": "digikey",
+    "mouser": "mouser",
+    "farnell": "farnell",
+    "newark": "farnell",
+    "arrow": "arrow",
+    "tme": "tme",
+    "octopart": "octopart",
+    "rs": "rs",
+}
+VALID_SOURCES = LOCAL_ONLY_SOURCES | set(ONLINE_SOURCE_GROUPS.keys())
+CONFLICT_SOURCE_BASES = VALID_SOURCES | {"manufacturer"}
 LCSC_RE = re.compile(r"^C[0-9]+$")
 NON_PART_REF_PREFIXES = ("TP", "AE", "H", "#")
 SYNCED_PROPS = ("MPN", "Part_Status", "Part_Note")
+PCB_SYNCED_PROPS = ("LCSC", "MPN", "Part_Status", "Part_Note")
 USE_SITE_SYNCED_PROPS = ("Part_Status", "Part_Note")
 
 BEGIN_MARKER = "<!-- BEGIN GENERATED PART REGISTRY (managed by hardware/tools/check_parts.py sync) -->"
@@ -979,7 +1000,7 @@ def compute_synced_pcb_text(
     sch_symbols: list[SchSymbol],
     registry: dict[str, Any],
 ) -> tuple[str, int]:
-    """Compute updated `.kicad_pcb` text with synced hidden MPN, Part_Status, and Part_Note properties."""
+    """Compute updated `.kicad_pcb` text with synced hidden LCSC, MPN, Part_Status, and Part_Note properties."""
     footprints = parse_pcb_footprints_from_text(text, pcb_path)
     parts = registry.get("parts", {})
     notes_index = index_use_site_notes(registry)
@@ -991,23 +1012,26 @@ def compute_synced_pcb_text(
     for fp in footprints:
         if is_non_purchased_copper(fp.ref, fp.fp_id, not fp.exclude_from_bom, fp.dnp):
             continue
+        if "SolderJumper" in fp.fp_id:
+            continue
         sym = sch_by_ref.get(fp.ref)
         # Do not silently mask PCB vs schematic LCSC drift; let `check` flag it.
         if fp.has_lcsc_prop and sym is not None and fp.lcsc != sym.lcsc:
             continue
 
-        effective_lcsc = fp.lcsc if fp.has_lcsc_prop else (sym.lcsc if sym is not None else "")
+        target_lcsc = fp.lcsc if fp.has_lcsc_prop else (sym.lcsc if sym is not None else "")
         desired: dict[str, str] | None = None
-        prop_order: tuple[str, ...] = SYNCED_PROPS
+        prop_order: tuple[str, ...] = PCB_SYNCED_PROPS
 
-        if effective_lcsc and effective_lcsc in parts:
-            part = parts[effective_lcsc]
+        if target_lcsc and target_lcsc in parts:
+            part = parts[target_lcsc]
             desired = {
+                "LCSC": target_lcsc,
                 "MPN": str(part.get("mpn", "")),
                 "Part_Status": format_part_status(part),
                 "Part_Note": format_part_note(part),
             }
-        elif not effective_lcsc:
+        elif not target_lcsc:
             uentry = notes_index.get((vkey, fp.ref))
             if uentry is not None:
                 prop_order = USE_SITE_SYNCED_PROPS
@@ -1252,19 +1276,33 @@ def validate_all(
                     f"'sources_checked' for '{lcsc}' must be a list of non-empty strings.",
                 )
             )
-        elif status in ("verified", "conflict_resolved"):
-            distinct_sources = {s.strip().lower() for s in sources_checked}
-            online_sources = [s for s in distinct_sources if s not in LOCAL_ONLY_SOURCES]
-            if len(online_sources) < 2:
+        else:
+            normalized_sources = [s.strip().lower() for s in sources_checked]
+            unknown_sources = sorted({s for s in normalized_sources if s not in VALID_SOURCES})
+            for unk in unknown_sources:
                 diags.append(
                     Diagnostic(
                         "error",
-                        "unverified-sources",
+                        "invalid-source",
                         parts_rel,
                         lcsc,
-                        f"Part '{lcsc}' is marked '{status}' but 'sources_checked' must list >=2 distinct online sources (excluding 'local_datasheet'); found {sources_checked}.",
+                        f"Unknown source '{unk}' in 'sources_checked' for '{lcsc}'; allowed: {', '.join(sorted(VALID_SOURCES))}.",
                     )
                 )
+            if status in ("verified", "conflict_resolved"):
+                independent_groups = sorted(
+                    {ONLINE_SOURCE_GROUPS[s] for s in normalized_sources if s in ONLINE_SOURCE_GROUPS}
+                )
+                if len(independent_groups) < 2:
+                    diags.append(
+                        Diagnostic(
+                            "error",
+                            "unverified-sources",
+                            parts_rel,
+                            lcsc,
+                            f"Part '{lcsc}' is marked '{status}' but 'sources_checked' must include >=2 independent online source groups (excluding 'local_datasheet'; lcsc/jlcpcb share one catalog group); found {sources_checked} (groups: {independent_groups}).",
+                        )
+                    )
 
         conflicts = entry.get("conflicts", [])
         if not isinstance(conflicts, list):
@@ -1304,6 +1342,22 @@ def validate_all(
                         for sk, sv in sources.items()
                     )
                 )
+                if isinstance(sources, dict):
+                    for sk in sources:
+                        sk_norm = str(sk).strip().lower()
+                        if sk_norm and not (
+                            sk_norm in CONFLICT_SOURCE_BASES
+                            or any(sk_norm.startswith(f"{base}_") for base in CONFLICT_SOURCE_BASES)
+                        ):
+                            diags.append(
+                                Diagnostic(
+                                    "error",
+                                    "invalid-source",
+                                    parts_rel,
+                                    lcsc,
+                                    f"Conflict #{idx} on '{lcsc}' uses unrecognized source key '{sk}'; prefix with a recognized source ({', '.join(sorted(CONFLICT_SOURCE_BASES))}).",
+                                )
+                            )
                 if not valid_sources or (status != "conflict_unresolved" and (not res or not rspec)):
                     diags.append(
                         Diagnostic(
@@ -1793,20 +1847,70 @@ def validate_all(
                         f"PCB footprint {fp.ref} DNP={fp.dnp} disagrees with schematic DNP={sym.dnp}.",
                     )
                 )
-            if fp.has_lcsc_prop and fp.lcsc != sym.lcsc:
-                diags.append(
-                    Diagnostic(
-                        "error",
-                        "pcb-schematic-mismatch",
-                        ploc,
-                        fp.ref,
-                        f"PCB footprint {fp.ref} LCSC '{fp.lcsc}' disagrees with schematic '{sym.lcsc}'.",
+            if sym.lcsc:
+                if not fp.has_lcsc_prop or not fp.lcsc:
+                    diags.append(
+                        Diagnostic(
+                            "error",
+                            "missing-pcb-lcsc",
+                            ploc,
+                            fp.ref,
+                            f"PCB footprint {fp.ref} is missing an LCSC property (schematic has '{sym.lcsc}'); run 'check_parts.py sync'.",
+                        )
                     )
-                )
+                elif fp.lcsc != sym.lcsc:
+                    diags.append(
+                        Diagnostic(
+                            "error",
+                            "pcb-schematic-mismatch",
+                            ploc,
+                            fp.ref,
+                            f"PCB footprint {fp.ref} LCSC '{fp.lcsc}' disagrees with schematic '{sym.lcsc}'.",
+                        )
+                    )
+            else:
+                if fp.lcsc:
+                    diags.append(
+                        Diagnostic(
+                            "error",
+                            "pcb-schematic-mismatch",
+                            ploc,
+                            fp.ref,
+                            f"PCB footprint {fp.ref} LCSC '{fp.lcsc}' disagrees with empty schematic LCSC.",
+                        )
+                    )
+                elif fp.dnp:
+                    uentry = notes_index.get((vkey, fp.ref))
+                    detail = ""
+                    if uentry is not None:
+                        uissue = str(uentry.get("issue", "")).strip()
+                        ucands = ", ".join(str(c) for c in uentry.get("candidates_blacklisted", []))
+                        issue_tag = f" {uissue}" if uissue else ""
+                        cands_tag = f"; blacklisted candidates: {ucands}" if ucands else ""
+                        detail = f" [{format_use_site_status(uentry)}{issue_tag}{cands_tag}]"
+                    diags.append(
+                        Diagnostic(
+                            "warning",
+                            "missing-dnp-lcsc",
+                            ploc,
+                            fp.ref,
+                            f"DNP PCB footprint {fp.ref} ({fp.value}) has an empty LCSC field{detail}.",
+                        )
+                    )
+                else:
+                    diags.append(
+                        Diagnostic(
+                            "error",
+                            "missing-fitted-lcsc",
+                            ploc,
+                            fp.ref,
+                            f"Fitted PCB footprint {fp.ref} ({fp.value}) has an empty LCSC field.",
+                        )
+                    )
 
-            effective_lcsc = fp.lcsc if fp.has_lcsc_prop else sym.lcsc
-            if effective_lcsc in parts:
-                part = parts[effective_lcsc]
+            # Validate against the PCB footprint's own LCSC field (no silent fallback to schematic LCSC).
+            if fp.lcsc in parts:
+                part = parts[fp.lcsc]
                 exp_vals = list(part.get("expected_values", []))
                 exp_fps = list(part.get("expected_footprints", []))
                 if exp_vals and fp.value not in exp_vals:
@@ -1816,7 +1920,7 @@ def validate_all(
                             "value-mismatch",
                             ploc,
                             fp.value,
-                            f"PCB footprint {fp.ref} ({effective_lcsc}) value '{fp.value}' disagrees with expected {exp_vals}.",
+                            f"PCB footprint {fp.ref} ({fp.lcsc}) value '{fp.value}' disagrees with expected {exp_vals}.",
                         )
                     )
                 if exp_fps and not any(_footprint_matches(fp.fp_id, efp) for efp in exp_fps):
@@ -1826,7 +1930,7 @@ def validate_all(
                             "footprint-mismatch",
                             ploc,
                             fp.fp_id,
-                            f"PCB footprint {fp.ref} ({effective_lcsc}) footprint '{fp.fp_id}' disagrees with expected {exp_fps}.",
+                            f"PCB footprint {fp.ref} ({fp.lcsc}) footprint '{fp.fp_id}' disagrees with expected {exp_fps}.",
                         )
                     )
                 exp_mpn = str(part.get("mpn", ""))
@@ -1839,10 +1943,10 @@ def validate_all(
                             "unsynced-pcb",
                             ploc,
                             fp.ref,
-                            f"PCB footprint {fp.ref} ({effective_lcsc}) hidden properties out of sync with parts.json; run 'check_parts.py sync'.",
+                            f"PCB footprint {fp.ref} ({fp.lcsc}) hidden properties out of sync with parts.json; run 'check_parts.py sync'.",
                         )
                     )
-            elif not effective_lcsc:
+            elif not fp.lcsc and not sym.lcsc:
                 uentry = notes_index.get((vkey, fp.ref))
                 if uentry is not None:
                     exp_status = format_use_site_status(uentry)
