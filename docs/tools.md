@@ -116,8 +116,8 @@ python3 hardware/tools/check_parts.py check
 python3 hardware/tools/check_parts.py check --variant a455
 python3 hardware/tools/check_parts.py check --strict
 
-# Sync hidden properties (MPN, Part_Status, Part_Note on .kicad_sch symbols; LCSC, MPN,
-# Part_Status, Part_Note on .kicad_pcb footprints) and regenerate hardware/parts.md
+# Sync hidden properties (MPN, Part_Status, Part_Note) into .kicad_sch symbols and .kicad_pcb
+# footprints (inspectable in KiCad Properties / Symbol Fields Table) and regenerate hardware/parts.md
 python3 hardware/tools/check_parts.py sync
 
 # Inspect spec, use sites, settled conflicts, flags, or blacklist status for an LCSC/refdes/MPN

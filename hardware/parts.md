@@ -24,7 +24,7 @@ This file documents the part verification workflow, key part selections, alterna
    ```
 2. **Add or update a part** in [`hardware/parts.json`](parts.json) with its MPN, manufacturer, required spec (including tolerance/dielectric/ratings), `expected_values`, `expected_footprints`, stored `datasheet` filename, `datasheet_match` (`exact`, `series`, or `missing`), `online_verification`, and `sources_checked`. For empty-LCSC DNP footprints whose candidate listings are conflicted or blacklisted, record a `use_site_notes` entry keyed by `<variant>:<ref>`.
 3. **Resolve and record source conflicts** in the part's `conflicts` list (`sources`, `resolution`, `resolved_spec`), list at least two independent online source groups in `sources_checked`, and set `online_verification` to `"conflict_resolved"` so a later review does not re-flag a settled conflict.
-4. **Sync use sites** so canonical metadata (`MPN`, `Part_Status`, and `Part_Note` on schematic symbols, plus `LCSC`, `MPN`, `Part_Status`, and `Part_Note` on PCB footprints) is stored as hidden KiCad properties (`(hide yes)` by design so multi-sentence notes do not clutter the sheets, while remaining inspectable in KiCad's Properties dialog and Symbol Fields Table) and surfaced in the generated tables below and via `check_parts.py show <ref>`:
+4. **Sync use sites** so canonical metadata (`MPN`, `Part_Status`, and `Part_Note`) is stored on each schematic symbol and PCB footprint as hidden KiCad properties (`(hide yes)` by design so multi-sentence notes do not clutter the sheets, while remaining inspectable in KiCad's Properties dialog and Symbol Fields Table) and surfaced in the generated tables below and via `check_parts.py show <ref>`:
    ```sh
    python3 hardware/tools/check_parts.py sync
    ```

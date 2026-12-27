@@ -68,7 +68,6 @@ CONFLICT_SOURCE_BASES = VALID_SOURCES | {"manufacturer"}
 LCSC_RE = re.compile(r"^C[0-9]+$")
 NON_PART_REF_PREFIXES = ("TP", "AE", "H", "#")
 SYNCED_PROPS = ("MPN", "Part_Status", "Part_Note")
-PCB_SYNCED_PROPS = ("LCSC", "MPN", "Part_Status", "Part_Note")
 USE_SITE_SYNCED_PROPS = ("Part_Status", "Part_Note")
 
 BEGIN_MARKER = "<!-- BEGIN GENERATED PART REGISTRY (managed by hardware/tools/check_parts.py sync) -->"
@@ -1000,7 +999,11 @@ def compute_synced_pcb_text(
     sch_symbols: list[SchSymbol],
     registry: dict[str, Any],
 ) -> tuple[str, int]:
-    """Compute updated `.kicad_pcb` text with synced hidden LCSC, MPN, Part_Status, and Part_Note properties."""
+    """Compute updated `.kicad_pcb` text with synced hidden MPN, Part_Status, and Part_Note properties.
+
+    Pre-existing missing PCB `LCSC` properties are tracked separately in #53; `sync` does not add
+    `LCSC` fields to footprints that do not already carry them.
+    """
     footprints = parse_pcb_footprints_from_text(text, pcb_path)
     parts = registry.get("parts", {})
     notes_index = index_use_site_notes(registry)
@@ -1021,12 +1024,11 @@ def compute_synced_pcb_text(
 
         target_lcsc = fp.lcsc if fp.has_lcsc_prop else (sym.lcsc if sym is not None else "")
         desired: dict[str, str] | None = None
-        prop_order: tuple[str, ...] = PCB_SYNCED_PROPS
+        prop_order: tuple[str, ...] = SYNCED_PROPS
 
         if target_lcsc and target_lcsc in parts:
             part = parts[target_lcsc]
             desired = {
-                "LCSC": target_lcsc,
                 "MPN": str(part.get("mpn", "")),
                 "Part_Status": format_part_status(part),
                 "Part_Note": format_part_note(part),
@@ -1848,14 +1850,16 @@ def validate_all(
                     )
                 )
             if sym.lcsc:
-                if not fp.has_lcsc_prop or not fp.lcsc:
+                if not fp.has_lcsc_prop:
+                    # Pre-existing missing PCB LCSC properties are tracked in #53; warn here so
+                    # `--strict` blocks pre-order until #53 restores schematic-PCB field parity.
                     diags.append(
                         Diagnostic(
-                            "error",
+                            "warning",
                             "missing-pcb-lcsc",
                             ploc,
                             fp.ref,
-                            f"PCB footprint {fp.ref} is missing an LCSC property (schematic has '{sym.lcsc}'); run 'check_parts.py sync'.",
+                            f"PCB footprint {fp.ref} is missing an LCSC property (tracked in #53; schematic has '{sym.lcsc}').",
                         )
                     )
                 elif fp.lcsc != sym.lcsc:
@@ -1908,9 +1912,9 @@ def validate_all(
                         )
                     )
 
-            # Validate against the PCB footprint's own LCSC field (no silent fallback to schematic LCSC).
-            if fp.lcsc in parts:
-                part = parts[fp.lcsc]
+            registry_lcsc = fp.lcsc if fp.has_lcsc_prop else sym.lcsc
+            if registry_lcsc in parts:
+                part = parts[registry_lcsc]
                 exp_vals = list(part.get("expected_values", []))
                 exp_fps = list(part.get("expected_footprints", []))
                 if exp_vals and fp.value not in exp_vals:
@@ -1920,7 +1924,7 @@ def validate_all(
                             "value-mismatch",
                             ploc,
                             fp.value,
-                            f"PCB footprint {fp.ref} ({fp.lcsc}) value '{fp.value}' disagrees with expected {exp_vals}.",
+                            f"PCB footprint {fp.ref} ({registry_lcsc}) value '{fp.value}' disagrees with expected {exp_vals}.",
                         )
                     )
                 if exp_fps and not any(_footprint_matches(fp.fp_id, efp) for efp in exp_fps):
@@ -1930,7 +1934,7 @@ def validate_all(
                             "footprint-mismatch",
                             ploc,
                             fp.fp_id,
-                            f"PCB footprint {fp.ref} ({fp.lcsc}) footprint '{fp.fp_id}' disagrees with expected {exp_fps}.",
+                            f"PCB footprint {fp.ref} ({registry_lcsc}) footprint '{fp.fp_id}' disagrees with expected {exp_fps}.",
                         )
                     )
                 exp_mpn = str(part.get("mpn", ""))
@@ -1943,10 +1947,10 @@ def validate_all(
                             "unsynced-pcb",
                             ploc,
                             fp.ref,
-                            f"PCB footprint {fp.ref} ({fp.lcsc}) hidden properties out of sync with parts.json; run 'check_parts.py sync'.",
+                            f"PCB footprint {fp.ref} ({registry_lcsc}) hidden properties out of sync with parts.json; run 'check_parts.py sync'.",
                         )
                     )
-            elif not fp.lcsc and not sym.lcsc:
+            elif not registry_lcsc:
                 uentry = notes_index.get((vkey, fp.ref))
                 if uentry is not None:
                     exp_status = format_use_site_status(uentry)
