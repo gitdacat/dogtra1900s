@@ -67,7 +67,7 @@ kicad-cli pcb drc -o hardware/variant-a-455/drc.rpt --severity-all --exit-code-v
 python3 -m py_compile hardware/tools/modular_pcb.py
 /Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3 -c "import pcbnew; print(pcbnew.Version())"
 
-# Part specification linter, use-site sync, and blacklist DRC (add --variant a455 for single variant; --strict for pre-order gate)
+# Part specification linter, parts.md table sync, and blacklist check (add --variant a455 for single variant; --strict for pre-order gate)
 python3 hardware/tools/check_parts.py check
 python3 hardware/tools/check_parts.py sync
 
@@ -125,6 +125,7 @@ ngspice -b <deck>.cir
 - Keep `locked_rf_nets` tracks and vias (defined in `hardware/modules/manifest.json`) locked with `SetLocked(True)` inside their module `PCB_GROUP` (`mod_*` or `mod_rf_locked`) before running `route-unlocked` so Specctra exports them as `(type fix)`.
 - Keep the variants as separate designs.
 - Target JLCPCB or PCBWay pre-assembly; parts are not ordered separately. Check part availability and verify that any substitute matches the footprint. Place an order only when the current task asks for it.
+- Treat `hardware/parts.json` as the single source of truth for active parts, verification sources, settled source conflicts, notes, and blacklisted parts (with `LCSC` on schematics as the link key; do not inject synced status/note properties into `.kicad_sch` or `.kicad_pcb` files). Actively verify parts against JLCPCB/LCSC or PCBWay and the manufacturer datasheet, keep notes and source references when available, treat missing online verification as an issue (`python3 hardware/tools/check_parts.py check --strict` must pass before ordering), run `python3 hardware/tools/check_parts.py sync` to update `hardware/parts.md`, and blacklist unresolvable or bad parts instead of using them.
 - Follow [hardware/README.md](hardware/README.md) for stackup, variants, modular layout, and DNP options, and [hardware/parts.md](hardware/parts.md) for part selection and availability notes.
 
 ## Scope of a change

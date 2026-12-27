@@ -1192,24 +1192,6 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "MPN" "HCCF2-455.000-LTCAUL"
-			(at 38.1 38.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Part_Status" "unverified"
-			(at 38.1 38.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
 		(pin "1" (uuid "50ba6e18-48db-41f5-9214-c4cdab6a97f6"))
 		(pin "2" (uuid "693ddf4c-363f-4ded-a48a-5ea320fce615"))
 		(pin "3" (uuid "7c5b14c3-debb-4778-8e98-935057f5dd2c"))
@@ -1276,24 +1258,6 @@
 			)
 		)
 		(property "LCSC" "C22843"
-			(at 101.6 38.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "MPN" "0603WAF1501T5E"
-			(at 101.6 38.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Part_Status" "unverified"
 			(at 101.6 38.1 0)
 			(hide yes)
 			(show_name no)
@@ -1375,24 +1339,6 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "MPN" "0603WAF1501T5E"
-			(at 165.1 38.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Part_Status" "unverified"
-			(at 165.1 38.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
 		(pin "1" (uuid "6679623d-b678-4db7-8682-273472615482"))
 		(pin "2" (uuid "f41386a6-48d5-48c8-b724-43f66aefdebf"))
 		(instances
@@ -1458,33 +1404,6 @@
 			)
 		)
 		(property "LCSC" "C724310"
-			(at 228.6 38.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "MPN" "YP0403-681M"
-			(at 228.6 38.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Part_Status" "unverified, flagged"
-			(at 228.6 38.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Part_Note" "Flag (#114): Variant A L701 +/-20% power inductor shifts 455kHz quadrature tank ~+/-45kHz (> +/-17.5kHz IF BW); datasheet land pattern F=4.5mm disagrees with dogtra:L_4.5x4.0mm pads (1.6x2.4mm)."
 			(at 228.6 38.1 0)
 			(hide yes)
 			(show_name no)
@@ -1566,24 +1485,6 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "MPN" "0603CG181J500NT"
-			(at 292.1 38.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Part_Status" "unverified"
-			(at 292.1 38.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
 		(pin "1" (uuid "033e423e-5ce8-4a9a-828e-918dd995a811"))
 		(pin "2" (uuid "17c54357-2c8b-4561-b191-2e43a53671e9"))
 		(instances
@@ -1657,24 +1558,6 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "MPN" "CL10C101JB8NNNC"
-			(at 38.1 76.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Part_Status" "unverified"
-			(at 38.1 76.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
 		(pin "1" (uuid "08a2ccc4-a8cd-4e22-ba56-17ee4dd5ccad"))
 		(pin "2" (uuid "a951b4e4-d840-4b4e-ab0a-f7ace481c403"))
 		(instances
@@ -1740,33 +1623,6 @@
 			)
 		)
 		(property "LCSC" "C19186009"
-			(at 101.6 76.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "MPN" "HCCD1-455.000-CDBC28L"
-			(at 101.6 76.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Part_Status" "unverified, ds:series, flagged"
-			(at 101.6 76.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Part_Note" "Flag (#111): Variant A DNP FL702 dogtra:CF_SMD_3P_6.2x6.0mm uses 3 collinear pads vs triangular SMD pads in HCCD1 PDF; ordering code CDBC28L is absent from stored PDF; +/-4kHz BW is narrower than 8.27kHz (#15)."
 			(at 101.6 76.2 0)
 			(hide yes)
 			(show_name no)

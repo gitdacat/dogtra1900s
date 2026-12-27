@@ -1083,24 +1083,6 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "MPN" "CC0603KRX7R9BB104"
-			(at 38.1 38.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Part_Status" "unverified"
-			(at 38.1 38.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
 		(pin "1" (uuid "4cf9f81f-2747-4926-96d8-e68f8f08429a"))
 		(pin "2" (uuid "247ec07a-3a56-4b2d-bb05-8b16a4b43cb5"))
 		(instances
@@ -1166,24 +1148,6 @@
 			)
 		)
 		(property "LCSC" "C25804"
-			(at 101.6 38.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "MPN" "0603WAF1002T5E"
-			(at 101.6 38.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Part_Status" "unverified"
 			(at 101.6 38.1 0)
 			(hide yes)
 			(show_name no)
@@ -1265,24 +1229,6 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "MPN" "0603WAF2002T5E"
-			(at 165.1 38.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Part_Status" "unverified"
-			(at 165.1 38.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
 		(pin "1" (uuid "c1947778-fb23-422a-9f1b-cc2c9af57562"))
 		(pin "2" (uuid "9bc44a38-7bbe-4575-9a86-d2ddf0956112"))
 		(instances
@@ -1356,24 +1302,6 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "MPN" "0603WAF1002T5E"
-			(at 228.6 38.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Part_Status" "unverified"
-			(at 228.6 38.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
 		(pin "1" (uuid "4fd463c1-6770-4bb1-811a-e06dfb1826df"))
 		(pin "2" (uuid "0fbe5d7d-6f77-42ff-a5b1-b18757819abb"))
 		(instances
@@ -1439,24 +1367,6 @@
 			)
 		)
 		(property "LCSC" "C116490"
-			(at 292.1 38.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "MPN" "MCP6001T-I/OT"
-			(at 292.1 38.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Part_Status" "unverified"
 			(at 292.1 38.1 0)
 			(hide yes)
 			(show_name no)
@@ -1541,24 +1451,6 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "MPN" "CC0603KRX7R9BB104"
-			(at 38.1 76.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Part_Status" "unverified"
-			(at 38.1 76.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
 		(pin "1" (uuid "f01cfa39-5741-414e-92ed-16cd569a8d0f"))
 		(pin "2" (uuid "93aad8b6-8b17-468e-80fd-57f454853409"))
 		(instances
@@ -1624,24 +1516,6 @@
 			)
 		)
 		(property "LCSC" "C14663"
-			(at 101.6 76.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "MPN" "CC0603KRX7R9BB104"
-			(at 101.6 76.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Part_Status" "unverified"
 			(at 101.6 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -1723,24 +1597,6 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "MPN" "0603WAF1002T5E"
-			(at 165.1 76.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Part_Status" "unverified"
-			(at 165.1 76.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
 		(pin "1" (uuid "f7afb0f3-b07c-4fb8-bcc8-b19f3b4e3c04"))
 		(pin "2" (uuid "da340a6b-248e-4591-bb2f-5cdd480d1683"))
 		(instances
@@ -1806,24 +1662,6 @@
 			)
 		)
 		(property "LCSC" "C4184"
-			(at 228.6 76.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "MPN" "0603WAF2002T5E"
-			(at 228.6 76.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Part_Status" "unverified"
 			(at 228.6 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -1905,24 +1743,6 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "MPN" "0603WAF1002T5E"
-			(at 292.1 76.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Part_Status" "unverified"
-			(at 292.1 76.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
 		(pin "1" (uuid "083cdd30-c420-4348-9840-8647d70f02b1"))
 		(pin "2" (uuid "4eff17c8-fede-4f3f-996e-d16d871f43b6"))
 		(instances
@@ -1988,24 +1808,6 @@
 			)
 		)
 		(property "LCSC" "C4184"
-			(at 38.1 114.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "MPN" "0603WAF2002T5E"
-			(at 38.1 114.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Part_Status" "unverified"
 			(at 38.1 114.3 0)
 			(hide yes)
 			(show_name no)
@@ -2087,24 +1889,6 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "MPN" "0603WAF1002T5E"
-			(at 101.6 114.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Part_Status" "unverified"
-			(at 101.6 114.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
 		(pin "1" (uuid "d5de0379-0434-46e0-b60b-c9e707d781a2"))
 		(pin "2" (uuid "3f12e092-7fde-4619-b42b-b05075951db2"))
 		(instances
@@ -2170,24 +1954,6 @@
 			)
 		)
 		(property "LCSC" "C25804"
-			(at 165.1 114.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "MPN" "0603WAF1002T5E"
-			(at 165.1 114.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Part_Status" "unverified"
 			(at 165.1 114.3 0)
 			(hide yes)
 			(show_name no)

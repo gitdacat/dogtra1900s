@@ -1609,24 +1609,6 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "MPN" "CL10C470JB8NNNC"
-			(at 38.1 38.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Part_Status" "unverified"
-			(at 38.1 38.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
 		(pin "1" (uuid "bef8b107-8cc4-47dd-9dc8-30e7026d255b"))
 		(pin "2" (uuid "657cf4bf-9d56-4447-bff4-79ab88c6fe83"))
 		(instances
@@ -1692,33 +1674,6 @@
 			)
 		)
 		(property "LCSC" "C395005"
-			(at 101.6 38.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "MPN" "CMP160808UE1R0MT"
-			(at 101.6 38.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Part_Status" "unverified, flagged"
-			(at 101.6 38.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Part_Note" "Flag (#112): Variant C L901 uses a +/-20% multilayer ferrite power inductor (1MHz test, Q unspecified) in the 27.195MHz RX_IN shunt network."
 			(at 101.6 38.1 0)
 			(hide yes)
 			(show_name no)
@@ -1800,24 +1755,6 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "MPN" "CL10C470JB8NNNC"
-			(at 165.1 38.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Part_Status" "unverified"
-			(at 165.1 38.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
 		(pin "1" (uuid "eea7bdda-baad-4155-b9c9-4db0ee01baf1"))
 		(pin "2" (uuid "a2dd72c1-43e5-4d8a-90d3-41a971af74c4"))
 		(instances
@@ -1883,24 +1820,6 @@
 			)
 		)
 		(property "LCSC" "C21190"
-			(at 228.6 38.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "MPN" "0603WAF1001T5E"
-			(at 228.6 38.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Part_Status" "unverified"
 			(at 228.6 38.1 0)
 			(hide yes)
 			(show_name no)
@@ -1982,24 +1901,6 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "MPN" "0603WAF1001T5E"
-			(at 292.1 38.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Part_Status" "unverified"
-			(at 292.1 38.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
 		(pin "1" (uuid "5e2147d7-0298-43b2-aee4-6b275fc9b473"))
 		(pin "2" (uuid "bd3886d3-9e99-483c-aa95-489f002a1a2f"))
 		(instances
@@ -2073,24 +1974,6 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "MPN" "0603WAF1001T5E"
-			(at 38.1 76.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Part_Status" "unverified"
-			(at 38.1 76.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
 		(pin "1" (uuid "b7e59e1f-79ce-4373-a9ce-75ade6b90e56"))
 		(pin "2" (uuid "21ca2b54-4ae0-4678-8dd4-ef6677c15fad"))
 		(instances
@@ -2156,24 +2039,6 @@
 			)
 		)
 		(property "LCSC" "C47546"
-			(at 101.6 76.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "MPN" "BAT54S,215"
-			(at 101.6 76.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Part_Status" "unverified"
 			(at 101.6 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -2256,33 +2121,6 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "MPN" "CL10B102KB8NNNC"
-			(at 165.1 76.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Part_Status" "unverified, flagged"
-			(at 165.1 76.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Part_Note" "Flag (#113): Shares schematic value / BOM comment '1nF' with C0G RF capacitor C163508 on the same 0603 footprint."
-			(at 165.1 76.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
 		(pin "1" (uuid "6755aa84-335b-4fa7-9293-12009b85c5d3"))
 		(pin "2" (uuid "2b9643f9-d34d-46c8-9563-c87f2ae81a44"))
 		(instances
@@ -2356,24 +2194,6 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "MPN" "0603WAF1002T5E"
-			(at 228.6 76.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Part_Status" "unverified"
-			(at 228.6 76.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
 		(pin "1" (uuid "6a07e34f-74e8-4846-bfeb-df4f92697700"))
 		(pin "2" (uuid "817ecc88-67b3-4804-9a2a-25f53ef3ac8f"))
 		(instances
@@ -2439,33 +2259,6 @@
 			)
 		)
 		(property "LCSC" "C163508"
-			(at 292.1 76.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "MPN" "CL10C102JB8NNNC"
-			(at 292.1 76.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Part_Status" "unverified, flagged"
-			(at 292.1 76.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Part_Note" "Flag (#113): Shares schematic value / BOM comment '1nF' with X7R capacitor C1588 on the same 0603 footprint."
 			(at 292.1 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -2549,24 +2342,6 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "MPN" "MMBT3904"
-			(at 38.1 114.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Part_Status" "unverified"
-			(at 38.1 114.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
 		(pin "1" (uuid "99000901-0004-4000-8000-000000000001"))
 		(pin "2" (uuid "99000901-0004-4000-8000-000000000002"))
 		(pin "3" (uuid "99000901-0004-4000-8000-000000000003"))
@@ -2633,24 +2408,6 @@
 			)
 		)
 		(property "LCSC" "C4184"
-			(at 101.6 114.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "MPN" "0603WAF2002T5E"
-			(at 101.6 114.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Part_Status" "unverified"
 			(at 101.6 114.3 0)
 			(hide yes)
 			(show_name no)
@@ -2732,24 +2489,6 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "MPN" "0603WAF1002T5E"
-			(at 165.1 114.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Part_Status" "unverified"
-			(at 165.1 114.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
 		(pin "1" (uuid "99000906-0004-4000-8000-000000000001"))
 		(pin "2" (uuid "99000906-0004-4000-8000-000000000002"))
 		(instances
@@ -2815,24 +2554,6 @@
 			)
 		)
 		(property "LCSC" "C23138"
-			(at 228.6 114.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "MPN" "0603WAF3300T5E"
-			(at 228.6 114.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Part_Status" "unverified"
 			(at 228.6 114.3 0)
 			(hide yes)
 			(show_name no)
@@ -2914,24 +2635,6 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "MPN" "0603WAF1000T5E"
-			(at 292.1 114.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Part_Status" "unverified"
-			(at 292.1 114.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
 		(pin "1" (uuid "99000908-0004-4000-8000-000000000001"))
 		(pin "2" (uuid "99000908-0004-4000-8000-000000000002"))
 		(instances
@@ -2997,33 +2700,6 @@
 			)
 		)
 		(property "LCSC" "C1588"
-			(at 38.1 152.4 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "MPN" "CL10B102KB8NNNC"
-			(at 38.1 152.4 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Part_Status" "unverified, flagged"
-			(at 38.1 152.4 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Part_Note" "Flag (#113): Shares schematic value / BOM comment '1nF' with C0G RF capacitor C163508 on the same 0603 footprint."
 			(at 38.1 152.4 0)
 			(hide yes)
 			(show_name no)

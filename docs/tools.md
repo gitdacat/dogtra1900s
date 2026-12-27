@@ -104,23 +104,22 @@ python3 hardware/tools/modular_pcb.py build --variant a455
 
 ## Part verification and blacklisting workflow
 
-[`hardware/parts.json`](../hardware/parts.json) stores the design-scoped part registry (all active parts across Variants A, B, and C, their online-verification state, settled source conflicts, local audit flags, and unassigned/DNP use-site notes) plus the blacklist of forbidden LCSC numbers and MPNs. Use `hardware/tools/check_parts.py` (standard-library Python 3; no `pcbnew` required) to enforce it:
+[`hardware/parts.json`](../hardware/parts.json) stores the design-scoped part registry (active parts across Variants A, B, and C, verification sources, settled source conflicts, and optional notes) plus the blacklist of forbidden LCSC numbers and MPNs. Use `hardware/tools/check_parts.py` (standard-library Python 3; no `pcbnew` required; checks KiCad files read-only without mutating `.kicad_sch` or `.kicad_pcb`) to enforce it:
 
 ```sh
-# Lint/DRC all variants (fails on blacklisted/unregistered parts, spec/footprint mismatches,
-# unresolved or uncoupled conflicts, unverified status claims without >=2 online sources,
-# missing datasheets, schematic/PCB/BOM drift, or unsynced metadata)
+# Lint/DRC all variants (fails on blacklisted/unregistered parts, value/footprint mismatches,
+# unverified conflict records, verified claims lacking >=2 independent online source groups,
+# missing datasheets, schematic/PCB/BOM drift, or stale hardware/parts.md)
 python3 hardware/tools/check_parts.py check
 
 # Lint a single variant, or enforce the strict pre-order gate (fails on warnings too)
 python3 hardware/tools/check_parts.py check --variant a455
 python3 hardware/tools/check_parts.py check --strict
 
-# Sync hidden properties (MPN, Part_Status, Part_Note) into .kicad_sch symbols and .kicad_pcb
-# footprints (inspectable in KiCad Properties / Symbol Fields Table) and regenerate hardware/parts.md
+# Regenerate the use-site, conflict, and blacklist tables in hardware/parts.md
 python3 hardware/tools/check_parts.py sync
 
-# Inspect spec, use sites, settled conflicts, flags, or blacklist status for an LCSC/refdes/MPN
+# Inspect spec, use sites, sources, settled conflicts, notes, or blacklist status
 python3 hardware/tools/check_parts.py show C1002
 python3 hardware/tools/check_parts.py show FL802
 
@@ -128,7 +127,7 @@ python3 hardware/tools/check_parts.py show FL802
 python3 hardware/tools/check_parts.py blacklist --lcsc <C#> --reason "<reason>" --issue "#<N>"
 ```
 
-See [`hardware/parts.md`](../hardware/parts.md#part-verification-conflict-resolution-and-blacklisting-workflow) for verification state definitions and conflict-resolution rules.
+See [`hardware/parts.md`](../hardware/parts.md#part-verification-conflict-resolution-and-blacklisting-workflow) for verification rules and conflict-resolution details.
 
 ## Optional tools
 
