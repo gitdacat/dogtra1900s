@@ -29,12 +29,6 @@
     "LIM_IN",
     "QUAD",
     "MC_OSC2",
-    "BUF_IN",
-    "BUF_E",
-    "BUF_OUT",
-    "MIX_RF",
-    "MIX_LO",
-    "MIX_SUM",
     "ENV_SRC",
     "ENV_BUF_IN",
     "ENV_BUF_E",
@@ -162,55 +156,6 @@
         "audio_superhet": "b1070001-0001-4000-8000-000000000006",
         "envelope": "b1070001-0001-4000-8000-000000000007"
       }
-    },
-    "cdc": {
-      "folder": "variant-c-dc",
-      "stem": "dogtra-rx-cdc",
-      "title": "dogtra-rx-cdc direct conversion",
-      "board_title": "C direct conversion",
-      "root_uuid": "b30efff3-1662-4a3c-bda0-ec55c9c6d9a1",
-      "modules": [
-        "header_power",
-        "si5351_clock",
-        "antenna_rf",
-        "rx_direct_conv",
-        "audio_dc",
-        "envelope"
-      ],
-      "module_origins": {
-        "header_power": [
-          5.0,
-          12.0
-        ],
-        "si5351_clock": [
-          35.0,
-          15.5
-        ],
-        "antenna_rf": [
-          62.0,
-          75.5
-        ],
-        "rx_direct_conv": [
-          37.5,
-          42.0
-        ],
-        "audio_dc": [
-          37.5,
-          74.5
-        ],
-        "envelope": [
-          15.5,
-          69.0
-        ]
-      },
-      "sheet_uuids": {
-        "header_power": "cdc00001-0001-4000-8000-000000000001",
-        "si5351_clock": "cdc00001-0001-4000-8000-000000000002",
-        "antenna_rf": "cdc00001-0001-4000-8000-000000000003",
-        "rx_direct_conv": "cdc00001-0001-4000-8000-000000000004",
-        "audio_dc": "cdc00001-0001-4000-8000-000000000005",
-        "envelope": "cdc00001-0001-4000-8000-000000000006"
-      }
     }
   },
   "modules": {
@@ -219,8 +164,7 @@
       "shared": true,
       "variants": [
         "a455",
-        "b107",
-        "cdc"
+        "b107"
       ],
       "sch_file": "modules/header_power.kicad_sch",
       "pcb_group": "mod_header_power",
@@ -277,8 +221,7 @@
       "shared": true,
       "variants": [
         "a455",
-        "b107",
-        "cdc"
+        "b107"
       ],
       "sch_file": "modules/si5351_clock.kicad_sch",
       "pcb_group": "mod_si5351_clock",
@@ -318,8 +261,7 @@
       "shared": true,
       "variants": [
         "a455",
-        "b107",
-        "cdc"
+        "b107"
       ],
       "sch_file": "modules/antenna_rf.kicad_sch",
       "pcb_group": "mod_antenna_rf",
@@ -374,8 +316,7 @@
       "shared": true,
       "variants": [
         "a455",
-        "b107",
-        "cdc"
+        "b107"
       ],
       "sch_file": "modules/envelope.kicad_sch",
       "pcb_group": "mod_envelope",
@@ -546,81 +487,6 @@
         "MIX_OUT",
         "LIM_IN",
         "QUAD"
-      ]
-    },
-    "rx_direct_conv": {
-      "title": "Direct Conversion Detector",
-      "shared": false,
-      "variants": [
-        "cdc"
-      ],
-      "sch_file": "variant-c-dc/rx_direct_conv.kicad_sch",
-      "pcb_group": "mod_rx_direct_conv",
-      "pcb_def": "modules/pcb/rx_direct_conv.json",
-      "refs": [
-        "C901",
-        "L901",
-        "C902",
-        "Q901",
-        "R905",
-        "R906",
-        "R907",
-        "R908",
-        "C905",
-        "R901",
-        "R903",
-        "R904",
-        "D901",
-        "C903",
-        "R902",
-        "C904"
-      ],
-      "internal_rf_nets": [
-        "BUF_IN",
-        "BUF_E",
-        "BUF_OUT",
-        "MIX_RF",
-        "MIX_LO",
-        "MIX_SUM"
-      ],
-      "ports": [
-        "RX_IN",
-        "LO_RX",
-        "AUDIO_RAW",
-        "ENV_SRC"
-      ]
-    },
-    "audio_dc": {
-      "title": "Direct Conversion Audio Conditioning",
-      "shared": false,
-      "variants": [
-        "cdc"
-      ],
-      "sch_file": "variant-c-dc/audio_dc.kicad_sch",
-      "pcb_group": "mod_audio_dc",
-      "pcb_def": "modules/pcb/audio_dc.json",
-      "refs": [
-        "C951",
-        "R955",
-        "R951",
-        "R952",
-        "U951",
-        "C952",
-        "C953",
-        "R953",
-        "R956",
-        "R957",
-        "R958",
-        "R959",
-        "R954"
-      ],
-      "internal_rf_nets": [],
-      "ports": [
-        "AUDIO_RAW",
-        "RX_MUTE",
-        "ADC_AUDIO",
-        "ADC_SPARE",
-        "ADC_Q"
       ]
     }
   }

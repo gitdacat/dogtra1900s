@@ -50,7 +50,7 @@ CONFLICT_SOURCE_BASES = VALID_SOURCES | {"manufacturer"}
 
 LCSC_RE = re.compile(r"^C[0-9]+$")
 NON_PART_REF_PREFIXES = ("TP", "AE", "H", "#")
-VARIANT_LABELS = {"a455": "A", "b107": "B", "cdc": "C"}
+VARIANT_LABELS = {"a455": "A", "b107": "B"}
 
 BEGIN_MARKER = "<!-- BEGIN GENERATED PART REGISTRY (managed by hardware/tools/check_parts.py sync) -->"
 END_MARKER = "<!-- END GENERATED PART REGISTRY -->"
@@ -1006,7 +1006,7 @@ def build_parser() -> argparse.ArgumentParser:
     sub = parser.add_subparsers(dest="command")
 
     p_check = sub.add_parser("check", help="Validate parts.json, schematics, PCBs, BOMs, datasheets, and parts.md")
-    p_check.add_argument("--variant", choices=["a455", "b107", "cdc"], help="Check a single variant")
+    p_check.add_argument("--variant", help="Check a single variant key from manifest.json")
     p_check.add_argument("--strict", action="store_true", help="Fail on warnings (unverified parts, series datasheets, missing PCB/DNP LCSC, etc.)")
     p_check.add_argument("--json", action="store_true", help="Emit JSON diagnostics")
     p_check.add_argument("--no-parts-md", action="store_true", help="Skip hardware/parts.md sync check")

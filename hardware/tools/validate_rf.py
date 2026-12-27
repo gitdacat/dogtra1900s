@@ -234,20 +234,7 @@ def audit_variant(manifest: dict[str, Any], vkey: str) -> list[str]:
                 f"L304 ({l304.GetOrientationDegrees()}°) must be orthogonal (90° apart)"
             )
 
-    # 7. Variant C unilateral RF isolation buffer Q901 and 1 nF C0G tap C904
-    if vkey == "cdc":
-        q901 = board.FindFootprintByReference("Q901")
-        if q901 is None:
-            errors.append(f"[{vkey}] Missing Variant C unilateral RF buffer Q901")
-        else:
-            qnets = {p.GetName(): p.GetNetname() for p in q901.Pads()}
-            if qnets != {"1": "BUF_IN", "2": "BUF_E", "3": "BUF_OUT"}:
-                errors.append(f"[{vkey}] Q901 pad nets mismatch: {qnets}")
-        c904 = board.FindFootprintByReference("C904")
-        if c904 is None or c904.GetValue() != "1nF":
-            errors.append(f"[{vkey}] Variant C C904 expected value '1nF', got {c904.GetValue() if c904 else None!r}")
-
-    # 8. Split 4-layer antenna keepouts: exact layer sets and rule flags
+    # 7. Split 4-layer antenna keepouts: exact layer sets and rule flags
     rule_areas = {str(z.GetZoneName()): z for z in board.Zones() if z.GetIsRuleArea()}
     fcu = rule_areas.get("loop_keepout_fcu")
     if fcu is None:
@@ -710,19 +697,19 @@ def cmd_spice() -> int:
     return 0
 
 
-def build_parser() -> argparse.ArgumentParser:
+def build_parser(vkeys: list[str] | None = None) -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
     for name in ("audit", "keepout-proof", "all"):
         p = sub.add_parser(name)
-        p.add_argument("--variant", choices=("a455", "b107", "cdc"), default=None)
+        p.add_argument("--variant", choices=vkeys if vkeys else None, default=None)
     sub.add_parser("spice")
     return parser
 
 
 def main(argv: list[str] | None = None) -> int:
-    args = build_parser().parse_args(argv)
     manifest = load_manifest()
+    args = build_parser(list(manifest["variants"].keys())).parse_args(argv)
     if args.command == "audit":
         return cmd_audit(manifest, resolve_variants(manifest, args.variant))
     if args.command == "keepout-proof":

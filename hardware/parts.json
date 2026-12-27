@@ -514,21 +514,6 @@
         "manufacturer_datasheet": "docs/reference/part-specs/samsung-CL-MLCC-catalog.pdf"
       }
     },
-    "C395005": {
-      "mpn": "CMP160808UE1R0MT",
-      "manufacturer": "FH",
-      "spec": "1.0uH +/-20% (1MHz test), 0.30R max DCR, 75MHz min SRF, 150mA, 0603 multilayer ferrite power inductor",
-      "value": "1uH",
-      "footprint": "Inductor_SMD:L_0603_1608Metric",
-      "datasheet": "C395005-CMP160808UE1R0MT.pdf",
-      "verified": true,
-      "note": "LCSC and JLCPCB list CMP160808UE1R0MT 1.0uH +/-20% 0603 power inductor. Datasheet gives 75 MHz min SRF and no Q at 27 MHz. No orderable 1uH 0603 replacement with a very similar spec and specified Q at 27 MHz was confirmed (#112).",
-      "sources": {
-        "lcsc": "https://www.lcsc.com/product-detail/C395005.html",
-        "jlcpcb": "https://jlcpcb.com/partdetail/C395005",
-        "manufacturer_datasheet": "docs/reference/part-specs/C395005-CMP160808UE1R0MT.pdf"
-      }
-    },
     "C502010": {
       "mpn": "MLJ1608WR33JT000",
       "manufacturer": "TDK",
@@ -729,6 +714,11 @@
       "mpn": "UA31136G-P16-R",
       "reason": "Out of stock; TSSOP-16 package is not a drop-in match for SOIC-16 MC3361.",
       "replaced_by": "C7302"
+    },
+    "C395005": {
+      "mpn": "CMP160808UE1R0MT",
+      "reason": "+/-20% ferrite power inductor with uncharacterized Q at 27.195 MHz; retired when Variant C was deleted (#112, #127).",
+      "issue": "#112"
     },
     "C424399": {
       "mpn": "SN74CBT3253",

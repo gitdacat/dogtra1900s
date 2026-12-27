@@ -2565,29 +2565,30 @@ def cmd_apply_inter_rf(manifest: dict, vkey: str, inter_rf_path: Path) -> None:
     print(f"[{vkey}] Applied deliberate locked inter-module RF copper ({added_tracks} tracks, {added_vias} vias).")
 
 
-def build_parser() -> argparse.ArgumentParser:
+def build_parser(vkeys: list[str] | None = None) -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
+    v_choices = vkeys if vkeys else None
 
     p_stat = sub.add_parser("status", help="Inspect PCB_GROUP modules and RF lock status")
-    p_stat.add_argument("--variant", choices=["a455", "b107", "cdc"], help="Single variant (default: all)")
+    p_stat.add_argument("--variant", choices=v_choices, help="Single variant (default: all)")
 
     p_ver = sub.add_parser("verify-modules", help="Verify PCB_GROUPs match modules/pcb/*.json and all RF copper is locked")
-    p_ver.add_argument("--variant", choices=["a455", "b107", "cdc"], help="Single variant (default: all)")
+    p_ver.add_argument("--variant", choices=v_choices, help="Single variant (default: all)")
 
     p_init = sub.add_parser("init-groups", help="Group footprints/keepouts and lock RF copper in place")
-    p_init.add_argument("--variant", required=True, choices=["a455", "b107", "cdc"])
+    p_init.add_argument("--variant", required=True, choices=v_choices)
     p_init.add_argument("--reset-rf-groups", action="store_true", help="Move all locked RF copper to mod_rf_locked")
 
     p_lock = sub.add_parser("lock-rf", help="Lock all RF tracks/vias in place")
-    p_lock.add_argument("--variant", required=True, choices=["a455", "b107", "cdc"])
+    p_lock.add_argument("--variant", required=True, choices=v_choices)
 
     p_ext = sub.add_parser("extract-module", help="Extract a PCB_GROUP module to hardware/modules/pcb/<m>.json")
-    p_ext.add_argument("--variant", required=True, choices=["a455", "b107", "cdc"])
+    p_ext.add_argument("--variant", required=True, choices=v_choices)
     p_ext.add_argument("--module", required=True)
 
     p_app = sub.add_parser("apply-module", help="Incrementally apply one PCB module to one variant in place")
-    p_app.add_argument("--variant", required=True, choices=["a455", "b107", "cdc"])
+    p_app.add_argument("--variant", required=True, choices=v_choices)
     p_app.add_argument("--module", required=True)
     p_app.add_argument("--origin", nargs=2, type=float, metavar=("X_MM", "Y_MM"))
     p_app.add_argument("--route-unlocked", action="store_true")
@@ -2596,12 +2597,12 @@ def build_parser() -> argparse.ArgumentParser:
     p_app.add_argument("--allow-drc-errors", action="store_true")
 
     p_appa = sub.add_parser("apply-all", help="Apply all PCB modules defined in manifest.json to one variant in place")
-    p_appa.add_argument("--variant", required=True, choices=["a455", "b107", "cdc"])
+    p_appa.add_argument("--variant", required=True, choices=v_choices)
     p_appa.add_argument("--allow-drc-errors", action="store_true")
     p_appa.add_argument("--inter-rf", type=Path, help="Optional JSON of deliberate locked inter-module RF tracks/vias (defaults to modules/pcb/inter_rf.json if present)")
 
     p_rt = sub.add_parser("route-unlocked", help="Autoroute incomplete unlocked non-RF nets on one variant (requires Freerouting 2.6+ or --import-ses)")
-    p_rt.add_argument("--variant", required=True, choices=["a455", "b107", "cdc"])
+    p_rt.add_argument("--variant", required=True, choices=v_choices)
     p_rt.add_argument("--module", help="Module whose edit triggered this localized unlocked reroute")
     p_rt.add_argument("--passes", type=int, default=20)
     p_rt.add_argument("--timeout", type=int, default=600)
@@ -2611,7 +2612,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_rt.add_argument("--rip-all-unlocked", action="store_true", help="Delete all unlocked non-RF tracks/vias before routing")
 
     p_bld = sub.add_parser("build", help="Run ERC, DRC, BOM, Gerbers, drill, CPL, and renders for one variant")
-    p_bld.add_argument("--variant", required=True, choices=["a455", "b107", "cdc"])
+    p_bld.add_argument("--variant", required=True, choices=v_choices)
     p_bld.add_argument("--no-render", action="store_true")
 
     return parser
@@ -2619,7 +2620,7 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main(argv: list[str] | None = None) -> int:
     manifest = load_manifest()
-    args = build_parser().parse_args(argv)
+    args = build_parser(list(manifest["variants"].keys())).parse_args(argv)
 
     if args.command == "status":
         vkeys = [args.variant] if args.variant else list(manifest["variants"].keys())
