@@ -95,8 +95,8 @@
       "footprint": "LED_SMD:LED_0603_1608Metric",
       "datasheet": "C2286-KT-0603R.pdf",
       "datasheet_exact": false,
-      "verified": true,
-      "note": "LCSC and JLCPCB list KT-0603R. Stored PDF is the 0603-0.6 red LED sheet: dominant 615-630 nm, peak 625-645 nm, Vf 1.8-2.4 V. LCSC lists both peak 645 nm and wavelength 615-630 nm, matching those two datasheet fields.",
+      "verified": false,
+      "note": "LCSC and JLCPCB list KT-0603R. Stored PDF titles '(0603-0.6 red)' and does not print KT-0603R. Datasheet pin 1 is anode; KiCad pad 1 is cathode. Confirm MPN and cathode orientation in assembly preview (#108).",
       "sources": {
         "lcsc": "https://www.lcsc.com/product-detail/C2286.html",
         "jlcpcb": "https://jlcpcb.com/partdetail/C2286",
@@ -595,7 +595,8 @@
       "footprint": "Capacitor_SMD:C_0603_1608Metric",
       "datasheet": "fh-general-MLCC.pdf",
       "datasheet_exact": false,
-      "verified": true,
+      "verified": false,
+      "note": "LCSC and JLCPCB list 0603CG331J101NT as 330pF +/-5% 100V C0G 0603. The stored FH general MLCC sheet covers conventional voltages Ur<=50V and does not list this 100V MPN. Left unverified (#108).",
       "sources": {
         "lcsc": "https://www.lcsc.com/product-detail/C2991685.html",
         "jlcpcb": "https://jlcpcb.com/partdetail/C2991685",
@@ -639,7 +640,7 @@
       "datasheet": "C19186009-HCCD1-455.000-CDBC28L.pdf",
       "datasheet_exact": false,
       "verified": false,
-      "note": "LCSC and JLCPCB listings of C19186009 agree: HCCD1-455.000-CDBC28L, SMD-3P 6.2x6mm, 455kHz, 4kHz. Product photo shows three terminals in a triangular layout. Board footprint dogtra:CF_SMD_3P_6.2x6.0mm places three collinear pads and does not match that layout. No exact-part drawing names CDBC28L (#111).",
+      "note": "LCSC and JLCPCB listings of C19186009 agree: HCCD1-455.000-CDBC28L, SMD-3P 6.2x6mm, 455kHz, 4kHz. Product photo shows three terminals in a triangular layout. Board footprint dogtra:CF_SMD_3P_6.2x6.0mm places three collinear pads and does not match that layout. No exact-part drawing names CDBC28L. Listed +/-4kHz bandwidth is narrower than 8.27kHz (#111, #15).",
       "sources": {
         "lcsc": "https://www.lcsc.com/product-detail/C19186009.html",
         "jlcpcb": "https://jlcpcb.com/partdetail/C19186009",
