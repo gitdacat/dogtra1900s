@@ -2,17 +2,17 @@
 """Part specification registry linter, parts.md table sync, and blacklist enforcer.
 
 Manages hardware/parts.json as the single design-scoped source of truth for
-active parts, verification sources, settled source conflicts, notes, and
-blacklisted parts across Dogtra 1900S capture-board variants without mutating
-KiCad .kicad_sch or .kicad_pcb files.
+active parts, archived verified parts, verification sources, settled source
+conflicts, notes, and blacklisted parts across Dogtra 1900S capture-board
+variants without mutating KiCad .kicad_sch or .kicad_pcb files.
 
 Subcommands:
   check      Validate hardware/parts.json, schematics, PCB footprints, BOM CSVs,
              local datasheets, and hardware/parts.md (default).
-  sync       Regenerate the registry and blacklist tables in hardware/parts.md.
+  sync       Regenerate the active, archived, and blacklist tables in hardware/parts.md.
   blacklist  Mark an LCSC number (or MPN) as blacklisted in hardware/parts.json.
-  show       Inspect specs, use sites, sources, conflicts, notes, or blacklist
-             status for an LCSC number, reference designator, or MPN.
+  show       Inspect specs, use sites, sources, conflicts, notes, archived status,
+             or blacklist status for an LCSC number, reference designator, or MPN.
 """
 
 from __future__ import annotations
@@ -51,6 +51,8 @@ CONFLICT_SOURCE_BASES = VALID_SOURCES | {"manufacturer"}
 LCSC_RE = re.compile(r"^C[0-9]+$")
 NON_PART_REF_PREFIXES = ("TP", "AE", "H", "#")
 VARIANT_LABELS = {"a455": "A", "biq": "B"}
+RETIRED_VARIANT_LABELS = {"b107": "B (retired 10.7 MHz)", "cdc": "C (deleted)"}
+ALL_VARIANT_LABELS = {**VARIANT_LABELS, **RETIRED_VARIANT_LABELS}
 
 BEGIN_MARKER = "<!-- BEGIN GENERATED PART REGISTRY (managed by hardware/tools/check_parts.py sync) -->"
 END_MARKER = "<!-- END GENERATED PART REGISTRY -->"
@@ -419,17 +421,27 @@ def check_registry(
     part_specs_dir: Path,
     all_vkeys: list[str],
     diags: list[Diagnostic],
-) -> tuple[dict[str, Any], dict[str, Any], dict[str, list[str]]]:
+) -> tuple[dict[str, Any], dict[str, Any], dict[str, Any], dict[str, list[str]]]:
     parts_rel = _rel_display(parts_path)
     parts = registry.get("parts")
+    archived = registry.get("archived", {})
     blacklist = registry.get("blacklist")
-    if not isinstance(parts, dict) or not isinstance(blacklist, dict):
-        diags.append(Diagnostic("error", "schema-error", parts_rel, "root", "parts.json must define 'parts' and 'blacklist' objects."))
-        return ({}, {}, {})
+    if not isinstance(parts, dict) or not isinstance(blacklist, dict) or not isinstance(archived, dict):
+        diags.append(
+            Diagnostic(
+                "error",
+                "schema-error",
+                parts_rel,
+                "root",
+                "parts.json must define 'parts' and 'blacklist' objects (and optional 'archived' object).",
+            )
+        )
+        return ({}, {}, {}, {})
 
     def add(sev: str, rule: str, tok: str, msg: str, loc: str = parts_rel) -> None:
         diags.append(Diagnostic(sev, rule, loc, tok, msg))
 
+    valid_for_vkeys = set(all_vkeys) | set(RETIRED_VARIANT_LABELS)
     bl_mpns: dict[str, list[str]] = defaultdict(list)
     for bkey, bentry in sorted(blacklist.items(), key=lambda kv: _lcsc_sort_key(kv[0])):
         if not isinstance(bentry, dict) or not str(bentry.get("reason", "")).strip():
@@ -441,30 +453,34 @@ def check_registry(
         for_site = str(bentry.get("for", "")).strip()
         if for_site:
             parts_for = for_site.split(":", 1)
-            if len(parts_for) != 2 or parts_for[0] not in all_vkeys or not parts_for[1].strip():
+            if len(parts_for) != 2 or parts_for[0] not in valid_for_vkeys or not parts_for[1].strip():
                 add("error", "schema-error", bkey, f"Blacklist entry '{bkey}' has invalid 'for' target '{for_site}' (expected '<variant>:<ref>').")
 
     for overlap in sorted(set(parts) & set(blacklist), key=_lcsc_sort_key):
         add("error", "overlap-blacklist-part", overlap, f"Part '{overlap}' appears in both 'parts' and 'blacklist'.")
+    for overlap in sorted(set(parts) & set(archived), key=_lcsc_sort_key):
+        add("error", "overlap-archived-part", overlap, f"Part '{overlap}' appears in both 'parts' and 'archived'.")
+    for overlap in sorted(set(archived) & set(blacklist), key=_lcsc_sort_key):
+        add("error", "overlap-blacklist-part", overlap, f"Part '{overlap}' appears in both 'archived' and 'blacklist'.")
 
     index_md = part_specs_dir / "INDEX.md"
     index_text = index_md.read_text(encoding="utf-8") if index_md.exists() else ""
 
-    for lcsc, entry in sorted(parts.items(), key=lambda kv: _lcsc_sort_key(kv[0])):
+    def validate_part_entry(lcsc: str, entry: Any, section_label: str) -> None:
         if not LCSC_RE.match(lcsc):
             add("error", "schema-error", lcsc, f"Registry key '{lcsc}' must match C12345.")
         if not isinstance(entry, dict):
             add("error", "schema-error", lcsc, f"Entry '{lcsc}' must be an object.")
-            continue
+            return
 
         for req in ("mpn", "spec", "value", "footprint"):
             if not str(entry.get(req, "")).strip():
-                add("error", "schema-error", lcsc, f"Part '{lcsc}' is missing required field '{req}'.")
+                add("error", "schema-error", lcsc, f"{section_label} '{lcsc}' is missing required field '{req}'.")
 
         mpn = str(entry.get("mpn", "")).strip()
         if mpn and mpn.upper() in bl_mpns:
             bkeys = ", ".join(bl_mpns[mpn.upper()])
-            add("error", "blacklisted-part", lcsc, f"Active part '{lcsc}' uses blacklisted MPN '{mpn}' ({bkeys}).")
+            add("error", "blacklisted-part", lcsc, f"{section_label} '{lcsc}' uses blacklisted MPN '{mpn}' ({bkeys}).")
 
         verified = entry.get("verified", False)
         if not isinstance(verified, bool):
@@ -473,7 +489,7 @@ def check_registry(
 
         sources, src_err = _parse_sources_field(entry.get("sources"))
         if src_err:
-            add("error", "schema-error", lcsc, f"Part '{lcsc}': {src_err}")
+            add("error", "schema-error", lcsc, f"{section_label} '{lcsc}': {src_err}")
         else:
             for s in sorted({x for x in sources if x not in VALID_SOURCES}):
                 add("error", "invalid-source", lcsc, f"Unknown source '{s}' in '{lcsc}'; allowed: {', '.join(sorted(VALID_SOURCES))}.")
@@ -483,16 +499,16 @@ def check_registry(
                     "error",
                     "unverified-sources",
                     lcsc,
-                    f"Part '{lcsc}' is marked verified but 'sources' needs >=2 independent online source groups (jlcpcb_lcsc, pcbway, manufacturer); found {sources} (groups: {groups}).",
+                    f"{section_label} '{lcsc}' is marked verified but 'sources' needs >=2 independent online source groups (jlcpcb_lcsc, pcbway, manufacturer); found {sources} (groups: {groups}).",
                 )
 
         if not verified:
-            add("warning", "unverified-part", lcsc, f"Part '{lcsc}' ({mpn}) has not been verified against online sources.")
+            add("warning", "unverified-part", lcsc, f"{section_label} '{lcsc}' ({mpn}) has not been verified against online sources.")
 
         conflict = entry.get("conflict")
         if conflict is not None:
             if not verified:
-                add("error", "unresolved-conflict", lcsc, f"Part '{lcsc}' records a 'conflict' while verified=false; verify and resolve it or move it to 'blacklist'.")
+                add("error", "unresolved-conflict", lcsc, f"{section_label} '{lcsc}' records a 'conflict' while verified=false; verify and resolve it or move it to 'blacklist'.")
             if not isinstance(conflict, dict):
                 add("error", "invalid-conflict", lcsc, f"'conflict' on '{lcsc}' must be an object with 'sources' and 'resolution'.")
             else:
@@ -516,6 +532,16 @@ def check_registry(
         if not isinstance(ds_exact, bool):
             add("error", "schema-error", lcsc, f"'datasheet_exact' for '{lcsc}' must be true or false.")
             ds_exact = True
+        ds_accepted = entry.get("datasheet_accepted", False)
+        if "datasheet_accepted" in entry and not isinstance(ds_accepted, bool):
+            add("error", "schema-error", lcsc, f"'datasheet_accepted' for '{lcsc}' must be true or false.")
+            ds_accepted = False
+        note_text = str(entry.get("note", "")).strip()
+        if ds_accepted:
+            if not verified:
+                add("error", "schema-error", lcsc, f"{section_label} '{lcsc}' sets datasheet_accepted=true while verified=false.")
+            if not note_text:
+                add("error", "schema-error", lcsc, f"{section_label} '{lcsc}' sets datasheet_accepted=true with an empty 'note'.")
         if ds_file:
             pdf_path = part_specs_dir / ds_file
             if not pdf_path.exists():
@@ -523,15 +549,21 @@ def check_registry(
             elif index_text and ds_file not in index_text:
                 add("error", "missing-datasheet-file", lcsc, f"Datasheet '{ds_file}' for '{lcsc}' is missing from part-specs/INDEX.md.", _rel_display(index_md))
         else:
-            add("error", "missing-datasheet-file", lcsc, f"Part '{lcsc}' has no 'datasheet' filename.")
-        if not ds_exact:
-            add("warning", "non-exact-datasheet", lcsc, f"Part '{lcsc}' ({mpn}) has datasheet_exact=false ({ds_file or 'none'}).")
+            add("error", "missing-datasheet-file", lcsc, f"{section_label} '{lcsc}' has no 'datasheet' filename.")
+        if not ds_exact and not (verified and ds_accepted and bool(note_text)):
+            add("warning", "non-exact-datasheet", lcsc, f"{section_label} '{lcsc}' ({mpn}) has datasheet_exact=false ({ds_file or 'none'}).")
 
-    return (parts, blacklist, bl_mpns)
+    for lcsc, entry in sorted(parts.items(), key=lambda kv: _lcsc_sort_key(kv[0])):
+        validate_part_entry(lcsc, entry, "Active part")
+    for lcsc, entry in sorted(archived.items(), key=lambda kv: _lcsc_sort_key(kv[0])):
+        validate_part_entry(lcsc, entry, "Archived part")
+
+    return (parts, archived, blacklist, bl_mpns)
 
 
 def check_schematics(
     parts: dict[str, Any],
+    archived: dict[str, Any],
     blacklist: dict[str, Any],
     bl_mpns: dict[str, list[str]],
     bl_for: dict[tuple[str, str], list[str]],
@@ -580,6 +612,18 @@ def check_schematics(
                 if not dup:
                     diags.append(Diagnostic("error", "blacklisted-part", loc, sym.lcsc, f"Symbol {sym.ref} uses blacklisted LCSC '{sym.lcsc}': {blacklist[sym.lcsc]['reason']}"))
                 continue
+            if sym.lcsc in archived:
+                if not dup:
+                    diags.append(
+                        Diagnostic(
+                            "error",
+                            "archived-part-used",
+                            loc,
+                            sym.lcsc,
+                            f"Symbol {sym.ref} references archived LCSC '{sym.lcsc}'; move it from 'archived' to 'parts'.",
+                        )
+                    )
+                continue
             if sym.lcsc not in parts:
                 if not dup:
                     diags.append(Diagnostic("error", "unregistered-part", loc, sym.lcsc, f"Symbol {sym.ref} references unregistered LCSC '{sym.lcsc}'."))
@@ -601,6 +645,7 @@ def check_schematics(
 
 def check_pcbs(
     parts: dict[str, Any],
+    archived: dict[str, Any],
     blacklist: dict[str, Any],
     bl_mpns: dict[str, list[str]],
     bl_for: dict[tuple[str, str], list[str]],
@@ -624,7 +669,17 @@ def check_pcbs(
                     diags.append(Diagnostic("error", "blacklisted-part", loc, cand, f"PCB {fp.ref} uses blacklisted part '{cand}' ({', '.join(bks)}): {blacklist[bks[0]]['reason']}"))
             if is_non_purchased_copper(fp.ref, fp.fp_id, not fp.exclude_from_bom, fp.dnp):
                 continue
-            if fp.lcsc and fp.lcsc not in blacklist and fp.lcsc not in parts:
+            if fp.lcsc and fp.lcsc in archived:
+                diags.append(
+                    Diagnostic(
+                        "error",
+                        "archived-part-used",
+                        loc,
+                        fp.lcsc,
+                        f"PCB {fp.ref} references archived LCSC '{fp.lcsc}'; move it from 'archived' to 'parts'.",
+                    )
+                )
+            elif fp.lcsc and fp.lcsc not in blacklist and fp.lcsc not in parts:
                 diags.append(Diagnostic("error", "unregistered-part", loc, fp.lcsc, f"PCB {fp.ref} references unregistered LCSC '{fp.lcsc}'."))
             if "SolderJumper" in fp.fp_id:
                 continue
@@ -667,6 +722,7 @@ def check_pcbs(
 
 def check_boms(
     parts: dict[str, Any],
+    archived: dict[str, Any],
     blacklist: dict[str, Any],
     bl_mpns: dict[str, list[str]],
     bl_for: dict[tuple[str, str], list[str]],
@@ -687,6 +743,16 @@ def check_boms(
                 diags.append(Diagnostic("error", "blacklisted-part", loc, item.comment, f"BOM {item.ref} uses blacklisted part '{item.comment}' ({', '.join(bks)}): {blacklist[bks[0]]['reason']}"))
             if item.lcsc in blacklist:
                 diags.append(Diagnostic("error", "blacklisted-part", loc, item.lcsc, f"BOM {item.ref} uses blacklisted LCSC '{item.lcsc}': {blacklist[item.lcsc]['reason']}"))
+            elif item.lcsc in archived:
+                diags.append(
+                    Diagnostic(
+                        "error",
+                        "archived-part-used",
+                        loc,
+                        item.lcsc,
+                        f"BOM {item.ref} references archived LCSC '{item.lcsc}'; move it from 'archived' to 'parts'.",
+                    )
+                )
             elif item.lcsc and item.lcsc not in parts:
                 diags.append(Diagnostic("error", "unregistered-part", loc, item.lcsc, f"BOM {item.ref} references unregistered LCSC '{item.lcsc}'."))
             elif item.lcsc in parts:
@@ -735,41 +801,64 @@ def _md_cell(text: str) -> str:
     return text.replace("|", "\\|").replace("\n", " ").strip() or "—"
 
 
+def _format_part_cells(p: dict[str, Any]) -> tuple[str, str, str]:
+    ds = str(p.get("datasheet", "")).strip()
+    ds_cell = f"[{ds}](../docs/reference/part-specs/{ds})" if ds else "missing"
+    if not p.get("datasheet_exact", True):
+        ds_cell += " (series, accepted)" if p.get("datasheet_accepted") else " (series)"
+    ver_cell = "`yes`" if p.get("verified") else "`no`"
+    details: list[str] = []
+    raw_sources = p.get("sources")
+    if isinstance(raw_sources, dict) and raw_sources:
+        details.append("Sources: " + ", ".join(f"{k} ({v})" for k, v in raw_sources.items()))
+    elif isinstance(raw_sources, list) and raw_sources:
+        details.append("Sources: " + ", ".join(str(s) for s in raw_sources))
+    if isinstance(p.get("conflict"), dict) and p["conflict"].get("resolution"):
+        details.append(f"Conflict resolved: {p['conflict']['resolution']}")
+        csources = p["conflict"].get("sources")
+        if isinstance(csources, dict) and csources:
+            details.append("Conflict sources: " + "; ".join(f"{k}: {v}" for k, v in csources.items()))
+    if p.get("note"):
+        details.append(str(p["note"]).strip())
+    return (ds_cell, ver_cell, _md_cell(" | ".join(details)))
+
+
 def render_parts_md(registry: dict[str, Any], all_vkeys: list[str], sch_all: dict[str, list[SchSymbol]]) -> str:
     parts = registry.get("parts", {})
+    archived = registry.get("archived", {})
     blacklist = registry.get("blacklist", {})
     lines = [
         BEGIN_MARKER,
-        f"<!-- Registry summary: {len(parts)} active parts, {len(blacklist)} blacklisted entries -->",
+        f"<!-- Registry summary: {len(parts)} active parts, {len(archived)} archived parts, {len(blacklist)} blacklisted entries -->",
         "",
         "### Active design parts (use sites, verification, and conflicts)",
         "",
-        "| LCSC | MPN | Spec | Use sites (A / B / C) | Datasheet | Verified | Sources / Conflict / Note |",
+        "| LCSC | MPN | Spec | Use sites (A / B) | Datasheet | Verified | Sources / Conflict / Note |",
         "| --- | --- | --- | --- | --- | --- | --- |",
     ]
     for lcsc in sorted(parts, key=_lcsc_sort_key):
         p = parts[lcsc]
-        ds = str(p.get("datasheet", "")).strip()
-        ds_cell = f"[{ds}](../docs/reference/part-specs/{ds})" if ds else "missing"
-        if not p.get("datasheet_exact", True):
-            ds_cell += " (series)"
-        ver_cell = "`yes`" if p.get("verified") else "`no`"
-        details: list[str] = []
-        raw_sources = p.get("sources")
-        if isinstance(raw_sources, dict) and raw_sources:
-            details.append("Sources: " + ", ".join(f"{k} ({v})" for k, v in raw_sources.items()))
-        elif isinstance(raw_sources, list) and raw_sources:
-            details.append("Sources: " + ", ".join(str(s) for s in raw_sources))
-        if isinstance(p.get("conflict"), dict) and p["conflict"].get("resolution"):
-            details.append(f"Conflict resolved: {p['conflict']['resolution']}")
-            csources = p["conflict"].get("sources")
-            if isinstance(csources, dict) and csources:
-                details.append("Conflict sources: " + "; ".join(f"{k}: {v}" for k, v in csources.items()))
-        if p.get("note"):
-            details.append(str(p["note"]).strip())
+        ds_cell, ver_cell, details_cell = _format_part_cells(p)
         lines.append(
             f"| `{lcsc}` | `{_md_cell(str(p.get('mpn', '')))}` | {_md_cell(str(p.get('spec', '')))} | "
-            f"{_format_use_sites(lcsc, all_vkeys, sch_all)} | {ds_cell} | {ver_cell} | {_md_cell(' | '.join(details))} |"
+            f"{_format_use_sites(lcsc, all_vkeys, sch_all)} | {ds_cell} | {ver_cell} | {details_cell} |"
+        )
+
+    lines.extend(
+        [
+            "",
+            "### Archived verified parts (unused on current A / B boards, preserved for reuse)",
+            "",
+            "| LCSC | MPN | Spec | Footprint | Datasheet | Verified | Sources / Conflict / Note |",
+            "| --- | --- | --- | --- | --- | --- | --- |",
+        ]
+    )
+    for lcsc in sorted(archived, key=_lcsc_sort_key):
+        p = archived[lcsc]
+        ds_cell, ver_cell, details_cell = _format_part_cells(p)
+        lines.append(
+            f"| `{lcsc}` | `{_md_cell(str(p.get('mpn', '')))}` | {_md_cell(str(p.get('spec', '')))} | "
+            f"`{_md_cell(str(p.get('footprint', '')))}` | {ds_cell} | {ver_cell} | {details_cell} |"
         )
 
     lines.extend(["", "### Blacklisted parts", "", "| LCSC / Key | MPN | Reason | For / Issue | Replaced by |", "| --- | --- | --- | --- | --- |"])
@@ -778,7 +867,7 @@ def render_parts_md(registry: dict[str, Any], all_vkeys: list[str], sch_all: dic
         for_parts: list[str] = []
         if b.get("for") and ":" in str(b["for"]):
             vk, ref = str(b["for"]).split(":", 1)
-            for_parts.append(f"{VARIANT_LABELS.get(vk, vk)}: `{ref}`")
+            for_parts.append(f"{ALL_VARIANT_LABELS.get(vk, vk)}: `{ref}`")
         if b.get("issue"):
             for_parts.append(str(b["issue"]).strip())
         repl = f"`{b['replaced_by']}`" if b.get("replaced_by") else "—"
@@ -826,15 +915,15 @@ def cmd_check(args: argparse.Namespace) -> int:
     selected = resolve_variants(manifest, args.variant)
 
     diags: list[Diagnostic] = []
-    parts, blacklist, bl_mpns = check_registry(registry, args.parts, args.part_specs_dir, all_vkeys, diags)
+    parts, archived, blacklist, bl_mpns = check_registry(registry, args.parts, args.part_specs_dir, all_vkeys, diags)
     bl_for = _index_blacklist_for(blacklist)
     sch_all = collect_schematics(manifest, hw_dir, all_vkeys)
     pcb_all = collect_pcbs(manifest, hw_dir, selected)
     bom_all = collect_boms(manifest, hw_dir, selected)
 
-    sch_by_v = check_schematics(parts, blacklist, bl_mpns, bl_for, sch_all, selected, all_vkeys, _rel_display(args.parts), diags)
-    check_pcbs(parts, blacklist, bl_mpns, bl_for, pcb_all, sch_by_v, selected, diags)
-    check_boms(parts, blacklist, bl_mpns, bl_for, bom_all, sch_by_v, selected, diags)
+    sch_by_v = check_schematics(parts, archived, blacklist, bl_mpns, bl_for, sch_all, selected, all_vkeys, _rel_display(args.parts), diags)
+    check_pcbs(parts, archived, blacklist, bl_mpns, bl_for, pcb_all, sch_by_v, selected, diags)
+    check_boms(parts, archived, blacklist, bl_mpns, bl_for, bom_all, sch_by_v, selected, diags)
 
     if not args.no_parts_md and args.parts_md.exists():
         expected = render_parts_md(registry, all_vkeys, sch_all)
@@ -847,13 +936,32 @@ def cmd_check(args: argparse.Namespace) -> int:
     warnings = [d for d in diags if d.severity == "warning"]
     failed = bool(errors) or (args.strict and bool(warnings))
     if args.json:
-        print(json.dumps({"ok": not failed, "strict": args.strict, "variants": selected, "error_count": len(errors), "warning_count": len(warnings), "diagnostics": [d.to_dict() for d in diags]}, indent=2))
+        print(
+            json.dumps(
+                {
+                    "ok": not failed,
+                    "strict": args.strict,
+                    "variants": selected,
+                    "active_count": len(parts),
+                    "archived_count": len(archived),
+                    "blacklist_count": len(blacklist),
+                    "error_count": len(errors),
+                    "warning_count": len(warnings),
+                    "diagnostics": [d.to_dict() for d in diags],
+                },
+                indent=2,
+            )
+        )
     else:
         for d in errors:
             print(f"ERROR   [{d.rule}] {d.location}: {d.message}", file=sys.stderr)
         for d in warnings:
             print(f"WARNING [{d.rule}] {d.location}: {d.message}")
-        print(f"{'FAILED' if failed else 'OK'}: checked {len(parts)} active parts and {len(blacklist)} blacklisted entries across {', '.join(selected)} ({len(errors)} error(s), {len(warnings)} warning(s){', strict mode' if args.strict else ''}).")
+        print(
+            f"{'FAILED' if failed else 'OK'}: checked {len(parts)} active parts, {len(archived)} archived parts, "
+            f"and {len(blacklist)} blacklisted entries across {', '.join(selected)} "
+            f"({len(errors)} error(s), {len(warnings)} warning(s){', strict mode' if args.strict else ''})."
+        )
     return 1 if failed else 0
 
 
@@ -884,11 +992,17 @@ def cmd_blacklist(args: argparse.Namespace) -> int:
 
     key = lcsc or mpn
     parts = registry.setdefault("parts", {})
+    archived = registry.get("archived", {})
     blacklist = registry.setdefault("blacklist", {})
-    moved = key in parts
-    if moved:
+    moved_from = ""
+    if key in parts:
         old = parts.pop(key)
         mpn = mpn or str(old.get("mpn", ""))
+        moved_from = "active"
+    elif isinstance(archived, dict) and key in archived:
+        old = archived.pop(key)
+        mpn = mpn or str(old.get("mpn", ""))
+        moved_from = "archived"
     entry: dict[str, str] = {"mpn": mpn or "unknown", "reason": args.reason.strip()}
     if args.for_site:
         entry["for"] = args.for_site.strip()
@@ -898,10 +1012,13 @@ def cmd_blacklist(args: argparse.Namespace) -> int:
         entry["replaced_by"] = args.replaced_by.strip().upper()
     blacklist[key] = entry
     registry["parts"] = {k: parts[k] for k in sorted(parts, key=_lcsc_sort_key)}
+    if isinstance(archived, dict) and "archived" in registry:
+        registry["archived"] = {k: archived[k] for k in sorted(archived, key=_lcsc_sort_key)}
     registry["blacklist"] = {k: blacklist[k] for k in sorted(blacklist, key=_lcsc_sort_key)}
     if not args.dry_run:
         args.parts.write_text(json.dumps(registry, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"{'Would blacklist' if args.dry_run else 'Blacklisted'} {key} ({entry['mpn']}){' (moved from active)' if moved else ''}: {entry['reason']}")
+    moved_tag = f" (moved from {moved_from})" if moved_from else ""
+    print(f"{'Would blacklist' if args.dry_run else 'Blacklisted'} {key} ({entry['mpn']}){moved_tag}: {entry['reason']}")
 
     all_vkeys = list(manifest["variants"])
     sch_all = collect_schematics(manifest, hw_dir, all_vkeys)
@@ -919,6 +1036,27 @@ def cmd_blacklist(args: argparse.Namespace) -> int:
     return 0
 
 
+def _print_part_record(key: str, status: str, p: dict[str, Any], all_vkeys: list[str], sch_all: dict[str, list[SchSymbol]]) -> None:
+    if p.get("datasheet_exact", True):
+        ds_tag = "exact"
+    elif p.get("datasheet_accepted"):
+        ds_tag = "series, accepted"
+    else:
+        ds_tag = "series"
+    print(f"[{key}] {status} — {p.get('manufacturer', '')} {p.get('mpn', '')}")
+    print(f"  Spec:      {p.get('spec', '')}")
+    print(f"  Value/FP:  {p.get('value', '')} | {p.get('footprint', '')}")
+    print(f"  Datasheet: {p.get('datasheet', '')} ({ds_tag})")
+    print(f"  Verified:  {p.get('verified', False)} (sources: {p.get('sources', [])})")
+    print(f"  Use sites: {_format_use_sites(key, all_vkeys, sch_all)}")
+    if isinstance(p.get("conflict"), dict):
+        print(f"  Conflict:  {p['conflict'].get('resolution', '')}")
+        for sk, sv in p["conflict"].get("sources", {}).items():
+            print(f"    - {sk}: {sv}")
+    if p.get("note"):
+        print(f"  Note:      {p['note']}")
+
+
 def cmd_show(args: argparse.Namespace) -> int:
     registry = load_json(args.parts, "Part registry")
     manifest = load_json(args.manifest, "Module manifest")
@@ -928,6 +1066,7 @@ def cmd_show(args: argparse.Namespace) -> int:
 
     q = args.target.strip()
     parts = registry.get("parts", {})
+    archived = registry.get("archived", {})
     blacklist = registry.get("blacklist", {})
     bl_for = _index_blacklist_for(blacklist)
 
@@ -942,8 +1081,9 @@ def cmd_show(args: argparse.Namespace) -> int:
             ref_matches.extend((vk, s) for s in sch_all[vk] if s.ref.upper() == q.upper())
 
     keys: list[str] = []
-    if q.upper() in parts or q.upper() in blacklist:
-        keys.append(q.upper())
+    qu = q.upper()
+    if qu in parts or qu in archived or qu in blacklist:
+        keys.append(qu)
     elif ref_matches:
         for vk, sym in ref_matches:
             print(f"Use site {VARIANT_LABELS.get(vk, vk)}:{sym.ref} | Value={sym.value!r} | Footprint={sym.footprint!r} | LCSC={sym.lcsc or '(empty)'} | DNP={sym.dnp}")
@@ -959,31 +1099,24 @@ def cmd_show(args: argparse.Namespace) -> int:
         for k, p in parts.items():
             if ql in str(p.get("mpn", "")).lower() or ql in str(p.get("spec", "")).lower() or ql in str(p.get("note", "")).lower():
                 keys.append(k)
+        for k, p in archived.items():
+            if ql in str(p.get("mpn", "")).lower() or ql in str(p.get("spec", "")).lower() or ql in str(p.get("note", "")).lower():
+                if k not in keys:
+                    keys.append(k)
         for k, b in blacklist.items():
             if ql in str(b.get("mpn", "")).lower() or ql in str(b.get("reason", "")).lower() or ql in str(b.get("for", "")).lower():
                 if k not in keys:
                     keys.append(k)
 
     if not keys:
-        print(f"No matching part, blacklist entry, or designator for '{q}'.", file=sys.stderr)
+        print(f"No matching part, archived entry, blacklist entry, or designator for '{q}'.", file=sys.stderr)
         return 1
 
     for key in keys:
         if key in parts:
-            p = parts[key]
-            ds_tag = "exact" if p.get("datasheet_exact", True) else "series"
-            print(f"[{key}] ACTIVE — {p.get('manufacturer', '')} {p.get('mpn', '')}")
-            print(f"  Spec:      {p.get('spec', '')}")
-            print(f"  Value/FP:  {p.get('value', '')} | {p.get('footprint', '')}")
-            print(f"  Datasheet: {p.get('datasheet', '')} ({ds_tag})")
-            print(f"  Verified:  {p.get('verified', False)} (sources: {p.get('sources', [])})")
-            print(f"  Use sites: {_format_use_sites(key, all_vkeys, sch_all)}")
-            if isinstance(p.get("conflict"), dict):
-                print(f"  Conflict:  {p['conflict'].get('resolution', '')}")
-                for sk, sv in p["conflict"].get("sources", {}).items():
-                    print(f"    - {sk}: {sv}")
-            if p.get("note"):
-                print(f"  Note:      {p['note']}")
+            _print_part_record(key, "ACTIVE", parts[key], all_vkeys, sch_all)
+        elif key in archived:
+            _print_part_record(key, "ARCHIVED", archived[key], all_vkeys, sch_all)
         elif key in blacklist:
             b = blacklist[key]
             print(f"[{key}] BLACKLISTED — {b.get('mpn', '')}")
@@ -1007,11 +1140,11 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_check = sub.add_parser("check", help="Validate parts.json, schematics, PCBs, BOMs, datasheets, and parts.md")
     p_check.add_argument("--variant", help="Check a single variant key from manifest.json")
-    p_check.add_argument("--strict", action="store_true", help="Fail on warnings (unverified parts, series datasheets, missing PCB/DNP LCSC, etc.)")
+    p_check.add_argument("--strict", action="store_true", help="Fail on warnings (unverified parts, unaccepted series datasheets, missing PCB/DNP LCSC, etc.)")
     p_check.add_argument("--json", action="store_true", help="Emit JSON diagnostics")
     p_check.add_argument("--no-parts-md", action="store_true", help="Skip hardware/parts.md sync check")
 
-    p_sync = sub.add_parser("sync", help="Regenerate registry and blacklist tables in hardware/parts.md")
+    p_sync = sub.add_parser("sync", help="Regenerate active, archived, and blacklist tables in hardware/parts.md")
     p_sync.add_argument("--dry-run", action="store_true", help="Preview without writing")
 
     p_bl = sub.add_parser("blacklist", help="Blacklist a bad or conflicted part in hardware/parts.json")
@@ -1023,7 +1156,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_bl.add_argument("--replaced-by", default="", help="Replacement LCSC number")
     p_bl.add_argument("--dry-run", action="store_true", help="Preview without writing")
 
-    p_show = sub.add_parser("show", help="Show spec, verification state, sources, conflicts, notes, or blacklist info")
+    p_show = sub.add_parser("show", help="Show spec, verification state, sources, conflicts, notes, archived, or blacklist info")
     p_show.add_argument("target", help="LCSC number, reference designator (e.g. FL802), variant:ref, or MPN query")
     return parser
 
