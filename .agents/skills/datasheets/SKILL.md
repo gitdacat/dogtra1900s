@@ -8,7 +8,7 @@ description: Extract structured specifications from electronic component datashe
 These constraints override conflicting instructions later in this file.
 
 - Read `AGENTS.md`, `docs/tools.md`, `hardware/README.md`, and `hardware/parts.md` first.
-- Work on one variant at a time under `hardware/variant-a-455/`, `hardware/variant-b-10m7/`, or `hardware/variant-c-dc/`.
+- Work on one variant at a time under `hardware/variant-a-455/` or `hardware/variant-b-iq/`.
 - Do not run `hardware/tools/generate_designs.py`. Prefer incremental module edits.
 - Do not change schematics, PCBs, fabrication outputs, or firmware unless the current task asks for that change.
 - For a read-only KiCad 10 DRC with `--schematic-parity`, copy the variant folder into `$TMPDIR` first. Do not refill zones to hide unfilled copper.

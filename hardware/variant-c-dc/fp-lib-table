@@ -1,3 +1,0 @@
-(fp_lib_table
-  (lib (name "dogtra")(type "KiCad")(uri "${KIPRJMOD}/../lib/dogtra.pretty")(options "")(descr "Dogtra custom"))
-)

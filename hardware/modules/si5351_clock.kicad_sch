@@ -832,7 +832,7 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "Module: si5351_clock  |  Si5351 Clock and TX Switches  |  Variants: a455, b107, cdc"
+	(text "Module: si5351_clock  |  Si5351 Clock and TX Switches  |  Variants: a455, biq"
 		(exclude_from_sim no)
 		(at 25.4 15.24 0)
 		(effects
@@ -925,26 +925,6 @@
 		(pts (xy 224.79 38.1) (xy 222.25 38.1))
 		(stroke (width 0) (type default))
 		(uuid "644210cc-e4bd-4a77-af84-0d3113c444fc")
-	)
-	(wire
-		(pts (xy 292.1 41.91) (xy 292.1 44.45))
-		(stroke (width 0) (type default))
-		(uuid "2d697b45-d086-48a2-bd8b-f0d795b08b11")
-	)
-	(wire
-		(pts (xy 292.1 34.29) (xy 292.1 31.75))
-		(stroke (width 0) (type default))
-		(uuid "b5b5013f-a741-4697-bac6-c522db2607a4")
-	)
-	(wire
-		(pts (xy 38.1 72.39) (xy 38.1 69.85))
-		(stroke (width 0) (type default))
-		(uuid "1ae7d70d-505d-491d-b408-34ce52e7f080")
-	)
-	(wire
-		(pts (xy 38.1 80.01) (xy 38.1 82.55))
-		(stroke (width 0) (type default))
-		(uuid "6903bfa0-94a4-44e3-8ab2-c19bc37610cb")
 	)
 	(wire
 		(pts (xy 101.6 67.31) (xy 101.6 64.77))
@@ -1324,82 +1304,6 @@
 		(uuid "f0630266-bfef-4820-ab54-f05b9a32d198")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 234.95 38.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-	)
-	(global_label "XTAL_A"
-		(shape bidirectional)
-		(at 292.1 31.75 90)
-		(fields_autoplaced yes)
-		(effects
-			(font (size 1.27 1.27))
-			(justify left)
-		)
-		(uuid "324a2ffc-75a9-40e6-81ab-95fdf573709d")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 292.1 31.75 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-	)
-	(global_label "GND"
-		(shape bidirectional)
-		(at 292.1 44.45 90)
-		(fields_autoplaced yes)
-		(effects
-			(font (size 1.27 1.27))
-			(justify left)
-		)
-		(uuid "d6d9828d-1ef7-44ba-a4e8-a117e8d0c629")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 292.1 44.45 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-	)
-	(global_label "GND"
-		(shape bidirectional)
-		(at 38.1 82.55 90)
-		(fields_autoplaced yes)
-		(effects
-			(font (size 1.27 1.27))
-			(justify left)
-		)
-		(uuid "165e0f0f-8f97-406f-9f14-27c772b30fdc")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 38.1 82.55 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-	)
-	(global_label "XTAL_B"
-		(shape bidirectional)
-		(at 38.1 69.85 90)
-		(fields_autoplaced yes)
-		(effects
-			(font (size 1.27 1.27))
-			(justify left)
-		)
-		(uuid "e6c6bc83-fb7d-489b-9795-e6b6933dcec9")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 38.1 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1802,14 +1706,8 @@
 					(unit 1)
 				)
 			)
-			(project "dogtra-rx-b107"
-				(path "/48d2ddf9-e1dd-4d75-b534-ef94d37bca5c/b1070001-0001-4000-8000-000000000002"
-					(reference "U201")
-					(unit 1)
-				)
-			)
-			(project "dogtra-rx-cdc"
-				(path "/b30efff3-1662-4a3c-bda0-ec55c9c6d9a1/cdc00001-0001-4000-8000-000000000002"
+			(project "dogtra-rx-biq"
+				(path "/b1000000-0000-4000-8000-000000000000/biq00001-0001-4000-8000-000000000002"
 					(reference "U201")
 					(unit 1)
 				)
@@ -1887,14 +1785,8 @@
 					(unit 1)
 				)
 			)
-			(project "dogtra-rx-b107"
-				(path "/48d2ddf9-e1dd-4d75-b534-ef94d37bca5c/b1070001-0001-4000-8000-000000000002"
-					(reference "C201")
-					(unit 1)
-				)
-			)
-			(project "dogtra-rx-cdc"
-				(path "/b30efff3-1662-4a3c-bda0-ec55c9c6d9a1/cdc00001-0001-4000-8000-000000000002"
+			(project "dogtra-rx-biq"
+				(path "/b1000000-0000-4000-8000-000000000000/biq00001-0001-4000-8000-000000000002"
 					(reference "C201")
 					(unit 1)
 				)
@@ -1972,14 +1864,8 @@
 					(unit 1)
 				)
 			)
-			(project "dogtra-rx-b107"
-				(path "/48d2ddf9-e1dd-4d75-b534-ef94d37bca5c/b1070001-0001-4000-8000-000000000002"
-					(reference "C202")
-					(unit 1)
-				)
-			)
-			(project "dogtra-rx-cdc"
-				(path "/b30efff3-1662-4a3c-bda0-ec55c9c6d9a1/cdc00001-0001-4000-8000-000000000002"
+			(project "dogtra-rx-biq"
+				(path "/b1000000-0000-4000-8000-000000000000/biq00001-0001-4000-8000-000000000002"
 					(reference "C202")
 					(unit 1)
 				)
@@ -2059,185 +1945,9 @@
 					(unit 1)
 				)
 			)
-			(project "dogtra-rx-b107"
-				(path "/48d2ddf9-e1dd-4d75-b534-ef94d37bca5c/b1070001-0001-4000-8000-000000000002"
+			(project "dogtra-rx-biq"
+				(path "/b1000000-0000-4000-8000-000000000000/biq00001-0001-4000-8000-000000000002"
 					(reference "Y201")
-					(unit 1)
-				)
-			)
-			(project "dogtra-rx-cdc"
-				(path "/b30efff3-1662-4a3c-bda0-ec55c9c6d9a1/cdc00001-0001-4000-8000-000000000002"
-					(reference "Y201")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:C")
-		(at 292.1 38.1 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp yes)
-		(uuid "38756924-4e5f-4008-b660-0434d8612983")
-		(property "Reference" "C203"
-			(at 292.1 31.75 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Value" "18pF"
-			(at 292.1 44.45 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 292.1 38.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Datasheet" ""
-			(at 292.1 38.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Description" ""
-			(at 292.1 38.1 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "LCSC" "C1647"
-			(at 292.1 38.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(pin "1" (uuid "06abab25-f9c5-4584-b389-b9f615b1f8ca"))
-		(pin "2" (uuid "c46bbbbf-65c0-4f92-9c53-9121def399de"))
-		(instances
-			(project "dogtra-rx-a455"
-				(path "/4dcb9673-2ed4-4d5c-a398-5b6ab6a8c3fc/a4550001-0001-4000-8000-000000000002"
-					(reference "C203")
-					(unit 1)
-				)
-			)
-			(project "dogtra-rx-b107"
-				(path "/48d2ddf9-e1dd-4d75-b534-ef94d37bca5c/b1070001-0001-4000-8000-000000000002"
-					(reference "C203")
-					(unit 1)
-				)
-			)
-			(project "dogtra-rx-cdc"
-				(path "/b30efff3-1662-4a3c-bda0-ec55c9c6d9a1/cdc00001-0001-4000-8000-000000000002"
-					(reference "C203")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:C")
-		(at 38.1 76.2 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp yes)
-		(uuid "fea87c25-bc97-4c2a-a785-0084fd2e1e5e")
-		(property "Reference" "C204"
-			(at 38.1 69.85 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Value" "18pF"
-			(at 38.1 82.55 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 38.1 76.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Datasheet" ""
-			(at 38.1 76.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Description" ""
-			(at 38.1 76.2 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "LCSC" "C1647"
-			(at 38.1 76.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(pin "1" (uuid "dfe3ab31-d6b8-4203-ab92-e77ac38323ae"))
-		(pin "2" (uuid "ab2e6789-080e-4a9e-9c4b-676c9e91541b"))
-		(instances
-			(project "dogtra-rx-a455"
-				(path "/4dcb9673-2ed4-4d5c-a398-5b6ab6a8c3fc/a4550001-0001-4000-8000-000000000002"
-					(reference "C204")
-					(unit 1)
-				)
-			)
-			(project "dogtra-rx-b107"
-				(path "/48d2ddf9-e1dd-4d75-b534-ef94d37bca5c/b1070001-0001-4000-8000-000000000002"
-					(reference "C204")
-					(unit 1)
-				)
-			)
-			(project "dogtra-rx-cdc"
-				(path "/b30efff3-1662-4a3c-bda0-ec55c9c6d9a1/cdc00001-0001-4000-8000-000000000002"
-					(reference "C204")
 					(unit 1)
 				)
 			)
@@ -2318,14 +2028,8 @@
 					(unit 1)
 				)
 			)
-			(project "dogtra-rx-b107"
-				(path "/48d2ddf9-e1dd-4d75-b534-ef94d37bca5c/b1070001-0001-4000-8000-000000000002"
-					(reference "U202")
-					(unit 1)
-				)
-			)
-			(project "dogtra-rx-cdc"
-				(path "/b30efff3-1662-4a3c-bda0-ec55c9c6d9a1/cdc00001-0001-4000-8000-000000000002"
+			(project "dogtra-rx-biq"
+				(path "/b1000000-0000-4000-8000-000000000000/biq00001-0001-4000-8000-000000000002"
 					(reference "U202")
 					(unit 1)
 				)
@@ -2403,14 +2107,8 @@
 					(unit 1)
 				)
 			)
-			(project "dogtra-rx-b107"
-				(path "/48d2ddf9-e1dd-4d75-b534-ef94d37bca5c/b1070001-0001-4000-8000-000000000002"
-					(reference "C205")
-					(unit 1)
-				)
-			)
-			(project "dogtra-rx-cdc"
-				(path "/b30efff3-1662-4a3c-bda0-ec55c9c6d9a1/cdc00001-0001-4000-8000-000000000002"
+			(project "dogtra-rx-biq"
+				(path "/b1000000-0000-4000-8000-000000000000/biq00001-0001-4000-8000-000000000002"
 					(reference "C205")
 					(unit 1)
 				)
@@ -2488,14 +2186,8 @@
 					(unit 1)
 				)
 			)
-			(project "dogtra-rx-b107"
-				(path "/48d2ddf9-e1dd-4d75-b534-ef94d37bca5c/b1070001-0001-4000-8000-000000000002"
-					(reference "R201")
-					(unit 1)
-				)
-			)
-			(project "dogtra-rx-cdc"
-				(path "/b30efff3-1662-4a3c-bda0-ec55c9c6d9a1/cdc00001-0001-4000-8000-000000000002"
+			(project "dogtra-rx-biq"
+				(path "/b1000000-0000-4000-8000-000000000000/biq00001-0001-4000-8000-000000000002"
 					(reference "R201")
 					(unit 1)
 				)
@@ -2577,14 +2269,8 @@
 					(unit 1)
 				)
 			)
-			(project "dogtra-rx-b107"
-				(path "/48d2ddf9-e1dd-4d75-b534-ef94d37bca5c/b1070001-0001-4000-8000-000000000002"
-					(reference "U203")
-					(unit 1)
-				)
-			)
-			(project "dogtra-rx-cdc"
-				(path "/b30efff3-1662-4a3c-bda0-ec55c9c6d9a1/cdc00001-0001-4000-8000-000000000002"
+			(project "dogtra-rx-biq"
+				(path "/b1000000-0000-4000-8000-000000000000/biq00001-0001-4000-8000-000000000002"
 					(reference "U203")
 					(unit 1)
 				)
@@ -2662,14 +2348,8 @@
 					(unit 1)
 				)
 			)
-			(project "dogtra-rx-b107"
-				(path "/48d2ddf9-e1dd-4d75-b534-ef94d37bca5c/b1070001-0001-4000-8000-000000000002"
-					(reference "C206")
-					(unit 1)
-				)
-			)
-			(project "dogtra-rx-cdc"
-				(path "/b30efff3-1662-4a3c-bda0-ec55c9c6d9a1/cdc00001-0001-4000-8000-000000000002"
+			(project "dogtra-rx-biq"
+				(path "/b1000000-0000-4000-8000-000000000000/biq00001-0001-4000-8000-000000000002"
 					(reference "C206")
 					(unit 1)
 				)

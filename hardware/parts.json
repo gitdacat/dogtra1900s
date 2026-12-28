@@ -23,25 +23,10 @@
       "footprint": "Capacitor_SMD:C_0603_1608Metric",
       "datasheet": "samsung-CL-MLCC-catalog.pdf",
       "verified": true,
-      "note": "Shares '1nF' value/comment with C0G capacitor C163508 (#113).",
+      "note": "Distinguished as '1nF' (X7R) from '1nF C0G' capacitor C163508 (#113).",
       "sources": {
         "lcsc": "https://www.lcsc.com/product-detail/C1588.html",
         "jlcpcb": "https://jlcpcb.com/partdetail/C1588",
-        "manufacturer_datasheet": "docs/reference/part-specs/samsung-CL-MLCC-catalog.pdf"
-      }
-    },
-    "C1647": {
-      "mpn": "CL10C180JB8NNNC",
-      "manufacturer": "Samsung Electro-Mechanics",
-      "spec": "18pF +/-5% 50V C0G 0603 MLCC",
-      "value": "18pF",
-      "footprint": "Capacitor_SMD:C_0603_1608Metric",
-      "datasheet": "samsung-CL-MLCC-catalog.pdf",
-      "verified": true,
-      "note": "DNP C203/C204 value exceeds Si5351A external crystal load cap limits (#115).",
-      "sources": {
-        "lcsc": "https://www.lcsc.com/product-detail/C1647.html",
-        "jlcpcb": "https://jlcpcb.com/partdetail/C1647",
         "manufacturer_datasheet": "docs/reference/part-specs/samsung-CL-MLCC-catalog.pdf"
       }
     },
@@ -95,6 +80,7 @@
       "footprint": "LED_SMD:LED_0603_1608Metric",
       "datasheet": "C2286-KT-0603R.pdf",
       "datasheet_exact": false,
+      "datasheet_accepted": true,
       "verified": true,
       "note": "LCSC and JLCPCB list KT-0603R. Part number KT-0603R is accepted as validated. The stored series sheet is titled '(0603-0.6 red)' and does not print KT-0603R; that missing print is settled and should not be reopened. Datasheet pin 1 is anode; KiCad LED_SMD:LED_0603_1608Metric pad 1 is cathode (#122).",
       "sources": {
@@ -129,6 +115,21 @@
         "lcsc": "https://www.lcsc.com/product-detail/C7302.html",
         "jlcpcb": "https://jlcpcb.com/partdetail/C7302",
         "manufacturer_datasheet": "docs/reference/part-specs/C7302-MC3361BPG-S16-R.pdf"
+      }
+    },
+    "C7864": {
+      "mpn": "SN74LVC74ADR",
+      "manufacturer": "Texas Instruments",
+      "spec": "Dual positive-edge-triggered D flip-flop with clear and preset, 1.65-3.6V, fmax >=150MHz @ 3.3V (-40..85C; >=100MHz -40..125C), tpd <=5.2ns @ 3.3V, SOIC-14 (D)",
+      "value": "SN74LVC74ADR",
+      "footprint": "Package_SO:SOIC-14_3.9x8.7mm_P1.27mm",
+      "datasheet": "C7864-SN74LVC74ADR.pdf",
+      "verified": true,
+      "note": "Exact orderable MPN SN74LVC74ADR in TI SCAS287U (p. 15); SOIC-14 D body 8.65x3.91mm nom, 1.27mm pitch, and land pattern (pp. 30-31) match Package_SO:SOIC-14_3.9x8.7mm_P1.27mm on Variant B U801 (#129, #131).",
+      "sources": {
+        "lcsc": "https://www.lcsc.com/product-detail/C7864.html",
+        "jlcpcb": "https://jlcpcb.com/partdetail/C7864",
+        "manufacturer_datasheet": "docs/reference/part-specs/C7864-SN74LVC74ADR.pdf"
       }
     },
     "C10426": {
@@ -209,6 +210,7 @@
       "footprint": "Capacitor_SMD:C_0603_1608Metric",
       "datasheet": "samsung-CL-MLCC-catalog.pdf",
       "datasheet_exact": false,
+      "datasheet_accepted": true,
       "verified": true,
       "note": "LCSC and JLCPCB list CL10A106KP8NNNC as 10uF +/-10% 10V X5R 0603. Part number CL10A106KP8NNNC is accepted as validated. The stored Samsung catalog lists CL10A106MP8NNN (+/-20%) and does not name CL10A106KP8NNNC; that missing name is settled and should not be reopened (#119).",
       "sources": {
@@ -229,20 +231,6 @@
         "lcsc": "https://www.lcsc.com/product-detail/C20526.html",
         "jlcpcb": "https://jlcpcb.com/partdetail/C20526",
         "manufacturer_datasheet": "docs/reference/part-specs/C20526-MMBT3904.pdf"
-      }
-    },
-    "C21189": {
-      "mpn": "0603WAF0000T5E",
-      "manufacturer": "UNI-ROYAL",
-      "spec": "0R jumper (<50mR max, 1A rated), 0603",
-      "value": "0R",
-      "footprint": "Resistor_SMD:R_0603_1608Metric",
-      "datasheet": "C21189-0603WAF0000T5E.pdf",
-      "verified": true,
-      "sources": {
-        "lcsc": "https://www.lcsc.com/product-detail/C21189.html",
-        "jlcpcb": "https://jlcpcb.com/partdetail/C21189",
-        "manufacturer_datasheet": "docs/reference/part-specs/C21189-0603WAF0000T5E.pdf"
       }
     },
     "C21190": {
@@ -284,20 +272,6 @@
       "sources": {
         "lcsc": "https://www.lcsc.com/product-detail/C22808.html",
         "jlcpcb": "https://jlcpcb.com/partdetail/C22808",
-        "manufacturer_datasheet": "docs/reference/part-specs/uni-royal-0603WAF.pdf"
-      }
-    },
-    "C22843": {
-      "mpn": "0603WAF1501T5E",
-      "manufacturer": "UNI-ROYAL",
-      "spec": "1.5kR +/-1% 1/10W 75V 0603 thick-film resistor",
-      "value": "1.5k",
-      "footprint": "Resistor_SMD:R_0603_1608Metric",
-      "datasheet": "uni-royal-0603WAF.pdf",
-      "verified": true,
-      "sources": {
-        "lcsc": "https://www.lcsc.com/product-detail/C22843.html",
-        "jlcpcb": "https://jlcpcb.com/partdetail/C22843",
         "manufacturer_datasheet": "docs/reference/part-specs/uni-royal-0603WAF.pdf"
       }
     },
@@ -449,6 +423,7 @@
       "footprint": "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm",
       "datasheet": "yxc-YSX321SL.pdf",
       "datasheet_exact": false,
+      "datasheet_accepted": true,
       "verified": true,
       "note": "LCSC and JLCPCB list X322525MMB4SI as 25MHz +/-10ppm 10pF SMD3225-4P. Part number X322525MMB4SI is accepted as validated. The stored YSX321SL series sheet lists 10pF/20pF/specify and does not name X322525MMB4SI; that missing name is settled and should not be reopened (#120).",
       "sources": {
@@ -503,30 +478,61 @@
       "mpn": "CL10C102JB8NNNC",
       "manufacturer": "Samsung Electro-Mechanics",
       "spec": "1nF +/-5% 50V C0G 0603 MLCC",
-      "value": "1nF",
+      "value": "1nF C0G",
       "footprint": "Capacitor_SMD:C_0603_1608Metric",
       "datasheet": "samsung-CL-MLCC-catalog.pdf",
       "verified": true,
-      "note": "Shares '1nF' value/comment with X7R capacitor C1588 (#113).",
+      "note": "Exact MPN CL10C102JB8NNN in Samsung MLCC catalog (p. 16, C=7in cardboard reel p. 4); distinguished as '1nF C0G' from 1nF X7R capacitor C1588 (#113, #131).",
       "sources": {
         "lcsc": "https://www.lcsc.com/product-detail/C163508.html",
         "jlcpcb": "https://jlcpcb.com/partdetail/C163508",
         "manufacturer_datasheet": "docs/reference/part-specs/samsung-CL-MLCC-catalog.pdf"
       }
     },
-    "C395005": {
-      "mpn": "CMP160808UE1R0MT",
-      "manufacturer": "FH",
-      "spec": "1.0uH +/-20% (1MHz test), 0.30R max DCR, 75MHz min SRF, 150mA, 0603 multilayer ferrite power inductor",
-      "value": "1uH",
-      "footprint": "Inductor_SMD:L_0603_1608Metric",
-      "datasheet": "C395005-CMP160808UE1R0MT.pdf",
+    "C295109": {
+      "mpn": "NLV32T-471J-EF",
+      "manufacturer": "TDK",
+      "spec": "470uH +/-5% (796kHz test), Q >=20 min @ 796kHz (~25 typ @ 455kHz), SRF >=4MHz, 40R max DCR, 25mA, 1210/3225 molded wound ferrite inductor",
+      "value": "470uH",
+      "footprint": "Inductor_SMD:L_TDK_NLV32_3.2x2.5mm",
+      "datasheet": "C295109-NLV32T-471J-EF.pdf",
       "verified": true,
-      "note": "LCSC and JLCPCB list CMP160808UE1R0MT 1.0uH +/-20% 0603 power inductor. Datasheet gives 75 MHz min SRF and no Q at 27 MHz. No orderable 1uH 0603 replacement with a very similar spec and specified Q at 27 MHz was confirmed (#112).",
+      "note": "Replaces +/-20% power inductor C724310 on Variant A L701 (#114, #128, #131). Exact MPN NLV32T-471J-EF in TDK NLV32-EF datasheet (p. 2); recommended land pattern (2.0 mm gap, 1.2x2.0 mm pads, 4.4 mm outer span, p. 5) matches KiCad Inductor_SMD:L_TDK_NLV32_3.2x2.5mm exactly.",
+      "conflict": {
+        "sources": {
+          "lcsc": "Catalog Type and description fields say 'Magnetic Shielded Inductor'.",
+          "jlcpcb": "Catalog description text says 'Magnetic Shielded Inductor'.",
+          "manufacturer_datasheet": "TDK NLV32-EF datasheet (pp. 1, 6) specifies a non-magnetically-shielded resin-molded wound ferrite core."
+        },
+        "resolution": "Treat C295109 (NLV32T-471J-EF) as a non-magnetically-shielded resin-molded wound ferrite inductor per TDK datasheet. Acceptable for Variant A's 455 kHz quadrature tank with ground-plane return and clearance from 27 MHz RF nets."
+      },
       "sources": {
-        "lcsc": "https://www.lcsc.com/product-detail/C395005.html",
-        "jlcpcb": "https://jlcpcb.com/partdetail/C395005",
-        "manufacturer_datasheet": "docs/reference/part-specs/C395005-CMP160808UE1R0MT.pdf"
+        "lcsc": "https://www.lcsc.com/product-detail/C295109.html",
+        "jlcpcb": "https://jlcpcb.com/partdetail/C295109",
+        "manufacturer_datasheet": "docs/reference/part-specs/C295109-NLV32T-471J-EF.pdf"
+      }
+    },
+    "C398355": {
+      "mpn": "TLV9062IDR",
+      "manufacturer": "Texas Instruments",
+      "spec": "Dual 10MHz rail-to-rail I/O CMOS op-amp, 1.8-5.5V, 10nV/rtHz @ 10kHz (16nV/rtHz @ 1kHz), 538uA/ch, SOIC-8 (D)",
+      "value": "TLV9062IDR",
+      "footprint": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+      "datasheet": "C398355-TLV9062IDR.pdf",
+      "verified": true,
+      "note": "Exact orderable MPN TLV9062IDR in TI SBOS839I (p. 34); SOIC-8 D body 4.90x3.91mm nom, 1.27mm pitch, and land pattern (pp. 60-61) match Package_SO:SOIC-8_3.9x4.9mm_P1.27mm on Variant B U804 (#129, #131).",
+      "conflict": {
+        "sources": {
+          "lcsc": "Catalog attributes list 'Features: Enable/shutdown function' and 'Input Voltage Noise Density: 10nV/rtHz@1kHz'.",
+          "jlcpcb": "Catalog description text includes 'Enable/shutdown function' and '10nV/rtHz@1kHz'.",
+          "manufacturer_datasheet": "TI SBOS839I (pp. 5, 7, 15, 24, 34) specifies 8-pin SOIC TLV9062IDR without shutdown (only 10-pin TLV9062S has SHDN pins) and en = 10 nV/rtHz at 10 kHz (16 nV/rtHz at 1 kHz)."
+        },
+        "resolution": "Treat C398355 (TLV9062IDR) as the standard 8-pin SOIC dual op-amp without shutdown and with 10 nV/rtHz @ 10 kHz (16 nV/rtHz @ 1 kHz) per TI datasheet; LCSC/JLCPCB scraped family-header text from TLV906xS."
+      },
+      "sources": {
+        "lcsc": "https://www.lcsc.com/product-detail/C398355.html",
+        "jlcpcb": "https://jlcpcb.com/partdetail/C398355",
+        "manufacturer_datasheet": "docs/reference/part-specs/C398355-TLV9062IDR.pdf"
       }
     },
     "C502010": {
@@ -557,36 +563,6 @@
         "manufacturer_datasheet": "docs/reference/part-specs/C504891-SI5351A-B-GTR.pdf"
       }
     },
-    "C724310": {
-      "mpn": "YP0403-681M",
-      "manufacturer": "YJYCOIN",
-      "spec": "680uH +/-20% (100kHz test), 10.0R max DCR, 180mA, 4.5x4.0x3.2mm unshielded power inductor",
-      "value": "680uH",
-      "footprint": "dogtra:L_4.5x4.0mm",
-      "datasheet": "C724310-YP0403-681M.pdf",
-      "verified": true,
-      "note": "LCSC and JLCPCB list YP0403-681M 680uH +/-20% SMD 4.5x4mm. Datasheet land pattern F=4.5 mm disagrees with dogtra:L_4.5x4.0mm. No orderable 680uH replacement with a matching land pattern was confirmed (#114).",
-      "sources": {
-        "lcsc": "https://www.lcsc.com/product-detail/C724310.html",
-        "jlcpcb": "https://jlcpcb.com/partdetail/C724310",
-        "manufacturer_datasheet": "docs/reference/part-specs/C724310-YP0403-681M.pdf"
-      }
-    },
-    "C2921054": {
-      "mpn": "WI0603LD4R7KST-C-HF",
-      "manufacturer": "DDY",
-      "spec": "4.7uH +/-10% (7.9MHz test), Q typ 16, SRF typ 51MHz, 0.97R max DCR, 420mA, 1.80x1.25x1.10mm max wirewound 0603",
-      "value": "4.7uH",
-      "footprint": "Inductor_SMD:L_0603_1608Metric",
-      "datasheet": "C2921054-WI0603LD4R7KST-C-HF.pdf",
-      "verified": true,
-      "note": "LCSC and JLCPCB list WI0603LD4R7KST-C-HF 4.7uH +/-10% 0603. Datasheet pad width 1.02 mm exceeds L_0603_1608Metric 0.95 mm. No orderable tighter-tolerance 4.7uH 0603 with a matching land pattern was confirmed (#116).",
-      "sources": {
-        "lcsc": "https://www.lcsc.com/product-detail/C2921054.html",
-        "jlcpcb": "https://jlcpcb.com/partdetail/C2921054",
-        "manufacturer_datasheet": "docs/reference/part-specs/C2921054-WI0603LD4R7KST-C-HF.pdf"
-      }
-    },
     "C2991685": {
       "mpn": "0603CG331J101NT",
       "manufacturer": "FH",
@@ -595,6 +571,7 @@
       "footprint": "Capacitor_SMD:C_0603_1608Metric",
       "datasheet": "fh-general-MLCC.pdf",
       "datasheet_exact": false,
+      "datasheet_accepted": true,
       "verified": true,
       "note": "LCSC and JLCPCB list 0603CG331J101NT as 330pF +/-5% 100V C0G 0603. Part number 0603CG331J101NT is accepted as validated. The stored FH general MLCC sheet covers conventional voltages Ur<=50V and does not list this 100V MPN; that missing coverage is settled and should not be reopened (#124).",
       "sources": {
@@ -629,38 +606,6 @@
         "lcsc": "https://www.lcsc.com/product-detail/C7501268.html",
         "jlcpcb": "https://jlcpcb.com/partdetail/C7501268",
         "manufacturer_datasheet": "docs/reference/part-specs/C7501268-ZX-PZ2.54-1-12PZZ.pdf"
-      }
-    },
-    "C19186009": {
-      "mpn": "HCCD1-455.000-CDBC28L",
-      "manufacturer": "HCI",
-      "spec": "455kHz +/-4kHz ceramic discriminator (DNP fallback on Variant A)",
-      "value": "CDBC455 DNP",
-      "footprint": "dogtra:CF_SMD_3P_6.2x6.0mm",
-      "datasheet": "C19186009-HCCD1-455.000-CDBC28L.pdf",
-      "datasheet_exact": false,
-      "verified": false,
-      "note": "LCSC and JLCPCB listings of C19186009 agree: HCCD1-455.000-CDBC28L, SMD-3P 6.2x6mm, 455kHz, 4kHz. Product photo shows three terminals in a triangular layout. Board footprint dogtra:CF_SMD_3P_6.2x6.0mm places three collinear pads and does not match that layout. No exact-part drawing names CDBC28L. Listed +/-4kHz bandwidth is narrower than 8.27kHz (#111, #15).",
-      "sources": {
-        "lcsc": "https://www.lcsc.com/product-detail/C19186009.html",
-        "jlcpcb": "https://jlcpcb.com/partdetail/C19186009",
-        "manufacturer_datasheet": "docs/reference/part-specs/C19186009-HCCD1-455.000-CDBC28L.pdf"
-      }
-    },
-    "C19191232": {
-      "mpn": "HCCF3-10.700-LTCVS3L",
-      "manufacturer": "HCI",
-      "spec": "10.7MHz 180+/-40kHz ceramic IF filter, 330R, 7.0x3.0mm 3-pin SMD (per LCSC listing; series PDF only)",
-      "value": "HCCF3-10.7 180kHz",
-      "footprint": "dogtra:CF_SMD_3P_7.0x3.0mm",
-      "datasheet": "C19191232-HCCF3-10.700-LTCVS3L.pdf",
-      "datasheet_exact": false,
-      "verified": true,
-      "note": "LCSC and JLCPCB list HCCF3-10.700-LTCVS3L, SMD-3P 7x3mm, 10.7MHz, 180kHz, 4dB. Part number HCCF3-10.700-LTCVS3L is accepted as validated. The stored HCCF3 series sheet covers both 3P and 4P packages and does not name LTCVS3L; that missing name is settled and should not be reopened. Product photo shows a 3-terminal 7x3mm body marked S3, matching dogtra:CF_SMD_3P_7.0x3.0mm (#110).",
-      "sources": {
-        "lcsc": "https://www.lcsc.com/product-detail/C19191232.html",
-        "jlcpcb": "https://jlcpcb.com/partdetail/C19191232",
-        "manufacturer_datasheet": "docs/reference/part-specs/C19191232-HCCF3-10.700-LTCVS3L.pdf"
       }
     },
     "C27985187": {
@@ -701,6 +646,70 @@
       }
     }
   },
+  "archived": {
+    "C1647": {
+      "mpn": "CL10C180JB8NNNC",
+      "manufacturer": "Samsung Electro-Mechanics",
+      "spec": "18pF +/-5% 50V C0G 0603 MLCC",
+      "value": "18pF",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "datasheet": "samsung-CL-MLCC-catalog.pdf",
+      "verified": true,
+      "note": "Previously DNP C203/C204 on Si5351A crystal; removed because 18pF exceeds Si5351A external crystal load cap limits (#115, #128).",
+      "sources": {
+        "lcsc": "https://www.lcsc.com/product-detail/C1647.html",
+        "jlcpcb": "https://jlcpcb.com/partdetail/C1647",
+        "manufacturer_datasheet": "docs/reference/part-specs/samsung-CL-MLCC-catalog.pdf"
+      }
+    },
+    "C21189": {
+      "mpn": "0603WAF0000T5E",
+      "manufacturer": "UNI-ROYAL",
+      "spec": "0R jumper (<50mR max, 1A rated), 0603",
+      "value": "0R",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "datasheet": "C21189-0603WAF0000T5E.pdf",
+      "verified": true,
+      "note": "Previously Variant A R506 0R bridge and DNP bypass resistors; unused after bypasses became solder jumpers and R506 became a 1k series audio/mute resistor (#128).",
+      "sources": {
+        "lcsc": "https://www.lcsc.com/product-detail/C21189.html",
+        "jlcpcb": "https://jlcpcb.com/partdetail/C21189",
+        "manufacturer_datasheet": "docs/reference/part-specs/C21189-0603WAF0000T5E.pdf"
+      }
+    },
+    "C22843": {
+      "mpn": "0603WAF1501T5E",
+      "manufacturer": "UNI-ROYAL",
+      "spec": "1.5kR +/-1% 1/10W 75V 0603 thick-film resistor",
+      "value": "1.5k",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "datasheet": "uni-royal-0603WAF.pdf",
+      "verified": true,
+      "note": "Previously Variant A R701/R702 1.5kR IF filter termination; unused after capacitive/10k biasing rework (#128).",
+      "sources": {
+        "lcsc": "https://www.lcsc.com/product-detail/C22843.html",
+        "jlcpcb": "https://jlcpcb.com/partdetail/C22843",
+        "manufacturer_datasheet": "docs/reference/part-specs/uni-royal-0603WAF.pdf"
+      }
+    },
+    "C19191232": {
+      "mpn": "HCCF3-10.700-LTCVS3L",
+      "manufacturer": "HCI",
+      "spec": "10.7MHz 180+/-40kHz ceramic IF filter, 330R, 7.0x3.0mm 3-pin SMD (per LCSC listing; series PDF only)",
+      "value": "HCCF3-10.7 180kHz",
+      "footprint": "dogtra:CF_SMD_3P_7.0x3.0mm",
+      "datasheet": "C19191232-HCCF3-10.700-LTCVS3L.pdf",
+      "datasheet_exact": false,
+      "datasheet_accepted": true,
+      "verified": true,
+      "note": "LCSC and JLCPCB list HCCF3-10.700-LTCVS3L, SMD-3P 7x3mm, 10.7MHz, 180kHz, 4dB. Part number HCCF3-10.700-LTCVS3L is accepted as validated. The stored HCCF3 series sheet covers both 3P and 4P packages and does not name LTCVS3L; that missing name is settled and should not be reopened. Product photo shows a 3-terminal 7x3mm body marked S3, matching dogtra:CF_SMD_3P_7.0x3.0mm; unused after 10.7 MHz Variant B was retired (#110, #129).",
+      "sources": {
+        "lcsc": "https://www.lcsc.com/product-detail/C19191232.html",
+        "jlcpcb": "https://jlcpcb.com/partdetail/C19191232",
+        "manufacturer_datasheet": "docs/reference/part-specs/C19191232-HCCF3-10.700-LTCVS3L.pdf"
+      }
+    }
+  },
   "blacklist": {
     "C1604": {
       "mpn": "0603B222K500NT",
@@ -730,6 +739,12 @@
       "reason": "Out of stock; TSSOP-16 package is not a drop-in match for SOIC-16 MC3361.",
       "replaced_by": "C7302"
     },
+    "C395005": {
+      "mpn": "CMP160808UE1R0MT",
+      "reason": "+/-20% ferrite power inductor with uncharacterized Q at 27.195 MHz; retired when Variant C was deleted (#112, #127).",
+      "for": "cdc:L901",
+      "issue": "#112"
+    },
     "C424399": {
       "mpn": "SN74CBT3253",
       "reason": "5V part; unsuitable for a 3.3V board.",
@@ -740,6 +755,13 @@
       "reason": "Mixed or out-of-stock availability on LCSC.",
       "replaced_by": "C504891"
     },
+    "C724310": {
+      "mpn": "YP0403-681M",
+      "reason": "Unshielded +/-20% DC/DC power inductor shifts 455 kHz tank outside FL701 passband and datasheet land pattern F=4.5 mm disagrees with old dogtra:L_4.5x4.0mm (#114, #128).",
+      "for": "a455:L701",
+      "issue": "#114",
+      "replaced_by": "C295109"
+    },
     "C729172": {
       "mpn": "SA636",
       "reason": "Out of stock / discontinued."
@@ -748,26 +770,38 @@
       "mpn": "SA612A",
       "reason": "Requires ~4.5V supply; capture boards are 3.3V."
     },
+    "C2921054": {
+      "mpn": "WI0603LD4R7KST-C-HF",
+      "reason": "+/-10% wirewound 0603 inductor whose 1.02 mm recommended pad width exceeds L_0603_1608Metric 0.95 mm; retired with 10.7 MHz Variant B (#116, #129).",
+      "for": "b107:L801",
+      "issue": "#116"
+    },
     "C3193259": {
       "mpn": "GALI-21+",
       "reason": "Requires >=7V supply with bias resistor for 3.5V @ 40mA; incompatible with 3.3V rail and ESP32-C3 regulator budget.",
       "replaced_by": "C20526"
     },
+    "C19186009": {
+      "mpn": "HCCD1-455.000-CDBC28L",
+      "reason": "+/-4 kHz bandwidth fails >=8.27 kHz requirement, triangular 3-pin package disagreed with old collinear footprint, and dead DNP fallback FL702 was removed (#15, #111, #128).",
+      "for": "a455:FL702",
+      "issue": "#111"
+    },
     "C42392418": {
       "mpn": "HCCF3-10.700-F280IL03A5L",
-      "reason": "SMD-4P 3.5x3.1mm package does not match Variant B FL802 3-pin 7.0x3.0mm footprint.",
+      "reason": "SMD-4P 3.5x3.1mm package did not match retired 10.7 MHz Variant B FL802 3-pin 7.0x3.0mm footprint (#74, #129).",
       "for": "b107:FL802",
       "issue": "#74"
     },
     "C51932972": {
       "mpn": "HCCF3-10.700-F280IL03A5L",
-      "reason": "Unresolved conflict: LCSC/JLCPCB tables say SMD-4P 3.5x3.1mm +/-330kHz while photos show 3-pin 7x3mm marked A5 and Chinese title says 7x3x1.5 280+/-50kHz 4P.",
+      "reason": "Unresolved conflict for retired 10.7 MHz Variant B FL802: LCSC/JLCPCB tables say SMD-4P 3.5x3.1mm +/-330kHz while photos show 3-pin 7x3mm marked A5 and Chinese title says 7x3x1.5 280+/-50kHz 4P (#74, #129).",
       "for": "b107:FL802",
       "issue": "#74"
     },
     "C56588728": {
       "mpn": "unknown",
-      "reason": "Missing frequency and bandwidth specifications, zero stock, pre-order only, and no LCSC retail page.",
+      "reason": "Missing frequency and bandwidth specifications, zero stock, pre-order only, and no LCSC retail page (checked for retired 10.7 MHz Variant B FL802, #74, #129).",
       "for": "b107:FL802",
       "issue": "#74"
     }

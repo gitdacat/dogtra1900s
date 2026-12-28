@@ -1,0 +1,1076 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "b1000000-0000-4000-8000-000000000000")
+	(paper "A3")
+	(title_block
+		(title "dogtra-rx-biq quadrature I/Q SDR")
+		(date "2026-12-28")
+		(rev "A")
+		(company "dogtra1900s")
+	)
+	(lib_symbols)
+	(text "biq  |  27.195 MHz Dogtra capture board  |  receive first"
+		(exclude_from_sim no)
+		(at 25.4 15.24 0)
+		(effects
+			(font (size 1.524 1.524))
+			(justify left bottom)
+		)
+		(uuid "36b9f446-9451-5fb1-b781-92415b987e32")
+	)
+	(text "J101 expects 3.3 V from the external ESP32-C3 board. Do not feed 5 V."
+		(exclude_from_sim no)
+		(at 25.4 22.86 0)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left bottom)
+		)
+		(uuid "67ed5c18-1995-5579-9fe4-1e1759bea663")
+	)
+	(wire
+		(pts (xy 81.28 40.64) (xy 88.9 40.64))
+		(stroke (width 0) (type default))
+		(uuid "808995d7-ee2d-504c-9a66-2fbd62121f91")
+	)
+	(wire
+		(pts (xy 81.28 45.72) (xy 88.9 45.72))
+		(stroke (width 0) (type default))
+		(uuid "1cf08d8f-9398-57a1-be27-28f95bdb6f6a")
+	)
+	(wire
+		(pts (xy 81.28 50.8) (xy 88.9 50.8))
+		(stroke (width 0) (type default))
+		(uuid "fcbf2d3f-f698-5790-a5cc-97fa2906f418")
+	)
+	(wire
+		(pts (xy 81.28 55.88) (xy 88.9 55.88))
+		(stroke (width 0) (type default))
+		(uuid "72b2d3e6-1531-5e48-9d10-3aacb631c307")
+	)
+	(wire
+		(pts (xy 81.28 60.96) (xy 88.9 60.96))
+		(stroke (width 0) (type default))
+		(uuid "eadd2620-7784-57bd-ac89-e0e88968297c")
+	)
+	(wire
+		(pts (xy 81.28 66.04) (xy 88.9 66.04))
+		(stroke (width 0) (type default))
+		(uuid "57b922d1-9751-55dd-be0c-327760aba95f")
+	)
+	(wire
+		(pts (xy 81.28 71.12) (xy 88.9 71.12))
+		(stroke (width 0) (type default))
+		(uuid "0329b794-d896-5c47-9aca-b7cbb1a29723")
+	)
+	(wire
+		(pts (xy 81.28 76.2) (xy 88.9 76.2))
+		(stroke (width 0) (type default))
+		(uuid "ea4bd7b1-421c-5768-bcd3-80539508cb5c")
+	)
+	(wire
+		(pts (xy 81.28 81.28) (xy 88.9 81.28))
+		(stroke (width 0) (type default))
+		(uuid "12fe2402-36b6-5d47-aed2-e1986229d3e5")
+	)
+	(wire
+		(pts (xy 182.88 40.64) (xy 190.5 40.64))
+		(stroke (width 0) (type default))
+		(uuid "8bc0c289-eca6-5347-a754-2ab579c17aba")
+	)
+	(wire
+		(pts (xy 182.88 45.72) (xy 190.5 45.72))
+		(stroke (width 0) (type default))
+		(uuid "45909b54-0583-5da8-9e3e-87c3ccf66e26")
+	)
+	(wire
+		(pts (xy 182.88 50.8) (xy 190.5 50.8))
+		(stroke (width 0) (type default))
+		(uuid "d6c56829-966d-592f-89ee-506e5e92c9bd")
+	)
+	(wire
+		(pts (xy 182.88 55.88) (xy 190.5 55.88))
+		(stroke (width 0) (type default))
+		(uuid "d83f0a1f-e280-5fda-89e7-a0dfe670eedb")
+	)
+	(wire
+		(pts (xy 182.88 60.96) (xy 190.5 60.96))
+		(stroke (width 0) (type default))
+		(uuid "a97a09f8-9573-59f3-9c10-e6d5de8745f1")
+	)
+	(wire
+		(pts (xy 182.88 66.04) (xy 190.5 66.04))
+		(stroke (width 0) (type default))
+		(uuid "63986f75-648d-5f27-a9c4-1520c8d000e4")
+	)
+	(wire
+		(pts (xy 284.48 40.64) (xy 292.1 40.64))
+		(stroke (width 0) (type default))
+		(uuid "2150b92c-286a-55da-a3ab-b9cef7320b56")
+	)
+	(wire
+		(pts (xy 284.48 45.72) (xy 292.1 45.72))
+		(stroke (width 0) (type default))
+		(uuid "84906c0e-0284-5120-b9e2-5f94004147ac")
+	)
+	(wire
+		(pts (xy 284.48 50.8) (xy 292.1 50.8))
+		(stroke (width 0) (type default))
+		(uuid "df7bdc42-73f0-56a3-936c-e60d7c0edeaa")
+	)
+	(wire
+		(pts (xy 86.36 137.16) (xy 93.98 137.16))
+		(stroke (width 0) (type default))
+		(uuid "7b89c02b-805f-5b6b-a0b2-25cead7f357b")
+	)
+	(wire
+		(pts (xy 86.36 142.24) (xy 93.98 142.24))
+		(stroke (width 0) (type default))
+		(uuid "57b59f9b-bd73-5e48-8670-e9b959ae89a0")
+	)
+	(wire
+		(pts (xy 86.36 147.32) (xy 93.98 147.32))
+		(stroke (width 0) (type default))
+		(uuid "6820b20a-64ce-5f33-92b3-224eb398ee89")
+	)
+	(wire
+		(pts (xy 86.36 152.4) (xy 93.98 152.4))
+		(stroke (width 0) (type default))
+		(uuid "4ccce0ba-2a9f-5a27-ab37-40e5e04ff56a")
+	)
+	(wire
+		(pts (xy 86.36 157.48) (xy 93.98 157.48))
+		(stroke (width 0) (type default))
+		(uuid "cad4d01f-e012-59a0-ba37-e259b43a528a")
+	)
+	(wire
+		(pts (xy 86.36 162.56) (xy 93.98 162.56))
+		(stroke (width 0) (type default))
+		(uuid "8f4f2307-6be3-5b23-9478-8a5031425e28")
+	)
+	(wire
+		(pts (xy 86.36 167.64) (xy 93.98 167.64))
+		(stroke (width 0) (type default))
+		(uuid "16b0691e-a3ef-533a-9b62-7fb1ca446689")
+	)
+	(wire
+		(pts (xy 193.04 137.16) (xy 200.66 137.16))
+		(stroke (width 0) (type default))
+		(uuid "084dbb73-19fe-572e-afeb-1263e4894a78")
+	)
+	(wire
+		(pts (xy 193.04 142.24) (xy 200.66 142.24))
+		(stroke (width 0) (type default))
+		(uuid "67b7b5af-d647-5c7d-b307-06e534b32534")
+	)
+	(global_label "I2C_SDA"
+		(shape bidirectional)
+		(at 88.9 40.64 0)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "80152845-5d0a-56c0-990f-23c210209016")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 88.9 40.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+	)
+	(global_label "I2C_SCL"
+		(shape bidirectional)
+		(at 88.9 45.72 0)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "f3de6135-25ea-5db2-af46-0795a396f102")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 88.9 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+	)
+	(global_label "FSK_SEL"
+		(shape bidirectional)
+		(at 88.9 50.8 0)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "7b12727e-27b8-5caa-a5c4-5b79968889f9")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 88.9 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+	)
+	(global_label "TX_EN"
+		(shape bidirectional)
+		(at 88.9 55.88 0)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "de346752-57ce-519b-9b13-57e6b8598746")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 88.9 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+	)
+	(global_label "RX_MUTE"
+		(shape bidirectional)
+		(at 88.9 60.96 0)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "863eed37-f855-592c-b06d-09902d4ced9f")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 88.9 60.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+	)
+	(global_label "ADC_AUDIO"
+		(shape bidirectional)
+		(at 88.9 66.04 0)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "147aeb09-16ea-5fea-b3a9-49a9042acc22")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 88.9 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+	)
+	(global_label "ADC_ENV"
+		(shape bidirectional)
+		(at 88.9 71.12 0)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "6057ffe3-6024-5061-b5ba-2e130b40c92f")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 88.9 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+	)
+	(global_label "ADC_SPARE"
+		(shape bidirectional)
+		(at 88.9 76.2 0)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "d5ec1700-ae63-5162-80f3-92ed7dd96603")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 88.9 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+	)
+	(global_label "ADC_Q"
+		(shape bidirectional)
+		(at 88.9 81.28 0)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "ebb62f15-30c5-58f0-8e5f-2e5c6b93751c")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 88.9 81.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+	)
+	(global_label "I2C_SDA"
+		(shape bidirectional)
+		(at 190.5 40.64 0)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "52539580-0a9f-5f23-a86f-e8885b52fe7d")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 190.5 40.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+	)
+	(global_label "I2C_SCL"
+		(shape bidirectional)
+		(at 190.5 45.72 0)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "d95ad26c-cbe4-5c88-b470-b6aafe3424af")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 190.5 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+	)
+	(global_label "FSK_SEL"
+		(shape bidirectional)
+		(at 190.5 50.8 0)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "f7d3351d-6ee5-52c9-89d6-925e3135ffa6")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 190.5 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+	)
+	(global_label "TX_EN"
+		(shape bidirectional)
+		(at 190.5 55.88 0)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "252aa48b-f7a5-56b4-a05e-bd9816f5a501")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 190.5 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+	)
+	(global_label "LO_RX"
+		(shape bidirectional)
+		(at 190.5 60.96 0)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "79f88dea-7167-5118-a414-d42221914ab9")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 190.5 60.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+	)
+	(global_label "TX_SW"
+		(shape bidirectional)
+		(at 190.5 66.04 0)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "a111be6c-6c42-5ea7-be76-e6c9e21f0ab2")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 190.5 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+	)
+	(global_label "TX_SW"
+		(shape bidirectional)
+		(at 292.1 40.64 0)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "cc573aae-7603-5a6d-8d65-2eff154e1527")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 292.1 40.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+	)
+	(global_label "TX_EN"
+		(shape bidirectional)
+		(at 292.1 45.72 0)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "bc21a54b-b525-5f6d-ac84-102274072aef")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 292.1 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+	)
+	(global_label "RX_IN"
+		(shape bidirectional)
+		(at 292.1 50.8 0)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "cafa6c14-a75d-5e32-a0fc-bfe0a025e4da")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 292.1 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+	)
+	(global_label "RX_IN"
+		(shape bidirectional)
+		(at 93.98 137.16 0)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "6f300610-1cb5-5249-a109-73efa82785a6")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 93.98 137.16 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+	)
+	(global_label "LO_RX"
+		(shape bidirectional)
+		(at 93.98 142.24 0)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "d85a8792-6893-5a11-8469-0e4723ef8330")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 93.98 142.24 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+	)
+	(global_label "RX_MUTE"
+		(shape bidirectional)
+		(at 93.98 147.32 0)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "d7ab7f19-bfdd-53ab-a90c-9e7698db29b1")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 93.98 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+	)
+	(global_label "ENV_SRC"
+		(shape bidirectional)
+		(at 93.98 152.4 0)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "7cf329c9-eb4a-5f31-83d6-c8e1c84913fd")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 93.98 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+	)
+	(global_label "ADC_AUDIO"
+		(shape bidirectional)
+		(at 93.98 157.48 0)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "a9f59487-57d5-56a1-b584-7da02fa3d56c")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 93.98 157.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+	)
+	(global_label "ADC_Q"
+		(shape bidirectional)
+		(at 93.98 162.56 0)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "ab493c5f-e45e-513b-b3b0-f17d221222ae")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 93.98 162.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+	)
+	(global_label "ADC_SPARE"
+		(shape bidirectional)
+		(at 93.98 167.64 0)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "e23e0773-b12d-5418-ab25-2a88bbb54003")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 93.98 167.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+	)
+	(global_label "ENV_SRC"
+		(shape bidirectional)
+		(at 200.66 137.16 0)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "ce94b308-df64-50a6-86d7-5698303b5f0b")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 200.66 137.16 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+	)
+	(global_label "ADC_ENV"
+		(shape bidirectional)
+		(at 200.66 142.24 0)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "1d7b14f4-dd27-5e41-89f3-f01a2bacf867")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 200.66 142.24 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+	)
+	(sheet
+		(at 30.48 35.56)
+		(size 50.8 55.88)
+		(fields_autoplaced yes)
+		(stroke (width 0.1524) (type solid))
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "biq00001-0001-4000-8000-000000000001")
+		(property "Sheetname" "Header and Power"
+			(at 30.48 34.29 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "../modules/header_power.kicad_sch"
+			(at 30.48 92.71 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left top)
+			)
+		)
+		(pin "I2C_SDA" bidirectional
+			(at 81.28 40.64 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify right)
+			)
+			(uuid "5a8e7108-d6dd-568b-9a57-3d452175c8ea")
+		)
+		(pin "I2C_SCL" bidirectional
+			(at 81.28 45.72 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify right)
+			)
+			(uuid "68e7bd46-6fdd-5f10-b0fd-f5df726824a9")
+		)
+		(pin "FSK_SEL" bidirectional
+			(at 81.28 50.8 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify right)
+			)
+			(uuid "1b8afdac-e12e-5b16-85f4-1585fe0b9142")
+		)
+		(pin "TX_EN" bidirectional
+			(at 81.28 55.88 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify right)
+			)
+			(uuid "eb08e9d7-0e92-571e-98a8-8bd1dd0eef4e")
+		)
+		(pin "RX_MUTE" bidirectional
+			(at 81.28 60.96 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify right)
+			)
+			(uuid "7285eab4-2548-54f4-8e0b-badb1c0d6dfb")
+		)
+		(pin "ADC_AUDIO" bidirectional
+			(at 81.28 66.04 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify right)
+			)
+			(uuid "40bc2efb-b09a-539c-9370-a5a0e279151e")
+		)
+		(pin "ADC_ENV" bidirectional
+			(at 81.28 71.12 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify right)
+			)
+			(uuid "03e9b1a9-9a01-5a62-b6b2-324cf395ccaf")
+		)
+		(pin "ADC_SPARE" bidirectional
+			(at 81.28 76.2 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify right)
+			)
+			(uuid "bb9a9fd8-a359-5b4a-b898-ba45869205db")
+		)
+		(pin "ADC_Q" bidirectional
+			(at 81.28 81.28 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify right)
+			)
+			(uuid "c08fbbab-7a1d-509c-8a87-76d8a8f5c97f")
+		)
+		(instances
+			(project "dogtra-rx-biq"
+				(path "/b1000000-0000-4000-8000-000000000000"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 132.08 35.56)
+		(size 50.8 40.64)
+		(fields_autoplaced yes)
+		(stroke (width 0.1524) (type solid))
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "biq00001-0001-4000-8000-000000000002")
+		(property "Sheetname" "Si5351 Clock and TX Switches"
+			(at 132.08 34.29 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "../modules/si5351_clock.kicad_sch"
+			(at 132.08 77.47 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left top)
+			)
+		)
+		(pin "I2C_SDA" bidirectional
+			(at 182.88 40.64 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify right)
+			)
+			(uuid "6268cec9-0dd4-5991-a08b-cf85e76f84f4")
+		)
+		(pin "I2C_SCL" bidirectional
+			(at 182.88 45.72 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify right)
+			)
+			(uuid "d1dada26-0bd9-5e74-aef4-d202378f76f1")
+		)
+		(pin "FSK_SEL" bidirectional
+			(at 182.88 50.8 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify right)
+			)
+			(uuid "c342c7c3-2f6b-5f85-bef4-999fee47c316")
+		)
+		(pin "TX_EN" bidirectional
+			(at 182.88 55.88 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify right)
+			)
+			(uuid "558ccdcb-9b65-5d29-beea-f91b6e08484a")
+		)
+		(pin "LO_RX" bidirectional
+			(at 182.88 60.96 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify right)
+			)
+			(uuid "16bd40c4-5e34-5e20-b506-ed6ab3bf45a4")
+		)
+		(pin "TX_SW" bidirectional
+			(at 182.88 66.04 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify right)
+			)
+			(uuid "32618e9b-3f12-5c3e-a6cf-ba5bb6edb9c8")
+		)
+		(instances
+			(project "dogtra-rx-biq"
+				(path "/b1000000-0000-4000-8000-000000000000"
+					(page "3")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 233.68 35.56)
+		(size 50.8 30.48)
+		(fields_autoplaced yes)
+		(stroke (width 0.1524) (type solid))
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "biq00001-0001-4000-8000-000000000003")
+		(property "Sheetname" "Antenna Loop, Switches, and Tuning"
+			(at 233.68 34.29 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "../modules/antenna_rf.kicad_sch"
+			(at 233.68 67.31 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left top)
+			)
+		)
+		(pin "TX_SW" bidirectional
+			(at 284.48 40.64 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify right)
+			)
+			(uuid "2e0b7280-81e9-58eb-8427-45ac9689d03f")
+		)
+		(pin "TX_EN" bidirectional
+			(at 284.48 45.72 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify right)
+			)
+			(uuid "605bf19d-981e-5e1c-96e3-31dab6e94a05")
+		)
+		(pin "RX_IN" bidirectional
+			(at 284.48 50.8 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify right)
+			)
+			(uuid "ebd653dc-e9b8-54d0-94a4-f71e3d627849")
+		)
+		(instances
+			(project "dogtra-rx-biq"
+				(path "/b1000000-0000-4000-8000-000000000000"
+					(page "4")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 30.48 132.08)
+		(size 55.88 45.72)
+		(fields_autoplaced yes)
+		(stroke (width 0.1524) (type solid))
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "biq00001-0001-4000-8000-000000000004")
+		(property "Sheetname" "Quadrature I/Q SDR Receiver"
+			(at 30.48 130.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "rx_iq_sdr.kicad_sch"
+			(at 30.48 179.07 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left top)
+			)
+		)
+		(pin "RX_IN" bidirectional
+			(at 86.36 137.16 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify right)
+			)
+			(uuid "a93317e4-3a52-52d5-88f6-a723d0661508")
+		)
+		(pin "LO_RX" bidirectional
+			(at 86.36 142.24 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify right)
+			)
+			(uuid "0266336c-56fc-5af7-9be5-195e9c510898")
+		)
+		(pin "RX_MUTE" bidirectional
+			(at 86.36 147.32 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify right)
+			)
+			(uuid "97b4a07a-bae8-5936-9c45-026bfc652aa4")
+		)
+		(pin "ENV_SRC" bidirectional
+			(at 86.36 152.4 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify right)
+			)
+			(uuid "10918a6b-4a4e-5811-8cdd-9227b64debe0")
+		)
+		(pin "ADC_AUDIO" bidirectional
+			(at 86.36 157.48 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify right)
+			)
+			(uuid "47c552fb-32c4-50d3-b7c7-bdf919228da6")
+		)
+		(pin "ADC_Q" bidirectional
+			(at 86.36 162.56 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify right)
+			)
+			(uuid "7c18b164-3e61-5e6f-b255-afbeb19e4125")
+		)
+		(pin "ADC_SPARE" bidirectional
+			(at 86.36 167.64 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify right)
+			)
+			(uuid "cc5c3866-3da3-5b2b-b86b-7dab89d2fe35")
+		)
+		(instances
+			(project "dogtra-rx-biq"
+				(path "/b1000000-0000-4000-8000-000000000000"
+					(page "5")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 142.24 132.08)
+		(size 50.8 30.48)
+		(fields_autoplaced yes)
+		(stroke (width 0.1524) (type solid))
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "biq00001-0001-4000-8000-000000000005")
+		(property "Sheetname" "Envelope Detector"
+			(at 142.24 130.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "../modules/envelope.kicad_sch"
+			(at 142.24 163.83 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left top)
+			)
+		)
+		(pin "ENV_SRC" bidirectional
+			(at 193.04 137.16 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify right)
+			)
+			(uuid "aa595d45-b212-5c9c-8f2f-d6207cd37175")
+		)
+		(pin "ADC_ENV" bidirectional
+			(at 193.04 142.24 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify right)
+			)
+			(uuid "eb66ed35-a916-5ff8-bd36-8f79dfbd11e9")
+		)
+		(instances
+			(project "dogtra-rx-biq"
+				(path "/b1000000-0000-4000-8000-000000000000"
+					(page "6")
+				)
+			)
+		)
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+)

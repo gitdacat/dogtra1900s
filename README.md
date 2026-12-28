@@ -14,15 +14,15 @@ The work stays low budget and low power. Parts should be available from JLCPCB o
 - [`docs/reference/`](docs/reference/) — external third-party reference documents:
   - [`docs/reference/fcc/`](docs/reference/fcc/INDEX.md) — public FCC filings (`SWN-ARCHANDSFREE` and `SWN-1900S`).
   - [`docs/reference/part-specs/`](docs/reference/part-specs/INDEX.md) — manufacturer datasheets for capture-board components.
-- [`hardware/`](hardware/) — KiCad 10 capture-board designs, libraries, manufacturing files, renders, scripts, and part availability notes. The design is finished in a single order with no reorder, using multiple board variants so the one order covers the cases that could fail:
-  - [`hardware/README.md`](hardware/README.md) — chosen hardware approach, folder layout, board stackup, variants, power, header pinout, circuit overview, stuffing/DNP roles, fabrication files, and ERC/DRC status.
-  - [`hardware/parts.md`](hardware/parts.md) — part selection, alternate candidates, rejected parts, pre-assembly availability notes, and BOM/LCSC discrepancies.
-  - [`hardware/checklists/`](hardware/checklists/INDEX.md) — pre-production, clearance, and ordering checklists for Variants A, B, and C.
+- [`hardware/`](hardware/) — KiCad 10 capture-board designs, libraries, manufacturing files, renders, scripts, and part availability notes. The design is finished in a single order with no reorder, using two complementary board variants (`variant-a-455/` and `variant-b-iq/`) so the single order covers both narrowband 455 kHz superhet reception and filterless quadrature I/Q SDR capture:
+  - [`hardware/README.md`](hardware/README.md) — chosen hardware approach, folder layout, board stackup, variants, power and link budgets, header pinout, circuit overview, stuffing/DNP roles, fabrication files, and ERC/DRC status.
+  - [`hardware/parts.md`](hardware/parts.md) — part selection, alternate candidates, blacklisted/archived parts, pre-assembly availability notes, and BOM/LCSC verification.
+  - [`hardware/checklists/`](hardware/checklists/INDEX.md) — pre-production, clearance, and ordering checklists for Variants A and B.
   - [`hardware/modules/`](hardware/modules/) — shared hierarchical schematic sub-sheets, module manifest, and relative-coordinate PCB module definitions.
-  - `hardware/variant-*/` — KiCad variant projects (`variant-a-455/`, `variant-b-10m7/`, `variant-c-dc/`), ERC/DRC reports, and `fab/` manufacturing outputs.
+  - `hardware/variant-*/` — KiCad variant projects (`variant-a-455/` for the 455 kHz MC3361B superhet `dogtra-rx-a455` and `variant-b-iq/` for the high-gain quadrature I/Q SDR `dogtra-rx-biq`), ERC/DRC reports, and `fab/` manufacturing outputs.
   - [`hardware/lib/`](hardware/lib/) — shared custom KiCad symbol and footprint libraries.
   - [`hardware/renders/`](hardware/renders/) — top and bottom 3D board renders.
-  - [`hardware/tools/`](hardware/tools/) — incremental modular PCB CLI (`modular_pcb.py`; environment setup lives in [`docs/tools.md`](docs/tools.md)).
+  - [`hardware/tools/`](hardware/tools/) — incremental modular PCB CLI (`modular_pcb.py`), RF/SPICE/budget validator (`validate_rf.py`), part specification linter (`check_parts.py`), and checklist linter (`check_checklists.py`); environment setup lives in [`docs/tools.md`](docs/tools.md).
 - [`firmware/`](firmware/) — firmware. Nothing is implemented yet.
 
 Coding agents should also read [`AGENTS.md`](AGENTS.md).

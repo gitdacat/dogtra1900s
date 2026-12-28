@@ -2,10 +2,9 @@
   "module": "audio_superhet",
   "title": "Superhet Audio Conditioning",
   "pcb_group": "mod_audio_superhet",
-  "shared": true,
+  "shared": false,
   "variants": [
-    "a455",
-    "b107"
+    "a455"
   ],
   "footprints": {
     "C601": {

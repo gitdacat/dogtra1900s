@@ -16,6 +16,8 @@
     "RX_ANT",
     "RX_IN",
     "LO_RX",
+    "LO_ATT",
+    "MC_OSC1",
     "XTAL_A",
     "XTAL_B",
     "TX_TONE0",
@@ -29,19 +31,35 @@
     "LIM_IN",
     "QUAD",
     "MC_OSC2",
-    "BUF_IN",
-    "BUF_E",
-    "BUF_OUT",
-    "MIX_RF",
-    "MIX_LO",
-    "MIX_SUM",
     "ENV_SRC",
     "ENV_BUF_IN",
     "ENV_BUF_E",
     "LNA_IN",
     "LNA_E",
     "LNA_OUT",
-    "ENV_RF"
+    "ENV_RF",
+    "IF_BYP",
+    "FL701_GND",
+    "IF_TERM_IN",
+    "IF_TERM_OUT",
+    "QUAD_C2",
+    "QUAD_C3",
+    "QUAD_C4",
+    "QUAD_C5",
+    "QUAD_DAMP",
+    "BUF_IN",
+    "BUF_E",
+    "BUF_OUT",
+    "RF_MIX",
+    "MIX_I_RF",
+    "MIX_Q_RF",
+    "MIX_IP",
+    "MIX_IN",
+    "MIX_QP",
+    "MIX_QN",
+    "LO_I",
+    "LO_Q",
+    "LO_QB"
   ],
   "inter_module_rf_nets": [
     "LO_RX",
@@ -108,19 +126,17 @@
         "envelope": "a4550001-0001-4000-8000-000000000007"
       }
     },
-    "b107": {
-      "folder": "variant-b-10m7",
-      "stem": "dogtra-rx-b107",
-      "title": "dogtra-rx-b107 superhet 10.7 MHz",
-      "board_title": "B 10.7MHz superhet",
-      "root_uuid": "48d2ddf9-e1dd-4d75-b534-ef94d37bca5c",
+    "biq": {
+      "folder": "variant-b-iq",
+      "stem": "dogtra-rx-biq",
+      "title": "dogtra-rx-biq quadrature I/Q SDR",
+      "board_title": "B quadrature IQ SDR",
+      "root_uuid": "b1000000-0000-4000-8000-000000000000",
       "modules": [
         "header_power",
         "si5351_clock",
         "antenna_rf",
-        "mc3361_core",
-        "if_10m7",
-        "audio_superhet",
+        "rx_iq_sdr",
         "envelope"
       ],
       "module_origins": {
@@ -136,17 +152,9 @@
           62.0,
           75.5
         ],
-        "mc3361_core": [
-          41.5,
+        "rx_iq_sdr": [
+          37.5,
           42.0
-        ],
-        "if_10m7": [
-          30.5,
-          37.0
-        ],
-        "audio_superhet": [
-          35.5,
-          74.5
         ],
         "envelope": [
           15.5,
@@ -154,62 +162,11 @@
         ]
       },
       "sheet_uuids": {
-        "header_power": "b1070001-0001-4000-8000-000000000001",
-        "si5351_clock": "b1070001-0001-4000-8000-000000000002",
-        "antenna_rf": "b1070001-0001-4000-8000-000000000003",
-        "mc3361_core": "b1070001-0001-4000-8000-000000000004",
-        "if_10m7": "b1070001-0001-4000-8000-000000000005",
-        "audio_superhet": "b1070001-0001-4000-8000-000000000006",
-        "envelope": "b1070001-0001-4000-8000-000000000007"
-      }
-    },
-    "cdc": {
-      "folder": "variant-c-dc",
-      "stem": "dogtra-rx-cdc",
-      "title": "dogtra-rx-cdc direct conversion",
-      "board_title": "C direct conversion",
-      "root_uuid": "b30efff3-1662-4a3c-bda0-ec55c9c6d9a1",
-      "modules": [
-        "header_power",
-        "si5351_clock",
-        "antenna_rf",
-        "rx_direct_conv",
-        "audio_dc",
-        "envelope"
-      ],
-      "module_origins": {
-        "header_power": [
-          5.0,
-          12.0
-        ],
-        "si5351_clock": [
-          35.0,
-          15.5
-        ],
-        "antenna_rf": [
-          62.0,
-          75.5
-        ],
-        "rx_direct_conv": [
-          37.5,
-          42.0
-        ],
-        "audio_dc": [
-          37.5,
-          74.5
-        ],
-        "envelope": [
-          15.5,
-          69.0
-        ]
-      },
-      "sheet_uuids": {
-        "header_power": "cdc00001-0001-4000-8000-000000000001",
-        "si5351_clock": "cdc00001-0001-4000-8000-000000000002",
-        "antenna_rf": "cdc00001-0001-4000-8000-000000000003",
-        "rx_direct_conv": "cdc00001-0001-4000-8000-000000000004",
-        "audio_dc": "cdc00001-0001-4000-8000-000000000005",
-        "envelope": "cdc00001-0001-4000-8000-000000000006"
+        "header_power": "biq00001-0001-4000-8000-000000000001",
+        "si5351_clock": "biq00001-0001-4000-8000-000000000002",
+        "antenna_rf": "biq00001-0001-4000-8000-000000000003",
+        "rx_iq_sdr": "biq00001-0001-4000-8000-000000000004",
+        "envelope": "biq00001-0001-4000-8000-000000000005"
       }
     }
   },
@@ -219,8 +176,7 @@
       "shared": true,
       "variants": [
         "a455",
-        "b107",
-        "cdc"
+        "biq"
       ],
       "sch_file": "modules/header_power.kicad_sch",
       "pcb_group": "mod_header_power",
@@ -277,8 +233,7 @@
       "shared": true,
       "variants": [
         "a455",
-        "b107",
-        "cdc"
+        "biq"
       ],
       "sch_file": "modules/si5351_clock.kicad_sch",
       "pcb_group": "mod_si5351_clock",
@@ -288,8 +243,6 @@
         "C201",
         "C202",
         "Y201",
-        "C203",
-        "C204",
         "U202",
         "C205",
         "R201",
@@ -318,8 +271,7 @@
       "shared": true,
       "variants": [
         "a455",
-        "b107",
-        "cdc"
+        "biq"
       ],
       "sch_file": "modules/antenna_rf.kicad_sch",
       "pcb_group": "mod_antenna_rf",
@@ -374,8 +326,7 @@
       "shared": true,
       "variants": [
         "a455",
-        "b107",
-        "cdc"
+        "biq"
       ],
       "sch_file": "modules/envelope.kicad_sch",
       "pcb_group": "mod_envelope",
@@ -394,7 +345,7 @@
         "C406",
         "R404",
         "C404",
-        "R405",
+        "JP401",
         "D401",
         "C401",
         "R401",
@@ -421,10 +372,9 @@
     },
     "mc3361_core": {
       "title": "MC3361 Superhet Core",
-      "shared": true,
+      "shared": false,
       "variants": [
-        "a455",
-        "b107"
+        "a455"
       ],
       "sch_file": "modules/mc3361_core.kicad_sch",
       "pcb_group": "mod_mc3361_core",
@@ -437,17 +387,22 @@
         "C504",
         "R501",
         "C505",
-        "R502",
+        "JP502",
+        "C508",
         "R503",
         "R504",
-        "C506",
         "R505",
         "R506",
+        "R508",
+        "R509",
         "C507",
-        "R507"
+        "JP501"
       ],
       "internal_rf_nets": [
-        "MC_OSC2"
+        "LO_ATT",
+        "MC_OSC1",
+        "MC_OSC2",
+        "IF_BYP"
       ],
       "ports": [
         "RX_IN",
@@ -463,10 +418,9 @@
     },
     "audio_superhet": {
       "title": "Superhet Audio Conditioning",
-      "shared": true,
+      "shared": false,
       "variants": [
-        "a455",
-        "b107"
+        "a455"
       ],
       "sch_file": "modules/audio_superhet.kicad_sch",
       "pcb_group": "mod_audio_superhet",
@@ -507,120 +461,138 @@
       "pcb_def": "modules/pcb/if_455.json",
       "refs": [
         "FL701",
+        "JP701",
+        "C707",
         "R701",
+        "C708",
         "R702",
         "L701",
+        "C706",
         "C701",
+        "R703",
+        "JP702",
         "C702",
-        "FL702",
-        "JP701"
+        "JP703",
+        "C703",
+        "JP704",
+        "C704",
+        "JP705",
+        "C705",
+        "JP706",
+        "R704"
       ],
-      "internal_rf_nets": [],
-      "ports": [
-        "MIX_OUT",
-        "LIM_IN",
-        "QUAD",
-        "AUDIO_RAW"
-      ]
-    },
-    "if_10m7": {
-      "title": "10.7 MHz IF Filter and Quadrature Tank",
-      "shared": false,
-      "variants": [
-        "b107"
+      "internal_rf_nets": [
+        "FL701_GND",
+        "IF_TERM_IN",
+        "IF_TERM_OUT",
+        "QUAD_C2",
+        "QUAD_C3",
+        "QUAD_C4",
+        "QUAD_C5",
+        "QUAD_DAMP"
       ],
-      "sch_file": "variant-b-10m7/if_10m7.kicad_sch",
-      "pcb_group": "mod_if_10m7",
-      "pcb_def": "modules/pcb/if_10m7.json",
-      "refs": [
-        "FL801",
-        "FL802",
-        "R801",
-        "R802",
-        "L801",
-        "C801",
-        "C802"
-      ],
-      "internal_rf_nets": [],
       "ports": [
         "MIX_OUT",
         "LIM_IN",
         "QUAD"
       ]
     },
-    "rx_direct_conv": {
-      "title": "Direct Conversion Detector",
+    "rx_iq_sdr": {
+      "title": "Quadrature I/Q SDR Receiver",
       "shared": false,
       "variants": [
-        "cdc"
+        "biq"
       ],
-      "sch_file": "variant-c-dc/rx_direct_conv.kicad_sch",
-      "pcb_group": "mod_rx_direct_conv",
-      "pcb_def": "modules/pcb/rx_direct_conv.json",
+      "sch_file": "variant-b-iq/rx_iq_sdr.kicad_sch",
+      "pcb_group": "mod_rx_iq_sdr",
+      "pcb_def": "modules/pcb/rx_iq_sdr.json",
       "refs": [
-        "C901",
-        "L901",
-        "C902",
-        "Q901",
-        "R905",
-        "R906",
-        "R907",
-        "R908",
-        "C905",
-        "R901",
-        "R903",
-        "R904",
-        "D901",
-        "C903",
-        "R902",
-        "C904"
+        "L801",
+        "C801",
+        "C802",
+        "C803",
+        "C804",
+        "C805",
+        "R801",
+        "R802",
+        "R803",
+        "R804",
+        "R805",
+        "Q801",
+        "U801",
+        "C806",
+        "C807",
+        "R809",
+        "R806",
+        "U802",
+        "C808",
+        "C810",
+        "C811",
+        "JP801",
+        "R810",
+        "R807",
+        "U803",
+        "C809",
+        "C812",
+        "C813",
+        "JP802",
+        "R811",
+        "R812",
+        "R813",
+        "C814",
+        "U805",
+        "C815",
+        "R828",
+        "R829",
+        "R830",
+        "U804",
+        "C826",
+        "C816",
+        "R814",
+        "C817",
+        "R815",
+        "R816",
+        "C818",
+        "R817",
+        "C819",
+        "R818",
+        "R819",
+        "C820",
+        "C821",
+        "R820",
+        "C822",
+        "R821",
+        "R822",
+        "C823",
+        "R823",
+        "C824",
+        "R824",
+        "R825",
+        "C825"
       ],
       "internal_rf_nets": [
         "BUF_IN",
         "BUF_E",
         "BUF_OUT",
-        "MIX_RF",
-        "MIX_LO",
-        "MIX_SUM"
+        "RF_MIX",
+        "MIX_I_RF",
+        "MIX_Q_RF",
+        "MIX_IP",
+        "MIX_IN",
+        "MIX_QP",
+        "MIX_QN",
+        "LO_I",
+        "LO_Q",
+        "LO_QB"
       ],
       "ports": [
         "RX_IN",
         "LO_RX",
-        "AUDIO_RAW",
-        "ENV_SRC"
-      ]
-    },
-    "audio_dc": {
-      "title": "Direct Conversion Audio Conditioning",
-      "shared": false,
-      "variants": [
-        "cdc"
-      ],
-      "sch_file": "variant-c-dc/audio_dc.kicad_sch",
-      "pcb_group": "mod_audio_dc",
-      "pcb_def": "modules/pcb/audio_dc.json",
-      "refs": [
-        "C951",
-        "R955",
-        "R951",
-        "R952",
-        "U951",
-        "C952",
-        "C953",
-        "R953",
-        "R956",
-        "R957",
-        "R958",
-        "R959",
-        "R954"
-      ],
-      "internal_rf_nets": [],
-      "ports": [
-        "AUDIO_RAW",
         "RX_MUTE",
+        "ENV_SRC",
         "ADC_AUDIO",
-        "ADC_SPARE",
-        "ADC_Q"
+        "ADC_Q",
+        "ADC_SPARE"
       ]
     }
   }

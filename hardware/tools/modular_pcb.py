@@ -261,11 +261,16 @@ RF_WIDE_ISOLATION_NETS = {
     "MC_OSC2",
     "ENV_BUF_IN", "ENV_BUF_E", "LNA_IN", "LNA_E", "LNA_OUT", "ENV_RF",
     "BUF_IN", "BUF_E", "BUF_OUT", "MIX_RF", "MIX_LO", "MIX_SUM",
+    "RF_MIX", "MIX_I_RF", "MIX_Q_RF", "LO_I", "LO_Q", "LO_QB",
 }
 ANALOG_IF_ISOLATION_NETS = {
     "ADC_AUDIO", "ADC_SPARE", "ADC_Q", "AUDIO_RAW", "AUDIO_FILT", "AUDIO_AC",
     "AUDIO_BIAS", "ADC_ENV", "ENV_SRC", "ENV_RAW", "ENV_AMP", "LIM_IN",
     "MIX_OUT", "QUAD",
+    "MIX_IP", "MIX_IN", "MIX_QP", "MIX_QN", "IQ_I_OUT", "IQ_Q_OUT",
+    "VREF_IQ", "IQ_IP_AC", "IQ_IN_AC", "IQ_QP_AC", "IQ_QN_AC",
+    "IQ_I_P", "IQ_I_N", "IQ_Q_P", "IQ_Q_N", "IQ_ATT_I", "IQ_ATT_Q",
+    "VREF_DIV",
 }
 
 
@@ -651,7 +656,12 @@ def _check_module_silkscreen_invariants(
 def run_drc_counts(pcb_path: Path) -> tuple[int, int, list[str]]:
     """Run KiCad DRC in a scratch copy so local .kicad_prl/lockfiles are never mutated."""
     with tempfile.TemporaryDirectory() as td:
-        td_path = Path(td)
+        td_root = Path(td)
+        td_path = td_root / pcb_path.parent.name
+        td_path.mkdir(parents=True, exist_ok=True)
+        lib_src = HARDWARE_DIR / "lib"
+        if lib_src.exists():
+            os.symlink(lib_src, td_root / "lib")
         tmp_pcb = td_path / pcb_path.name
         shutil.copy2(pcb_path, tmp_pcb)
         pro_src = pcb_path.with_suffix(".kicad_pro")
@@ -660,7 +670,10 @@ def run_drc_counts(pcb_path: Path) -> tuple[int, int, list[str]]:
         dru_src = pcb_path.with_suffix(".kicad_dru")
         if dru_src.exists():
             shutil.copy2(dru_src, tmp_pcb.with_suffix(".kicad_dru"))
-        rpt_json = td_path / "drc.json"
+        fplib_src = pcb_path.parent / "fp-lib-table"
+        if fplib_src.exists():
+            shutil.copy2(fplib_src, td_path / "fp-lib-table")
+        rpt_json = td_root / "drc.json"
         subprocess.run(
             [KICAD_CLI, "pcb", "drc", "--format", "json", "--severity-all", "-o", str(rpt_json), str(tmp_pcb)],
             check=True,
@@ -2417,16 +2430,35 @@ def cmd_build(manifest: dict, vkey: str, render: bool = True) -> None:
     erc_rpt = vdir / "erc.rpt"
     drc_rpt = vdir / "drc.rpt"
 
+    # Write full --severity-all ERC report, and fail loudly on any ERC error.
     subprocess.run(
         [KICAD_CLI, "sch", "erc", "-o", str(erc_rpt), "--severity-all", str(sch_path)],
         check=True,
     )
-    export_bom_from_schematic(sch_path, fab_dir / f"{stem}-BOM.csv")
+    with tempfile.TemporaryDirectory(prefix="dogtra_build_check_") as td:
+        tmp_dir = Path(td)
+        subprocess.run(
+            [
+                KICAD_CLI, "sch", "erc", "-o", str(tmp_dir / "erc_err.rpt"),
+                "--severity-error", "--exit-code-violations", str(sch_path),
+            ],
+            check=True,
+        )
+        export_bom_from_schematic(sch_path, fab_dir / f"{stem}-BOM.csv")
 
-    subprocess.run(
-        [KICAD_CLI, "pcb", "drc", "-o", str(drc_rpt), "--severity-all", str(pcb_path)],
-        check=True,
-    )
+        # Run DRC with --schematic-parity in an isolated $TMPDIR copy so KiCad 10
+        # does not mutate sibling .kicad_prl or leave ~*.kicad_pro.lck lockfiles.
+        tmp_hw = tmp_dir / "hardware"
+        shutil.copytree(HARDWARE_DIR, tmp_hw)
+        tmp_pcb = tmp_hw / vdir.name / f"{stem}.kicad_pcb"
+        subprocess.run(
+            [
+                KICAD_CLI, "pcb", "drc", "-o", str(drc_rpt),
+                "--severity-all", "--schematic-parity", "--exit-code-violations",
+                str(tmp_pcb),
+            ],
+            check=True,
+        )
     subprocess.run(
         [
             KICAD_CLI, "pcb", "export", "gerbers", "-o", str(fab_dir),
@@ -2565,29 +2597,30 @@ def cmd_apply_inter_rf(manifest: dict, vkey: str, inter_rf_path: Path) -> None:
     print(f"[{vkey}] Applied deliberate locked inter-module RF copper ({added_tracks} tracks, {added_vias} vias).")
 
 
-def build_parser() -> argparse.ArgumentParser:
+def build_parser(vkeys: list[str] | None = None) -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
+    v_choices = vkeys if vkeys else None
 
     p_stat = sub.add_parser("status", help="Inspect PCB_GROUP modules and RF lock status")
-    p_stat.add_argument("--variant", choices=["a455", "b107", "cdc"], help="Single variant (default: all)")
+    p_stat.add_argument("--variant", choices=v_choices, help="Single variant (default: all)")
 
     p_ver = sub.add_parser("verify-modules", help="Verify PCB_GROUPs match modules/pcb/*.json and all RF copper is locked")
-    p_ver.add_argument("--variant", choices=["a455", "b107", "cdc"], help="Single variant (default: all)")
+    p_ver.add_argument("--variant", choices=v_choices, help="Single variant (default: all)")
 
     p_init = sub.add_parser("init-groups", help="Group footprints/keepouts and lock RF copper in place")
-    p_init.add_argument("--variant", required=True, choices=["a455", "b107", "cdc"])
+    p_init.add_argument("--variant", required=True, choices=v_choices)
     p_init.add_argument("--reset-rf-groups", action="store_true", help="Move all locked RF copper to mod_rf_locked")
 
     p_lock = sub.add_parser("lock-rf", help="Lock all RF tracks/vias in place")
-    p_lock.add_argument("--variant", required=True, choices=["a455", "b107", "cdc"])
+    p_lock.add_argument("--variant", required=True, choices=v_choices)
 
     p_ext = sub.add_parser("extract-module", help="Extract a PCB_GROUP module to hardware/modules/pcb/<m>.json")
-    p_ext.add_argument("--variant", required=True, choices=["a455", "b107", "cdc"])
+    p_ext.add_argument("--variant", required=True, choices=v_choices)
     p_ext.add_argument("--module", required=True)
 
     p_app = sub.add_parser("apply-module", help="Incrementally apply one PCB module to one variant in place")
-    p_app.add_argument("--variant", required=True, choices=["a455", "b107", "cdc"])
+    p_app.add_argument("--variant", required=True, choices=v_choices)
     p_app.add_argument("--module", required=True)
     p_app.add_argument("--origin", nargs=2, type=float, metavar=("X_MM", "Y_MM"))
     p_app.add_argument("--route-unlocked", action="store_true")
@@ -2596,12 +2629,12 @@ def build_parser() -> argparse.ArgumentParser:
     p_app.add_argument("--allow-drc-errors", action="store_true")
 
     p_appa = sub.add_parser("apply-all", help="Apply all PCB modules defined in manifest.json to one variant in place")
-    p_appa.add_argument("--variant", required=True, choices=["a455", "b107", "cdc"])
+    p_appa.add_argument("--variant", required=True, choices=v_choices)
     p_appa.add_argument("--allow-drc-errors", action="store_true")
     p_appa.add_argument("--inter-rf", type=Path, help="Optional JSON of deliberate locked inter-module RF tracks/vias (defaults to modules/pcb/inter_rf.json if present)")
 
     p_rt = sub.add_parser("route-unlocked", help="Autoroute incomplete unlocked non-RF nets on one variant (requires Freerouting 2.6+ or --import-ses)")
-    p_rt.add_argument("--variant", required=True, choices=["a455", "b107", "cdc"])
+    p_rt.add_argument("--variant", required=True, choices=v_choices)
     p_rt.add_argument("--module", help="Module whose edit triggered this localized unlocked reroute")
     p_rt.add_argument("--passes", type=int, default=20)
     p_rt.add_argument("--timeout", type=int, default=600)
@@ -2611,7 +2644,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_rt.add_argument("--rip-all-unlocked", action="store_true", help="Delete all unlocked non-RF tracks/vias before routing")
 
     p_bld = sub.add_parser("build", help="Run ERC, DRC, BOM, Gerbers, drill, CPL, and renders for one variant")
-    p_bld.add_argument("--variant", required=True, choices=["a455", "b107", "cdc"])
+    p_bld.add_argument("--variant", required=True, choices=v_choices)
     p_bld.add_argument("--no-render", action="store_true")
 
     return parser
@@ -2619,7 +2652,7 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main(argv: list[str] | None = None) -> int:
     manifest = load_manifest()
-    args = build_parser().parse_args(argv)
+    args = build_parser(list(manifest["variants"].keys())).parse_args(argv)
 
     if args.command == "status":
         vkeys = [args.variant] if args.variant else list(manifest["variants"].keys())
