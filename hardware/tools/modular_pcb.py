@@ -261,11 +261,16 @@ RF_WIDE_ISOLATION_NETS = {
     "MC_OSC2",
     "ENV_BUF_IN", "ENV_BUF_E", "LNA_IN", "LNA_E", "LNA_OUT", "ENV_RF",
     "BUF_IN", "BUF_E", "BUF_OUT", "MIX_RF", "MIX_LO", "MIX_SUM",
+    "RF_MIX", "MIX_I_RF", "MIX_Q_RF", "LO_I", "LO_Q", "LO_QB",
 }
 ANALOG_IF_ISOLATION_NETS = {
     "ADC_AUDIO", "ADC_SPARE", "ADC_Q", "AUDIO_RAW", "AUDIO_FILT", "AUDIO_AC",
     "AUDIO_BIAS", "ADC_ENV", "ENV_SRC", "ENV_RAW", "ENV_AMP", "LIM_IN",
     "MIX_OUT", "QUAD",
+    "MIX_IP", "MIX_IN", "MIX_QP", "MIX_QN", "IQ_I_OUT", "IQ_Q_OUT",
+    "VREF_IQ", "IQ_IP_AC", "IQ_IN_AC", "IQ_QP_AC", "IQ_QN_AC",
+    "IQ_I_P", "IQ_I_N", "IQ_Q_P", "IQ_Q_N", "IQ_ATT_I", "IQ_ATT_Q",
+    "VREF_DIV",
 }
 
 
@@ -651,7 +656,12 @@ def _check_module_silkscreen_invariants(
 def run_drc_counts(pcb_path: Path) -> tuple[int, int, list[str]]:
     """Run KiCad DRC in a scratch copy so local .kicad_prl/lockfiles are never mutated."""
     with tempfile.TemporaryDirectory() as td:
-        td_path = Path(td)
+        td_root = Path(td)
+        td_path = td_root / pcb_path.parent.name
+        td_path.mkdir(parents=True, exist_ok=True)
+        lib_src = HARDWARE_DIR / "lib"
+        if lib_src.exists():
+            os.symlink(lib_src, td_root / "lib")
         tmp_pcb = td_path / pcb_path.name
         shutil.copy2(pcb_path, tmp_pcb)
         pro_src = pcb_path.with_suffix(".kicad_pro")
@@ -660,7 +670,10 @@ def run_drc_counts(pcb_path: Path) -> tuple[int, int, list[str]]:
         dru_src = pcb_path.with_suffix(".kicad_dru")
         if dru_src.exists():
             shutil.copy2(dru_src, tmp_pcb.with_suffix(".kicad_dru"))
-        rpt_json = td_path / "drc.json"
+        fplib_src = pcb_path.parent / "fp-lib-table"
+        if fplib_src.exists():
+            shutil.copy2(fplib_src, td_path / "fp-lib-table")
+        rpt_json = td_root / "drc.json"
         subprocess.run(
             [KICAD_CLI, "pcb", "drc", "--format", "json", "--severity-all", "-o", str(rpt_json), str(tmp_pcb)],
             check=True,
@@ -2417,16 +2430,35 @@ def cmd_build(manifest: dict, vkey: str, render: bool = True) -> None:
     erc_rpt = vdir / "erc.rpt"
     drc_rpt = vdir / "drc.rpt"
 
+    # Write full --severity-all ERC report, and fail loudly on any ERC error.
     subprocess.run(
         [KICAD_CLI, "sch", "erc", "-o", str(erc_rpt), "--severity-all", str(sch_path)],
         check=True,
     )
-    export_bom_from_schematic(sch_path, fab_dir / f"{stem}-BOM.csv")
+    with tempfile.TemporaryDirectory(prefix="dogtra_build_check_") as td:
+        tmp_dir = Path(td)
+        subprocess.run(
+            [
+                KICAD_CLI, "sch", "erc", "-o", str(tmp_dir / "erc_err.rpt"),
+                "--severity-error", "--exit-code-violations", str(sch_path),
+            ],
+            check=True,
+        )
+        export_bom_from_schematic(sch_path, fab_dir / f"{stem}-BOM.csv")
 
-    subprocess.run(
-        [KICAD_CLI, "pcb", "drc", "-o", str(drc_rpt), "--severity-all", str(pcb_path)],
-        check=True,
-    )
+        # Run DRC with --schematic-parity in an isolated $TMPDIR copy so KiCad 10
+        # does not mutate sibling .kicad_prl or leave ~*.kicad_pro.lck lockfiles.
+        tmp_hw = tmp_dir / "hardware"
+        shutil.copytree(HARDWARE_DIR, tmp_hw)
+        tmp_pcb = tmp_hw / vdir.name / f"{stem}.kicad_pcb"
+        subprocess.run(
+            [
+                KICAD_CLI, "pcb", "drc", "-o", str(drc_rpt),
+                "--severity-all", "--schematic-parity", "--exit-code-violations",
+                str(tmp_pcb),
+            ],
+            check=True,
+        )
     subprocess.run(
         [
             KICAD_CLI, "pcb", "export", "gerbers", "-o", str(fab_dir),

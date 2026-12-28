@@ -142,10 +142,12 @@ def audit_variant(manifest: dict[str, Any], vkey: str) -> list[str]:
             errors.append(f"[{vkey}] J301 has F.Paste enabled")
 
     jumpers = [
-        "JP101", "JP301", "JP302", "JP303", "JP304", "JP305", "JP401", "JP501", "JP502",
+        "JP101", "JP301", "JP302", "JP303", "JP304", "JP305", "JP401",
     ]
     if vkey == "a455":
-        jumpers.extend(["JP701", "JP702", "JP703", "JP704", "JP705", "JP706"])
+        jumpers.extend(["JP501", "JP502", "JP701", "JP702", "JP703", "JP704", "JP705", "JP706"])
+    elif vkey == "biq":
+        jumpers.extend(["JP801", "JP802"])
 
     for jref in jumpers:
         jfp = board.FindFootprintByReference(jref)
@@ -206,7 +208,7 @@ def audit_variant(manifest: dict[str, Any], vkey: str) -> list[str]:
             if ref == "R413" and fp.GetValue() != "150R":
                 errors.append(f"[{vkey}] R413 expected value '150R' for corner stability, got {fp.GetValue()!r}")
 
-    # 5. R201 TX damping 100R and Variant A L701 470uH NLV32 quadrature inductor
+    # 5. R201 TX damping 100R, Variant A L701 470uH NLV32, and Variant B quadrature I/Q SDR chain
     r201 = board.FindFootprintByReference("R201")
     if r201 is None or r201.GetValue() != "100R":
         errors.append(f"[{vkey}] R201 expected value '100R', got {r201.GetValue() if r201 else None!r}")
@@ -220,6 +222,40 @@ def audit_variant(manifest: dict[str, Any], vkey: str) -> list[str]:
             fpid_str = l701.GetFPIDAsString()
             if fpid_str not in ("Inductor_SMD:L_TDK_NLV32_3.2x2.5mm", "L_TDK_NLV32_3.2x2.5mm"):
                 errors.append(f"[a455] L701 expected footprint L_TDK_NLV32_3.2x2.5mm, got {fpid_str!r}")
+    elif vkey == "biq":
+        biq_expected_values = {
+            "L801": "330nH",
+            "C801": "100pF",
+            "Q801": "MMBT3904",
+            "C804": "1nF C0G",
+            "U801": "SN74LVC74ADR",
+            "U802": "SN74LVC1G3157",
+            "U803": "SN74LVC1G3157",
+            "U804": "TLV9062IDR",
+            "U805": "MCP6001T-I/OT",
+        }
+        for ref, exp_val in biq_expected_values.items():
+            fp = board.FindFootprintByReference(ref)
+            if fp is None:
+                errors.append(f"[biq] Missing quadrature I/Q SDR component {ref}")
+            elif fp.GetValue() != exp_val:
+                errors.append(f"[biq] {ref} expected value {exp_val!r}, got {fp.GetValue()!r}")
+        q801 = board.FindFootprintByReference("Q801")
+        if q801 is not None:
+            q801_nets = {p.GetName(): p.GetNetname() for p in q801.Pads()}
+            exp_q801 = {"1": "BUF_IN", "2": "BUF_E", "3": "BUF_OUT"}
+            if q801_nets != exp_q801:
+                errors.append(f"[biq] Q801 pad nets expected {exp_q801}, got {q801_nets}")
+        for ref, exp_set in (
+            ("L801", {"RX_IN", "GND"}),
+            ("C801", {"RX_IN", "GND"}),
+            ("C804", {"RX_IN", "ENV_SRC"}),
+        ):
+            fp = board.FindFootprintByReference(ref)
+            if fp is not None:
+                got_set = {p.GetNetname() for p in fp.Pads()}
+                if got_set != exp_set:
+                    errors.append(f"[biq] {ref} pad nets expected {exp_set}, got {got_set}")
 
     # 6. Post-switch 1 nF C0G DC block C311 + 5th-order TX LPF pad nets & orthogonal L303/L304
     c311 = board.FindFootprintByReference("C311")
