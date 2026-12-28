@@ -50,7 +50,7 @@ CONFLICT_SOURCE_BASES = VALID_SOURCES | {"manufacturer"}
 
 LCSC_RE = re.compile(r"^C[0-9]+$")
 NON_PART_REF_PREFIXES = ("TP", "AE", "H", "#")
-VARIANT_LABELS = {"a455": "A", "b107": "B"}
+VARIANT_LABELS = {"a455": "A", "biq": "B"}
 
 BEGIN_MARKER = "<!-- BEGIN GENERATED PART REGISTRY (managed by hardware/tools/check_parts.py sync) -->"
 END_MARKER = "<!-- END GENERATED PART REGISTRY -->"

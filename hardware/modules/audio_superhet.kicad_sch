@@ -406,7 +406,7 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "Module: audio_superhet  |  Superhet Audio Conditioning  |  Variants: a455, b107"
+	(text "Module: audio_superhet  |  Superhet Audio Conditioning  |  Variants: a455"
 		(exclude_from_sim no)
 		(at 25.4 15.24 0)
 		(effects
@@ -1140,12 +1140,6 @@
 					(unit 1)
 				)
 			)
-			(project "dogtra-rx-b107"
-				(path "/48d2ddf9-e1dd-4d75-b534-ef94d37bca5c/b1070001-0001-4000-8000-000000000006"
-					(reference "C601")
-					(unit 1)
-				)
-			)
 		)
 	)
 	(symbol
@@ -1215,12 +1209,6 @@
 		(instances
 			(project "dogtra-rx-a455"
 				(path "/4dcb9673-2ed4-4d5c-a398-5b6ab6a8c3fc/a4550001-0001-4000-8000-000000000006"
-					(reference "R601")
-					(unit 1)
-				)
-			)
-			(project "dogtra-rx-b107"
-				(path "/48d2ddf9-e1dd-4d75-b534-ef94d37bca5c/b1070001-0001-4000-8000-000000000006"
 					(reference "R601")
 					(unit 1)
 				)
@@ -1298,12 +1286,6 @@
 					(unit 1)
 				)
 			)
-			(project "dogtra-rx-b107"
-				(path "/48d2ddf9-e1dd-4d75-b534-ef94d37bca5c/b1070001-0001-4000-8000-000000000006"
-					(reference "R602")
-					(unit 1)
-				)
-			)
 		)
 	)
 	(symbol
@@ -1377,12 +1359,6 @@
 					(unit 1)
 				)
 			)
-			(project "dogtra-rx-b107"
-				(path "/48d2ddf9-e1dd-4d75-b534-ef94d37bca5c/b1070001-0001-4000-8000-000000000006"
-					(reference "R603")
-					(unit 1)
-				)
-			)
 		)
 	)
 	(symbol
@@ -1452,12 +1428,6 @@
 		(instances
 			(project "dogtra-rx-a455"
 				(path "/4dcb9673-2ed4-4d5c-a398-5b6ab6a8c3fc/a4550001-0001-4000-8000-000000000006"
-					(reference "C602")
-					(unit 1)
-				)
-			)
-			(project "dogtra-rx-b107"
-				(path "/48d2ddf9-e1dd-4d75-b534-ef94d37bca5c/b1070001-0001-4000-8000-000000000006"
 					(reference "C602")
 					(unit 1)
 				)
@@ -1538,12 +1508,6 @@
 					(unit 1)
 				)
 			)
-			(project "dogtra-rx-b107"
-				(path "/48d2ddf9-e1dd-4d75-b534-ef94d37bca5c/b1070001-0001-4000-8000-000000000006"
-					(reference "U601")
-					(unit 1)
-				)
-			)
 		)
 	)
 	(symbol
@@ -1613,12 +1577,6 @@
 		(instances
 			(project "dogtra-rx-a455"
 				(path "/4dcb9673-2ed4-4d5c-a398-5b6ab6a8c3fc/a4550001-0001-4000-8000-000000000006"
-					(reference "C603")
-					(unit 1)
-				)
-			)
-			(project "dogtra-rx-b107"
-				(path "/48d2ddf9-e1dd-4d75-b534-ef94d37bca5c/b1070001-0001-4000-8000-000000000006"
 					(reference "C603")
 					(unit 1)
 				)
@@ -1696,12 +1654,6 @@
 					(unit 1)
 				)
 			)
-			(project "dogtra-rx-b107"
-				(path "/48d2ddf9-e1dd-4d75-b534-ef94d37bca5c/b1070001-0001-4000-8000-000000000006"
-					(reference "C604")
-					(unit 1)
-				)
-			)
 		)
 	)
 	(symbol
@@ -1771,12 +1723,6 @@
 		(instances
 			(project "dogtra-rx-a455"
 				(path "/4dcb9673-2ed4-4d5c-a398-5b6ab6a8c3fc/a4550001-0001-4000-8000-000000000006"
-					(reference "R604")
-					(unit 1)
-				)
-			)
-			(project "dogtra-rx-b107"
-				(path "/48d2ddf9-e1dd-4d75-b534-ef94d37bca5c/b1070001-0001-4000-8000-000000000006"
 					(reference "R604")
 					(unit 1)
 				)
@@ -1854,12 +1800,6 @@
 					(unit 1)
 				)
 			)
-			(project "dogtra-rx-b107"
-				(path "/48d2ddf9-e1dd-4d75-b534-ef94d37bca5c/b1070001-0001-4000-8000-000000000006"
-					(reference "R607")
-					(unit 1)
-				)
-			)
 		)
 	)
 	(symbol
@@ -1929,12 +1869,6 @@
 		(instances
 			(project "dogtra-rx-a455"
 				(path "/4dcb9673-2ed4-4d5c-a398-5b6ab6a8c3fc/a4550001-0001-4000-8000-000000000006"
-					(reference "R608")
-					(unit 1)
-				)
-			)
-			(project "dogtra-rx-b107"
-				(path "/48d2ddf9-e1dd-4d75-b534-ef94d37bca5c/b1070001-0001-4000-8000-000000000006"
 					(reference "R608")
 					(unit 1)
 				)
@@ -2012,12 +1946,6 @@
 					(unit 1)
 				)
 			)
-			(project "dogtra-rx-b107"
-				(path "/48d2ddf9-e1dd-4d75-b534-ef94d37bca5c/b1070001-0001-4000-8000-000000000006"
-					(reference "C605")
-					(unit 1)
-				)
-			)
 		)
 	)
 	(symbol
@@ -2091,12 +2019,6 @@
 					(unit 1)
 				)
 			)
-			(project "dogtra-rx-b107"
-				(path "/48d2ddf9-e1dd-4d75-b534-ef94d37bca5c/b1070001-0001-4000-8000-000000000006"
-					(reference "R605")
-					(unit 1)
-				)
-			)
 		)
 	)
 	(symbol
@@ -2166,12 +2088,6 @@
 		(instances
 			(project "dogtra-rx-a455"
 				(path "/4dcb9673-2ed4-4d5c-a398-5b6ab6a8c3fc/a4550001-0001-4000-8000-000000000006"
-					(reference "R606")
-					(unit 1)
-				)
-			)
-			(project "dogtra-rx-b107"
-				(path "/48d2ddf9-e1dd-4d75-b534-ef94d37bca5c/b1070001-0001-4000-8000-000000000006"
 					(reference "R606")
 					(unit 1)
 				)

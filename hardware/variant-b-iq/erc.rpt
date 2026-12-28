@@ -1,4 +1,4 @@
-ERC report (2026-12-26T15:08:43, Encoding UTF8)
+ERC report (2026-12-28T02:39:53, Encoding UTF8)
 Report includes: Errors, Warnings, Exclusions
 
 ***** Sheet /
@@ -27,11 +27,7 @@ Report includes: Errors, Warnings, Exclusions
 
 ***** Sheet /Antenna Loop, Switches, and Tuning/
 
-***** Sheet /MC3361 Superhet Core/
-
-***** Sheet /10.7 MHz IF Filter and Quadrature Tank/
-
-***** Sheet /Superhet Audio Conditioning/
+***** Sheet /Quadrature I/Q SDR Receiver/
 
 ***** Sheet /Envelope Detector/
 

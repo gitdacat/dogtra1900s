@@ -1002,7 +1002,7 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "Module: envelope  |  Envelope Detector  |  Variants: a455, b107, cdc"
+	(text "Module: envelope  |  Envelope Detector  |  Variants: a455, biq"
 		(exclude_from_sim no)
 		(at 25.4 15.24 0)
 		(effects
@@ -2324,14 +2324,8 @@
 					(unit 1)
 				)
 			)
-			(project "dogtra-rx-b107"
-				(path "/48d2ddf9-e1dd-4d75-b534-ef94d37bca5c/b1070001-0001-4000-8000-000000000007"
-					(reference "C403")
-					(unit 1)
-				)
-			)
-			(project "dogtra-rx-cdc"
-				(path "/b30efff3-1662-4a3c-bda0-ec55c9c6d9a1/cdc00001-0001-4000-8000-000000000006"
+			(project "dogtra-rx-biq"
+				(path "/b1000000-0000-4000-8000-000000000000/biq00001-0001-4000-8000-000000000005"
 					(reference "C403")
 					(unit 1)
 				)
@@ -2412,14 +2406,8 @@
 					(unit 1)
 				)
 			)
-			(project "dogtra-rx-b107"
-				(path "/48d2ddf9-e1dd-4d75-b534-ef94d37bca5c/b1070001-0001-4000-8000-000000000007"
-					(reference "Q401")
-					(unit 1)
-				)
-			)
-			(project "dogtra-rx-cdc"
-				(path "/b30efff3-1662-4a3c-bda0-ec55c9c6d9a1/cdc00001-0001-4000-8000-000000000006"
+			(project "dogtra-rx-biq"
+				(path "/b1000000-0000-4000-8000-000000000000/biq00001-0001-4000-8000-000000000005"
 					(reference "Q401")
 					(unit 1)
 				)
@@ -2497,14 +2485,8 @@
 					(unit 1)
 				)
 			)
-			(project "dogtra-rx-b107"
-				(path "/48d2ddf9-e1dd-4d75-b534-ef94d37bca5c/b1070001-0001-4000-8000-000000000007"
-					(reference "R404")
-					(unit 1)
-				)
-			)
-			(project "dogtra-rx-cdc"
-				(path "/b30efff3-1662-4a3c-bda0-ec55c9c6d9a1/cdc00001-0001-4000-8000-000000000006"
+			(project "dogtra-rx-biq"
+				(path "/b1000000-0000-4000-8000-000000000000/biq00001-0001-4000-8000-000000000005"
 					(reference "R404")
 					(unit 1)
 				)
@@ -2582,14 +2564,8 @@
 					(unit 1)
 				)
 			)
-			(project "dogtra-rx-b107"
-				(path "/48d2ddf9-e1dd-4d75-b534-ef94d37bca5c/b1070001-0001-4000-8000-000000000007"
-					(reference "R408")
-					(unit 1)
-				)
-			)
-			(project "dogtra-rx-cdc"
-				(path "/b30efff3-1662-4a3c-bda0-ec55c9c6d9a1/cdc00001-0001-4000-8000-000000000006"
+			(project "dogtra-rx-biq"
+				(path "/b1000000-0000-4000-8000-000000000000/biq00001-0001-4000-8000-000000000005"
 					(reference "R408")
 					(unit 1)
 				)
@@ -2667,14 +2643,8 @@
 					(unit 1)
 				)
 			)
-			(project "dogtra-rx-b107"
-				(path "/48d2ddf9-e1dd-4d75-b534-ef94d37bca5c/b1070001-0001-4000-8000-000000000007"
-					(reference "C404")
-					(unit 1)
-				)
-			)
-			(project "dogtra-rx-cdc"
-				(path "/b30efff3-1662-4a3c-bda0-ec55c9c6d9a1/cdc00001-0001-4000-8000-000000000006"
+			(project "dogtra-rx-biq"
+				(path "/b1000000-0000-4000-8000-000000000000/biq00001-0001-4000-8000-000000000005"
 					(reference "C404")
 					(unit 1)
 				)
@@ -2753,8 +2723,8 @@
 					(unit 1)
 				)
 			)
-			(project "dogtra-rx-b107"
-				(path "/48d2ddf9-e1dd-4d75-b534-ef94d37bca5c/b1070001-0001-4000-8000-000000000007"
+			(project "dogtra-rx-biq"
+				(path "/b1000000-0000-4000-8000-000000000000/biq00001-0001-4000-8000-000000000005"
 					(reference "JP401")
 					(unit 1)
 				)
@@ -2833,14 +2803,8 @@
 					(unit 1)
 				)
 			)
-			(project "dogtra-rx-b107"
-				(path "/48d2ddf9-e1dd-4d75-b534-ef94d37bca5c/b1070001-0001-4000-8000-000000000007"
-					(reference "D401")
-					(unit 1)
-				)
-			)
-			(project "dogtra-rx-cdc"
-				(path "/b30efff3-1662-4a3c-bda0-ec55c9c6d9a1/cdc00001-0001-4000-8000-000000000006"
+			(project "dogtra-rx-biq"
+				(path "/b1000000-0000-4000-8000-000000000000/biq00001-0001-4000-8000-000000000005"
 					(reference "D401")
 					(unit 1)
 				)
@@ -2918,14 +2882,8 @@
 					(unit 1)
 				)
 			)
-			(project "dogtra-rx-b107"
-				(path "/48d2ddf9-e1dd-4d75-b534-ef94d37bca5c/b1070001-0001-4000-8000-000000000007"
-					(reference "C401")
-					(unit 1)
-				)
-			)
-			(project "dogtra-rx-cdc"
-				(path "/b30efff3-1662-4a3c-bda0-ec55c9c6d9a1/cdc00001-0001-4000-8000-000000000006"
+			(project "dogtra-rx-biq"
+				(path "/b1000000-0000-4000-8000-000000000000/biq00001-0001-4000-8000-000000000005"
 					(reference "C401")
 					(unit 1)
 				)
@@ -3003,14 +2961,8 @@
 					(unit 1)
 				)
 			)
-			(project "dogtra-rx-b107"
-				(path "/48d2ddf9-e1dd-4d75-b534-ef94d37bca5c/b1070001-0001-4000-8000-000000000007"
-					(reference "R401")
-					(unit 1)
-				)
-			)
-			(project "dogtra-rx-cdc"
-				(path "/b30efff3-1662-4a3c-bda0-ec55c9c6d9a1/cdc00001-0001-4000-8000-000000000006"
+			(project "dogtra-rx-biq"
+				(path "/b1000000-0000-4000-8000-000000000000/biq00001-0001-4000-8000-000000000005"
 					(reference "R401")
 					(unit 1)
 				)
@@ -3091,14 +3043,8 @@
 					(unit 1)
 				)
 			)
-			(project "dogtra-rx-b107"
-				(path "/48d2ddf9-e1dd-4d75-b534-ef94d37bca5c/b1070001-0001-4000-8000-000000000007"
-					(reference "U402")
-					(unit 1)
-				)
-			)
-			(project "dogtra-rx-cdc"
-				(path "/b30efff3-1662-4a3c-bda0-ec55c9c6d9a1/cdc00001-0001-4000-8000-000000000006"
+			(project "dogtra-rx-biq"
+				(path "/b1000000-0000-4000-8000-000000000000/biq00001-0001-4000-8000-000000000005"
 					(reference "U402")
 					(unit 1)
 				)
@@ -3176,14 +3122,8 @@
 					(unit 1)
 				)
 			)
-			(project "dogtra-rx-b107"
-				(path "/48d2ddf9-e1dd-4d75-b534-ef94d37bca5c/b1070001-0001-4000-8000-000000000007"
-					(reference "C405")
-					(unit 1)
-				)
-			)
-			(project "dogtra-rx-cdc"
-				(path "/b30efff3-1662-4a3c-bda0-ec55c9c6d9a1/cdc00001-0001-4000-8000-000000000006"
+			(project "dogtra-rx-biq"
+				(path "/b1000000-0000-4000-8000-000000000000/biq00001-0001-4000-8000-000000000005"
 					(reference "C405")
 					(unit 1)
 				)
@@ -3261,14 +3201,8 @@
 					(unit 1)
 				)
 			)
-			(project "dogtra-rx-b107"
-				(path "/48d2ddf9-e1dd-4d75-b534-ef94d37bca5c/b1070001-0001-4000-8000-000000000007"
-					(reference "R406")
-					(unit 1)
-				)
-			)
-			(project "dogtra-rx-cdc"
-				(path "/b30efff3-1662-4a3c-bda0-ec55c9c6d9a1/cdc00001-0001-4000-8000-000000000006"
+			(project "dogtra-rx-biq"
+				(path "/b1000000-0000-4000-8000-000000000000/biq00001-0001-4000-8000-000000000005"
 					(reference "R406")
 					(unit 1)
 				)
@@ -3346,14 +3280,8 @@
 					(unit 1)
 				)
 			)
-			(project "dogtra-rx-b107"
-				(path "/48d2ddf9-e1dd-4d75-b534-ef94d37bca5c/b1070001-0001-4000-8000-000000000007"
-					(reference "R407")
-					(unit 1)
-				)
-			)
-			(project "dogtra-rx-cdc"
-				(path "/b30efff3-1662-4a3c-bda0-ec55c9c6d9a1/cdc00001-0001-4000-8000-000000000006"
+			(project "dogtra-rx-biq"
+				(path "/b1000000-0000-4000-8000-000000000000/biq00001-0001-4000-8000-000000000005"
 					(reference "R407")
 					(unit 1)
 				)
@@ -3431,14 +3359,8 @@
 					(unit 1)
 				)
 			)
-			(project "dogtra-rx-b107"
-				(path "/48d2ddf9-e1dd-4d75-b534-ef94d37bca5c/b1070001-0001-4000-8000-000000000007"
-					(reference "R402")
-					(unit 1)
-				)
-			)
-			(project "dogtra-rx-cdc"
-				(path "/b30efff3-1662-4a3c-bda0-ec55c9c6d9a1/cdc00001-0001-4000-8000-000000000006"
+			(project "dogtra-rx-biq"
+				(path "/b1000000-0000-4000-8000-000000000000/biq00001-0001-4000-8000-000000000005"
 					(reference "R402")
 					(unit 1)
 				)
@@ -3516,14 +3438,8 @@
 					(unit 1)
 				)
 			)
-			(project "dogtra-rx-b107"
-				(path "/48d2ddf9-e1dd-4d75-b534-ef94d37bca5c/b1070001-0001-4000-8000-000000000007"
-					(reference "R403")
-					(unit 1)
-				)
-			)
-			(project "dogtra-rx-cdc"
-				(path "/b30efff3-1662-4a3c-bda0-ec55c9c6d9a1/cdc00001-0001-4000-8000-000000000006"
+			(project "dogtra-rx-biq"
+				(path "/b1000000-0000-4000-8000-000000000000/biq00001-0001-4000-8000-000000000005"
 					(reference "R403")
 					(unit 1)
 				)
@@ -3601,14 +3517,8 @@
 					(unit 1)
 				)
 			)
-			(project "dogtra-rx-b107"
-				(path "/48d2ddf9-e1dd-4d75-b534-ef94d37bca5c/b1070001-0001-4000-8000-000000000007"
-					(reference "C402")
-					(unit 1)
-				)
-			)
-			(project "dogtra-rx-cdc"
-				(path "/b30efff3-1662-4a3c-bda0-ec55c9c6d9a1/cdc00001-0001-4000-8000-000000000006"
+			(project "dogtra-rx-biq"
+				(path "/b1000000-0000-4000-8000-000000000000/biq00001-0001-4000-8000-000000000005"
 					(reference "C402")
 					(unit 1)
 				)
@@ -3686,14 +3596,8 @@
 					(unit 1)
 				)
 			)
-			(project "dogtra-rx-b107"
-				(path "/48d2ddf9-e1dd-4d75-b534-ef94d37bca5c/b1070001-0001-4000-8000-000000000007"
-					(reference "R409")
-					(unit 1)
-				)
-			)
-			(project "dogtra-rx-cdc"
-				(path "/b30efff3-1662-4a3c-bda0-ec55c9c6d9a1/cdc00001-0001-4000-8000-000000000006"
+			(project "dogtra-rx-biq"
+				(path "/b1000000-0000-4000-8000-000000000000/biq00001-0001-4000-8000-000000000005"
 					(reference "R409")
 					(unit 1)
 				)
@@ -3771,14 +3675,8 @@
 					(unit 1)
 				)
 			)
-			(project "dogtra-rx-b107"
-				(path "/48d2ddf9-e1dd-4d75-b534-ef94d37bca5c/b1070001-0001-4000-8000-000000000007"
-					(reference "R410")
-					(unit 1)
-				)
-			)
-			(project "dogtra-rx-cdc"
-				(path "/b30efff3-1662-4a3c-bda0-ec55c9c6d9a1/cdc00001-0001-4000-8000-000000000006"
+			(project "dogtra-rx-biq"
+				(path "/b1000000-0000-4000-8000-000000000000/biq00001-0001-4000-8000-000000000005"
 					(reference "R410")
 					(unit 1)
 				)
@@ -3856,14 +3754,8 @@
 					(unit 1)
 				)
 			)
-			(project "dogtra-rx-b107"
-				(path "/48d2ddf9-e1dd-4d75-b534-ef94d37bca5c/b1070001-0001-4000-8000-000000000007"
-					(reference "C406")
-					(unit 1)
-				)
-			)
-			(project "dogtra-rx-cdc"
-				(path "/b30efff3-1662-4a3c-bda0-ec55c9c6d9a1/cdc00001-0001-4000-8000-000000000006"
+			(project "dogtra-rx-biq"
+				(path "/b1000000-0000-4000-8000-000000000000/biq00001-0001-4000-8000-000000000005"
 					(reference "C406")
 					(unit 1)
 				)
@@ -3941,14 +3833,8 @@
 					(unit 1)
 				)
 			)
-			(project "dogtra-rx-b107"
-				(path "/48d2ddf9-e1dd-4d75-b534-ef94d37bca5c/b1070001-0001-4000-8000-000000000007"
-					(reference "R411")
-					(unit 1)
-				)
-			)
-			(project "dogtra-rx-cdc"
-				(path "/b30efff3-1662-4a3c-bda0-ec55c9c6d9a1/cdc00001-0001-4000-8000-000000000006"
+			(project "dogtra-rx-biq"
+				(path "/b1000000-0000-4000-8000-000000000000/biq00001-0001-4000-8000-000000000005"
 					(reference "R411")
 					(unit 1)
 				)
@@ -4029,14 +3915,8 @@
 					(unit 1)
 				)
 			)
-			(project "dogtra-rx-b107"
-				(path "/48d2ddf9-e1dd-4d75-b534-ef94d37bca5c/b1070001-0001-4000-8000-000000000007"
-					(reference "Q402")
-					(unit 1)
-				)
-			)
-			(project "dogtra-rx-cdc"
-				(path "/b30efff3-1662-4a3c-bda0-ec55c9c6d9a1/cdc00001-0001-4000-8000-000000000006"
+			(project "dogtra-rx-biq"
+				(path "/b1000000-0000-4000-8000-000000000000/biq00001-0001-4000-8000-000000000005"
 					(reference "Q402")
 					(unit 1)
 				)
@@ -4114,14 +3994,8 @@
 					(unit 1)
 				)
 			)
-			(project "dogtra-rx-b107"
-				(path "/48d2ddf9-e1dd-4d75-b534-ef94d37bca5c/b1070001-0001-4000-8000-000000000007"
-					(reference "R412")
-					(unit 1)
-				)
-			)
-			(project "dogtra-rx-cdc"
-				(path "/b30efff3-1662-4a3c-bda0-ec55c9c6d9a1/cdc00001-0001-4000-8000-000000000006"
+			(project "dogtra-rx-biq"
+				(path "/b1000000-0000-4000-8000-000000000000/biq00001-0001-4000-8000-000000000005"
 					(reference "R412")
 					(unit 1)
 				)
@@ -4199,14 +4073,8 @@
 					(unit 1)
 				)
 			)
-			(project "dogtra-rx-b107"
-				(path "/48d2ddf9-e1dd-4d75-b534-ef94d37bca5c/b1070001-0001-4000-8000-000000000007"
-					(reference "R413")
-					(unit 1)
-				)
-			)
-			(project "dogtra-rx-cdc"
-				(path "/b30efff3-1662-4a3c-bda0-ec55c9c6d9a1/cdc00001-0001-4000-8000-000000000006"
+			(project "dogtra-rx-biq"
+				(path "/b1000000-0000-4000-8000-000000000000/biq00001-0001-4000-8000-000000000005"
 					(reference "R413")
 					(unit 1)
 				)
@@ -4284,14 +4152,8 @@
 					(unit 1)
 				)
 			)
-			(project "dogtra-rx-b107"
-				(path "/48d2ddf9-e1dd-4d75-b534-ef94d37bca5c/b1070001-0001-4000-8000-000000000007"
-					(reference "C407")
-					(unit 1)
-				)
-			)
-			(project "dogtra-rx-cdc"
-				(path "/b30efff3-1662-4a3c-bda0-ec55c9c6d9a1/cdc00001-0001-4000-8000-000000000006"
+			(project "dogtra-rx-biq"
+				(path "/b1000000-0000-4000-8000-000000000000/biq00001-0001-4000-8000-000000000005"
 					(reference "C407")
 					(unit 1)
 				)

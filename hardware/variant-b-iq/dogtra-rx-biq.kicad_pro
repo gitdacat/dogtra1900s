@@ -230,7 +230,7 @@
     "pinned_symbol_libs": []
   },
   "meta": {
-    "filename": "dogtra-rx-b107.kicad_pro",
+    "filename": "dogtra-rx-biq.kicad_pro",
     "version": 3
   },
   "net_settings": {
@@ -320,31 +320,31 @@
       },
       {
         "netclass": "Analog",
-        "pattern": "MIX_OUT"
+        "pattern": "MIX_IP"
       },
       {
         "netclass": "Analog",
-        "pattern": "LIM_IN"
+        "pattern": "MIX_IN"
       },
       {
         "netclass": "Analog",
-        "pattern": "QUAD"
+        "pattern": "MIX_QP"
       },
       {
         "netclass": "Analog",
-        "pattern": "AUDIO_RAW"
+        "pattern": "MIX_QN"
       },
       {
         "netclass": "Analog",
-        "pattern": "AUDIO_FILT"
+        "pattern": "IQ_*"
       },
       {
         "netclass": "Analog",
-        "pattern": "AUDIO_AC"
+        "pattern": "VREF_*"
       },
       {
         "netclass": "Analog",
-        "pattern": "AUDIO_BIAS"
+        "pattern": "ADC_*"
       },
       {
         "netclass": "Analog",

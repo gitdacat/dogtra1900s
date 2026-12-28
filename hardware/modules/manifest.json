@@ -46,7 +46,16 @@
     "QUAD_C3",
     "QUAD_C4",
     "QUAD_C5",
-    "QUAD_DAMP"
+    "QUAD_DAMP",
+    "BUF_IN",
+    "BUF_E",
+    "BUF_OUT",
+    "RF_MIX",
+    "MIX_I_RF",
+    "MIX_Q_RF",
+    "LO_I",
+    "LO_Q",
+    "LO_QB"
   ],
   "inter_module_rf_nets": [
     "LO_RX",
@@ -113,19 +122,17 @@
         "envelope": "a4550001-0001-4000-8000-000000000007"
       }
     },
-    "b107": {
-      "folder": "variant-b-10m7",
-      "stem": "dogtra-rx-b107",
-      "title": "dogtra-rx-b107 superhet 10.7 MHz",
-      "board_title": "B 10.7MHz superhet",
-      "root_uuid": "48d2ddf9-e1dd-4d75-b534-ef94d37bca5c",
+    "biq": {
+      "folder": "variant-b-iq",
+      "stem": "dogtra-rx-biq",
+      "title": "dogtra-rx-biq quadrature I/Q SDR",
+      "board_title": "B quadrature IQ SDR",
+      "root_uuid": "b1000000-0000-4000-8000-000000000000",
       "modules": [
         "header_power",
         "si5351_clock",
         "antenna_rf",
-        "mc3361_core",
-        "if_10m7",
-        "audio_superhet",
+        "rx_iq_sdr",
         "envelope"
       ],
       "module_origins": {
@@ -141,17 +148,9 @@
           62.0,
           75.5
         ],
-        "mc3361_core": [
-          41.5,
+        "rx_iq_sdr": [
+          37.5,
           42.0
-        ],
-        "if_10m7": [
-          30.5,
-          37.0
-        ],
-        "audio_superhet": [
-          35.5,
-          74.5
         ],
         "envelope": [
           15.5,
@@ -159,13 +158,11 @@
         ]
       },
       "sheet_uuids": {
-        "header_power": "b1070001-0001-4000-8000-000000000001",
-        "si5351_clock": "b1070001-0001-4000-8000-000000000002",
-        "antenna_rf": "b1070001-0001-4000-8000-000000000003",
-        "mc3361_core": "b1070001-0001-4000-8000-000000000004",
-        "if_10m7": "b1070001-0001-4000-8000-000000000005",
-        "audio_superhet": "b1070001-0001-4000-8000-000000000006",
-        "envelope": "b1070001-0001-4000-8000-000000000007"
+        "header_power": "biq00001-0001-4000-8000-000000000001",
+        "si5351_clock": "biq00001-0001-4000-8000-000000000002",
+        "antenna_rf": "biq00001-0001-4000-8000-000000000003",
+        "rx_iq_sdr": "biq00001-0001-4000-8000-000000000004",
+        "envelope": "biq00001-0001-4000-8000-000000000005"
       }
     }
   },
@@ -175,7 +172,7 @@
       "shared": true,
       "variants": [
         "a455",
-        "b107"
+        "biq"
       ],
       "sch_file": "modules/header_power.kicad_sch",
       "pcb_group": "mod_header_power",
@@ -232,7 +229,7 @@
       "shared": true,
       "variants": [
         "a455",
-        "b107"
+        "biq"
       ],
       "sch_file": "modules/si5351_clock.kicad_sch",
       "pcb_group": "mod_si5351_clock",
@@ -270,7 +267,7 @@
       "shared": true,
       "variants": [
         "a455",
-        "b107"
+        "biq"
       ],
       "sch_file": "modules/antenna_rf.kicad_sch",
       "pcb_group": "mod_antenna_rf",
@@ -325,7 +322,7 @@
       "shared": true,
       "variants": [
         "a455",
-        "b107"
+        "biq"
       ],
       "sch_file": "modules/envelope.kicad_sch",
       "pcb_group": "mod_envelope",
@@ -371,10 +368,9 @@
     },
     "mc3361_core": {
       "title": "MC3361 Superhet Core",
-      "shared": true,
+      "shared": false,
       "variants": [
-        "a455",
-        "b107"
+        "a455"
       ],
       "sch_file": "modules/mc3361_core.kicad_sch",
       "pcb_group": "mod_mc3361_core",
@@ -418,10 +414,9 @@
     },
     "audio_superhet": {
       "title": "Superhet Audio Conditioning",
-      "shared": true,
+      "shared": false,
       "variants": [
-        "a455",
-        "b107"
+        "a455"
       ],
       "sch_file": "modules/audio_superhet.kicad_sch",
       "pcb_group": "mod_audio_superhet",
@@ -498,29 +493,98 @@
         "QUAD"
       ]
     },
-    "if_10m7": {
-      "title": "10.7 MHz IF Filter and Quadrature Tank",
+    "rx_iq_sdr": {
+      "title": "Quadrature I/Q SDR Receiver",
       "shared": false,
       "variants": [
-        "b107"
+        "biq"
       ],
-      "sch_file": "variant-b-10m7/if_10m7.kicad_sch",
-      "pcb_group": "mod_if_10m7",
-      "pcb_def": "modules/pcb/if_10m7.json",
+      "sch_file": "variant-b-iq/rx_iq_sdr.kicad_sch",
+      "pcb_group": "mod_rx_iq_sdr",
+      "pcb_def": "modules/pcb/rx_iq_sdr.json",
       "refs": [
-        "FL801",
-        "FL802",
-        "R801",
-        "R802",
         "L801",
         "C801",
-        "C802"
+        "C802",
+        "C803",
+        "C804",
+        "C805",
+        "R801",
+        "R802",
+        "R803",
+        "R804",
+        "R805",
+        "Q801",
+        "U801",
+        "C806",
+        "C807",
+        "R809",
+        "R806",
+        "U802",
+        "C808",
+        "C810",
+        "C811",
+        "JP801",
+        "R810",
+        "R807",
+        "U803",
+        "C809",
+        "C812",
+        "C813",
+        "JP802",
+        "R811",
+        "R812",
+        "R813",
+        "C814",
+        "U805",
+        "C815",
+        "R828",
+        "R829",
+        "R830",
+        "U804",
+        "C826",
+        "C816",
+        "R814",
+        "C817",
+        "R815",
+        "R816",
+        "C818",
+        "R817",
+        "C819",
+        "R818",
+        "R819",
+        "C820",
+        "C821",
+        "R820",
+        "C822",
+        "R821",
+        "R822",
+        "C823",
+        "R823",
+        "C824",
+        "R824",
+        "R825",
+        "C825"
       ],
-      "internal_rf_nets": [],
+      "internal_rf_nets": [
+        "BUF_IN",
+        "BUF_E",
+        "BUF_OUT",
+        "RF_MIX",
+        "MIX_I_RF",
+        "MIX_Q_RF",
+        "LO_I",
+        "LO_Q",
+        "LO_QB"
+      ],
       "ports": [
-        "MIX_OUT",
-        "LIM_IN",
-        "QUAD"
+        "RX_IN",
+        "LO_RX",
+        "RX_MUTE",
+        "ENV_SRC",
+        "ADC_AUDIO",
+        "ADC_Q",
+        "ADC_SPARE"
       ]
     }
   }

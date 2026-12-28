@@ -5,7 +5,7 @@
   "shared": true,
   "variants": [
     "a455",
-    "b107"
+    "biq"
   ],
   "footprints": {
     "AE301": {

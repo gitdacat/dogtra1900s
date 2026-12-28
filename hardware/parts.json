@@ -131,6 +131,20 @@
         "manufacturer_datasheet": "docs/reference/part-specs/C7302-MC3361BPG-S16-R.pdf"
       }
     },
+    "C7864": {
+      "mpn": "SN74LVC74ADR",
+      "manufacturer": "Texas Instruments",
+      "spec": "Dual positive-edge-triggered D flip-flop with clear and preset, 1.65-3.6V, fmax >=150MHz @ 3.3V, SOIC-14 (D)",
+      "value": "SN74LVC74ADR",
+      "footprint": "Package_SO:SOIC-14_3.9x8.7mm_P1.27mm",
+      "datasheet": "C7864-SN74LVC74ADR.pdf",
+      "verified": true,
+      "sources": {
+        "lcsc": "https://www.lcsc.com/product-detail/C7864.html",
+        "jlcpcb": "https://jlcpcb.com/partdetail/C7864",
+        "manufacturer_datasheet": "docs/reference/part-specs/C7864-SN74LVC74ADR.pdf"
+      }
+    },
     "C10426": {
       "mpn": "SN74LVC1G3157DBVR",
       "manufacturer": "Texas Instruments",
@@ -537,6 +551,20 @@
         "manufacturer_datasheet": "docs/reference/part-specs/C295109-NLV32T-471J-EF.pdf"
       }
     },
+    "C398355": {
+      "mpn": "TLV9062IDR",
+      "manufacturer": "Texas Instruments",
+      "spec": "Dual 10MHz rail-to-rail I/O CMOS op-amp, 1.8-5.5V, 10nV/rtHz, 538uA/ch, SOIC-8 (D)",
+      "value": "TLV9062IDR",
+      "footprint": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+      "datasheet": "C398355-TLV9062IDR.pdf",
+      "verified": true,
+      "sources": {
+        "lcsc": "https://www.lcsc.com/product-detail/C398355.html",
+        "jlcpcb": "https://jlcpcb.com/partdetail/C398355",
+        "manufacturer_datasheet": "docs/reference/part-specs/C398355-TLV9062IDR.pdf"
+      }
+    },
     "C502010": {
       "mpn": "MLJ1608WR33JT000",
       "manufacturer": "TDK",
@@ -563,21 +591,6 @@
         "lcsc": "https://www.lcsc.com/product-detail/C504891.html",
         "jlcpcb": "https://jlcpcb.com/partdetail/C504891",
         "manufacturer_datasheet": "docs/reference/part-specs/C504891-SI5351A-B-GTR.pdf"
-      }
-    },
-    "C2921054": {
-      "mpn": "WI0603LD4R7KST-C-HF",
-      "manufacturer": "DDY",
-      "spec": "4.7uH +/-10% (7.9MHz test), Q typ 16, SRF typ 51MHz, 0.97R max DCR, 420mA, 1.80x1.25x1.10mm max wirewound 0603",
-      "value": "4.7uH",
-      "footprint": "Inductor_SMD:L_0603_1608Metric",
-      "datasheet": "C2921054-WI0603LD4R7KST-C-HF.pdf",
-      "verified": true,
-      "note": "LCSC and JLCPCB list WI0603LD4R7KST-C-HF 4.7uH +/-10% 0603. Datasheet pad width 1.02 mm exceeds L_0603_1608Metric 0.95 mm. No orderable tighter-tolerance 4.7uH 0603 with a matching land pattern was confirmed (#116).",
-      "sources": {
-        "lcsc": "https://www.lcsc.com/product-detail/C2921054.html",
-        "jlcpcb": "https://jlcpcb.com/partdetail/C2921054",
-        "manufacturer_datasheet": "docs/reference/part-specs/C2921054-WI0603LD4R7KST-C-HF.pdf"
       }
     },
     "C2991685": {
@@ -737,6 +750,11 @@
       "mpn": "SA612A",
       "reason": "Requires ~4.5V supply; capture boards are 3.3V."
     },
+    "C2921054": {
+      "mpn": "WI0603LD4R7KST-C-HF",
+      "reason": "+/-10% wirewound 0603 inductor whose 1.02 mm recommended pad width exceeds L_0603_1608Metric 0.95 mm; retired with 10.7 MHz Variant B (#116, #129).",
+      "issue": "#116"
+    },
     "C3193259": {
       "mpn": "GALI-21+",
       "reason": "Requires >=7V supply with bias resistor for 3.5V @ 40mA; incompatible with 3.3V rail and ESP32-C3 regulator budget.",
@@ -749,20 +767,17 @@
     },
     "C42392418": {
       "mpn": "HCCF3-10.700-F280IL03A5L",
-      "reason": "SMD-4P 3.5x3.1mm package does not match Variant B FL802 3-pin 7.0x3.0mm footprint.",
-      "for": "b107:FL802",
+      "reason": "SMD-4P 3.5x3.1mm package did not match retired 10.7 MHz Variant B FL802 3-pin 7.0x3.0mm footprint (#74, #129).",
       "issue": "#74"
     },
     "C51932972": {
       "mpn": "HCCF3-10.700-F280IL03A5L",
-      "reason": "Unresolved conflict: LCSC/JLCPCB tables say SMD-4P 3.5x3.1mm +/-330kHz while photos show 3-pin 7x3mm marked A5 and Chinese title says 7x3x1.5 280+/-50kHz 4P.",
-      "for": "b107:FL802",
+      "reason": "Unresolved conflict for retired 10.7 MHz Variant B FL802: LCSC/JLCPCB tables say SMD-4P 3.5x3.1mm +/-330kHz while photos show 3-pin 7x3mm marked A5 and Chinese title says 7x3x1.5 280+/-50kHz 4P (#74, #129).",
       "issue": "#74"
     },
     "C56588728": {
       "mpn": "unknown",
-      "reason": "Missing frequency and bandwidth specifications, zero stock, pre-order only, and no LCSC retail page.",
-      "for": "b107:FL802",
+      "reason": "Missing frequency and bandwidth specifications, zero stock, pre-order only, and no LCSC retail page (checked for retired 10.7 MHz Variant B FL802, #74, #129).",
       "issue": "#74"
     }
   }
