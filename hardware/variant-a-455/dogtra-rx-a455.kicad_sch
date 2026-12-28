@@ -180,11 +180,6 @@
 		(uuid "b1a6749e-f006-5541-9637-46e1fce583e7")
 	)
 	(wire
-		(pts (xy 81.28 172.72) (xy 88.9 172.72))
-		(stroke (width 0) (type default))
-		(uuid "02214c84-34e4-5624-9420-eeae64c50c08")
-	)
-	(wire
 		(pts (xy 182.88 157.48) (xy 190.5 157.48))
 		(stroke (width 0) (type default))
 		(uuid "87cb2b7b-1038-526e-a999-882b7d4e63ca")
@@ -789,25 +784,6 @@
 			)
 		)
 	)
-	(global_label "AUDIO_RAW"
-		(shape bidirectional)
-		(at 88.9 172.72 0)
-		(fields_autoplaced yes)
-		(effects
-			(font (size 1.27 1.27))
-			(justify left)
-		)
-		(uuid "949832e9-90b3-5e6a-9fd3-c7aa13d0c75b")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 88.9 172.72 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-	)
 	(global_label "AUDIO_FILT"
 		(shape bidirectional)
 		(at 190.5 157.48 0)
@@ -1347,14 +1323,6 @@
 				(justify right)
 			)
 			(uuid "ed9bdafe-ee71-585b-b5f2-6d82fd7d0819")
-		)
-		(pin "AUDIO_RAW" bidirectional
-			(at 81.28 172.72 0)
-			(effects
-				(font (size 1.27 1.27))
-				(justify right)
-			)
-			(uuid "0cd00fcc-3b75-5fff-b48f-1752103572b6")
 		)
 		(instances
 			(project "dogtra-rx-a455"

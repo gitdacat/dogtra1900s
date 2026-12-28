@@ -54,18 +54,19 @@ The fitted A filter HCCF2-455.000-LTCAUL has a 3-page product specification that
 | C116490 | MCP6001T-I/OT | MICROCHIP MCP6001T-I/OT | fitted A/B/C | [C116490-MCP6001T-I-OT.pdf](C116490-MCP6001T-I-OT.pdf) |
 | C124184 | 180pF | FH 0603CG181J500NT | fitted A | [fh-general-MLCC.pdf](fh-general-MLCC.pdf) |
 | C125363 | 7-50pF | muRata TZB4R500AB10R00 | superseded (out of stock; replaced by `C3273268`) | [C125363-TZB4R500AB10R00.pdf](C125363-TZB4R500AB10R00.pdf) |
-| C163508 | 1nF (C0G) | Samsung Electro-Mechanics CL10C102JB8NNNC | fitted A/B/C (`C311`; `C904` on C) | [samsung-CL-MLCC-catalog.pdf](samsung-CL-MLCC-catalog.pdf) |
-| C395005 | 1uH | FH CMP160808UE1R0MT | fitted C | [C395005-CMP160808UE1R0MT.pdf](C395005-CMP160808UE1R0MT.pdf) |
+| C163508 | 1nF C0G | Samsung Electro-Mechanics CL10C102JB8NNNC | fitted A/B (`C311`) | [samsung-CL-MLCC-catalog.pdf](samsung-CL-MLCC-catalog.pdf) |
+| C295109 | 470uH | TDK NLV32T-471J-EF | fitted A (`L701`) | [C295109-NLV32T-471J-EF.pdf](C295109-NLV32T-471J-EF.pdf) |
+| C395005 | 1uH | FH CMP160808UE1R0MT | blacklisted (retired with Variant C, `#112`) | [C395005-CMP160808UE1R0MT.pdf](C395005-CMP160808UE1R0MT.pdf) |
 | C502010 | 330nH | TDK MLJ1608WR33JT000 | fitted A/B/C (`L303`, `L304`) | [C502010-MLJ1608WR33JT000.pdf](C502010-MLJ1608WR33JT000.pdf) |
 | C504891 | SI5351A-B-GTR | SILICON LABS SI5351A-B-GTR | fitted A/B/C | [C504891-SI5351A-B-GTR.pdf](C504891-SI5351A-B-GTR.pdf) |
-| C724310 | 680uH | YJYCOIN YP0403-681M | fitted A | [C724310-YP0403-681M.pdf](C724310-YP0403-681M.pdf) |
+| C724310 | 680uH | YJYCOIN YP0403-681M | blacklisted (replaced by `C295109` on A `L701`, `#114`, `#128`) | [C724310-YP0403-681M.pdf](C724310-YP0403-681M.pdf) |
 | C2921054 | 4.7uH | DDY WI0603LD4R7KST-C-HF | fitted B | [C2921054-WI0603LD4R7KST-C-HF.pdf](C2921054-WI0603LD4R7KST-C-HF.pdf) |
 | C2991685 | 330pF | FH 0603CG331J101NT | fitted A/B/C (`C302`) | [fh-general-MLCC.pdf](fh-general-MLCC.pdf) |
 | C3193259 | GALI-21+ | Mini-Circuits GALI-21+ | rejected (3.3 V bias incompatible; replaced by `C20526`) | [C3193259-GALI-21+.pdf](C3193259-GALI-21+.pdf) |
 | C3273268 | 8-40pF | Knowles Voltronics JZ400HV | fitted A/B/C (`CV301`) | [C3273268-JZ400HV.pdf](C3273268-JZ400HV.pdf) |
 | C6585890 | wider 455 kHz filter LTC455BW | Transko LTC455BW | alternate | [C6585890-LTC455BW.pdf](C6585890-LTC455BW.pdf) |
 | C7501268 | ESP32-C3 3V3 | Megastar ZX-PZ2.54-1-12PZZ | fitted A/B/C | [C7501268-ZX-PZ2.54-1-12PZZ.pdf](C7501268-ZX-PZ2.54-1-12PZZ.pdf) |
-| C19186009 | CDBC455 DNP | HCI HCCD1-455.000-CDBC28L | DNP A | [C19186009-HCCD1-455.000-CDBC28L.pdf](C19186009-HCCD1-455.000-CDBC28L.pdf) |
+| C19186009 | CDBC455 DNP | HCI HCCD1-455.000-CDBC28L | blacklisted (dead DNP fallback `FL702` removed, `#111`, `#128`) | [C19186009-HCCD1-455.000-CDBC28L.pdf](C19186009-HCCD1-455.000-CDBC28L.pdf) |
 | C19191232 | HCCF3-10.7 180kHz | HCI HCCF3-10.700-LTCVS3L | fitted B | [C19191232-HCCF3-10.700-LTCVS3L.pdf](C19191232-HCCF3-10.700-LTCVS3L.pdf) |
 | C27985187 | 5V IN | Hong Cheng HC-PZ254-11.5L-1x2PZ | fitted A/B/C | [C27985187-HC-PZ254-11.5L-1x2PZ.pdf](C27985187-HC-PZ254-11.5L-1x2PZ.pdf) |
 | C42392417 | narrower 455 kHz 10 kHz filter | HCI HCCF2-455.000-LTWCDL | alternate | [C42392417-HCCF2-455.000-LTWCDL.pdf](C42392417-HCCF2-455.000-LTWCDL.pdf) |
@@ -94,7 +95,7 @@ LCSC catalog pages list bandwidth and insertion loss for these ordering codes. T
 | --- | --- |
 | `AE301` printed 27.195 MHz loop antenna | PCB copper feature. No purchased part and no manufacturer datasheet. |
 | `J301` wire-antenna pad | PCB through-hole pad + NPTH strain-relief hole. No purchased part and no manufacturer datasheet. |
-| `JP101`, `JP301`, `JP302`, `JP303`, `JP304`, `JP305`, `JP701` solder jumpers | PCB copper jumpers. No purchased part and no manufacturer datasheet. |
+| `JP101`, `JP301`–`JP305`, `JP401`, `JP501`, `JP502`, `JP701`–`JP706` solder jumpers | PCB copper jumpers. No purchased part and no manufacturer datasheet. |
 | DNP `FL802` 10.7 MHz 280 kHz, B | Listed LCSC `C42392418` is HCI `HCCF3-10.700-F280IL03A5L`, SMD-4P 3.5 × 3.1 mm. The `FL802` footprint is 3-pin 7.0 × 3.0 mm. `C51932972` stays blacklisted because listings of that same LCSC number disagree. JLCPCB `C56588728` is not a confirmed match: catalog package is SMD-3P 7x3 mm, with no frequency or bandwidth, stock 0, and no LCSC retail page. Matching LCSC number and matching public spec: missing. |
 
 Parts checked and rejected for the design (listed in [hardware/parts.md](../../../hardware/parts.md)) are not stored in this folder beyond superseded/rejected reference sheets already retained above.

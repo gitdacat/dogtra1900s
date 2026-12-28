@@ -2639,7 +2639,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "Value" "1nF"
+		(property "Value" "1nF C0G"
 			(at 355.6 44.45 0)
 			(show_name no)
 			(do_not_autoplace no)

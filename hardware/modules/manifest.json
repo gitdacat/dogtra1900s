@@ -16,6 +16,8 @@
     "RX_ANT",
     "RX_IN",
     "LO_RX",
+    "MC_OSC1",
+    "LO_ATT",
     "XTAL_A",
     "XTAL_B",
     "TX_TONE0",
@@ -35,7 +37,16 @@
     "LNA_IN",
     "LNA_E",
     "LNA_OUT",
-    "ENV_RF"
+    "ENV_RF",
+    "IF_BYP",
+    "FL701_GND",
+    "IF_TERM_IN",
+    "IF_TERM_OUT",
+    "QUAD_C2",
+    "QUAD_C3",
+    "QUAD_C4",
+    "QUAD_C5",
+    "QUAD_DAMP"
   ],
   "inter_module_rf_nets": [
     "LO_RX",
@@ -231,8 +242,6 @@
         "C201",
         "C202",
         "Y201",
-        "C203",
-        "C204",
         "U202",
         "C205",
         "R201",
@@ -335,7 +344,7 @@
         "C406",
         "R404",
         "C404",
-        "R405",
+        "JP401",
         "D401",
         "C401",
         "R401",
@@ -378,17 +387,22 @@
         "C504",
         "R501",
         "C505",
-        "R502",
+        "JP502",
+        "C508",
         "R503",
         "R504",
-        "C506",
         "R505",
         "R506",
+        "R508",
+        "R509",
         "C507",
-        "R507"
+        "JP501"
       ],
       "internal_rf_nets": [
-        "MC_OSC2"
+        "LO_ATT",
+        "MC_OSC1",
+        "MC_OSC2",
+        "IF_BYP"
       ],
       "ports": [
         "RX_IN",
@@ -448,20 +462,40 @@
       "pcb_def": "modules/pcb/if_455.json",
       "refs": [
         "FL701",
+        "JP701",
+        "C707",
         "R701",
+        "C708",
         "R702",
         "L701",
+        "C706",
         "C701",
+        "R703",
+        "JP702",
         "C702",
-        "FL702",
-        "JP701"
+        "JP703",
+        "C703",
+        "JP704",
+        "C704",
+        "JP705",
+        "C705",
+        "JP706",
+        "R704"
       ],
-      "internal_rf_nets": [],
+      "internal_rf_nets": [
+        "FL701_GND",
+        "IF_TERM_IN",
+        "IF_TERM_OUT",
+        "QUAD_C2",
+        "QUAD_C3",
+        "QUAD_C4",
+        "QUAD_C5",
+        "QUAD_DAMP"
+      ],
       "ports": [
         "MIX_OUT",
         "LIM_IN",
-        "QUAD",
-        "AUDIO_RAW"
+        "QUAD"
       ]
     },
     "if_10m7": {

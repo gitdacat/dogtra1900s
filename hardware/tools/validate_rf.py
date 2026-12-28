@@ -141,18 +141,37 @@ def audit_variant(manifest: dict[str, Any], vkey: str) -> list[str]:
         if any(p.IsOnLayer(f_paste_id) for p in j301.Pads()):
             errors.append(f"[{vkey}] J301 has F.Paste enabled")
 
-    # 3. F_Paste Gerber check for AE301, J301, and DNP crystal load caps C203/C204
+    jumpers = [
+        "JP101", "JP301", "JP302", "JP303", "JP304", "JP305", "JP401", "JP501", "JP502",
+    ]
+    if vkey == "a455":
+        jumpers.extend(["JP701", "JP702", "JP703", "JP704", "JP705", "JP706"])
+
+    for jref in jumpers:
+        jfp = board.FindFootprintByReference(jref)
+        if jfp is None:
+            errors.append(f"[{vkey}] Missing solder jumper {jref}")
+        elif any(p.IsOnLayer(f_paste_id) for p in jfp.Pads()):
+            errors.append(f"[{vkey}] Solder jumper {jref} still has F.Paste enabled")
+
+    # 3. F_Paste Gerber check for AE301, J301, removed C203/C204, and all solder jumpers
     paste_gtp = vdir / "fab" / f"{manifest['variants'][vkey]['stem']}-F_Paste.gtp"
     if not paste_gtp.exists():
         errors.append(f"[{vkey}] Missing F_Paste Gerber: {paste_gtp}")
     else:
         gtp_txt = paste_gtp.read_text(encoding="utf-8", errors="replace")
-        for ref in ("AE301", "J301", "C203", "C204"):
+        for ref in ("AE301", "J301", "C203", "C204", *jumpers):
             if f"%TO.C,{ref}*%" in gtp_txt:
                 errors.append(f"[{vkey}] {paste_gtp.name} contains stencil paste aperture for {ref}")
 
-    # 4. 3.3 V 2-stage envelope front-end (Q402 EF + R413 + Q401 CE + R411 bleed + C407 decoupling) + D401 doubler
-    for removed in ("U401", "L401", "U302", "C306", "C307", "C308", "L302", "R303", "R302"):
+    # 4. 3.3 V 2-stage envelope front-end + removed obsolete/DNP footprints
+    removed_refs = [
+        "U401", "L401", "U302", "C306", "C307", "C308", "L302", "R303", "R302",
+        "C203", "C204", "R405", "R502", "R507",
+    ]
+    if vkey == "a455":
+        removed_refs.append("FL702")
+    for removed in removed_refs:
         if board.FindFootprintByReference(removed) is not None:
             errors.append(f"[{vkey}] Obsolete footprint {removed} still present on board")
 
@@ -187,16 +206,20 @@ def audit_variant(manifest: dict[str, Any], vkey: str) -> list[str]:
             if ref == "R413" and fp.GetValue() != "150R":
                 errors.append(f"[{vkey}] R413 expected value '150R' for corner stability, got {fp.GetValue()!r}")
 
-    # 5. Si5351 crystal external load caps C203/C204 DNP (no F.Paste) and R201 TX damping 100R
-    for ref in ("C203", "C204"):
-        fp = board.FindFootprintByReference(ref)
-        if fp is None or not fp.IsDNP():
-            errors.append(f"[{vkey}] Crystal load capacitor {ref} must be marked DNP for 10 pF crystal Y201")
-        elif any(p.IsOnLayer(f_paste_id) for p in fp.Pads()):
-            errors.append(f"[{vkey}] DNP crystal load capacitor {ref} still has F.Paste enabled")
+    # 5. R201 TX damping 100R and Variant A L701 470uH NLV32 quadrature inductor
     r201 = board.FindFootprintByReference("R201")
     if r201 is None or r201.GetValue() != "100R":
         errors.append(f"[{vkey}] R201 expected value '100R', got {r201.GetValue() if r201 else None!r}")
+    if vkey == "a455":
+        l701 = board.FindFootprintByReference("L701")
+        if l701 is None:
+            errors.append("[a455] Missing quadrature tank inductor L701")
+        else:
+            if l701.GetValue() != "470uH":
+                errors.append(f"[a455] L701 expected value '470uH', got {l701.GetValue()!r}")
+            fpid_str = l701.GetFPIDAsString()
+            if fpid_str not in ("Inductor_SMD:L_TDK_NLV32_3.2x2.5mm", "L_TDK_NLV32_3.2x2.5mm"):
+                errors.append(f"[a455] L701 expected footprint L_TDK_NLV32_3.2x2.5mm, got {fpid_str!r}")
 
     # 6. Post-switch 1 nF C0G DC block C311 + 5th-order TX LPF pad nets & orthogonal L303/L304
     c311 = board.FindFootprintByReference("C311")
@@ -206,8 +229,8 @@ def audit_variant(manifest: dict[str, Any], vkey: str) -> list[str]:
         cnets = {p.GetNetname() for p in c311.Pads()}
         if cnets != {"ANT_SW", "ANT"}:
             errors.append(f"[{vkey}] C311 must bridge ANT_SW and ANT; got {cnets}")
-        if c311.GetValue() != "1nF":
-            errors.append(f"[{vkey}] C311 expected value '1nF' C0G, got {c311.GetValue()!r}")
+        if c311.GetValue() != "1nF C0G":
+            errors.append(f"[{vkey}] C311 expected value '1nF C0G', got {c311.GetValue()!r}")
 
     lpf_nets = {
         "C312": {"TX_SW", "GND"},
@@ -280,19 +303,16 @@ def audit_variant(manifest: dict[str, Any], vkey: str) -> list[str]:
                     errors.append(
                         f"[{vkey}] Fitted BOM row missing LCSC: {','.join(placed_refs)} ({row.get('Comment')})"
                     )
-        for ref in ("C203", "C204"):
-            if ref not in dnp_bom_refs:
-                errors.append(f"[{vkey}] {ref} must appear as DNP in {bom_path.name}")
-        for ref in ("J301", "JP301", "JP302", "JP303", "JP304", "JP305"):
+        for ref in ("C203", "C204", "AE301", "J301", *jumpers):
             if ref in all_bom_refs:
-                errors.append(f"[{vkey}] Bare-copper feature {ref} must be excluded from {bom_path.name}")
+                errors.append(f"[{vkey}] Bare-copper/removed feature {ref} must be excluded from {bom_path.name}")
 
     if not cpl_path.exists():
         errors.append(f"[{vkey}] Missing CPL CSV: {cpl_path}")
     else:
         with cpl_path.open(encoding="utf-8", newline="") as fh:
             cpl_refs = {row.get("Ref", row.get("Designator", "")).strip() for row in csv.DictReader(fh)}
-        for ref in ("C203", "C204", "AE301", "J301", "JP301", "JP302", "JP303", "JP304", "JP305"):
+        for ref in ("C203", "C204", "AE301", "J301", *jumpers):
             if ref in cpl_refs:
                 errors.append(f"[{vkey}] Non-placed/DNP reference {ref} must be absent from {cpl_path.name}")
 

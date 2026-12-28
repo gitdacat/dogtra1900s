@@ -503,15 +503,38 @@
       "mpn": "CL10C102JB8NNNC",
       "manufacturer": "Samsung Electro-Mechanics",
       "spec": "1nF +/-5% 50V C0G 0603 MLCC",
-      "value": "1nF",
+      "value": "1nF C0G",
       "footprint": "Capacitor_SMD:C_0603_1608Metric",
       "datasheet": "samsung-CL-MLCC-catalog.pdf",
       "verified": true,
-      "note": "Shares '1nF' value/comment with X7R capacitor C1588 (#113).",
+      "note": "Distinguished as '1nF C0G' from 1nF X7R capacitor C1588 (#113).",
       "sources": {
         "lcsc": "https://www.lcsc.com/product-detail/C163508.html",
         "jlcpcb": "https://jlcpcb.com/partdetail/C163508",
         "manufacturer_datasheet": "docs/reference/part-specs/samsung-CL-MLCC-catalog.pdf"
+      }
+    },
+    "C295109": {
+      "mpn": "NLV32T-471J-EF",
+      "manufacturer": "TDK",
+      "spec": "470uH +/-5% (796kHz test), Q >=20 min @ 796kHz (~25 typ @ 455kHz), SRF >=4MHz, 40R max DCR, 25mA, 1210/3225 molded wound ferrite inductor",
+      "value": "470uH",
+      "footprint": "Inductor_SMD:L_TDK_NLV32_3.2x2.5mm",
+      "datasheet": "C295109-NLV32T-471J-EF.pdf",
+      "verified": true,
+      "note": "Replaces +/-20% power inductor C724310 on Variant A L701 (#114, #128). Recommended land pattern (2.0 mm gap, 1.2x2.0 mm pads, 4.4 mm outer span) matches KiCad Inductor_SMD:L_TDK_NLV32_3.2x2.5mm exactly.",
+      "conflict": {
+        "sources": {
+          "lcsc": "Catalog description text says 'Magnetic Shielded Inductor'.",
+          "jlcpcb": "Catalog description text says 'Magnetic Shielded Inductor'.",
+          "manufacturer_datasheet": "TDK NLV32-EF datasheet (pp. 1, 6) specifies a non-magnetically-shielded resin-molded wound ferrite core."
+        },
+        "resolution": "Treat C295109 (NLV32T-471J-EF) as a non-magnetically-shielded resin-molded wound ferrite inductor per TDK datasheet. Acceptable for Variant A's 455 kHz quadrature tank with ground-plane return and clearance from 27 MHz RF nets."
+      },
+      "sources": {
+        "lcsc": "https://www.lcsc.com/product-detail/C295109.html",
+        "jlcpcb": "https://jlcpcb.com/partdetail/C295109",
+        "manufacturer_datasheet": "docs/reference/part-specs/C295109-NLV32T-471J-EF.pdf"
       }
     },
     "C502010": {
@@ -540,21 +563,6 @@
         "lcsc": "https://www.lcsc.com/product-detail/C504891.html",
         "jlcpcb": "https://jlcpcb.com/partdetail/C504891",
         "manufacturer_datasheet": "docs/reference/part-specs/C504891-SI5351A-B-GTR.pdf"
-      }
-    },
-    "C724310": {
-      "mpn": "YP0403-681M",
-      "manufacturer": "YJYCOIN",
-      "spec": "680uH +/-20% (100kHz test), 10.0R max DCR, 180mA, 4.5x4.0x3.2mm unshielded power inductor",
-      "value": "680uH",
-      "footprint": "dogtra:L_4.5x4.0mm",
-      "datasheet": "C724310-YP0403-681M.pdf",
-      "verified": true,
-      "note": "LCSC and JLCPCB list YP0403-681M 680uH +/-20% SMD 4.5x4mm. Datasheet land pattern F=4.5 mm disagrees with dogtra:L_4.5x4.0mm. No orderable 680uH replacement with a matching land pattern was confirmed (#114).",
-      "sources": {
-        "lcsc": "https://www.lcsc.com/product-detail/C724310.html",
-        "jlcpcb": "https://jlcpcb.com/partdetail/C724310",
-        "manufacturer_datasheet": "docs/reference/part-specs/C724310-YP0403-681M.pdf"
       }
     },
     "C2921054": {
@@ -614,22 +622,6 @@
         "lcsc": "https://www.lcsc.com/product-detail/C7501268.html",
         "jlcpcb": "https://jlcpcb.com/partdetail/C7501268",
         "manufacturer_datasheet": "docs/reference/part-specs/C7501268-ZX-PZ2.54-1-12PZZ.pdf"
-      }
-    },
-    "C19186009": {
-      "mpn": "HCCD1-455.000-CDBC28L",
-      "manufacturer": "HCI",
-      "spec": "455kHz +/-4kHz ceramic discriminator (DNP fallback on Variant A)",
-      "value": "CDBC455 DNP",
-      "footprint": "dogtra:CF_SMD_3P_6.2x6.0mm",
-      "datasheet": "C19186009-HCCD1-455.000-CDBC28L.pdf",
-      "datasheet_exact": false,
-      "verified": false,
-      "note": "LCSC and JLCPCB listings of C19186009 agree: HCCD1-455.000-CDBC28L, SMD-3P 6.2x6mm, 455kHz, 4kHz. Product photo shows three terminals in a triangular layout. Board footprint dogtra:CF_SMD_3P_6.2x6.0mm places three collinear pads and does not match that layout. No exact-part drawing names CDBC28L. Listed +/-4kHz bandwidth is narrower than 8.27kHz (#111, #15).",
-      "sources": {
-        "lcsc": "https://www.lcsc.com/product-detail/C19186009.html",
-        "jlcpcb": "https://jlcpcb.com/partdetail/C19186009",
-        "manufacturer_datasheet": "docs/reference/part-specs/C19186009-HCCD1-455.000-CDBC28L.pdf"
       }
     },
     "C19191232": {
@@ -730,6 +722,13 @@
       "reason": "Mixed or out-of-stock availability on LCSC.",
       "replaced_by": "C504891"
     },
+    "C724310": {
+      "mpn": "YP0403-681M",
+      "reason": "Unshielded +/-20% DC/DC power inductor shifts 455 kHz tank outside FL701 passband and datasheet land pattern F=4.5 mm disagrees with old dogtra:L_4.5x4.0mm (#114, #128).",
+      "for": "a455:L701",
+      "issue": "#114",
+      "replaced_by": "C295109"
+    },
     "C729172": {
       "mpn": "SA636",
       "reason": "Out of stock / discontinued."
@@ -742,6 +741,11 @@
       "mpn": "GALI-21+",
       "reason": "Requires >=7V supply with bias resistor for 3.5V @ 40mA; incompatible with 3.3V rail and ESP32-C3 regulator budget.",
       "replaced_by": "C20526"
+    },
+    "C19186009": {
+      "mpn": "HCCD1-455.000-CDBC28L",
+      "reason": "+/-4 kHz bandwidth fails >=8.27 kHz requirement, triangular 3-pin package disagreed with old collinear footprint, and dead DNP fallback FL702 was removed (#15, #111, #128).",
+      "issue": "#111"
     },
     "C42392418": {
       "mpn": "HCCF3-10.700-F280IL03A5L",
