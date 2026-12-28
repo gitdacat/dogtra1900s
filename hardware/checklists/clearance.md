@@ -1,6 +1,8 @@
-# Clearance checklist (4-layer, 1.6 mm, 1 oz outer, JLCPCB / PCBWay)
+# Clearance checklist (4-layer, 1.6 mm, 1 oz outer, JLCPCB primary / PCBWay backup)
 
 See [`INDEX.md`](INDEX.md) for completion order, scoring rules (`pass`/`fail` vs. `pass`/`fix`/`accept-risk`), shared notes, and skill pointers. Layout checks that enforce these targets are in [`drc-and-layout.md`](drc-and-layout.md).
+
+- **Vendor baseline:** JLCPCB (`JLC04161H-7628`) is the primary vendor and analysis baseline; PCBWay backup notes are retained so conservative shared floors keep backup ordering viable without layout rework.
 
 - Applies alongside component-specific footprint clearances. High-voltage creepage/clearance rules do not apply (low-voltage 3.3 V / 5 V board only).
 - Checks refer to modules and component roles, not board-specific reference labels. Superhet IF and quadrature tank nets (`MIX_OUT`, `LIM_IN`, `QUAD`, `MC_OSC2`) are **Variant A (`a455`) only**; quadrature LO, commutating mixer, and complex baseband I/Q nets (`BUF_IN`, `BUF_E`, `BUF_OUT`, `RF_MIX`, `MIX_I_RF`, `MIX_Q_RF`, `LO_I`, `LO_Q`, `LO_QB`, `MIX_IP`, `MIX_IN`, `MIX_QP`, `MIX_QN`, `IQ_I_OUT`, `IQ_Q_OUT`, `VREF_IQ`) are **Variant B (`biq`) only**.

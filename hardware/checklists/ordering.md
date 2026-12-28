@@ -1,6 +1,9 @@
-# Vendor order placement
+# Vendor order placement (JLCPCB primary / PCBWay backup)
 
 See [`INDEX.md`](INDEX.md) for completion order, scoring rules (`pass`/`fail` vs. `pass`/`fix`/`accept-risk`), shared notes, and skill pointers. Do not write a numeric assembled-board quantity into the hardware documentation.
+
+- **Primary vendor:** **JLCPCB** (`JLC04161H-7628` 4-layer 1.6 mm stackup, LCSC BOM + KiCad CPL).
+- **Backup vendor:** **PCBWay** (only if JLCPCB cannot fulfill the order; update `.kicad_pcb` stackup from `JLC04161H-7628` to PCBWay's regular 4-layer 1.6 mm 1 oz inner stackup, re-export `.gbrjob`, and prepare an MPN-based turnkey BOM before checkout).
 
 - [ ] **Live stock, pricing, and lead time (A, B)** — Check every fitted part across Variants A (`variant-a-455/`) and B (`variant-b-iq/`) before checkout, rechecking the 455 kHz ceramic filter, `470 µH` quadrature inductor, through-hole headers, antenna trimmer capacitor, ferrite beads on `+3V3_RF` and `+3V3_A`, and quadrature I/Q logic and op-amps against [`hardware/parts.md`](../parts.md) and `python3 hardware/tools/check_parts.py check --strict`.
   - **Why:** An out-of-stock fitted part stops the single order.

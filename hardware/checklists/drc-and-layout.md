@@ -31,8 +31,8 @@ See [`INDEX.md`](INDEX.md) for completion order, scoring rules (`pass`/`fail` vs
 - [ ] **Clearances and `.kicad_pro` rule minima (A, B)** — Meet the targets and KiCad Board Setup rule checks in [`clearance.md`](clearance.md).
   - **Why:** DRC minima looser than the fabrication floor will not catch a fab reject.
 - [ ] **Part-to-part SMD spacing (A, B)** — Check component spacing against fabricator guidance:
-  - **JLCPCB** ([Minimum Spacing Requirements for SMD Components](https://jlcpcb.com/help/article/minimum-spacing-for-smd-components)): live recommended minima include `0.15 mm` for 0201/0402 pairs, `0.18 mm` for 0603–0603, `0.5 mm` for SOP/SOIC–SOP/SOIC, and `1.0 mm` beside QFN.
-  - **PCBWay:** [Assembly capabilities](https://www.pcbway.com/assembly-capabilities.html) still publish no part-to-part clearance. A [PCBWay layout article](https://www.pcbway.com/blog/PCB_Design_Layout/12_PCB_Layout_Guidelines_for_Better_Component_Placement_2801c08b.html) cites `0.3 mm` between same-type SMT parts as a preliminary reference and states that it is not a manufacturing standard.
+  - **JLCPCB (primary)** ([Minimum Spacing Requirements for SMD Components](https://jlcpcb.com/help/article/minimum-spacing-for-smd-components)): live recommended minima include `0.15 mm` for 0201/0402 pairs, `0.18 mm` for 0603–0603, `0.5 mm` for SOP/SOIC–SOP/SOIC, and `1.0 mm` beside QFN.
+  - **PCBWay (backup):** [Assembly capabilities](https://www.pcbway.com/assembly-capabilities.html) still publish no part-to-part clearance. A [PCBWay layout article](https://www.pcbway.com/blog/PCB_Design_Layout/12_PCB_Layout_Guidelines_for_Better_Component_Placement_2801c08b.html) cites `0.3 mm` between same-type SMT parts as a preliminary reference and states that it is not a manufacturing standard.
   - **Why:** Parts placed too close together can tombstone, bridge, or block rework.
 - [ ] **IC ground-pad connectivity (A, B)** — Every IC ground pad connects to an inner ground plane with no open islands (check the current PCB and [`hardware/README.md`](../README.md)).
   - **Why:** An ungrounded IC will not run.

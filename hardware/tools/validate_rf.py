@@ -7,6 +7,7 @@ Subcommands:
                  envelope + doubler, TX LPF + orthogonal inductors + C0G DC
                  block, R201 TX damping, Variant A 455 kHz IF/quad tank,
                  Variant B quadrature I/Q SDR chain, split 4-layer keepouts,
+                 JLCPCB JLC04161H-7628 stackup in .kicad_pcb and .gbrjob,
                  and BOM/CPL consistency across variants.
   keepout-proof  Copy hardware/ into $TMPDIR and prove KiCad 10 native DRC
                  passes with 0 violations on unmodified boards AND flags
@@ -49,6 +50,182 @@ MODULES_DIR = HARDWARE_DIR / "modules"
 MANIFEST_PATH = MODULES_DIR / "manifest.json"
 KICAD_CLI = "kicad-cli"
 NGSPICE_BIN = "ngspice"
+
+# Primary vendor stackup: JLCPCB JLC04161H-7628 (4-layer, 1.6 mm, 1 oz outer / 0.5 oz inner).
+# Prepreg 7628 er = 4.4; 1.065 mm FR4 core er = 4.43.
+JLC04161H_7628_PCB_STACKUP: tuple[tuple[str, str, float, float | None], ...] = (
+    ("F.Cu", "copper", 0.035, None),
+    ("dielectric 1", "prepreg", 0.2104, 4.4),
+    ("In1.Cu", "copper", 0.0152, None),
+    ("dielectric 2", "core", 1.065, 4.43),
+    ("In2.Cu", "copper", 0.0152, None),
+    ("dielectric 3", "prepreg", 0.2104, 4.4),
+    ("B.Cu", "copper", 0.035, None),
+)
+JLC04161H_7628_GBRJOB_STACKUP: tuple[tuple[str, str, float], ...] = (
+    ("F.Cu", "Copper", 0.035),
+    ("F.Cu/GND", "Dielectric", 0.2104),
+    ("GND", "Copper", 0.0152),
+    ("GND/GND2", "Dielectric", 1.065),
+    ("GND2", "Copper", 0.0152),
+    ("GND2/B.Cu", "Dielectric", 0.2104),
+    ("B.Cu", "Copper", 0.035),
+)
+
+
+def _extract_balanced_sexp(text: str, start: int) -> list[Any]:
+    """Parse one balanced KiCad S-expression starting at text[start] == '('."""
+    if start < 0 or start >= len(text) or text[start] != "(":
+        raise ValueError(f"Expected '(' at index {start}")
+    stack: list[list[Any]] = []
+    i = start
+    n = len(text)
+    while i < n:
+        ch = text[i]
+        if ch.isspace():
+            i += 1
+        elif ch == "(":
+            node: list[Any] = []
+            if stack:
+                stack[-1].append(node)
+            stack.append(node)
+            i += 1
+        elif ch == ")":
+            completed = stack.pop()
+            i += 1
+            if not stack:
+                return completed
+        elif ch == '"':
+            j = i + 1
+            buf: list[str] = []
+            while j < n:
+                c = text[j]
+                if c == "\\" and j + 1 < n:
+                    buf.append(text[j + 1])
+                    j += 2
+                elif c == '"':
+                    break
+                else:
+                    buf.append(c)
+                    j += 1
+            if j >= n:
+                raise ValueError("Unterminated string literal in KiCad S-expression")
+            stack[-1].append("".join(buf))
+            i = j + 1
+        else:
+            j = i
+            while j < n and not text[j].isspace() and text[j] not in "()":
+                j += 1
+            stack[-1].append(text[i:j])
+            i = j
+    raise ValueError("Unbalanced parentheses in KiCad S-expression")
+
+
+def _check_jlc_stackup(vkey: str, pcb_path: Path, gbrjob_path: Path) -> list[str]:
+    """Verify .kicad_pcb (stackup ...) and fab/*-job.gbrjob match JLCPCB JLC04161H-7628."""
+    errors: list[str] = []
+    pcb_txt = pcb_path.read_text(encoding="utf-8")
+    setup_idx = pcb_txt.find("\t(setup\n")
+    if setup_idx < 0:
+        setup_idx = pcb_txt.find("(setup")
+    if setup_idx < 0:
+        errors.append(f"[{vkey}] Missing (setup ...) block in {pcb_path.name}")
+    else:
+        setup_sexp = _extract_balanced_sexp(pcb_txt, pcb_txt.find("(", setup_idx))
+        stackup_node = next(
+            (child for child in setup_sexp[1:] if isinstance(child, list) and child and child[0] == "stackup"),
+            None,
+        )
+        if stackup_node is None:
+            errors.append(f"[{vkey}] Missing (stackup ...) block in {pcb_path.name} (expected JLC04161H-7628)")
+        else:
+            cu_diel: list[dict[str, Any]] = []
+            for child in stackup_node[1:]:
+                if not (isinstance(child, list) and len(child) >= 2 and child[0] == "layer"):
+                    continue
+                props = {
+                    sub[0]: sub[1]
+                    for sub in child[2:]
+                    if isinstance(sub, list) and len(sub) >= 2 and isinstance(sub[0], str)
+                }
+                ltype = props.get("type")
+                if ltype in ("copper", "prepreg", "core"):
+                    cu_diel.append(
+                        {
+                            "name": child[1],
+                            "type": ltype,
+                            "thickness": float(props["thickness"]) if "thickness" in props else None,
+                            "epsilon_r": float(props["epsilon_r"]) if "epsilon_r" in props else None,
+                        }
+                    )
+            if len(cu_diel) != len(JLC04161H_7628_PCB_STACKUP):
+                errors.append(
+                    f"[{vkey}] {pcb_path.name} stackup expected {len(JLC04161H_7628_PCB_STACKUP)} copper/dielectric "
+                    f"layers, found {len(cu_diel)}"
+                )
+            else:
+                for got, (exp_name, exp_type, exp_th, exp_er) in zip(cu_diel, JLC04161H_7628_PCB_STACKUP):
+                    if got["name"] != exp_name or got["type"] != exp_type:
+                        errors.append(
+                            f"[{vkey}] {pcb_path.name} stackup layer mismatch: expected ({exp_name}, {exp_type}), "
+                            f"got ({got['name']}, {got['type']})"
+                        )
+                    if got["thickness"] is None or abs(got["thickness"] - exp_th) > 1e-4:
+                        errors.append(
+                            f"[{vkey}] {pcb_path.name} stackup {exp_name} thickness expected {exp_th} mm, "
+                            f"got {got['thickness']}"
+                        )
+                    if exp_er is not None and (got["epsilon_r"] is None or abs(got["epsilon_r"] - exp_er) > 1e-3):
+                        errors.append(
+                            f"[{vkey}] {pcb_path.name} stackup {exp_name} epsilon_r expected {exp_er}, "
+                            f"got {got['epsilon_r']}"
+                        )
+
+    if not gbrjob_path.exists():
+        errors.append(f"[{vkey}] Missing Gerber job file: {gbrjob_path}")
+        return errors
+
+    gbr = json.loads(gbrjob_path.read_text(encoding="utf-8"))
+    gs = gbr.get("GeneralSpecs", {})
+    if gs.get("LayerNumber") != 4:
+        errors.append(f"[{vkey}] {gbrjob_path.name} LayerNumber expected 4, got {gs.get('LayerNumber')!r}")
+    bth = gs.get("BoardThickness")
+    if bth is None or abs(float(bth) - 1.6) > 0.01:
+        errors.append(f"[{vkey}] {gbrjob_path.name} BoardThickness expected 1.6 mm, got {bth!r}")
+    if gs.get("ImpedanceControlled"):
+        errors.append(
+            f"[{vkey}] {gbrjob_path.name} sets ImpedanceControlled=true; keep dielectric_constraints=no "
+            "for standard JLCPCB JLC04161H-7628 / Economic PCBA"
+        )
+
+    mat = [
+        entry for entry in gbr.get("MaterialStackup", [])
+        if entry.get("Type") in ("Copper", "Dielectric")
+    ]
+    if len(mat) != len(JLC04161H_7628_GBRJOB_STACKUP):
+        errors.append(
+            f"[{vkey}] {gbrjob_path.name} MaterialStackup expected {len(JLC04161H_7628_GBRJOB_STACKUP)} "
+            f"Copper/Dielectric entries, found {len(mat)}"
+        )
+    else:
+        for got, (exp_name, exp_type, exp_th) in zip(mat, JLC04161H_7628_GBRJOB_STACKUP):
+            if got.get("Name") != exp_name or got.get("Type") != exp_type:
+                errors.append(
+                    f"[{vkey}] {gbrjob_path.name} MaterialStackup entry mismatch: expected ({exp_name}, {exp_type}), "
+                    f"got ({got.get('Name')}, {got.get('Type')})"
+                )
+            th = got.get("Thickness")
+            if th is None or abs(float(th) - exp_th) > 1e-4:
+                errors.append(
+                    f"[{vkey}] {gbrjob_path.name} MaterialStackup {exp_name} Thickness expected {exp_th} mm, got {th!r}"
+                )
+            if "DielectricConstant" in got:
+                errors.append(
+                    f"[{vkey}] {gbrjob_path.name} MaterialStackup {exp_name} unexpectedly includes "
+                    f"DielectricConstant={got['DielectricConstant']!r}; .gbrjob should carry thicknesses only "
+                    "(dielectric_constraints=no)"
+                )
+    return errors
 
 
 def _require_pcbnew():
@@ -438,6 +615,10 @@ def audit_variant(manifest: dict[str, Any], vkey: str) -> list[str]:
                         f"{ref}.{pad.GetNumber()}: cu_gap={cu_gap:+.4f} mm, drill_gap={drill_gap:+.4f} mm"
                     )
 
+    # 11. Primary JLCPCB JLC04161H-7628 stackup in .kicad_pcb and fab/*-job.gbrjob (#17)
+    gbrjob_path = vdir / "fab" / f"{manifest['variants'][vkey]['stem']}-job.gbrjob"
+    errors.extend(_check_jlc_stackup(vkey, pcb_path, gbrjob_path))
+
     return errors
 
 
@@ -455,7 +636,8 @@ def cmd_audit(manifest: dict[str, Any], vkeys: list[str]) -> int:
         return 1
     print(
         f"AUDIT PASS: {', '.join(vkeys)} verified (loop, tuning/quad banks, paste, J301, 2-stage 3.3 V env/doubler, "
-        "R201=100R, orthogonal TX LPF + 1 nF C0G DC block, split 4-layer keepouts, SMD pad-to-via clearance, BOM/CPL)."
+        "R201=100R, orthogonal TX LPF + 1 nF C0G DC block, split 4-layer keepouts, SMD pad-to-via clearance, "
+        "JLC04161H-7628 stackup, BOM/CPL)."
     )
     return 0
 

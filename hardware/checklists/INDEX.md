@@ -52,5 +52,5 @@ When modifying any hardware area below, re-run the matching checklist sections a
 - [`.agents/skills/datasheets/SKILL.md`](../../.agents/skills/datasheets/SKILL.md) — pin and limit data from stored PDFs
 - [`.agents/skills/spice/SKILL.md`](../../.agents/skills/spice/SKILL.md) — analog subcircuit checks when ngspice is available
 - [`.agents/skills/emc/SKILL.md`](../../.agents/skills/emc/SKILL.md) — decoupling, return path, and clock/RF layout screening
-- [`.agents/skills/jlcpcb/SKILL.md`](../../.agents/skills/jlcpcb/SKILL.md) and [`.agents/skills/pcbway/SKILL.md`](../../.agents/skills/pcbway/SKILL.md) — fabricator capability and file format
+- [`.agents/skills/jlcpcb/SKILL.md`](../../.agents/skills/jlcpcb/SKILL.md) (primary) and [`.agents/skills/pcbway/SKILL.md`](../../.agents/skills/pcbway/SKILL.md) (backup) — fabricator capability and file format
 - [`.agents/skills/jlc-production-review/SKILL.md`](../../.agents/skills/jlc-production-review/SKILL.md) — BOM/CPL consistency

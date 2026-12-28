@@ -29,7 +29,7 @@ These constraints override conflicting instructions later in this file.
 - Datasheets already live in `docs/reference/part-specs/`. Use those PDFs before downloading another copy.
 - Part selection, LCSC numbers, and availability notes live in `hardware/parts.md`. A substitute must match the footprint.
 - RF, LO, crystal, antenna, and IF traces stay deliberately routed and locked. Use the autorouter only on remaining unlocked nets.
-- Keep `In1.Cu` as `GND` and `In2.Cu` as `GND2` solid ground planes.
+- Keep `In1.Cu` as `GND` and `In2.Cu` as `GND2` solid ground planes on the pinned primary JLCPCB `JLC04161H-7628` stackup (`0.035 / 0.2104 / 0.0152 / 1.065 / 0.0152 / 0.2104 / 0.035 mm`; `.kicad_pcb` `εr = 4.4 / 4.43`; `.gbrjob` thicknesses only); use JLCPCB numbers as the analysis baseline (PCBWay is backup).
 - DigiKey, Mouser, and element14 skills are not installed here. Use LCSC and the local datasheets.
 - Do not place orders, upload files, send messages to a fabricator, or write a numeric assembled-board quantity.
 - Firmware is out of scope.
