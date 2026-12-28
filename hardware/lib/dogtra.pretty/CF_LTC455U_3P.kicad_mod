@@ -52,8 +52,8 @@
 	(attr smd)
 	(duplicate_pad_numbers_are_jumpers no)
 	(fp_rect
-		(start -3.3 -3.85)
-		(end 3.3 3.85)
+		(start -3.45 -3.85)
+		(end 3.45 3.85)
 		(stroke
 			(width 0.05)
 			(type solid)
@@ -94,8 +94,8 @@
 		(uuid "6d53b3b1-0e66-4e5a-99d5-2afacc56b511")
 	)
 	(fp_line
-		(start -0.9 -3.35)
-		(end 0.9 -3.35)
+		(start -1.45 -3.35)
+		(end 1.45 -3.35)
 		(stroke
 			(width 0.12)
 			(type solid)
@@ -115,20 +115,20 @@
 		(uuid "6d53b3b1-0e66-4e5a-99d5-2afacc56b515")
 	)
 	(pad "1" smd rect
-		(at -2 -2.75)
-		(size 1.5 2)
+		(at -2.5 -2.75)
+		(size 1.4 2)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(uuid "cee171c4-c127-44b3-8d50-eb1eae3ff537")
 	)
 	(pad "2" smd rect
-		(at 2 -2.75)
-		(size 1.5 2)
+		(at 2.5 -2.75)
+		(size 1.4 2)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(uuid "94f30ea0-60e2-48e5-92fa-30f16a595156")
 	)
 	(pad "3" smd rect
 		(at 0 2.75)
-		(size 1.8 2)
+		(size 1.6 2)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(uuid "6aea4585-cba0-4d6a-a825-05df8ba1d303")
 	)
