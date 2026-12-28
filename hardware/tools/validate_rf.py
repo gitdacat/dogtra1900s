@@ -2,21 +2,32 @@
 """Reusable non-mutating RF/PCB/SPICE regression validator for Dogtra 1900S boards.
 
 Subcommands:
-  audit          Check loop return/rounding, tuning span, paste exclusion, J301
-                 strain relief, 3.3 V 2-stage envelope + doubler, DNP crystal
-                 caps, TX LPF + orthogonal inductors + C0G DC block, R201 TX
-                 damping, Variant C RF buffer, split 4-layer keepouts, and
-                 BOM/CPL consistency across variants.
+  audit          Check loop return/rounding, antenna & 455 kHz quad tuning
+                 spans, paste exclusion, J301 strain relief, 3.3 V 2-stage
+                 envelope + doubler, TX LPF + orthogonal inductors + C0G DC
+                 block, R201 TX damping, Variant A 455 kHz IF/quad tank,
+                 Variant B quadrature I/Q SDR chain, split 4-layer keepouts,
+                 and BOM/CPL consistency across variants.
   keepout-proof  Copy hardware/ into $TMPDIR and prove KiCad 10 native DRC
                  passes with 0 violations on unmodified boards AND flags
                  synthetic rogue tracks on both F.Cu and B.Cu inside the loop
                  keepout.
-  spice          Run ngspice batch simulations verifying the 3.3 V Q402+Q401
-                 envelope front-end (455 kHz, 10.7 MHz, 27.195 MHz, Zin, and
-                 unconditional stability), the 5th-order ~35 MHz TX LPF + 1 nF
-                 C0G DC block + TX_EN sequencing transient, and Variant C's
-                 Q901 unilateral RF isolation buffer.
-  all            Run audit, keepout-proof, and spice in sequence.
+  spice          Run ngspice batch simulations verifying:
+                   1) Shared 5th-order ~35 MHz TX LPF + 1 nF C0G DC block +
+                      R201=100R + TX_EN sequencing + 3.3 V Q402+Q401 envelope
+                      (A=455 kHz, B=27.195 MHz, Zin, 27 C & 70 C stability),
+                   2) Variant A (a455) AC-coupled FL701 1.5 kOhm termination +
+                      0 uA DC pull, JP502+C508 bypass, 470 uH quadrature tank
+                      (default & JP706 wide damping), and audio_superhet LPF,
+                   3) Variant B (biq) 27.195 MHz LC preselector + Q801 RF
+                      buffer (forward gain & reverse LO isolation), TLV9062
+                      baseband I/Q diff amp + anti-alias LPF, and full
+                      transient 27.195 MHz RF + 27.190 MHz 0/90 deg I/Q mixer,
+                      JP801/JP802 150R attenuator step, and ADC overdrive clamp.
+  budgets        Verify 3.3 V RX/TX power budgets (external ESP32-C3 header &
+                 500 mA ME6211 LDO fallback) and 10 m TX (17 dBuV/m Peak) &
+                 RX (22 dBuV/m Peak) link-budget margins for Variants A and B.
+  all            Run audit, keepout-proof, spice, and budgets in sequence.
 """
 
 from __future__ import annotations
@@ -24,6 +35,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import math
 import re
 import shutil
 import subprocess
@@ -100,6 +112,58 @@ def _check_tuning_bank_coverage() -> list[str]:
             f"Tuning bank has gap between jumper steps (max_step={max_step:.1f} pF, trim_span={trim_max - trim_min:.1f} pF)"
         )
     return errors
+
+
+def _check_quad_tank_coverage() -> tuple[list[str], dict[str, float]]:
+    """Verify Variant A C701 + JP702..JP705 (68/22/33/47 pF) + 12 pF stray cover L701=470 uH +/-5% and +/-15% with <=14 pF step."""
+    f0_hz = 455.0e3
+    l_nom_h = 470.0e-6
+    c_fixed_pf = 180.0
+    c_stray_pf = 12.0
+    switched_pf = [68.0, 22.0, 33.0, 47.0]
+    combos_pf = sorted(
+        {
+            c_fixed_pf + c_stray_pf + sum(v for i, v in enumerate(switched_pf) if mask & (1 << i))
+            for mask in range(1 << len(switched_pf))
+        }
+    )
+
+    def _c_req_pf(l_h: float) -> float:
+        return 1.0e12 / (((2.0 * math.pi * f0_hz) ** 2) * l_h)
+
+    c_lo_5 = _c_req_pf(l_nom_h * 1.05)
+    c_hi_5 = _c_req_pf(l_nom_h * 0.95)
+    c_lo_15 = _c_req_pf(l_nom_h * 1.15)
+    c_hi_15 = _c_req_pf(l_nom_h * 0.85)
+
+    # Check step granularity across all combinations bracketing the +/-15% inductance window
+    bracket = [c for c in combos_pf if (c_lo_15 - 15.0) <= c <= (c_hi_15 + 15.0)]
+    max_step_15 = max(bracket[i + 1] - bracket[i] for i in range(len(bracket) - 1))
+
+    errors: list[str] = []
+    if combos_pf[0] > c_lo_5 or combos_pf[-1] < c_hi_5:
+        errors.append(
+            f"[a455] Quad tank cap bank [{combos_pf[0]:.1f}, {combos_pf[-1]:.1f}] pF misses L701 +/-5% [{c_lo_5:.1f}, {c_hi_5:.1f}] pF"
+        )
+    if combos_pf[0] > c_lo_15 or combos_pf[-1] < c_hi_15:
+        errors.append(
+            f"[a455] Quad tank cap bank [{combos_pf[0]:.1f}, {combos_pf[-1]:.1f}] pF misses L701 +/-15% [{c_lo_15:.1f}, {c_hi_15:.1f}] pF"
+        )
+    if max_step_15 > 14.0:
+        errors.append(
+            f"[a455] Quad tank cap bank step {max_step_15:.1f} pF exceeds 14.0 pF limit across +/-15% window"
+        )
+    stats = {
+        "c_min_pf": combos_pf[0],
+        "c_def_pf": c_fixed_pf + 68.0 + c_stray_pf,
+        "c_max_pf": combos_pf[-1],
+        "c_lo_5_pf": c_lo_5,
+        "c_hi_5_pf": c_hi_5,
+        "c_lo_15_pf": c_lo_15,
+        "c_hi_15_pf": c_hi_15,
+        "max_step_pf": max_step_15,
+    }
+    return errors, stats
 
 
 def _zone_layer_ids(zone) -> set[int]:
@@ -315,7 +379,7 @@ def audit_variant(manifest: dict[str, Any], vkey: str) -> list[str]:
                 f"[{vkey}] 'loop_keepout_planes_back' must set no_tracks=True, no_vias=True, and no_zone_fills=True"
             )
 
-    # 9. BOM & CPL checks: fitted LCSC coverage, C203/C204 DNP in BOM & absent from CPL, bare copper excluded
+    # 9. BOM & CPL checks: fitted LCSC coverage, removed C203/C204 and bare-copper features excluded from BOM/CPL
     if not bom_path.exists():
         errors.append(f"[{vkey}] Missing BOM CSV: {bom_path}")
     else:
@@ -352,11 +416,36 @@ def audit_variant(manifest: dict[str, Any], vkey: str) -> list[str]:
             if ref in cpl_refs:
                 errors.append(f"[{vkey}] Non-placed/DNP reference {ref} must be absent from {cpl_path.name}")
 
+    # 10. Exact-polygon SMD pad-to-via clearance (#96): reject copper overlaps or tight mask-to-drill dams
+    vias = [t for t in board.GetTracks() if isinstance(t, pcbnew.PCB_VIA)]
+    for fp in board.GetFootprints():
+        ref = fp.GetReference()
+        for pad in fp.Pads():
+            if pad.GetAttribute() != pcbnew.PAD_ATTRIB_SMD or not pad.IsOnLayer(pcbnew.F_Cu):
+                continue
+            poly = pad.GetEffectivePolygon(pcbnew.F_Cu)
+            px, py = pcbnew.ToMM(pad.GetPosition().x), pcbnew.ToMM(pad.GetPosition().y)
+            for via in vias:
+                vx, vy = pcbnew.ToMM(via.GetPosition().x), pcbnew.ToMM(via.GetPosition().y)
+                if abs(vx - px) > 3.0 or abs(vy - py) > 3.0:
+                    continue
+                dist_mm = pcbnew.ToMM(poly.Distance(via.GetPosition()))
+                cu_gap = dist_mm - (pcbnew.ToMM(via.GetWidth(pcbnew.F_Cu)) / 2.0)
+                drill_gap = dist_mm - (pcbnew.ToMM(via.GetDrillValue()) / 2.0)
+                if cu_gap < 0.05 or drill_gap < 0.20:
+                    errors.append(
+                        f"[{vkey}] Tight/overlapping via ({via.GetNetname()} @ {vx:.2f},{vy:.2f}) near SMD pad "
+                        f"{ref}.{pad.GetNumber()}: cu_gap={cu_gap:+.4f} mm, drill_gap={drill_gap:+.4f} mm"
+                    )
+
     return errors
 
 
 def cmd_audit(manifest: dict[str, Any], vkeys: list[str]) -> int:
     errors = _check_tuning_bank_coverage()
+    if "a455" in vkeys:
+        qt_errors, _ = _check_quad_tank_coverage()
+        errors.extend(qt_errors)
     for vkey in vkeys:
         errors.extend(audit_variant(manifest, vkey))
     if errors:
@@ -365,8 +454,8 @@ def cmd_audit(manifest: dict[str, Any], vkeys: list[str]) -> int:
         print(f"AUDIT FAILED: {len(errors)} issue(s).", file=sys.stderr)
         return 1
     print(
-        f"AUDIT PASS: {', '.join(vkeys)} verified (loop, tuning bank, paste, J301, 2-stage 3.3 V env/doubler, "
-        "R201=100R, orthogonal TX LPF + 1 nF C0G DC block, split 4-layer keepouts, BOM/CPL)."
+        f"AUDIT PASS: {', '.join(vkeys)} verified (loop, tuning/quad banks, paste, J301, 2-stage 3.3 V env/doubler, "
+        "R201=100R, orthogonal TX LPF + 1 nF C0G DC block, split 4-layer keepouts, SMD pad-to-via clearance, BOM/CPL)."
     )
     return 0
 
@@ -449,10 +538,9 @@ def cmd_keepout_proof(manifest: dict[str, Any], vkeys: list[str]) -> int:
 
 
 SPICE_DECK = """\
-* Dogtra 1900S regression SPICE verification
+* Dogtra 1900S shared RF/TX/envelope regression SPICE deck
 * Covers: 5th-order TX LPF + 1 nF C0G DC block + R201=100R + TX_EN sequencing,
-*         2-stage 3.3 V Q402+Q401 envelope across A (455k), B (10.7M), C (27.2M) + Zin stability,
-*         and Variant C Q901 unilateral RF isolation buffer.
+*         and 2-stage 3.3 V Q402+Q401 envelope across A (455 kHz) & B (27.195 MHz, C804=1nF C0G) + Zin stability.
 .model Q3904 NPN(IS=6.734f XTI=3 EG=1.11 VAF=74.03 BF=200 NE=1.259 ISE=6.734f
 + IKF=66.78m XTB=1.5 BR=.7371 NC=2 ISC=0 IKR=0 RC=1 CJC=3.638p MJC=.3085
 + VJC=.75 FC=.5 CJE=4.493p MJE=.2593 VJE=.75 TR=239.5n TF=301.2p ITF=.4
@@ -574,68 +662,22 @@ R403 adc_env 0 20k
 C402 adc_env 0 10n
 .ends
 
-* 2a-2c. Variant A (455 kHz), B (10.7 MHz), C (27.195 MHz, C904=1nF) at 30 mVpk open-circuit
+* 2a-2b. Variant A (455 kHz, C507=10nF) and Variant B (27.195 MHz, C804=1nF C0G) at 30 mVpk open-circuit
 Va va0 0 SIN(0 30m 455k)
 Ra va0 va1 1k
 C507a va1 va_src 10n
 XenvA va_src adc_a vcc ENV_STAGE
 
-Vb vb0 0 SIN(0 30m 10.7Meg)
-Rb vb0 vb1 330
-C507b vb1 vb_src 10n
+Vb vb0 0 SIN(0 30m 27.195Meg)
+Rb vb0 vb1 50
+C804b vb1 vb_src 1n
 XenvB vb_src adc_b vcc ENV_STAGE
 
-Vc vc0 0 SIN(0 30m 27.195Meg)
-Rc vc0 vc1 50
-C904c vc1 vc_src 1n
-XenvC vc_src adc_c vcc ENV_STAGE
-
-* 2d. AC input impedance and stability of ENV_STAGE (nominal & worst-case hot/low-VCC/BF=300)
+* 2c. AC input impedance and stability of ENV_STAGE (nominal & worst-case hot/low-VCC/BF=300)
 Izin 0 zin_src DC 0 AC 1
 XenvZ zin_src adc_z vcc ENV_STAGE
 Izin_hi 0 zin_hi DC 0 AC 1
 XenvZ_hi zin_hi adc_zhi vcc_lo ENV_STAGE_HI
-
-* 3. Variant C Q901 unilateral RF isolation buffer (forward RX_IN->MIX_RF & reverse LO_RX->RX_IN)
-Vrf_fwd fwd_rx 0 DC 0 AC 1
-C902f fwd_rx fwd_bi 47p
-R905f vcc fwd_bi 20k
-R906f fwd_bi 0 10k
-Q901f fwd_bo fwd_bi fwd_be Q3904
-R907f vcc fwd_bo 330
-R908f fwd_be 0 100
-C905f fwd_bo fwd_mrf 1n
-R903f fwd_mrf fwd_ms 1k
-R904f fwd_ms fwd_mlo 1k
-R901f fwd_mlo 0 1k
-D901f fwd_ms fwd_aud DBAT54
-C903f fwd_aud 0 1n
-R902f fwd_aud 0 10k
-
-Vlo_rev rev_lo 0 DC 0 AC 1
-R901r rev_lo rev_mlo 1k
-R904r rev_mlo rev_ms 1k
-D901r rev_ms rev_aud DBAT54
-C903r rev_aud 0 1n
-R902r rev_aud 0 10k
-R903r rev_ms rev_mrf 1k
-C905r rev_mrf rev_bo 1n
-R907r vcc rev_bo 330
-Q901r rev_bo rev_bi rev_be Q3904
-R908r rev_be 0 100
-R905r vcc rev_bi 20k
-R906r rev_bi 0 10k
-C902r rev_bi rev_rx 47p
-Rant_r rev_rx 0 50
-
-R901u rev_lo u_mlo 1k
-R904u u_mlo u_ms 1k
-D901u u_ms u_aud DBAT54
-C903u u_aud 0 1n
-R902u u_aud 0 10k
-R903u u_ms u_mrf 1k
-C902u u_mrf u_rx 47p
-Rant_u u_rx 0 50
 
 .control
 ac dec 40 100k 300Meg
@@ -643,13 +685,9 @@ let s21 = vdb(ac_out) + 6.0206
 meas ac il_27m find s21 at=27.195Meg
 meas ac att_81m find s21 at=81.585Meg
 meas ac zin_455k find vm(zin_src) at=455k
-meas ac zin_10m7 find vm(zin_src) at=10.7Meg
 meas ac zin_27m find vm(zin_src) at=27.195Meg
 let re_z = real(v(zin_src))
 meas ac min_re_zin min re_z from=100k to=300Meg
-meas ac q901_fwd_db find vdb(fwd_mrf) at=27.195Meg
-meas ac q901_rev_db find vdb(rev_rx) at=27.195Meg
-meas ac unbuf_rev_db find vdb(u_rx) at=27.195Meg
 
 set temp = 70
 ac dec 40 100k 300Meg
@@ -669,38 +707,419 @@ meas tran seq_ant_min min v(ants_sw) from=0.9u to=5u
 
 tran 2n 150u 0
 meas tran env_455k avg v(adc_a) from=120u to=150u
-meas tran env_10m7 avg v(adc_b) from=120u to=150u
-meas tran env_27m avg v(adc_c) from=120u to=150u
+meas tran env_27m avg v(adc_b) from=120u to=150u
+.endc
+.end
+"""
+
+SPICE_DECK_A = """\
+* Variant A (a455) 455 kHz superhet SPICE verification
+* Covers: AC-coupled FL701 10k||1.8k termination + 0 uA DC pull, JP502+C508 bypass,
+*         455 kHz L701=470uH quadrature tank (default & JP706 wide), and audio_superhet LPF.
+.model DCLAMP D(IS=1e-15 N=0.02)
+
+.subckt MCP6001_OP inp inn out vdd vss
+Evm vmid 0 VALUE = {0.5*(v(vdd)+v(vss))}
+G1 vmid int inp inn 1m
+Rp1 int vmid 100Meg
+Cp1 int vmid 159.15p
+Dhi int vdd DCLAMP
+Dlo vss int DCLAMP
+Bout out_i 0 V = min(v(vdd), max(v(vss), v(int)))
+Rout out_i out 25
+.ends
+
+Vcc_a vcc_a 0 DC 3.3
+
+* 1. AC-coupled 10k FL701 termination (MIX_OUT: 1.8k || 10k; LIM_IN: 1.8k || 10k || C507+ENV 10.5k)
+Vpin3 vpin3 0 DC 2.0
+Rmc3 vpin3 mix_z 1.8k
+Vdc_p3 mix_z mix_zc 0
+C707 mix_zc if_tin 100n
+R701 if_tin 0 10k
+Izterm 0 mix_z DC 0 AC 1
+
+Vpin5 vpin5 0 DC 1.4
+Rmc5 vpin5 lim_z 1.8k
+Vdc_p5 lim_z lim_zc 0
+C708 lim_zc if_tout 100n
+R702 if_tout 0 10k
+C507z lim_z env_tap 10n
+Renv_z env_tap 0 10.5k
+Izlim 0 lim_z DC 0 AC 1
+
+* 2. AC-coupled JP502 + C508=100nF IF bypass between pin 3 (2.0 V) and pin 5 (1.4 V)
+Vbyp_s byp_s 0 DC 2.0 AC 1
+Rmc3_b byp_s mix_byp 1.8k
+C707b mix_byp tin_b 100n
+R701b tin_b 0 10k
+Rjp502 mix_byp if_byp 0.05
+Vdc_byp if_byp if_byp_c 0
+C508 if_byp_c lim_byp 100n
+Vbyp_dc5 vdc5_b 0 DC 1.4
+Rmc5_b lim_byp vdc5_b 1.8k
+C708b lim_byp tout_b 100n
+R702b tout_b 0 10k
+
+* 3. 455 kHz quadrature tank (L701=470uH Qu=25 -> Rs=53.75R, C_tot=260pF, MC3361B pin-8 Rp=50k)
+Iq_def 0 quad_def DC 0 AC 1
+L701d quad_def ql_d 470u
+Rl701d ql_d 0 53.75
+Ctot_d quad_def 0 260p
+Rmc8_d quad_def 0 50k
+R703d quad_def 0 20k
+
+Iq_wide 0 quad_wide DC 0 AC 1
+L701w quad_wide ql_w 470u
+Rl701w ql_w 0 53.75
+Ctot_w quad_wide 0 260p
+Rmc8_w quad_wide 0 50k
+R703w quad_wide 0 20k
+R704w quad_wide 0 10k
+
+* 4. Full AUDIO_RAW (U501.9 Zo=400R, 2.0 Vdc) -> R506=1k -> AUDIO_FILT (U501.14 mute) -> audio_superhet -> ADC_AUDIO
+Vaud_ac aud_raw_ac 0 DC 2.0 AC 1
+Rmc9_ac aud_raw_ac aud_p9_ac 400
+R506_ac aud_p9_ac aud_filt_ac 1k
+Rmute_off aud_filt_ac 0 10Meg
+C601a aud_filt_ac aud_ac_n 100n
+R601a aud_ac_n aud_bias_a 10k
+R602a vcc_a aud_bias_a 20k
+R603a aud_bias_a 0 10k
+C602a aud_bias_a 0 10n
+Xu601a aud_bias_a adc_aud_a adc_aud_a vcc_a 0 MCP6001_OP
+
+* Muted path check (RX_MUTE LOW -> U501.12=0.30 V -> U501.14 Ron=10R to GND)
+Rmc9_m aud_raw_ac aud_p9_m 400
+R506_m aud_p9_m aud_filt_m 1k
+Rmute_on aud_filt_m 0 10
+C601m aud_filt_m aud_m_n 100n
+R601m aud_m_n aud_bias_m 10k
+R602m vcc_a aud_bias_m 20k
+R603m aud_bias_m 0 10k
+C602m aud_bias_m 0 10n
+Xu601m aud_bias_m adc_aud_m adc_aud_m vcc_a 0 MCP6001_OP
+
+Vaud_tr aud_raw_tr 0 SIN(2.0 1.65 1k)
+Rmc9_tr aud_raw_tr aud_p9_tr 400
+R506_tr aud_p9_tr aud_filt_tr 1k
+Rmute_tr aud_filt_tr 0 10Meg
+C601t aud_filt_tr aud_tr_n 100n
+R601t aud_tr_n aud_bias_t 10k
+R602t vcc_a aud_bias_t 20k
+R603t aud_bias_t 0 10k
+C602t aud_bias_t 0 10n
+Xu601t aud_bias_t adc_aud_t adc_aud_t vcc_a 0 MCP6001_OP
+
+* 5. External LO_RX attenuator + AC coupling (Si5351A CLK0 2.10 Vpk fund @ 26.74 MHz -> R508=1k/R509=330R -> C505=1nF -> U501.1)
+Vlo_ac lo_src 0 DC 1.65 AC 2.10
+Rsi_lo lo_src lo_rx_n 50
+R508_lo lo_rx_n lo_att_n 1k
+R509_lo lo_att_n 0 330
+Vdc_lo lo_att_n lo_att_c 0
+C505_lo lo_att_c mc_osc1_n 1n
+Vpin1_dc pin1_bias 0 DC 1.4
+Rpin1_lo mc_osc1_n pin1_bias 1.5k
+Cpin1_lo mc_osc1_n 0 5p
+
+.control
+op
+let idc_p3 = abs(i(vdc_p3))
+let idc_p5 = abs(i(vdc_p5))
+let idc_byp = abs(i(vdc_byp))
+let idc_lo = abs(i(vdc_lo))
+print idc_p3
+print idc_p5
+print idc_byp
+print idc_lo
+
+ac lin 3501 300k 650k
+meas ac z_term_455k find vm(mix_z) at=455k
+meas ac z_lim_455k find vm(lim_z) at=455k
+let byp_il = vdb(mix_byp) - vdb(lim_byp)
+meas ac byp_il_455k find byp_il at=455k
+meas ac zpk_def max vm(quad_def) from=300k to=650k
+meas ac f0_def max_at vm(quad_def) from=300k to=650k
+let z3_def = zpk_def / sqrt(2)
+meas ac flo_def when vm(quad_def)=z3_def rise=1
+meas ac fhi_def when vm(quad_def)=z3_def fall=1
+meas ac zpk_wide max vm(quad_wide) from=300k to=650k
+meas ac f0_wide max_at vm(quad_wide) from=300k to=650k
+let z3_wide = zpk_wide / sqrt(2)
+meas ac flo_wide when vm(quad_wide)=z3_wide rise=1
+meas ac fhi_wide when vm(quad_wide)=z3_wide fall=1
+
+ac dec 200 10 100k
+meas ac aud_pk_db max vdb(adc_aud_a) from=50 to=5k
+let aud_3db = aud_pk_db - 3.0103
+meas ac aud_hpf_hz when vdb(adc_aud_a)=aud_3db rise=1
+meas ac aud_lpf_hz when vdb(adc_aud_a)=aud_3db fall=1
+let mute_att = vdb(adc_aud_a) - vdb(adc_aud_m)
+meas ac mute_att_1k find mute_att at=1k
+
+ac lin 10 26.7Meg 26.8Meg
+meas ac lo_osc1_pk find vm(mc_osc1_n) at=26.74Meg
+
+tran 20u 10m 6m
+meas tran aud_dc avg v(adc_aud_t) from=6m to=10m
+meas tran aud_min min v(adc_aud_t) from=6m to=10m
+meas tran aud_max max v(adc_aud_t) from=6m to=10m
+.endc
+.end
+"""
+
+SPICE_DECK_B = """\
+* Variant B (biq) Quadrature I/Q SDR SPICE verification
+* Covers: 27.195 MHz LC preselector + Q801 buffer + reverse LO isolation,
+*         TLV9062 10 MHz GBW diff-to-ADC channel, and full 27.195/27.190 MHz I/Q mixer + clamp.
+.model Q3904 NPN(IS=6.734f XTI=3 EG=1.11 VAF=74.03 BF=200 NE=1.259 ISE=6.734f
++ IKF=66.78m XTB=1.5 BR=.7371 NC=2 ISC=0 IKR=0 RC=1 CJC=3.638p MJC=.3085
++ VJC=.75 FC=.5 CJE=4.493p MJE=.2593 VJE=.75 TR=239.5n TF=301.2p ITF=.4
++ VTF=4 XTF=2 RB=10)
+.model DCLAMP D(IS=1e-15 N=0.02)
+.model SW3157_HI SW(Ron=8 Roff=10Meg Vt=1.65 Vh=0.05)
+.model SW3157_LO SW(Ron=10Meg Roff=8 Vt=1.65 Vh=0.05)
+
+.subckt TLV9062_OP inp inn out vdd vss
+Evm vmid 0 VALUE = {0.5*(v(vdd)+v(vss))}
+G1 vmid int inp inn 1m
+Rp1 int vmid 100Meg
+Cp1 int vmid 15.9155p
+Dhi int vdd DCLAMP
+Dlo vss int DCLAMP
+Bout out_i 0 V = min(v(vdd), max(v(vss), v(int)))
+Rout out_i out 20
+.ends
+
+.subckt IQ_BB_CH mix_p mix_n vref vdd adc_out op_out
+Cac_p mix_p ac_p 1u
+R_in_p ac_p inp 1k
+R_fb_p inp vref 100k
+C_fb_p inp vref 100p
+Cac_n mix_n ac_n 1u
+R_in_n ac_n inn 1k
+R_fb_n inn op_out 100k
+C_fb_n inn op_out 100p
+Xop inp inn op_out vdd 0 TLV9062_OP
+Rdiv1 op_out adc_out 10k
+Rdiv2 adc_out 0 20k
+Cadc adc_out 0 1n
+.ends
+
+Vcc_rf vcc_rf 0 DC 3.3
+Vcc_a  vcc_a  0 DC 3.3
+Vvref  vref   0 DC 1.65
+
+* 1a. Forward AC sweep: 27.195 MHz LC preselector (L801=330nH Q=35, C801=100pF+4pF, C804+ENV tap) + loaded Q801
+Vrf_ac rf_port 0 DC 0 AC 2
+Rport rf_port rx_ant_ac 50
+R301a rx_ant_ac rx_in_ac 100
+L801a rx_in_ac l801_n 330n
+Rl801a l801_n 0 1.61
+C801a rx_in_ac 0 104p
+C804a rx_in_ac env_ac_n 1n
+Renv_ac env_ac_n 0 650
+C802a rx_in_ac buf_in_ac 47p
+R801a vcc_rf buf_in_ac 20k
+R802a buf_in_ac 0 10k
+Q801a buf_out_ac buf_in_ac buf_e_ac Q3904
+R803a vcc_rf buf_out_ac 330
+R804a buf_e_ac 0 100
+C805a buf_out_ac rf_mix_ac 10n
+R805a rf_mix_ac vref 10k
+Rmix_ld_ac rf_mix_ac vref 169
+
+* Unloaded Q801 reference probe (driven from separate VCVS copy of rx_in_ac so rx_in_ac is not double-loaded)
+E_rx_copy rx_in_u 0 rx_in_ac 0 1.0
+C802u rx_in_u buf_in_u 47p
+R801u vcc_rf buf_in_u 20k
+R802u buf_in_u 0 10k
+Q801u buf_out_u buf_in_u buf_e_u Q3904
+R803u vcc_rf buf_out_u 330
+R804u buf_e_u 0 100
+C805u buf_out_u rf_mix_u 10n
+R805u rf_mix_u vref 10k
+
+* 1b. Reverse LO isolation sweep: AC 1 V at RF_MIX back through Q801 to RX_IN
+Vlo_leak rf_mix_rev 0 DC 1.65 AC 1
+C805r buf_out_rev rf_mix_rev 10n
+R803r vcc_rf buf_out_rev 330
+Q801r buf_out_rev buf_in_rev buf_e_rev Q3904
+R804r buf_e_rev 0 100
+R801r vcc_rf buf_in_rev 20k
+R802r buf_in_rev 0 10k
+C802r rx_in_rev buf_in_rev 47p
+L801r rx_in_rev l801_rn 330n
+Rl801r l801_rn 0 1.61
+C801r rx_in_rev 0 104p
+C804r rx_in_rev env_rev_n 1n
+Renv_rev env_rev_n 0 650
+R301r rx_in_rev rx_ant_rev 100
+Rport_r rx_ant_rev 0 50
+
+* 2. U804 (TLV9062 10 MHz GBW) baseband diff-to-ADC AC sweep (10 Hz..500 kHz):
+*    (a) ideal 0-ohm baseband drive, and (b) mixer-loaded source (~1000R effective 50%-duty + 10nF C810/C811)
+Vbb_p bb_p 0 DC 1.65 AC 0.5
+Vbb_n bb_n 0 DC 1.65 AC -0.5
+Xbb_ac bb_p bb_n vref vcc_a adc_bb_ac op_bb_ac IQ_BB_CH
+
+Rmix_sp bb_p bb_lp 1k
+C810_ac bb_lp 0 10n
+Rmix_sn bb_n bb_ln 1k
+C811_ac bb_ln 0 10n
+Xbb_e2e bb_lp bb_ln vref vcc_a adc_e2e_ac op_e2e_ac IQ_BB_CH
+
+* 3. Full transient: 27.195 MHz RF + 27.190 MHz 0/90 deg commutating mixer -> U804 -> ADC_AUDIO & ADC_Q
+Vlo_i lo_i 0 PULSE(0 3.3 0 0.4n 0.4n 17.98912n 36.77823n)
+Vlo_q lo_q 0 PULSE(0 3.3 9.19456n 0.4n 0.4n 17.98912n 36.77823n)
+
+.subckt IQ_RX_CHAIN rf_gen lo_i lo_q vcc_rf vcc_a vref adc_i adc_q r_att=1e8
+Rport rf_gen rx_ant 50
+R301 rx_ant rx_in 100
+L801 rx_in l801_n 330n
+Rl801 l801_n 0 1.61
+C801 rx_in 0 104p
+C804 rx_in env_ld 1n
+Renv env_ld 0 650
+C802 rx_in buf_in 47p
+R801 vcc_rf buf_in 20k
+R802 buf_in 0 10k
+Q801 buf_out buf_in buf_e Q3904
+R803 vcc_rf buf_out 330
+R804 buf_e 0 100
+C805 buf_out rf_mix 10n
+R805 rf_mix vref 10k
+R806 rf_mix mix_i_rf 330
+Su802_p mix_i_rf mix_ip lo_i 0 SW3157_LO
+Su802_n mix_i_rf mix_in lo_i 0 SW3157_HI
+C810 mix_ip 0 10n
+C811 mix_in 0 10n
+Ratt_i mix_ip mix_in {r_att}
+R807 rf_mix mix_q_rf 330
+Su803_p mix_q_rf mix_qp lo_q 0 SW3157_LO
+Su803_n mix_q_rf mix_qn lo_q 0 SW3157_HI
+C812 mix_qp 0 10n
+C813 mix_qn 0 10n
+Ratt_q mix_qp mix_qn {r_att}
+Xbbi mix_ip mix_in vref vcc_a adc_i op_i IQ_BB_CH
+Xbbq mix_qp mix_qn vref vcc_a adc_q op_q IQ_BB_CH
+.ends
+
+Vrf_nom rf_nom 0 SIN(0 10m 27.195Meg)
+Xrx_nom rf_nom lo_i lo_q vcc_rf vcc_a vref adc_i_nom adc_q_nom IQ_RX_CHAIN r_att=100Meg
+Xrx_att rf_nom lo_i lo_q vcc_rf vcc_a vref adc_i_att adc_q_att IQ_RX_CHAIN r_att=150
+
+Vrf_ovd rf_ovd 0 SIN(0 100m 27.195Meg)
+Xrx_ovd rf_ovd lo_i lo_q vcc_rf vcc_a vref adc_i_ovd adc_q_ovd IQ_RX_CHAIN r_att=100Meg
+
+.control
+ac lin 2000 1Meg 100Meg
+meas ac pre_pk_db max vdb(rx_in_ac) from=15Meg to=40Meg
+meas ac pre_f0_hz max_at vdb(rx_in_ac) from=15Meg to=40Meg
+let pre_3db = pre_pk_db - 3.0103
+meas ac pre_flo_hz when vdb(rx_in_ac)=pre_3db rise=1
+meas ac pre_fhi_hz when vdb(rx_in_ac)=pre_3db fall=1
+meas ac pre_1m_db find vdb(rx_in_ac) at=1Meg
+meas ac pre_27m_db find vdb(rx_in_ac) at=27.195Meg
+meas ac pre_81m_db find vdb(rx_in_ac) at=81.585Meg
+let q801_av_db = vdb(rf_mix_ac) - vdb(rx_in_ac)
+meas ac q801_fwd_27m find q801_av_db at=27.195Meg
+let q801_u_db = vdb(rf_mix_u) - vdb(rx_in_ac)
+meas ac q801_unld_27m find q801_u_db at=27.195Meg
+meas ac rf_fwd_tot_27m find vdb(rf_mix_ac) at=27.195Meg
+meas ac rev_rx_27m find vdb(rx_in_rev) at=27.195Meg
+
+ac dec 400 10 500k
+meas ac bb_op_mid max vdb(op_bb_ac) from=500 to=5k
+let bb_op_3db = bb_op_mid - 3.0103
+meas ac bb_op_lpf_hz when vdb(op_bb_ac)=bb_op_3db fall=1
+meas ac bb_adc_mid max vdb(adc_bb_ac) from=500 to=5k
+let bb_3db = bb_adc_mid - 3.0103
+meas ac bb_hpf_hz when vdb(adc_bb_ac)=bb_3db rise=1
+meas ac bb_lpf_hz when vdb(adc_bb_ac)=bb_3db fall=1
+meas ac bb_41k7_db find vdb(adc_bb_ac) at=41.7k
+meas ac bb_83k3_db find vdb(adc_bb_ac) at=83.3k
+meas ac e2e_mid max vdb(adc_e2e_ac) from=500 to=5k
+let e2e_3db = e2e_mid - 3.0103
+let e2e_6db = e2e_mid - 6.0206
+meas ac e2e_lpf_3db_hz when vdb(adc_e2e_ac)=e2e_3db fall=1
+meas ac e2e_lpf_6db_hz when vdb(adc_e2e_ac)=e2e_6db fall=1
+meas ac e2e_41k7_db find vdb(adc_e2e_ac) at=41.7k
+meas ac e2e_83k3_db find vdb(adc_e2e_ac) at=83.3k
+
+tran 2n 450u 100u
+meas tran i_dc avg v(adc_i_nom) from=250u to=450u
+meas tran q_dc avg v(adc_q_nom) from=250u to=450u
+meas tran i_pp pp v(adc_i_nom) from=250u to=450u
+meas tran q_pp pp v(adc_q_nom) from=250u to=450u
+meas tran t_i_r1 when v(adc_i_nom)=1.10 rise=1 td=110u
+meas tran t_i_r2 when v(adc_i_nom)=1.10 rise=2 td=110u
+meas tran t_q_r1 when v(adc_q_nom)=1.10 rise=1 td=110u
+meas tran t_q_r2 when v(adc_q_nom)=1.10 rise=2 td=110u
+meas tran i_att_pp pp v(adc_i_att) from=250u to=450u
+meas tran q_att_pp pp v(adc_q_att) from=250u to=450u
+meas tran ovd_i_min min v(adc_i_ovd) from=250u to=450u
+meas tran ovd_i_max max v(adc_i_ovd) from=250u to=450u
+meas tran ovd_q_min min v(adc_q_ovd) from=250u to=450u
+meas tran ovd_q_max max v(adc_q_ovd) from=250u to=450u
 .endc
 .end
 """
 
 
-def cmd_spice() -> int:
-    if shutil.which(NGSPICE_BIN) is None:
-        print("FAIL: ngspice not found on PATH", file=sys.stderr)
-        return 1
-    with tempfile.TemporaryDirectory(prefix="dogtra_rf_spice_") as tmp:
-        deck = Path(tmp) / "regression.cir"
-        deck.write_text(SPICE_DECK, encoding="utf-8")
-        proc = subprocess.run([NGSPICE_BIN, "-b", str(deck)], capture_output=True, text=True, check=True)
+def _run_ngspice_deck(tmp_dir: Path, name: str, deck_text: str, keys: tuple[str, ...]) -> dict[str, float]:
+    deck = tmp_dir / f"{name}.cir"
+    deck.write_text(deck_text, encoding="utf-8")
+    proc = subprocess.run([NGSPICE_BIN, "-b", str(deck)], capture_output=True, text=True, check=True)
     out = proc.stdout + proc.stderr
-    keys = (
-        "il_27m", "att_81m", "zin_455k", "zin_10m7", "zin_27m", "min_re_zin", "min_re_zin_hot",
-        "q901_fwd_db", "q901_rev_db", "unbuf_rev_db",
-        "v_antsw_min", "v_antsw_max", "i_loop_dc", "i_loop_pk",
-        "seq_rx_max", "seq_ant_min",
-        "env_455k", "env_10m7", "env_27m",
-    )
     vals: dict[str, float] = {}
     for key in keys:
         m = re.search(rf"^{key}\s*=\s*([-+0-9.eE]+)", out, re.M)
         if not m:
-            print(f"FAIL: missing ngspice measurement '{key}'", file=sys.stderr)
-            return 1
+            raise RuntimeError(f"[{name}] missing ngspice measurement '{key}'")
         vals[key] = float(m.group(1))
+    return vals
 
-    q901_iso_gain = vals["unbuf_rev_db"] - vals["q901_rev_db"]
+
+def _run_all_spice() -> tuple[dict[str, float], dict[str, float], dict[str, float]]:
+    shared_keys = (
+        "il_27m", "att_81m", "zin_455k", "zin_27m", "min_re_zin", "min_re_zin_hot",
+        "v_antsw_min", "v_antsw_max", "i_loop_dc", "i_loop_pk",
+        "seq_rx_max", "seq_ant_min", "env_455k", "env_27m",
+    )
+    a_keys = (
+        "idc_p3", "idc_p5", "idc_byp", "idc_lo", "z_term_455k", "z_lim_455k", "byp_il_455k",
+        "f0_def", "flo_def", "fhi_def", "f0_wide", "flo_wide", "fhi_wide",
+        "aud_hpf_hz", "aud_lpf_hz", "mute_att_1k", "lo_osc1_pk", "aud_dc", "aud_min", "aud_max",
+    )
+    b_keys = (
+        "pre_pk_db", "pre_f0_hz", "pre_flo_hz", "pre_fhi_hz", "pre_1m_db", "pre_27m_db", "pre_81m_db",
+        "q801_fwd_27m", "q801_unld_27m", "rf_fwd_tot_27m", "rev_rx_27m",
+        "bb_op_mid", "bb_op_lpf_hz", "bb_adc_mid", "bb_hpf_hz", "bb_lpf_hz", "bb_41k7_db", "bb_83k3_db",
+        "e2e_mid", "e2e_lpf_3db_hz", "e2e_lpf_6db_hz", "e2e_41k7_db", "e2e_83k3_db",
+        "i_dc", "q_dc", "i_pp", "q_pp", "t_i_r1", "t_i_r2", "t_q_r1", "t_q_r2",
+        "i_att_pp", "q_att_pp", "ovd_i_min", "ovd_i_max", "ovd_q_min", "ovd_q_max",
+    )
+    with tempfile.TemporaryDirectory(prefix="dogtra_rf_spice_") as tmp:
+        tdir = Path(tmp)
+        vals = _run_ngspice_deck(tdir, "shared", SPICE_DECK, shared_keys)
+        va = _run_ngspice_deck(tdir, "variant_a", SPICE_DECK_A, a_keys)
+        vb = _run_ngspice_deck(tdir, "variant_b", SPICE_DECK_B, b_keys)
+    return vals, va, vb
+
+
+def cmd_spice(
+    precomputed: tuple[dict[str, float], dict[str, float], dict[str, float]] | None = None,
+) -> int:
+    if shutil.which(NGSPICE_BIN) is None:
+        print("FAIL: ngspice not found on PATH", file=sys.stderr)
+        return 1
+    try:
+        vals, va, vb = precomputed if precomputed is not None else _run_all_spice()
+    except (RuntimeError, subprocess.CalledProcessError) as exc:
+        print(f"FAIL: {exc}", file=sys.stderr)
+        return 1
+
     errors: list[str] = []
     if vals["il_27m"] < -1.0:
         errors.append(f"TX LPF insertion loss at 27.195 MHz too high: {vals['il_27m']:.2f} dB")
@@ -716,39 +1135,599 @@ def cmd_spice() -> int:
         errors.append(f"Sequenced TX_EN 1->0 RX_IN spike {vals['seq_rx_max']:.3f} V exceeds MC3361 1.414 Vpk abs max")
     if vals["seq_ant_min"] < -0.30:
         errors.append(f"TX_EN 0->1 ANT_SW undershoot {vals['seq_ant_min']:.3f} V forward-biases U301 ESD clamp")
-    if vals["min_re_zin"] <= 0.0:
-        errors.append(f"Envelope front-end negative input resistance at 27 C: min Re(Zin)={vals['min_re_zin']:.1f} ohm")
-    if vals["min_re_zin_hot"] <= 0.0:
+    if vals["min_re_zin"] <= 0.0 or vals["min_re_zin_hot"] <= 0.0:
+        errors.append(f"Envelope negative Re(Zin): {vals['min_re_zin']:.1f} / {vals['min_re_zin_hot']:.1f} ohm")
+    if vals["zin_455k"] < 5000.0 or vals["zin_27m"] < 500.0:
+        errors.append(f"Envelope |Zin| too low: {vals['zin_455k']:.0f} / {vals['zin_27m']:.0f} ohm")
+    if not (0.5 <= vals["env_455k"] <= 2.3) or not (0.06 <= vals["env_27m"] <= 2.3):
+        errors.append(f"ADC_ENV out of range: A={vals['env_455k']:.3f} V, B={vals['env_27m']:.3f} V")
+
+    bw_def = va["fhi_def"] - va["flo_def"]
+    ql_def = va["f0_def"] / bw_def
+    bw_wide = va["fhi_wide"] - va["flo_wide"]
+    ql_wide = va["f0_wide"] / bw_wide
+    lo_osc1_rms = va["lo_osc1_pk"] / math.sqrt(2.0)
+    if not (1450.0 <= va["z_term_455k"] <= 1600.0):
+        errors.append(f"[a455] FL701 MIX_OUT |Z_term| @ 455 kHz out of [1450, 1600] ohm: {va['z_term_455k']:.1f} ohm")
+    if not (1250.0 <= va["z_lim_455k"] <= 1600.0):
+        errors.append(f"[a455] FL701 LIM_IN |Z_term| (w/ C507+ENV) @ 455 kHz out of [1250, 1600] ohm: {va['z_lim_455k']:.1f} ohm")
+    if va["idc_p3"] >= 1e-9 or va["idc_p5"] >= 1e-9 or va["idc_byp"] >= 1e-9 or va["idc_lo"] >= 1e-9:
         errors.append(
-            f"Envelope front-end negative input resistance at 70 C / 3.0 V / BF=300: min Re(Zin)={vals['min_re_zin_hot']:.1f} ohm"
+            f"[a455] Non-zero DC bias pull: p3={va['idc_p3']:.2e}/p5={va['idc_p5']:.2e}/byp={va['idc_byp']:.2e}/lo={va['idc_lo']:.2e} A"
         )
-    if vals["zin_455k"] < 5000.0 or vals["zin_10m7"] < 1500.0 or vals["zin_27m"] < 500.0:
+    if abs(va["byp_il_455k"]) >= 0.2:
+        errors.append(f"[a455] JP502+C508 bypass IL @ 455 kHz >= 0.2 dB: {va['byp_il_455k']:.4f} dB")
+    if not (452e3 <= va["f0_def"] <= 458e3) or not (7.0 <= ql_def <= 8.5) or not (50e3 <= bw_def <= 68e3):
+        errors.append(f"[a455] Default quad tank out of spec: f0={va['f0_def']/1e3:.2f}k, QL={ql_def:.2f}, BW={bw_def/1e3:.1f}k")
+    if not (3.2 <= ql_wide <= 4.3) or not (105e3 <= bw_wide <= 140e3):
+        errors.append(f"[a455] Wide quad tank out of spec: QL={ql_wide:.2f}, BW={bw_wide/1e3:.1f}k")
+    if not (1.05 <= va["aud_dc"] <= 1.15) or not (1.4e3 <= va["aud_lpf_hz"] <= 4.5e3) or not (50.0 <= va["aud_hpf_hz"] <= 150.0):
         errors.append(
-            f"Envelope |Zin| too low: {vals['zin_455k']:.0f} / {vals['zin_10m7']:.0f} / {vals['zin_27m']:.0f} ohm"
+            f"[a455] audio_superhet bias/BW out of spec: DC={va['aud_dc']:.3f} V, HPF={va['aud_hpf_hz']:.0f} Hz, LPF={va['aud_lpf_hz']:.0f} Hz"
         )
-    if not (0.5 <= vals["env_455k"] <= 2.3):
-        errors.append(f"Variant A 455 kHz ADC_ENV out of [0.5, 2.3] V: {vals['env_455k']:.3f} V")
-    if not (0.3 <= vals["env_10m7"] <= 2.3):
-        errors.append(f"Variant B 10.7 MHz ADC_ENV out of [0.3, 2.3] V: {vals['env_10m7']:.3f} V")
-    if not (0.06 <= vals["env_27m"] <= 2.3):
-        errors.append(f"Variant C 27.195 MHz ADC_ENV out of [0.06, 2.3] V: {vals['env_27m']:.3f} V")
-    if vals["q901_fwd_db"] < 3.0:
-        errors.append(f"Variant C Q901 forward gain too low: {vals['q901_fwd_db']:.2f} dB")
-    if q901_iso_gain < 18.0:
-        errors.append(f"Variant C Q901 reverse LO isolation improvement too low: {q901_iso_gain:.2f} dB")
+    if va["mute_att_1k"] < 35.0:
+        errors.append(f"[a455] RX_MUTE attenuation @ 1 kHz too weak: {va['mute_att_1k']:.1f} dB")
+    if not (0.15 <= lo_osc1_rms <= 0.45):
+        errors.append(f"[a455] External LO_RX level at U501 pin 1 out of [0.15, 0.45] Vrms: {lo_osc1_rms:.3f} Vrms")
+    if not (0.0 < va["aud_min"] < va["aud_max"] < 2.5):
+        errors.append(f"[a455] audio_superhet swing [{va['aud_min']:.3f}, {va['aud_max']:.3f}] V outside (0, 2.5) V")
+
+    pre_bw = vb["pre_fhi_hz"] - vb["pre_flo_hz"]
+    rej_1m = vb["pre_pk_db"] - vb["pre_1m_db"]
+    rej_81m = vb["pre_pk_db"] - vb["pre_81m_db"]
+    rev_iso = -vb["rev_rx_27m"]
+    att_41k7 = vb["bb_adc_mid"] - vb["bb_41k7_db"]
+    att_83k3 = vb["bb_adc_mid"] - vb["bb_83k3_db"]
+    e2e_att_41k7 = vb["e2e_mid"] - vb["e2e_41k7_db"]
+    e2e_att_83k3 = vb["e2e_mid"] - vb["e2e_83k3_db"]
+    f_bb_i = 1.0 / (vb["t_i_r2"] - vb["t_i_r1"])
+    f_bb_q = 1.0 / (vb["t_q_r2"] - vb["t_q_r1"])
+    iq_bal_db = abs(20.0 * math.log10(vb["i_pp"] / vb["q_pp"]))
+    iq_phase_deg = ((vb["t_i_r2"] - vb["t_q_r2"]) / (vb["t_i_r2"] - vb["t_i_r1"]) * 360.0) % 360.0
+    # Peak ADC output / peak RF generator amplitude (0.010 Vpk): true voltage gain in dB
+    rf_to_adc_db = 20.0 * math.log10(0.25 * (vb["i_pp"] + vb["q_pp"]) / 0.010)
+    att_step_i = 20.0 * math.log10(vb["i_pp"] / vb["i_att_pp"])
+    att_step_q = 20.0 * math.log10(vb["q_pp"] / vb["q_att_pp"])
+    if not (25.0e6 <= vb["pre_f0_hz"] <= 28.5e6) or not (5.0e6 <= pre_bw <= 15.0e6):
+        errors.append(f"[biq] Preselector f0={vb['pre_f0_hz']/1e6:.2f}M / BW={pre_bw/1e6:.2f}M out of spec")
+    if rej_1m < 25.0 or rej_81m < 14.0 or vb["q801_unld_27m"] < 5.0 or rev_iso < 20.0:
+        errors.append(
+            f"[biq] Preselector/Q801 RF spec fail: rej1M={rej_1m:.1f}, rej81M={rej_81m:.1f}, "
+            f"fwd_ld={vb['q801_fwd_27m']:.1f}, fwd_unld={vb['q801_unld_27m']:.1f}, iso={rev_iso:.1f} dB"
+        )
+    if not (36.0 <= vb["bb_adc_mid"] <= 37.0) or not (150.0 <= vb["bb_hpf_hz"] <= 170.0):
+        errors.append(f"[biq] TLV9062 gain/HPF fail: {vb['bb_adc_mid']:.2f} dB, HPF={vb['bb_hpf_hz']:.1f} Hz")
+    if not (12.0e3 <= vb["bb_op_lpf_hz"] <= 17.5e3) or not (11.0e3 <= vb["bb_lpf_hz"] <= 17.5e3):
+        errors.append(f"[biq] TLV9062 LPF fail: op={vb['bb_op_lpf_hz']/1e3:.2f}k, adc={vb['bb_lpf_hz']/1e3:.2f}k")
+    if not (9.5e3 <= vb["e2e_lpf_3db_hz"] <= 14.0e3) or not (14.5e3 <= vb["e2e_lpf_6db_hz"] <= 20.0e3):
+        errors.append(
+            f"[biq] Mixer-loaded E2E LPF out of range: -3dB={vb['e2e_lpf_3db_hz']/1e3:.2f}k, -6dB={vb['e2e_lpf_6db_hz']/1e3:.2f}k"
+        )
+    if att_41k7 <= 10.0 or att_83k3 <= 22.0 or e2e_att_41k7 <= 18.0 or e2e_att_83k3 <= 32.0:
+        errors.append(
+            f"[biq] Anti-alias stopband weak: bb 41.7k/83.3k={att_41k7:.1f}/{att_83k3:.1f} dB, "
+            f"e2e={e2e_att_41k7:.1f}/{e2e_att_83k3:.1f} dB"
+        )
+    if not (4850.0 <= f_bb_i <= 5150.0) or not (4850.0 <= f_bb_q <= 5150.0):
+        errors.append(f"[biq] Baseband beat freq mismatch: I={f_bb_i:.1f} Hz, Q={f_bb_q:.1f} Hz")
+    if iq_bal_db >= 1.0 or not (85.0 <= iq_phase_deg <= 95.0) or rf_to_adc_db < 26.0:
+        errors.append(f"[biq] I/Q mixer fail: bal={iq_bal_db:.3f} dB, phase={iq_phase_deg:.2f} deg, gain={rf_to_adc_db:.1f} dB")
+    if not (12.0 <= att_step_i <= 19.0) or not (12.0 <= att_step_q <= 19.0) or abs(att_step_i - att_step_q) >= 0.2:
+        errors.append(f"[biq] JP801/JP802 step fail: I={att_step_i:.2f} dB, Q={att_step_q:.2f} dB")
+    if not (1.05 <= vb["i_dc"] <= 1.15) or not (1.05 <= vb["q_dc"] <= 1.15):
+        errors.append(f"[biq] I/Q DC bias out of [1.05, 1.15] V: I={vb['i_dc']:.3f} V, Q={vb['q_dc']:.3f} V")
+    if not (0.0 < vb["ovd_i_min"] < vb["ovd_i_max"] < 2.25) or not (0.0 < vb["ovd_q_min"] < vb["ovd_q_max"] < 2.25):
+        errors.append(
+            f"[biq] 10x overdrive clamp exceeded (0, 2.25) V: "
+            f"I=[{vb['ovd_i_min']:.3f}, {vb['ovd_i_max']:.3f}], Q=[{vb['ovd_q_min']:.3f}, {vb['ovd_q_max']:.3f}] V"
+        )
 
     if errors:
         for err in errors:
             print(f"FAIL: {err}", file=sys.stderr)
         return 1
     print(
-        f"SPICE PASS: LPF IL={vals['il_27m']:.2f} dB / H3={vals['att_81m']:.1f} dB, "
+        f"SPICE PASS [shared]: LPF IL={vals['il_27m']:.2f} dB / H3={vals['att_81m']:.1f} dB, "
         f"U301=[{vals['v_antsw_min']:.2f}, {vals['v_antsw_max']:.2f}] V (seq RX={vals['seq_rx_max']*1e3:.1f} mV), "
         f"I_loop={vals['i_loop_pk']*1e3:.0f} mApk (DC={vals['i_loop_dc']*1e3:.2f} mA), "
-        f"Env Zin={vals['zin_455k']/1e3:.1f}k/{vals['zin_10m7']/1e3:.1f}k/{vals['zin_27m']/1e3:.1f}k "
+        f"Env Zin={vals['zin_455k']/1e3:.1f}k/{vals['zin_27m']/1e3:.1f}k "
         f"(minRe=+{vals['min_re_zin']:.1f}R nom / +{vals['min_re_zin_hot']:.1f}R hot), "
-        f"ADC_ENV(A/B/C)={vals['env_455k']:.2f}/{vals['env_10m7']:.2f}/{vals['env_27m']:.2f} V, "
-        f"Q901 fwd=+{vals['q901_fwd_db']:.1f} dB / revIso=+{q901_iso_gain:.1f} dB."
+        f"ADC_ENV(A/B)={vals['env_455k']:.2f}/{vals['env_27m']:.2f} V."
+    )
+    print(
+        f"SPICE PASS [a455]: Z_term(in/out)={va['z_term_455k']:.1f}/{va['z_lim_455k']:.1f}R "
+        f"(Idc={max(va['idc_p3'], va['idc_p5'], va['idc_lo'])*1e9:.3f} nA), "
+        f"JP502+C508 IL={va['byp_il_455k']:.4f} dB (Idc={va['idc_byp']*1e9:.3f} nA), "
+        f"LO_OSC1={lo_osc1_rms*1e3:.0f} mVrms, "
+        f"Quad def f0={va['f0_def']/1e3:.2f} kHz QL={ql_def:.2f} (BW={bw_def/1e3:.1f} kHz) / "
+        f"wide QL={ql_wide:.2f} (BW={bw_wide/1e3:.1f} kHz), "
+        f"Audio DC={va['aud_dc']:.3f} V HPF={va['aud_hpf_hz']:.0f} Hz LPF={va['aud_lpf_hz']/1e3:.2f} kHz "
+        f"MUTE=-{va['mute_att_1k']:.1f} dB swing=[{va['aud_min']:.3f}, {va['aud_max']:.3f}] V."
+    )
+    print(
+        f"SPICE PASS [biq]: Preselector f0={vb['pre_f0_hz']/1e6:.2f} MHz BW={pre_bw/1e6:.2f} MHz "
+        f"(rej 1M={rej_1m:.1f} dB / 81.6M={rej_81m:.1f} dB, Q801_ld={vb['q801_fwd_27m']:+.1f} / unld={vb['q801_unld_27m']:+.1f} dB, revIso={rev_iso:.1f} dB), "
+        f"TLV9062 gain={vb['bb_adc_mid']:.2f} dB (op={vb['bb_op_mid']:.2f} dB) HPF={vb['bb_hpf_hz']:.1f} Hz "
+        f"LPF={vb['bb_lpf_hz']/1e3:.2f} kHz (op={vb['bb_op_lpf_hz']/1e3:.2f} kHz; E2E -3/-6dB={vb['e2e_lpf_3db_hz']/1e3:.2f}/{vb['e2e_lpf_6db_hz']/1e3:.2f} kHz, "
+        f"41.7k=-{e2e_att_41k7:.1f} dB, 83.3k=-{e2e_att_83k3:.1f} dB), "
+        f"I/Q 5kHz={f_bb_i:.0f}/{f_bb_q:.0f} Hz bal={iq_bal_db:.3f} dB phase={iq_phase_deg:.2f} deg "
+        f"RFgen->ADC=+{rf_to_adc_db:.1f} dB JP801/802=-{att_step_i:.2f}/-{att_step_q:.2f} dB "
+        f"DC={vb['i_dc']:.3f}/{vb['q_dc']:.3f} V clamp=[{min(vb['ovd_i_min'], vb['ovd_q_min']):.3f}, {max(vb['ovd_i_max'], vb['ovd_q_max']):.3f}] V."
+    )
+    return 0
+
+
+SPICE_DECK_BUDGET = """\
+* Dogtra 1900S power-budget & RX_IN impedance SPICE probe
+.model Q3904 NPN(IS=6.734f XTI=3 EG=1.11 VAF=74.03 BF=200 NE=1.259 ISE=6.734f
++ IKF=66.78m XTB=1.5 BR=.7371 NC=2 ISC=0 IKR=0 RC=1 CJC=3.638p MJC=.3085
++ VJC=.75 FC=.5 CJE=4.493p MJE=.2593 VJE=.75 TR=239.5n TF=301.2p ITF=.4
++ VTF=4 XTF=2 RB=10)
+.model Q3904_HI NPN(IS=6.734f XTI=3 EG=1.11 VAF=74.03 BF=300 NE=1.259 ISE=6.734f
++ IKF=66.78m XTB=1.5 BR=.7371 NC=2 ISC=0 IKR=0 RC=1 CJC=3.638p MJC=.3085
++ VJC=.75 FC=.5 CJE=4.493p MJE=.2593 VJE=.75 TR=239.5n TF=301.2p ITF=.4
++ VTF=4 XTF=2 RB=10)
+
+* 1. Nominal 3.3 V NPN bias currents (27 C)
+Vcc_env_nom v_env_n 0 DC 3.3
+R408n v_env_n buf_in_n 20k
+R409n buf_in_n 0 47k
+Q402n v_env_n buf_in_n buf_e_n Q3904
+R412n buf_e_n 0 1k
+R413n buf_e_n lna_in_n 150
+Q401n lna_out_n lna_in_n lna_e_n Q3904
+R404n v_env_n lna_out_n 330
+R410n lna_e_n 0 330
+
+Vcc_q8_nom v_q8_n 0 DC 3.3
+R801n v_q8_n b8_in_n 20k
+R802n b8_in_n 0 10k
+Q801n b8_out_n b8_in_n b8_e_n Q3904
+R803n v_q8_n b8_out_n 330
+R804n b8_e_n 0 100
+
+* 2. Worst-case high-current corner (3.6 V, BF=300, +/-1% resistor skew, 70 C)
+Vcc_env_hi v_env_h 0 DC 3.6
+R408h v_env_h buf_in_h 19.8k
+R409h buf_in_h 0 47.47k
+Q402h v_env_h buf_in_h buf_e_h Q3904_HI
+R412h buf_e_h 0 990
+R413h buf_e_h lna_in_h 148.5
+Q401h lna_out_h lna_in_h lna_e_h Q3904_HI
+R404h v_env_h lna_out_h 326.7
+R410h lna_e_h 0 326.7
+
+Vcc_q8_hi v_q8_h 0 DC 3.6
+R801h v_q8_h b8_in_h 19.8k
+R802h b8_in_h 0 10.1k
+Q801h b8_out_h b8_in_h b8_e_h Q3904_HI
+R803h v_q8_h b8_out_h 326.7
+R804h b8_e_h 0 99
+
+* 3. Variant B RX_IN input impedance at 27.195 MHz
+Vcc_rfz v_rfz 0 DC 3.3
+Vvrefz vrefz 0 DC 1.65
+Irxb 0 rxb_in DC 0 AC 1
+L801z rxb_in l801z_n 330n
+Rl801z l801z_n 0 1.61
+C801z rxb_in 0 104p
+C804z rxb_in envz_ld 1n
+Renvz envz_ld 0 1200
+C802z rxb_in bufz_in 47p
+R801z v_rfz bufz_in 20k
+R802z bufz_in 0 10k
+Q801z bufz_out bufz_in bufz_e Q3904
+R803z v_rfz bufz_out 330
+R804z bufz_e 0 100
+C805z bufz_out rfz_mix 10n
+R805z rfz_mix vrefz 10k
+Rmixz rfz_mix vrefz 169
+
+* 4. Shared TX driver VDDO load current & tuned loop peak RF current
+Vtx tx_src 0 PULSE(0 3.3 0 1n 1n 18.3857n 36.7715n)
+Vmeas tx_src tx_m 0
+Rtx_s tx_m tx_sw 162
+C312 tx_sw 0 100p
+L303 tx_sw lpf1 330n
+Rl303 lpf1 lpf1b 1.61
+Cp303 tx_sw lpf1b 0.75p
+C313 lpf1b 0 220p
+L304 lpf1b lpf2 330n
+Rl304 lpf2 tx_rf 1.61
+Cp304 lpf1b tx_rf 0.75p
+C314 tx_rf 0 100p
+Ru301 tx_rf ant_sw 6
+C311 ant_sw ant 1n
+Lloop ant lr 53.5n
+Rloop lr 0 0.35
+Ctune ant 0 640.0p
+
+.control
+set temp = 27
+op
+let i_env_typ = -i(Vcc_env_nom)
+let i_q801_typ = -i(Vcc_q8_nom)
+print i_env_typ
+print i_q801_typ
+
+ac lin 21 26Meg 28Meg
+meas ac z_rxb_mag find vm(rxb_in) at=27.195Meg
+meas ac z_rxb_re find vr(rxb_in) at=27.195Meg
+meas ac z_rxb_im find vi(rxb_in) at=27.195Meg
+
+tran 0.5n 8u 5u
+let i_vdd_inst = v(tx_src) * i(Vmeas) / 3.3
+meas tran i_vddo_tx_typ avg i_vdd_inst from=6u to=8u
+meas tran i_tx_drv_rms rms i(Vmeas) from=6u to=8u
+meas tran i_loop_pk max i(Lloop) from=6u to=8u
+
+set temp = 70
+op
+let i_env_max = -i(Vcc_env_hi)
+let i_q801_max = -i(Vcc_q8_hi)
+print i_env_max
+print i_q801_max
+.endc
+.end
+"""
+
+
+def _monopole_params(length_m: float, lam_m: float, omega: float, wire_r_m: float = 0.5e-3) -> tuple[float, float, float]:
+    """Return (h_eff_m, R_rad_ohm, X_in_ohm) for a vertical monopole of length_m."""
+    k = 2.0 * math.pi / lam_m
+    if length_m >= 0.245 * lam_m:
+        return lam_m / (2.0 * math.pi), 36.5, 0.0
+    heff = (lam_m / (2.0 * math.pi)) * math.tan(0.5 * k * length_m)
+    x_in = -60.0 * (math.log(2.0 * length_m / wire_r_m) - 1.0) / math.tan(k * length_m)
+    if length_m < 0.1 * lam_m:
+        r_rad = 40.0 * (math.pi ** 2) * ((length_m / lam_m) ** 2)
+    else:
+        r_rad = 36.5 * ((math.sin(0.5 * k * length_m) / math.sin(0.25 * math.pi)) ** 2)
+    _ = omega
+    return heff, r_rad, x_in
+
+
+def cmd_budgets(
+    vkeys: list[str] | None = None,
+    precomputed: tuple[dict[str, float], dict[str, float], dict[str, float]] | None = None,
+) -> int:
+    if shutil.which(NGSPICE_BIN) is None:
+        print("FAIL: ngspice not found on PATH", file=sys.stderr)
+        return 1
+
+    repo_root = HARDWARE_DIR.parent
+    specs_dir = repo_root / "docs" / "reference" / "part-specs"
+    req_path = repo_root / "docs" / "requirements.md"
+    required_specs = (
+        "C504891-SI5351A-B-GTR.pdf",
+        "C7302-MC3361BPG-S16-R.pdf",
+        "C7864-SN74LVC74ADR.pdf",
+        "C398355-TLV9062IDR.pdf",
+        "C116490-MCP6001T-I-OT.pdf",
+        "C20526-MMBT3904.pdf",
+        "C10426-SN74LVC1G3157DBVR.pdf",
+        "C2286-KT-0603R.pdf",
+        "C82942-ME6211C33M5G-N.pdf",
+        "C1002-GZ1608D601TF.pdf",
+    )
+    errors: list[str] = []
+    if not req_path.exists():
+        errors.append(f"Missing requirements file: {req_path}")
+    for pdf in required_specs:
+        if not (specs_dir / pdf).exists():
+            errors.append(f"Missing component datasheet in part-specs: {pdf}")
+
+    budget_keys = (
+        "i_env_typ", "i_q801_typ", "z_rxb_mag", "z_rxb_re", "z_rxb_im",
+        "i_vddo_tx_typ", "i_tx_drv_rms", "i_loop_pk", "i_env_max", "i_q801_max",
+    )
+    b_keys = (
+        "bb_lpf_hz", "i_pp", "q_pp",
+    )
+    try:
+        with tempfile.TemporaryDirectory(prefix="dogtra_rf_budgets_") as tmp:
+            tdir = Path(tmp)
+            bp = _run_ngspice_deck(tdir, "budget_probe", SPICE_DECK_BUDGET, budget_keys)
+            if precomputed is not None:
+                vals, _, vb = precomputed
+                if abs(bp["i_loop_pk"] - vals["i_loop_pk"]) > 2e-3:
+                    errors.append(
+                        f"TX loop current mismatch between SPICE decks: {bp['i_loop_pk']:.4f} vs {vals['i_loop_pk']:.4f} A"
+                    )
+            else:
+                vb = _run_ngspice_deck(tdir, "variant_b_gain", SPICE_DECK_B, b_keys)
+    except (RuntimeError, subprocess.CalledProcessError) as exc:
+        print(f"FAIL: {exc}", file=sys.stderr)
+        return 1
+
+    check_vkeys = vkeys if vkeys is not None else ["a455", "biq"]
+
+    # --- 1. 3.3 V Power Budgets (derived from part-specs datasheets + SPICE operating points) ---
+    f_rf_hz = 27.195e6
+    f_lo_4x_hz = 4.0 * f_rf_hz  # 108.78 MHz quadrature divider input on Variant B
+
+    # Si5351A-B-GTR (C504891, Rev 1.3 Table 4 p. 8): IDD=22 mA typ / 35 mA max; IDDOx=2.2 mA typ / 5.6 mA max @ 5 pF
+    i_si_core_typ, i_si_core_max = 22.0, 35.0
+    i_si_iddo_typ, i_si_iddo_max = 2.20, 5.60
+    # Variant B CLK0 @ 108.78 MHz drives U801 1CLK+2CLK (2x5 pF + ~3 pF trace = 13 pF <= 15 pF max)
+    i_si_iddo_biq_rx_typ = 13.0e-12 * 3.3 * f_lo_4x_hz * 1e3 + 1.10  # 5.77 mA typ
+    i_si_iddo_biq_rx_max = 15.0e-12 * 3.6 * f_lo_4x_hz * 1e3 + 3.60  # 9.47 mA max
+    i_tx_rf_vddo_typ = bp["i_vddo_tx_typ"] * 1e3  # 2.65 mA tuned (ngspice)
+    i_tx_rf_vddo_max = (0.25 * 3.6 / (50.0 + 6.0 + 99.0 + 6.0)) * 1e3  # 5.59 mA detuned/shorted @ 3.6 V
+
+    # MC3361BPG-S16-R (C7302 p. 3): 4.0 mA typ (Squelch OFF, pin 12 pulled to +3V3_RF via R503=100k);
+    # 9.0 mA conservative max (covers Squelch ON / RX_MUTE LOW 6.0 mA + process margin)
+    i_mc3361_typ, i_mc3361_max = 4.00, 9.00
+    # Si5351A CLK0 -> R508 (1k) + R509 (330R) external LO attenuator average current on Variant A
+    i_lo_att_a455_typ = (0.5 * 3.3 / (50.0 + 1000.0 + 330.0)) * 1e3  # 1.20 mA typ
+    i_lo_att_a455_max = (0.5 * 3.6 / (45.0 + 990.0 + 326.7)) * 1e3   # 1.32 mA max
+
+    # SN74LVC74ADR (C7864 p. 5 & Sec 6.12 p. 8): Icc static <=10 uA, Cpd=26 pF/FF @ 3.3 V
+    # Johnson /4 ring: outputs toggle at 27.195 MHz (equiv 54.39 MHz /2 toggle) + 108.78 MHz clock tree + ~22.4 pF load
+    i_u801_rx_typ = (2.0 * 26.0e-12 * 3.3 * (2.0 * f_rf_hz) + 22.4e-12 * 3.3 * f_rf_hz) * 1e3 + 3.00  # 14.34 mA
+    i_u801_rx_max = (2.0 * 26.0e-12 * 3.6 * f_lo_4x_hz + 25.0e-12 * 3.6 * f_rf_hz) * 1e3 + 0.01  # 22.82 mA
+    i_u801_tx_typ, i_u801_tx_max = 0.001, 0.010  # CLK0 disabled during TX
+
+    # SN74LVC1G3157DBVR (C10426 p. 4): 1 uA typ / 10 uA max static; U802+U803 S-pin @ 27.195 MHz in Variant B RX
+    i_sw3_rx_typ, i_sw3_rx_max = 0.003, 0.030
+    i_sw3_tx_typ, i_sw3_tx_max = 0.010, 0.050
+    i_mix_sw_rx_typ = (2.0 * 12.0e-12 * 3.3 * f_rf_hz) * 1e3 + 0.002  # 2.16 mA
+    i_mix_sw_rx_max = (2.0 * 18.0e-12 * 3.6 * f_rf_hz) * 1e3 + 0.020  # 3.54 mA
+    i_mix_sw_tx_typ, i_mix_sw_tx_max = 0.002, 0.020
+
+    # NPN stages from SPICE operating-point probe (Q402+Q401 envelope, Q801 RF buffer)
+    i_env_npn_typ, i_env_npn_max = bp["i_env_typ"] * 1e3, bp["i_env_max"] * 1e3
+    i_q801_typ, i_q801_max = bp["i_q801_typ"] * 1e3, bp["i_q801_max"] * 1e3
+
+    # Op-amps & +3V3_A dividers: MCP6001T-I/OT (C116490 p. 3: 0.10 mA typ / 0.17 mA max),
+    # TLV9062IDR (C398355 p. 16: 0.538 mA/ch typ / 0.800 mA/ch max over -40..125 C)
+    i_3v3a_a455_typ = 2.0 * 0.10 + (3.3 / 10.0) + 0.08  # U402+U601 + 3x30k bias + env divider = 0.61 mA
+    i_3v3a_a455_max = 2.0 * 0.17 + (3.6 / 9.9) + (3.6 / 14.85)  # 0.95 mA
+    i_3v3a_biq_typ = (2.0 * 0.538 + 0.11) + (2.0 * 0.10 + 0.165 + 0.055 + 0.08)  # U804 + U402/U805 + divs = 1.69 mA
+    i_3v3a_biq_max = (2.0 * 0.800 + 0.24) + (2.0 * 0.17 + 0.182 + 0.061 + 0.242)  # 2.67 mA
+
+    # D101 LED (C2286 p. 3: Vf 1.8..2.4 V, R105=1k) + pull-ups (R101=10k FSK_SEL, R103/R104=4.7k I2C)
+    i_led_typ, i_led_max = (3.3 - 1.85) / 1.0, (3.6 - 1.60) / 0.99  # 1.45 mA typ, 2.02 mA max
+    i_pull_rx_typ, i_pull_tx_typ = 0.00, 0.5 * (3.3 / 10.0)  # 50% FSK_SEL low in TX
+    i_pull_max = (3.6 / 9.9) + (3.6 / 4.653)  # FSK_SEL low + active I2C clock/data low = 1.14 mA
+
+    # ME6211C33M5G-N 500 mA LDO quiescent (C82942 p. 8 & Fig 4 p. 14): 60 uA typ, 120 uA max
+    i_ldo_q_typ, i_ldo_q_max = 0.06, 0.12
+    ldo_limit_ma = 500.0
+    esp32_hdr_budget_ma = 100.0
+    ferrite_limit_ma = 200.0  # GZ1608D601TF (C1002)
+
+    # Assemble per-rail (+3V3 direct, +3V3_RF via FB101, +3V3_A via FB102) & total 3.3 V currents
+    pwr: dict[str, dict[str, float]] = {
+        "a455_rx": {
+            "rf_typ": (i_si_core_typ + i_si_iddo_typ + i_lo_att_a455_typ) + i_mc3361_typ + i_env_npn_typ + 0.001,
+            "rf_max": (i_si_core_max + i_si_iddo_max + i_lo_att_a455_max) + i_mc3361_max + i_env_npn_max + 0.010,
+            "a_typ": i_3v3a_a455_typ,
+            "a_max": i_3v3a_a455_max,
+            "d_typ": i_led_typ + i_pull_rx_typ + 0.002,
+            "d_max": i_led_max + i_pull_max + 0.020,
+        },
+        "a455_tx": {
+            "rf_typ": (i_si_core_typ + 2.0 * i_si_iddo_typ + i_tx_rf_vddo_typ) + i_mc3361_typ + i_env_npn_typ + 0.001,
+            "rf_max": (i_si_core_max + 3.0 * i_si_iddo_max + i_tx_rf_vddo_max + i_lo_att_a455_max) + i_mc3361_max + i_env_npn_max + 0.010,
+            "a_typ": i_3v3a_a455_typ,
+            "a_max": i_3v3a_a455_max,
+            "d_typ": i_led_typ + i_pull_tx_typ + i_sw3_tx_typ,
+            "d_max": i_led_max + i_pull_max + i_sw3_tx_max,
+        },
+        "biq_rx": {
+            "rf_typ": (i_si_core_typ + i_si_iddo_biq_rx_typ) + i_u801_rx_typ + i_q801_typ + i_env_npn_typ + i_mix_sw_rx_typ + 0.001,
+            "rf_max": (i_si_core_max + i_si_iddo_biq_rx_max) + i_u801_rx_max + i_q801_max + i_env_npn_max + i_mix_sw_rx_max + 0.010,
+            "a_typ": i_3v3a_biq_typ,
+            "a_max": i_3v3a_biq_max,
+            "d_typ": i_led_typ + i_pull_rx_typ + 0.002,
+            "d_max": i_led_max + i_pull_max + 0.020,
+        },
+        "biq_tx": {
+            "rf_typ": (i_si_core_typ + 2.0 * i_si_iddo_typ + i_tx_rf_vddo_typ) + i_u801_tx_typ + i_q801_typ + i_env_npn_typ + i_mix_sw_tx_typ + 0.001,
+            "rf_max": (i_si_core_max + 2.0 * i_si_iddo_max + i_tx_rf_vddo_max) + i_u801_tx_max + i_q801_max + i_env_npn_max + i_mix_sw_tx_max + 0.010,
+            "a_typ": i_3v3a_biq_typ,
+            "a_max": i_3v3a_biq_max,
+            "d_typ": i_led_typ + i_pull_tx_typ + i_sw3_tx_typ,
+            "d_max": i_led_max + i_pull_max + i_sw3_tx_max,
+        },
+    }
+    for mode_key, d in pwr.items():
+        d["tot_typ"] = d["rf_typ"] + d["a_typ"] + d["d_typ"]
+        d["tot_max"] = d["rf_max"] + d["a_max"] + d["d_max"]
+        d["ldo_in_typ"] = d["tot_typ"] + i_ldo_q_typ
+        d["ldo_in_max"] = d["tot_max"] + i_ldo_q_max
+        d["ldo_pd_max_mw"] = (5.0 - 3.234) * d["ldo_in_max"]
+
+    if bp["i_tx_drv_rms"] * 1e3 >= 8.0:
+        errors.append(f"Si5351A TX driver tuned RMS current {bp['i_tx_drv_rms']*1e3:.2f} mA >= 8.0 mA limit")
+
+    for vkey in check_vkeys:
+        for mode in ("rx", "tx"):
+            mk = f"{vkey}_{mode}"
+            d = pwr[mk]
+            if d["tot_max"] >= esp32_hdr_budget_ma:
+                errors.append(
+                    f"[{mk}] Max 3.3 V current {d['tot_max']:.2f} mA exceeds {esp32_hdr_budget_ma:.0f} mA header budget"
+                )
+            if d["ldo_in_max"] > 0.25 * ldo_limit_ma:
+                errors.append(
+                    f"[{mk}] Max LDO current {d['ldo_in_max']:.2f} mA exceeds 25% of 500 mA ME6211 rating"
+                )
+            if d["ldo_pd_max_mw"] >= 200.0:
+                errors.append(
+                    f"[{mk}] Max U101 SOT-23-5 dissipation {d['ldo_pd_max_mw']:.1f} mW too close to 300 mW abs max"
+                )
+            if d["rf_max"] >= 0.5 * ferrite_limit_ma or d["a_max"] >= 0.5 * ferrite_limit_ma:
+                errors.append(
+                    f"[{mk}] Ferrite bead rail current (+3V3_RF={d['rf_max']:.1f} mA, +3V3_A={d['a_max']:.1f} mA) >= 100 mA"
+                )
+
+    # --- 2. 10 m TX & RX Link-Budget Verification against docs/requirements.md ---
+    c_mps = 299_792_458.0
+    lam_m = c_mps / f_rf_hz
+    k_rad_m = 2.0 * math.pi / lam_m
+    omega = 2.0 * math.pi * f_rf_hz
+    eta_0 = 120.0 * math.pi
+
+    # AE301 28 x 18 mm centerline loop with R=2.5 mm rounded corners
+    a_loop_m2 = (28.0e-3 * 18.0e-3) - (4.0 - math.pi) * ((2.5e-3) ** 2)  # 4.98635e-4 m^2
+    l_loop_h = 53.5e-9
+    r_loop_ohm = 0.35
+    x_loop_ohm = omega * l_loop_h
+    q_u_loop = x_loop_ohm / r_loop_ohm
+    r_p_unloaded = q_u_loop * x_loop_ohm
+
+    # 2a. 10 m TX link budget: exact magnetic-dipole equatorial E-field vs 17.0 dBuV/m Peak requirement
+    r_10m = 10.0
+    tx_req_dbuvm = 17.0
+    i_loop_pk = bp["i_loop_pk"]
+    near_factor_10m = math.sqrt(1.0 + 1.0 / ((k_rad_m * r_10m) ** 2))
+    e_tx_10m_pk = (eta_0 * (k_rad_m ** 2) * a_loop_m2 * i_loop_pk / (4.0 * math.pi * r_10m)) * near_factor_10m
+    e_tx_10m_dbuvm = 20.0 * math.log10(e_tx_10m_pk * 1.0e6)
+    e_tx_10m_eddy_dbuvm = e_tx_10m_dbuvm + 20.0 * math.log10(0.80)  # conservative 20% ground-pour eddy reduction
+    tx_margin_db = e_tx_10m_dbuvm - tx_req_dbuvm
+    tx_margin_eddy_db = e_tx_10m_eddy_dbuvm - tx_req_dbuvm
+    e_tx_3m_pk = (eta_0 * (k_rad_m ** 2) * a_loop_m2 * i_loop_pk / (4.0 * math.pi * 3.0)) * math.sqrt(
+        1.0 + 1.0 / ((k_rad_m * 3.0) ** 2)
+    )
+    e_tx_3m_dbuvm = 20.0 * math.log10(e_tx_3m_pk * 1.0e6)
+
+    if tx_margin_db < 6.0 or tx_margin_eddy_db < 6.0:
+        errors.append(
+            f"10 m TX field {e_tx_10m_dbuvm:.2f} dBuV/m ({e_tx_10m_eddy_dbuvm:.2f} dBuV/m eddy-derated) "
+            f"has < +6.0 dB margin over {tx_req_dbuvm:.1f} dBuV/m Peak"
+        )
+    if e_tx_3m_dbuvm >= 80.0:
+        errors.append(f"3 m TX field {e_tx_3m_dbuvm:.2f} dBuV/m exceeds FCC 15.227 80 dBuV/m avg / 100 dBuV/m pk")
+
+    # 2b. RX tank loading & sensitivity for Variant A (a455) and Variant B (biq)
+    rx_req_10m_dbuvm = 22.0  # Peak @ 10 m (includes -4.32 dB unc and -6 dB margin from SWN-ARCHANDSFREE)
+    e_rx_10m_pk = (10.0 ** (rx_req_10m_dbuvm / 20.0)) * 1.0e-6
+    e_rx_10m_rms = e_rx_10m_pk / math.sqrt(2.0)
+
+    # Variant A RX load on ANT: U301 (7R) + R301 (100R) + (R501 330R || MC3361B 3.3k = 300R) = 407R
+    r_rxa = 1.0 / (1.0 / 330.0 + 1.0 / 3300.0)
+    r_sh_a = 7.0 + 100.0 + r_rxa
+    r_p_load_a = 1.0 / (1.0 / r_p_unloaded + 1.0 / r_sh_a)
+    q_l_a = r_p_load_a / x_loop_ohm
+    div_ant_to_rxa = r_rxa / r_sh_a
+    v_sens_a_rms = 2.0e-6  # MC3361B -3 dB limiting sensitivity (C7302 p. 3)
+
+    # Variant B RX load on ANT from SPICE_DECK_BUDGET complex Z(RX_IN)
+    z_sh_b_re = 7.0 + 100.0 + bp["z_rxb_re"]
+    z_sh_b_im = -(1.0 / (omega * 1.0e-9)) + bp["z_rxb_im"]
+    z_sh_b_mag = math.hypot(z_sh_b_re, z_sh_b_im)
+    g_sh_b = z_sh_b_re / (z_sh_b_mag ** 2)
+    r_p_load_b = 1.0 / (1.0 / r_p_unloaded + g_sh_b)
+    q_l_b = r_p_load_b / x_loop_ohm
+    div_ant_to_rxb = bp["z_rxb_mag"] / z_sh_b_mag
+
+    # Variant B RX_IN-to-ADC complex gain & 10 dB DSP SNR sensitivity (10 kHz channel BW inside 83.3 kSPS)
+    # SPICE_DECK_B drives 10 mVpk behind Rport(50)+R301(100)=150R into Z(RX_IN)
+    v_rxin_b_spice_pk = 0.010 * bp["z_rxb_mag"] / math.hypot(150.0 + bp["z_rxb_re"], bp["z_rxb_im"])
+    v_adc_iq_pk = 0.25 * (vb["i_pp"] + vb["q_pp"])
+    g_rxb_to_adc_ch = v_adc_iq_pk / v_rxin_b_spice_pk
+    g_rxb_to_adc_iq = g_rxb_to_adc_ch * math.sqrt(2.0)  # complex I+jQ envelope gain
+    v_adc_min_snr_rms = 1.0e-3  # ~1 mVrms (10 dB SNR above ~0.32 mVrms DSP-filtered ADC floor)
+    v_sens_b_rms = v_adc_min_snr_rms / g_rxb_to_adc_iq
+
+    # Induced RX_IN voltages at 10 m worst-case 22 dBuV/m Peak:
+    # (i) AE301 28x18 mm loop alone, (ii) J301 0.50 m short whip, (iii) J301 lambda/4 (2.76 m) wire fallback
+    v_oc_loop_10m_rms = k_rad_m * a_loop_m2 * e_rx_10m_rms
+    v_rxa_loop_10m_rms = v_oc_loop_10m_rms * q_l_a * div_ant_to_rxa
+
+    heff_05m, r_05m, x_05m = _monopole_params(0.50, lam_m, omega)
+    v_rxa_w05_10m_rms = (e_rx_10m_rms * heff_05m) * (r_p_load_a / math.hypot(r_05m + r_p_load_a, x_05m)) * div_ant_to_rxa
+
+    heff_qwave, r_qwave, x_qwave = _monopole_params(0.25 * lam_m, lam_m, omega)
+    v_rxa_qwave_10m_rms = (
+        (e_rx_10m_rms * heff_qwave) * (r_p_load_a / math.hypot(r_qwave + r_p_load_a, x_qwave)) * div_ant_to_rxa
+    )
+    rx_a_qwave_10m_margin_db = 20.0 * math.log10(v_rxa_qwave_10m_rms / v_sens_a_rms)
+
+    # Bench & multi-metre capture against FCC-measured remotes:
+    # SWN-ARCHANDSFREE worst-case (43.40 - 4.32 = 39.08 dBuV/m Peak @ 3 m) & nominal (43.40 dBuV/m @ 3 m),
+    # and SWN-1900S worst-case (59.35 - 3.56 = 55.79 dBuV/m Peak @ 3 m)
+    def _remote_eq_erms(e3_pk_dbuvm: float, dist_m: float, include_near_h: bool = True) -> float:
+        e3_rms = ((10.0 ** (e3_pk_dbuvm / 20.0)) * 1.0e-6) / math.sqrt(2.0)
+        if not include_near_h:
+            return e3_rms * (3.0 / dist_m)
+        nf = math.sqrt((1.0 + 1.0 / ((k_rad_m * dist_m) ** 2)) / (1.0 + 1.0 / ((k_rad_m * 3.0) ** 2)))
+        return e3_rms * (3.0 / dist_m) * nf
+
+    v_rxa_loop_05m_wc = k_rad_m * a_loop_m2 * _remote_eq_erms(43.40 - 4.32, 0.50) * q_l_a * div_ant_to_rxa
+    v_rxa_loop_03m_wc = k_rad_m * a_loop_m2 * _remote_eq_erms(43.40 - 4.32, 0.30) * q_l_a * div_ant_to_rxa
+    rx_a_loop_05m_margin_db = 20.0 * math.log10(v_rxa_loop_05m_wc / v_sens_a_rms)
+    rx_a_loop_03m_margin_db = 20.0 * math.log10(v_rxa_loop_03m_wc / v_sens_a_rms)
+
+    v_rxb_loop_025m_nom = k_rad_m * a_loop_m2 * _remote_eq_erms(43.40, 0.25) * q_l_b * div_ant_to_rxb
+    v_rxb_loop_05m_1900s = k_rad_m * a_loop_m2 * _remote_eq_erms(59.35 - 3.56, 0.50) * q_l_b * div_ant_to_rxb
+    rx_b_loop_025m_margin_db = 20.0 * math.log10(v_rxb_loop_025m_nom / v_sens_b_rms)
+    rx_b_loop_05m_1900s_margin_db = 20.0 * math.log10(v_rxb_loop_05m_1900s / v_sens_b_rms)
+
+    v_rxb_qwave_3m_wc = (
+        (_remote_eq_erms(43.40 - 4.32, 3.0, include_near_h=False) * heff_qwave)
+        * (r_p_load_b / math.hypot(r_qwave + r_p_load_b, x_qwave))
+        * div_ant_to_rxb
+    )
+    v_rxb_qwave_10m_1900s = (
+        (_remote_eq_erms(59.35 - 3.56, 10.0, include_near_h=False) * heff_qwave)
+        * (r_p_load_b / math.hypot(r_qwave + r_p_load_b, x_qwave))
+        * div_ant_to_rxb
+    )
+    rx_b_qwave_3m_margin_db = 20.0 * math.log10(v_rxb_qwave_3m_wc / v_sens_b_rms)
+    rx_b_qwave_10m_1900s_margin_db = 20.0 * math.log10(v_rxb_qwave_10m_1900s / v_sens_b_rms)
+
+    if "a455" in check_vkeys:
+        if rx_a_qwave_10m_margin_db < 6.0:
+            errors.append(
+                f"[a455] 10 m 22 dBuV/m RX via J301 quarter-wave fallback margin {rx_a_qwave_10m_margin_db:+.2f} dB < +6.0 dB"
+            )
+        if rx_a_loop_05m_margin_db < 6.0:
+            errors.append(
+                f"[a455] 0.50 m bench capture margin on AE301 printed loop {rx_a_loop_05m_margin_db:+.2f} dB < +6.0 dB"
+            )
+    if "biq" in check_vkeys:
+        if rx_b_loop_025m_margin_db < 6.0 or rx_b_loop_05m_1900s_margin_db < 6.0:
+            errors.append(
+                f"[biq] AE301 bench capture margin too low: {rx_b_loop_025m_margin_db:+.2f} dB (0.25m ARC) / "
+                f"{rx_b_loop_05m_1900s_margin_db:+.2f} dB (0.50m 1900S)"
+            )
+        if rx_b_qwave_3m_margin_db < 0.0 or rx_b_qwave_10m_1900s_margin_db < 6.0:
+            errors.append(
+                f"[biq] J301 multi-metre RX margin too low: 3m ARC={rx_b_qwave_3m_margin_db:+.2f} dB, "
+                f"10m 1900S={rx_b_qwave_10m_1900s_margin_db:+.2f} dB"
+            )
+
+    if errors:
+        for err in errors:
+            print(f"FAIL: {err}", file=sys.stderr)
+        print(f"BUDGETS FAILED: {len(errors)} issue(s).", file=sys.stderr)
+        return 1
+
+    print(
+        f"BUDGETS PASS [power 3.3 V]: "
+        f"a455 RX={pwr['a455_rx']['tot_typ']:.1f}/{pwr['a455_rx']['tot_max']:.1f} mA "
+        f"TX={pwr['a455_tx']['tot_typ']:.1f}/{pwr['a455_tx']['tot_max']:.1f} mA, "
+        f"biq RX={pwr['biq_rx']['tot_typ']:.1f}/{pwr['biq_rx']['tot_max']:.1f} mA "
+        f"TX={pwr['biq_tx']['tot_typ']:.1f}/{pwr['biq_tx']['tot_max']:.1f} mA (typ/max, all <100 mA hdr & "
+        f"<={max(d['ldo_in_max'] for d in pwr.values())/ldo_limit_ma*100.0:.1f}% of 500 mA ME6211, "
+        f"U101 Pd_max={max(d['ldo_pd_max_mw'] for d in pwr.values()):.0f}/300 mW, "
+        f"TX drv={bp['i_tx_drv_rms']*1e3:.2f} mArms)."
+    )
+    print(
+        f"BUDGETS PASS [link 27.195 MHz]: "
+        f"10m TX AE301={e_tx_10m_dbuvm:.2f} dBuV/m Pk (+{tx_margin_db:.2f} dB vs 17 dBuV/m; "
+        f"eddy-derated {e_tx_10m_eddy_dbuvm:.2f} dBuV/m, +{tx_margin_eddy_db:.2f} dB; 3m={e_tx_3m_dbuvm:.2f} dBuV/m); "
+        f"RX a455 (2 uVrms): 10m@22dBuV/m J301 lam/4={v_rxa_qwave_10m_rms*1e6:.2f} uVrms ({rx_a_qwave_10m_margin_db:+.2f} dB, "
+        f"0.5m whip={v_rxa_w05_10m_rms*1e6:.2f} uVrms, loop={v_rxa_loop_10m_rms*1e9:.1f} nVrms), "
+        f"AE301 bench 0.50m/0.30m={v_rxa_loop_05m_wc*1e6:.2f}/{v_rxa_loop_03m_wc*1e6:.2f} uVrms "
+        f"({rx_a_loop_05m_margin_db:+.2f}/{rx_a_loop_03m_margin_db:+.2f} dB); "
+        f"RX biq ({v_sens_b_rms*1e6:.1f} uVrms @10dB SNR): AE301 0.25m ARC={v_rxb_loop_025m_nom*1e6:.1f} uVrms "
+        f"({rx_b_loop_025m_margin_db:+.2f} dB) / 0.50m 1900S={v_rxb_loop_05m_1900s*1e6:.1f} uVrms ({rx_b_loop_05m_1900s_margin_db:+.2f} dB), "
+        f"J301 lam/4 3m ARC={v_rxb_qwave_3m_wc*1e6:.1f} uVrms ({rx_b_qwave_3m_margin_db:+.2f} dB) / "
+        f"10m 1900S={v_rxb_qwave_10m_1900s*1e6:.0f} uVrms ({rx_b_qwave_10m_1900s_margin_db:+.2f} dB)."
     )
     return 0
 
@@ -756,7 +1735,7 @@ def cmd_spice() -> int:
 def build_parser(vkeys: list[str] | None = None) -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
-    for name in ("audit", "keepout-proof", "all"):
+    for name in ("audit", "keepout-proof", "budgets", "all"):
         p = sub.add_parser(name)
         p.add_argument("--variant", choices=vkeys if vkeys else None, default=None)
     sub.add_parser("spice")
@@ -772,6 +1751,8 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_keepout_proof(manifest, resolve_variants(manifest, args.variant))
     if args.command == "spice":
         return cmd_spice()
+    if args.command == "budgets":
+        return cmd_budgets(resolve_variants(manifest, args.variant))
     if args.command == "all":
         vkeys = resolve_variants(manifest, args.variant)
         rc = cmd_audit(manifest, vkeys)
@@ -780,7 +1761,15 @@ def main(argv: list[str] | None = None) -> int:
         rc = cmd_keepout_proof(manifest, vkeys)
         if rc != 0:
             return rc
-        return cmd_spice()
+        try:
+            spice_results = _run_all_spice()
+        except (RuntimeError, subprocess.CalledProcessError) as exc:
+            print(f"FAIL: {exc}", file=sys.stderr)
+            return 1
+        rc = cmd_spice(precomputed=spice_results)
+        if rc != 0:
+            return rc
+        return cmd_budgets(vkeys, precomputed=spice_results)
     return 1
 
 
