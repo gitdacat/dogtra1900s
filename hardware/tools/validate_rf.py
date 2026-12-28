@@ -52,11 +52,12 @@ KICAD_CLI = "kicad-cli"
 NGSPICE_BIN = "ngspice"
 
 # Primary vendor stackup: JLCPCB JLC04161H-7628 (4-layer, 1.6 mm, 1 oz outer / 0.5 oz inner).
+# Prepreg 7628 er = 4.4; 1.065 mm FR4 core er = 4.43.
 JLC04161H_7628_PCB_STACKUP: tuple[tuple[str, str, float, float | None], ...] = (
     ("F.Cu", "copper", 0.035, None),
     ("dielectric 1", "prepreg", 0.2104, 4.4),
     ("In1.Cu", "copper", 0.0152, None),
-    ("dielectric 2", "core", 1.065, 4.6),
+    ("dielectric 2", "core", 1.065, 4.43),
     ("In2.Cu", "copper", 0.0152, None),
     ("dielectric 3", "prepreg", 0.2104, 4.4),
     ("B.Cu", "copper", 0.035, None),
@@ -217,6 +218,12 @@ def _check_jlc_stackup(vkey: str, pcb_path: Path, gbrjob_path: Path) -> list[str
             if th is None or abs(float(th) - exp_th) > 1e-4:
                 errors.append(
                     f"[{vkey}] {gbrjob_path.name} MaterialStackup {exp_name} Thickness expected {exp_th} mm, got {th!r}"
+                )
+            if "DielectricConstant" in got:
+                errors.append(
+                    f"[{vkey}] {gbrjob_path.name} MaterialStackup {exp_name} unexpectedly includes "
+                    f"DielectricConstant={got['DielectricConstant']!r}; .gbrjob should carry thicknesses only "
+                    "(dielectric_constraints=no)"
                 )
     return errors
 

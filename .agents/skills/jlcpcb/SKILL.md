@@ -16,7 +16,7 @@ These constraints override conflicting instructions later in this file.
 - Datasheets already live in `docs/reference/part-specs/`. Use those PDFs before downloading another copy.
 - Part selection, LCSC numbers, and availability notes live in `hardware/parts.md`. A substitute must match the footprint.
 - RF, LO, crystal, antenna, and IF traces stay deliberately routed and locked. Use the autorouter only on remaining unlocked nets.
-- Keep `In1.Cu` as `GND` and `In2.Cu` as `GND2` solid ground planes on the pinned primary JLCPCB `JLC04161H-7628` stackup (`0.035 / 0.2104 / 0.0152 / 1.065 / 0.0152 / 0.2104 / 0.035 mm`, `εr = 4.4` prepreg / `4.6` core).
+- Keep `In1.Cu` as `GND` and `In2.Cu` as `GND2` solid ground planes on the pinned primary JLCPCB `JLC04161H-7628` stackup (`0.035 / 0.2104 / 0.0152 / 1.065 / 0.0152 / 0.2104 / 0.035 mm`; `.kicad_pcb` `εr = 4.4` prepreg / `4.43` core; `.gbrjob` records thicknesses only).
 - DigiKey, Mouser, and element14 skills are not installed here. Use LCSC and the local datasheets.
 - Do not place orders, upload files, send messages to a fabricator, or write a numeric assembled-board quantity.
 - Firmware is out of scope.
@@ -26,7 +26,7 @@ These constraints override conflicting instructions later in this file.
 
 JLCPCB is a PCB fabrication and assembly service based in Shenzhen, China. It is a sister company to LCSC Electronics (common ownership) — they share the same parts library.
 
-This repository pins **JLCPCB** as the primary fabrication and pre-assembly vendor (with `JLC04161H-7628` pinned across KiCad stackups, `.gbrjob` files, and analyses, and **PCBWay** kept as backup). Parts are not ordered separately. Use this skill to check JLCPCB capability, BOM/CPL expectations, and DFM constraints. Do not place an order unless the current task asks for that.
+This repository pins **JLCPCB** as the primary fabrication and pre-assembly vendor (with `JLC04161H-7628` pinned in `.kicad_pcb` stackups and analyses, its layer thicknesses exported in `.gbrjob`, and **PCBWay** kept as backup). Parts are not ordered separately. Use this skill to check JLCPCB capability, BOM/CPL expectations, and DFM constraints. Do not place an order unless the current task asks for that.
 
 ## Related Skills
 
