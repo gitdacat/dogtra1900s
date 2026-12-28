@@ -1,6 +1,6 @@
 # Capture-board checklists
 
-Work through these checklists on Variants A, B, and C before placing the single capture-board order.
+Work through these checklists on Variants A (`variant-a-455/`, stem `dogtra-rx-a455`) and B (`variant-b-iq/`, stem `dogtra-rx-biq`) before placing the single capture-board order.
 
 > **Review gate:** Do not place an order from these checklists alone. Passing ERC or DRC is not a substitute for the board review.
 
@@ -18,9 +18,9 @@ Work through these checklists on Variants A, B, and C before placing the single 
 
 - **Scoring:** Numeric rules are `pass` / `fail`. Judgment checks record `pass`, `fix`, or `accept-risk` against the stated rationale and criteria.
 - **Naming:** Checks refer to modules and component roles rather than board-specific reference labels. Module names follow [`hardware/modules/manifest.json`](../modules/manifest.json), and net names are architectural signal names.
-- **Variant scope:** Checks apply to Variants A, B, and C unless marked otherwise.
-  - The IF discriminator bypass jumper is **Variant A only**.
-  - `LIM_IN` and the quadrature tank (`QUAD`) are **Variants A and B only**.
+- **Variant scope:** Checks apply to Variants A and B unless marked otherwise.
+  - The `MC3361B` superhet core, 455 kHz ceramic IF filter / AC-coupled bypass, `470 µH` quadrature tank (`MIX_OUT`, `LIM_IN`, `QUAD`), and superhet audio conditioning (`mc3361_core`, `if_455`, `audio_superhet`) are **Variant A (`a455`) only**.
+  - The 27.195 MHz LC preselector, unilateral RF buffer, divide-by-4 quadrature LO, differential commutating I/Q mixers, and complex baseband amplifier/clamp chain (`rx_iq_sdr`) are **Variant B (`biq`) only**.
 
 ## Change-to-re-check trigger map
 
@@ -30,9 +30,9 @@ When modifying any hardware area below, re-run the matching checklist sections a
 | --- | --- | --- |
 | Printed loop, tuning bank, or wire pad (`antenna_rf`) | [`electrical-rf.md`](electrical-rf.md), [`clearance.md`](clearance.md), [`fab-and-parts.md`](fab-and-parts.md), [`silkscreen.md`](silkscreen.md) | `modular_pcb.py verify-modules`, `modular_pcb.py build`, `validate_rf.py all` |
 | Keepouts or custom DRC rules (`.kicad_dru`, `antenna_rf`) | [`clearance.md`](clearance.md), [`drc-and-layout.md`](drc-and-layout.md) | `modular_pcb.py verify-modules`, `validate_rf.py keepout-proof` |
-| Envelope, TX LPF, DC block, or Variant C detector (`envelope`, `antenna_rf`, `rx_direct_conv`) | [`electrical-rf.md`](electrical-rf.md), [`drc-and-layout.md`](drc-and-layout.md), [`fab-and-parts.md`](fab-and-parts.md) | `modular_pcb.py build`, `validate_rf.py all`, `.agents/skills/jlc-production-review/scripts/check_bom_cpl.py` |
-| Clock or crystal load (`si5351_clock`) | [`electrical-rf.md`](electrical-rf.md), [`clearance.md`](clearance.md), [`fab-and-parts.md`](fab-and-parts.md) | `modular_pcb.py build`, `validate_rf.py audit`, `.agents/skills/jlc-production-review/scripts/check_bom_cpl.py` |
-| BOM, LCSC, or DNP changes (any module) | [`fab-and-parts.md`](fab-and-parts.md), [`ordering.md`](ordering.md) | `python3 hardware/tools/check_parts.py check`, `modular_pcb.py build`, `validate_rf.py audit`, `.agents/skills/jlc-production-review/scripts/check_bom_cpl.py` |
+| Envelope, TX LPF, DC block, Variant A 455 kHz IF/superhet, or Variant B quadrature I/Q SDR (`envelope`, `antenna_rf`, `mc3361_core`, `if_455`, `audio_superhet`, `rx_iq_sdr`) | [`electrical-rf.md`](electrical-rf.md), [`drc-and-layout.md`](drc-and-layout.md), [`fab-and-parts.md`](fab-and-parts.md) | `modular_pcb.py verify-modules`, `modular_pcb.py build`, `validate_rf.py all`, `.agents/skills/jlc-production-review/scripts/check_bom_cpl.py` |
+| Clock, crystal load, or power rails (`si5351_clock`, `header_power`) | [`electrical-rf.md`](electrical-rf.md), [`clearance.md`](clearance.md), [`fab-and-parts.md`](fab-and-parts.md) | `modular_pcb.py build`, `validate_rf.py audit`, `validate_rf.py budgets`, `.agents/skills/jlc-production-review/scripts/check_bom_cpl.py` |
+| BOM, LCSC, or solder-jumper/stuffing changes (any module) | [`fab-and-parts.md`](fab-and-parts.md), [`ordering.md`](ordering.md) | `python3 hardware/tools/check_parts.py check --strict`, `modular_pcb.py build`, `validate_rf.py audit`, `.agents/skills/jlc-production-review/scripts/check_bom_cpl.py` |
 | Checklist prose edits (`hardware/checklists/*.md`) | [`INDEX.md`](INDEX.md) | `python3 hardware/tools/check_checklists.py` |
 
 ## Related repository documents
