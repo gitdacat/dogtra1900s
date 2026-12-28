@@ -10,9 +10,9 @@ The ESP32-C3 radio is 2.4 GHz only. It does not receive or transmit 27.195 MHz.
 
 - **Design and verification tools:** **KiCad 10** (`kicad-cli`, Schematic/PCB Editors, PCB Design Blocks, and bundled Python `pcbnew`) is the chosen CAD toolset, paired with **Grok Build** for board reviews (see [`docs/tools.md`](../docs/tools.md)). Committed files in `variant-*/` and `lib/` are in KiCad 10 format.
 - **External ESP32-C3 over generic header:** The RF capture boards currently connect to an external 3.3 V ESP32-C3 board over a labeled 1×12 2.54 mm header (`J101`) carrying 3.3 V power, ground, I2C, TX/RX control signals, and 0–2.5 V conditioned analog outputs, with no onboard ESP32 or USB-C. Revisiting external header vs. onboard MCU ([#50](https://github.com/gitdacat/dogtra1900s/issues/50)) and confirming the exact ESP32-C3 board model and 3.3 V current budget ([#51](https://github.com/gitdacat/dogtra1900s/issues/51)) are tracked separately.
-- **Single-order pre-assembled multi-variant coverage:** The capture-board design finishes in a single JLCPCB or PCBWay pre-assembled order with no reorder, ordering the minimum order of each variant as separate designs in one checkout. Pre-assembled option parts gated by bare-copper solder jumpers handle minor circuit options on one board, while separate board variants cover incompatible receive architectures: Variant A (`variant-a-455/`, stem `dogtra-rx-a455`, 455 kHz MC3361B superhet) and Variant B (`variant-b-iq/`, stem `dogtra-rx-biq`, high-gain quadrature I/Q SDR, replacing the retired 10.7 MHz `variant-b-10m7/`; Variant C `variant-c-dc/` was deleted; the number of variants is not fixed).
-- **Board outline:** Currently **75 mm × 100 mm** (width × height). If modular placement or RF routing requires more area, a larger outline within JLCPCB and PCBWay manufacturing and assembly capability may be used.
-- **4-layer stackup:** 4 copper layers at 1.6 mm thickness (`F.Cu` top signal, `In1.Cu GND` plane, `In2.Cu GND2` plane, `B.Cu` bottom signal) targeting JLCPCB `JLC04161H-7628` and the regular PCBWay 4-layer 1.6 mm stackup, with split 4-layer keepouts under the printed loop and its `ANT` feed bus while the shunt tuning capacitor bank sits over the ground planes for clean pad returns (fixing the `.kicad_pcb` / `.gbrjob` stackup metadata is tracked in [#17](https://github.com/gitdacat/dogtra1900s/issues/17)).
+- **Single-order pre-assembled multi-variant coverage:** The capture-board design finishes in a single pre-assembled order with no reorder, pinned to **JLCPCB** as the primary vendor (with **PCBWay** kept as backup), ordering the minimum order of each variant as separate designs in one checkout. Pre-assembled option parts gated by bare-copper solder jumpers handle minor circuit options on one board, while separate board variants cover incompatible receive architectures: Variant A (`variant-a-455/`, stem `dogtra-rx-a455`, 455 kHz MC3361B superhet) and Variant B (`variant-b-iq/`, stem `dogtra-rx-biq`, high-gain quadrature I/Q SDR, replacing the retired 10.7 MHz `variant-b-10m7/`; Variant C `variant-c-dc/` was deleted; the number of variants is not fixed).
+- **Board outline:** Currently **75 mm × 100 mm** (width × height). If modular placement or RF routing requires more area, a larger outline within JLCPCB (primary) and PCBWay (backup) manufacturing and assembly capability may be used.
+- **4-layer stackup:** 4 copper layers at 1.6 mm thickness (`F.Cu` top signal, `In1.Cu GND` plane, `In2.Cu GND2` plane, `B.Cu` bottom signal) pinned to **JLCPCB `JLC04161H-7628`** (`0.035 mm` outer Cu, `0.2104 mm` 7628 prepreg `εr = 4.4`, `0.0152 mm` inner Cu, `1.065 mm` core `εr = 4.6`) in both `.kicad_pcb` board setups, `fab/*-job.gbrjob`, and all RF/EMC/impedance analyses, with split 4-layer keepouts under the printed loop and its `ANT` feed bus while the shunt tuning capacitor bank sits over the ground planes for clean pad returns. PCBWay's regular 4-layer 1.6 mm stackup (`1 oz` inner Cu) is kept as a backup option only (update `.kicad_pcb` stackup and re-export `.gbrjob` before ordering if switching to PCBWay).
 - **Module-at-a-time layout and locked RF routing:** Edits target one functional module at a time across variants using shared hierarchical `.kicad_sch` sub-sheets and reusable PCB module definitions in [`modules/`](modules/), KiCad 10 `PCB_GROUP` containers (`mod_*`), locked (`SetLocked(True)`) RF/LO/crystal/IF copper, and incremental in-place updates via [`tools/modular_pcb.py`](tools/modular_pcb.py) with bounded Freerouting 2.6+ only on unlocked non-RF glue nets (workflow details in [`docs/tools.md`](../docs/tools.md)).
 
 ## Folder layout
@@ -46,16 +46,21 @@ Board-level and legacy locked RF tracks/vias (`locked_rf_nets`) stay locked (`Se
 
 ## Board size and stackup
 
-Each board is currently 75 mm × 100 mm (width × height); a larger size within JLCPCB and PCBWay manufacturing and assembly capability may be used if layout requires it. The printed 27 MHz loop is 28 mm × 18 mm.
+Each board is currently 75 mm × 100 mm (width × height); a larger size within JLCPCB (primary) and PCBWay (backup) manufacturing and assembly capability may be used if layout requires it. The printed 27 MHz loop is 28 mm × 18 mm.
 
-The boards are 4 copper layers and 1.6 mm thick, matching the JLCPCB `JLC04161H-7628` stackup and the regular PCBWay 4-layer 1.6 mm stackup:
+The boards are 4 copper layers and 1.6 mm thick, pinned to the primary **JLCPCB `JLC04161H-7628`** stackup across `.kicad_pcb`, `fab/*-job.gbrjob`, and engineering analyses (verified by `validate_rf.py audit`):
 
-| Layer | Name | Copper | Role |
+| Layer | Name | Material / thickness (`JLC04161H-7628`) | Role |
 | --- | --- | --- | --- |
-| L1 | F.Cu | 1 oz | Top signal |
-| L2 | In1.Cu | 0.5 oz or 1 oz | Ground plane, named GND |
-| L3 | In2.Cu | 0.5 oz or 1 oz | Ground plane, named GND2 |
-| L4 | B.Cu | 1 oz | Bottom signal |
+| L1 | `F.Cu` | 1 oz copper (`0.035 mm`) | Top signal |
+| Prepreg 1–2 | `F.Cu/GND` | `7628×1` FR4 (`0.2104 mm`, `εr = 4.4`, `tan δ = 0.02`) | Outer dielectric |
+| L2 | `In1.Cu` (`GND`) | 0.5 oz copper (`0.0152 mm`) | Solid ground plane |
+| Core 2–3 | `GND/GND2` | FR4 core (`1.065 mm`, `εr = 4.6`, `tan δ = 0.02`) | Inner core |
+| L3 | `In2.Cu` (`GND2`) | 0.5 oz copper (`0.0152 mm`) | Solid ground plane |
+| Prepreg 3–4 | `GND2/B.Cu` | `7628×1` FR4 (`0.2104 mm`, `εr = 4.4`, `tan δ = 0.02`) | Outer dielectric |
+| L4 | `B.Cu` | 1 oz copper (`0.035 mm`) | Bottom signal |
+
+*Backup vendor note:* If falling back to **PCBWay**, their regular 4-layer 1.6 mm build uses 1 oz inner copper (`0.035 mm`) and `0.1855 mm` post-lamination `7628` prepreg (`εr = 4.74`) over a `1.030 mm` core (`εr = 4.6`) for `>60%` inner residual copper; update `.kicad_pcb` stackup settings and re-export `.gbrjob` before ordering from PCBWay.
 
 Ground is poured on all four copper layers. Split 4-layer keepouts under the printed loop (`loop_keepout_planes_back` on `In1.Cu`/`In2.Cu`/`B.Cu` with `no_tracks: true`, plus `loop_keepout_fcu` on `F.Cu` enforced by `.kicad_dru` rule `loop_keepout_fcu_no_rogue_tracks`) keep ground planes, vias, and non-antenna tracks out of the loop area on all four layers.
 
@@ -208,11 +213,11 @@ Verified in KiCad 10.0.9 (`kicad-cli sch erc` and `kicad-cli pcb drc --severity-
 
 ## Fabrication files
 
-Each variant folder (`variant-a-455/fab/`, `variant-b-iq/fab/`) contains Gerbers (including inner ground layers `*-GND.g1` and `*-GND2.g2`), Excellon drill files, `*-BOM.csv`, and `*-CPL.csv`.
+Each variant folder (`variant-a-455/fab/`, `variant-b-iq/fab/`) contains Gerbers (including inner ground layers `*-GND.g1` and `*-GND2.g2`), Gerber job metadata (`*-job.gbrjob`, pinned to primary JLCPCB `JLC04161H-7628`), Excellon drill files, `*-BOM.csv`, and `*-CPL.csv`.
 
 - `*-CPL.csv` is exported with `--exclude-dnp` using KiCad's Y-axis sign convention (matching JLCPCB's KiCad CPL option) and omits non-placed copper features (`AE*`, `TP*`, `JP*`, `J301`).
-- `*-BOM.csv` uses `Comment,Designator,Footprint,LCSC,Qty,DNP` columns; all rows on Variants A and B are populated (`0` DNP rows).
-- Upload each variant as a separate PCB + assembly order in one checkout (do not panel the variants together), ordering the minimum order of each variant.
+- `*-BOM.csv` uses `Comment,Designator,Footprint,LCSC,Qty,DNP` columns for primary JLCPCB assembly; all rows on Variants A and B are populated (`0` DNP rows).
+- Upload each variant to JLCPCB (primary; or PCBWay backup after updating stackup metadata and BOM format) as a separate PCB + assembly order in one checkout (do not panel the variants together), ordering the minimum order of each variant.
 - Pre-ordering, clearance, and ordering checks are in [`checklists/`](checklists/INDEX.md).
 
 ## Renders

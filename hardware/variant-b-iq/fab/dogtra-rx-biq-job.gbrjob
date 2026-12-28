@@ -5,7 +5,7 @@
       "Application": "Pcbnew",
       "Version": "10.0.9"
     },
-    "CreationDate": "2026-12-28T16:13:36+08:00"
+    "CreationDate": "2026-12-28T17:49:58+08:00"
   },
   "GeneralSpecs": {
     "ProjectId": {
@@ -118,31 +118,31 @@
     },
     {
       "Type": "Dielectric",
-      "Thickness": 0.48,
+      "Thickness": 0.2104,
       "Material": "FR4",
       "Name": "F.Cu/GND",
       "Notes": "Type: dielectric layer 1 (from F.Cu to GND)"
     },
     {
       "Type": "Copper",
-      "Thickness": 0.035,
+      "Thickness": 0.0152,
       "Name": "GND"
     },
     {
       "Type": "Dielectric",
-      "Thickness": 0.48,
+      "Thickness": 1.065,
       "Material": "FR4",
       "Name": "GND/GND2",
       "Notes": "Type: dielectric layer 2 (from GND to GND2)"
     },
     {
       "Type": "Copper",
-      "Thickness": 0.035,
+      "Thickness": 0.0152,
       "Name": "GND2"
     },
     {
       "Type": "Dielectric",
-      "Thickness": 0.48,
+      "Thickness": 0.2104,
       "Material": "FR4",
       "Name": "GND2/B.Cu",
       "Notes": "Type: dielectric layer 3 (from GND2 to B.Cu)"

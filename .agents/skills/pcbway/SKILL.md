@@ -16,7 +16,7 @@ These constraints override conflicting instructions later in this file.
 - Datasheets already live in `docs/reference/part-specs/`. Use those PDFs before downloading another copy.
 - Part selection, LCSC numbers, and availability notes live in `hardware/parts.md`. A substitute must match the footprint.
 - RF, LO, crystal, antenna, and IF traces stay deliberately routed and locked. Use the autorouter only on remaining unlocked nets.
-- Keep `In1.Cu` as `GND` and `In2.Cu` as `GND2` solid ground planes.
+- Keep `In1.Cu` as `GND` and `In2.Cu` as `GND2` solid ground planes. Committed `.kicad_pcb` stackups, `.gbrjob` files, and analyses use JLCPCB `JLC04161H-7628` (primary); update stackup metadata and re-export `.gbrjob` before ordering if switching to PCBWay (backup).
 - DigiKey, Mouser, and element14 skills are not installed here. Use LCSC and the local datasheets.
 - Do not place orders, upload files, send messages to a fabricator, or write a numeric assembled-board quantity.
 - Firmware is out of scope.
@@ -26,7 +26,7 @@ These constraints override conflicting instructions later in this file.
 
 PCBWay is a PCB fabrication and assembly service based in Shenzhen, China. It is an alternative to JLCPCB with similar capabilities and pricing.
 
-This repository targets JLCPCB or PCBWay pre-assembly. Parts are not ordered separately. Use this skill to check PCBWay capability, BOM/CPL expectations, and DFM constraints. Do not place an order unless the current task asks for that.
+This repository pins **JLCPCB** as the primary fabrication and pre-assembly vendor and keeps **PCBWay** as backup. Parts are not ordered separately. Use this skill only when checking backup PCBWay capability, turnkey BOM/CPL expectations, or DFM constraints. Do not place an order unless the current task asks for that.
 
 ## Related Skills
 

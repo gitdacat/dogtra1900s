@@ -2,7 +2,7 @@
 
 Reverse-engineering the 27.195 MHz radio protocol of a Dogtra 1900S, with the later possibility of controlling the collar from a computer. The 1900S bit timing, tone spacing, and frame format are not known yet.
 
-The work stays low budget and low power. Parts should be available from JLCPCB or PCBWay and orderable pre-assembled. The range of interest is about 10 metres.
+The work stays low budget and low power. JLCPCB is pinned as the primary PCB fabrication and pre-assembly vendor (`JLC04161H-7628` stackup and LCSC/JLCPCB part sourcing, with PCBWay kept as backup). The range of interest is about 10 metres.
 
 ## Repository layout
 

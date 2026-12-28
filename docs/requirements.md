@@ -41,14 +41,15 @@ Functional, signaling, interface, power, and manufacturing requirements for the 
 
 ## Manufacturing and variant coverage
 
-- Use parts available from JLCPCB or PCBWay and orderable pre-assembled; parts are not ordered separately.
+- Pin **JLCPCB** as the primary PCB fabrication and pre-assembly vendor, keeping **PCBWay** as a backup vendor.
+- Use parts available from JLCPCB/LCSC and orderable pre-assembled (with MPNs kept so PCBWay turnkey remains viable as backup); parts are not ordered separately.
 - Keep all pre-assembled components on a single side (top side) of the PCB.
 - Finish the capture-board design in a single order with no reorder:
   - Order the minimum order of each variant as separate PCB + assembly orders in one checkout (variants are not paneled together).
   - Use multiple board variants (the number of variants is not fixed) so the single order covers all open questions and uncertainties in modulation, bandwidth, and receive architecture.
   - Ensure at least one board variant covers the worst-case transmit and receive range with margin (at least the 6 dB rule of thumb).
   - Keep minor differences on one board through jumpers or DNP footprints rather than extra board variants.
-- Use a 4-layer, 1.6 mm stackup and a board size within JLCPCB and PCBWay manufacturing and assembly capability.
+- Use the 4-layer, 1.6 mm JLCPCB `JLC04161H-7628` stackup (`0.035 mm` outer copper, `0.2104 mm` 7628 prepreg `εr = 4.4`, `0.0152 mm` inner copper, `1.065 mm` core `εr = 4.6`) across KiCad board setups, Gerber job files (`.gbrjob`), and engineering analyses (RF, impedance, parasitic, EMC, and DFM), keeping the board size and conservative layout rules within JLCPCB (primary) and PCBWay (backup) manufacturing and assembly capability. If switching to PCBWay as backup, update the stackup metadata and MPN turnkey BOM before exporting and ordering.
 
 ## Out of scope for the first hardware design
 

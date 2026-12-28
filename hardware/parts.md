@@ -1,6 +1,6 @@
 # Part selection and availability
 
-The capture boards target JLCPCB or PCBWay pre-assembly rather than separate loose-part procurement. Per-variant bills of materials live in each variant's `fab/*-BOM.csv`, and component datasheets live in [`docs/reference/part-specs/`](../docs/reference/part-specs/INDEX.md).
+The capture boards pin **JLCPCB** as the primary pre-assembly vendor (using LCSC/JLCPCB part numbers, with **PCBWay** MPN turnkey kept as backup) rather than separate loose-part procurement. Per-variant bills of materials live in each variant's `fab/*-BOM.csv`, and component datasheets live in [`docs/reference/part-specs/`](../docs/reference/part-specs/INDEX.md).
 
 This file documents the part verification workflow, key part selections, alternate part candidates, pre-assembly availability notes, BOM/LCSC discrepancies, and the synced design part registry and blacklist generated from [`hardware/parts.json`](parts.json).
 
