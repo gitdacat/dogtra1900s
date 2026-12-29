@@ -6,8 +6,8 @@ Work through these checklists on Variants A (`variant-a-455/`, stem `dogtra-rx-a
 
 ## Recommended completion order
 
-1. [`requirements.md`](requirements.md) — requirements, variant coverage, and board outline
-2. [`drc-and-layout.md`](drc-and-layout.md) — schematic, DRC, parity, modularity, planes, keepouts, RF layout, decoupling, and mounting holes
+1. Check directly against [`docs/requirements.md`](../../docs/requirements.md) — verify variant coverage, RF/signaling, interface, power, and manufacturing requirements against the single requirements spec (never duplicate requirements into a checklist file, and never treat simulated or measured board results as requirements)
+2. [`drc-and-layout.md`](drc-and-layout.md) — schematic, DRC, parity, board outline, floorplanning, modularity, planes, keepouts, RF layout, decoupling, and mounting holes
 3. [`clearance.md`](clearance.md) — fabrication, RF, and assembly clearance targets, plus KiCad Board Setup rule checks
 4. [`electrical-rf.md`](electrical-rf.md) — electrical, RF, and circuit checks
 5. [`silkscreen.md`](silkscreen.md) — silkscreen and PCB art
@@ -15,6 +15,8 @@ Work through these checklists on Variants A (`variant-a-455/`, stem `dogtra-rx-a
 7. [`ordering.md`](ordering.md) — vendor order placement
 
 ## How to use these checklists
+
+- **Requirements source of truth:** Always check directly against [`docs/requirements.md`](../../docs/requirements.md). Never duplicate requirements into `hardware/checklists/`, and never treat simulated or measured board results as requirements.
 
 - **Scoring:** Numeric rules are `pass` / `fail`. Judgment checks record `pass`, `fix`, or `accept-risk` against the stated rationale and criteria.
 - **Naming:** Checks refer to modules and component roles rather than board-specific reference labels. Module names follow [`hardware/modules/manifest.json`](../modules/manifest.json), and net names are architectural signal names.
