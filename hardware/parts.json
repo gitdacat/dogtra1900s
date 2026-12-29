@@ -629,21 +629,6 @@
         "resolution": "Treat C55862935 as the 3-pin 6.5x6.0 mm filter named on the exact-part datasheet and shown in the LCSC product photo. The LCSC/JLCPCB SMD-4P package field is a catalog error. Board footprint dogtra:CF_LTC455U_3P matches the 3-pin drawing."
       }
     },
-    "C17701180": {
-      "mpn": "MTQH201210S100MBT",
-      "manufacturer": "MetalLions",
-      "spec": "10uH +/-20%, 600 mOhm typ / 660 mOhm max DCR, Irms 1.0 A, Isat 1.0 A, 0805 molded power inductor",
-      "value": "10uH",
-      "footprint": "Inductor_SMD:L_0805_2012Metric",
-      "datasheet": "C17701180-MTQH201210S100MBT.pdf",
-      "verified": true,
-      "note": "MetalLions MTQH201210S100MBT datasheet lists 10.0 uH, Rdc 600 mOhm typ / 660 mOhm max, Irms 1.0 A, Isat 1.0 A (30% inductance drop). Fitted as L101 on +3V3_RF with a shunt damper (#22).",
-      "sources": {
-        "lcsc": "https://www.lcsc.com/product-detail/C17701180.html",
-        "jlcpcb": "https://jlcpcb.com/partdetail/C17701180",
-        "manufacturer_datasheet": "docs/reference/part-specs/C17701180-MTQH201210S100MBT.pdf"
-      }
-    },
     "C22859": {
       "mpn": "0603WAF100JT5E",
       "manufacturer": "UNI-ROYAL",
@@ -651,30 +636,11 @@
       "value": "10R",
       "footprint": "Resistor_SMD:R_0603_1608Metric",
       "datasheet": "uni-royal-0603WAF.pdf",
-      "datasheet_exact": false,
-      "datasheet_accepted": true,
       "verified": true,
-      "note": "LCSC and JLCPCB list 0603WAF100JT5E as 10 ohm +/-1% 0603. The stored UNI-ROYAL 0603WAF series sheet covers the 0603 family and does not print this exact ordering code; that missing print is accepted for this series resistor. Fitted as R106 RC filter on +3V3_A (#22).",
+      "note": "LCSC and JLCPCB list 0603WAF100JT5E as 10 ohm +/-1% 0603. Fitted as R106 RC filter on +3V3_A (#22).",
       "sources": {
         "lcsc": "https://www.lcsc.com/product-detail/C22859.html",
         "jlcpcb": "https://jlcpcb.com/partdetail/C22859",
-        "manufacturer_datasheet": "docs/reference/part-specs/uni-royal-0603WAF.pdf"
-      }
-    },
-    "C22769": {
-      "mpn": "0603WAF150KT5E",
-      "manufacturer": "UNI-ROYAL",
-      "spec": "1.5R +/-1% 1/10W 75V 0603 thick-film resistor",
-      "value": "1.5R",
-      "footprint": "Resistor_SMD:R_0603_1608Metric",
-      "datasheet": "uni-royal-0603WAF.pdf",
-      "datasheet_exact": false,
-      "datasheet_accepted": true,
-      "verified": true,
-      "note": "LCSC and JLCPCB list 0603WAF150KT5E as 1.5 ohm +/-1% 0603. The stored UNI-ROYAL 0603WAF series sheet covers the 0603 family and does not print this exact ordering code; that missing print is accepted for this series resistor. Fitted as R107 shunt damper on +3V3_RF (#22).",
-      "sources": {
-        "lcsc": "https://www.lcsc.com/product-detail/C22769.html",
-        "jlcpcb": "https://jlcpcb.com/partdetail/C22769",
         "manufacturer_datasheet": "docs/reference/part-specs/uni-royal-0603WAF.pdf"
       }
     },
@@ -685,14 +651,27 @@
       "value": "22uF",
       "footprint": "Capacitor_SMD:C_0805_2012Metric",
       "datasheet": "samsung-CL-MLCC-catalog.pdf",
-      "datasheet_exact": false,
-      "datasheet_accepted": true,
       "verified": true,
-      "note": "LCSC and JLCPCB list CL21A226MAQNNNE as 22uF +/-20% 25V X5R 0805. The stored Samsung catalog lists CL21A226MAQNNN and does not name the trailing E; that missing suffix is accepted as validated. Fitted as C111 damper capacitor on +3V3_RF (#22).",
+      "note": "LCSC and JLCPCB list CL21A226MAQNNNE as 22uF +/-20% 25V X5R 0805. Fitted as C111 bulk capacitor on +3V3_RF (#22).",
       "sources": {
         "lcsc": "https://www.lcsc.com/product-detail/C45783.html",
         "jlcpcb": "https://jlcpcb.com/partdetail/C45783",
         "manufacturer_datasheet": "docs/reference/part-specs/samsung-CL-MLCC-catalog.pdf"
+      }
+    },
+    "C22936": {
+      "mpn": "0603WAF100KT5E",
+      "manufacturer": "UNI-ROYAL",
+      "spec": "1R +/-1% 1/10W 75V 0603 thick-film resistor",
+      "value": "1R",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "datasheet": "uni-royal-0603WAF.pdf",
+      "verified": true,
+      "note": "LCSC and JLCPCB list 0603WAF100KT5E as 1 ohm +/-1% 0603. Fitted as R108 RC filter on +3V3_RF (#22).",
+      "sources": {
+        "lcsc": "https://www.lcsc.com/product-detail/C22936.html",
+        "jlcpcb": "https://jlcpcb.com/partdetail/C22936",
+        "manufacturer_datasheet": "docs/reference/part-specs/uni-royal-0603WAF.pdf"
       }
     }
   },
@@ -798,13 +777,42 @@
       "footprint": "Inductor_SMD:L_0603_1608Metric",
       "datasheet": "C281107-MGFL1608F100MT-LF.pdf",
       "datasheet_exact": false,
-      "datasheet_accepted": true,
       "verified": true,
-      "note": "LCSC and JLCPCB list MGFL1608F100MT-LF as 10uH +/-20%, 550 mOhm, 400 mA, SRF 33 MHz, 0603. The stored MGFL series sheet lists MGFL1608F100 at 10.0 uH, 0.55 ohm +/-30% DCR, 400 mA, SRF 33 MHz min, 1608/0603. The 400 mA figure is the thermal rating; the DC-bias curve drops inductance well below 100 mA. Unused after L101/L102 were replaced because the undamped 10 uH LC filters peaked in the baseband and the 0603 inductor saturated on +3V3_RF (#22).",
+      "note": "LCSC and JLCPCB list MGFL1608F100MT-LF as 10uH +/-20%, 550 mOhm, 400 mA, SRF 33 MHz, 0603. The stored MGFL series sheet lists MGFL1608F100 and states that it provides summary specifications only; it does not tabulate Isat. That summary sheet is not accepted as an exact datasheet. Unused after the undamped 0603 LC filters were removed (#22).",
       "sources": {
         "lcsc": "https://www.lcsc.com/product-detail/C281107.html",
         "jlcpcb": "https://jlcpcb.com/partdetail/C281107",
         "manufacturer_datasheet": "docs/reference/part-specs/C281107-MGFL1608F100MT-LF.pdf"
+      }
+    },
+    "C17701180": {
+      "mpn": "MTQH201210S100MBT",
+      "manufacturer": "MetalLions",
+      "spec": "10uH +/-20%, 600 mOhm typ / 660 mOhm max DCR, Irms 1.0 A, Isat 1.0 A, 0805 molded power inductor",
+      "value": "10uH",
+      "footprint": "Inductor_SMD:L_0805_2012Metric",
+      "datasheet": "C17701180-MTQH201210S100MBT.pdf",
+      "verified": true,
+      "note": "MetalLions MTQH201210S100MBT datasheet lists 10.0 uH, Rdc 600 mOhm typ / 660 mOhm max, Irms 1.0 A, Isat 1.0 A. Unused after +3V3_RF changed from a damped LC filter to a 1 ohm RC filter (#22).",
+      "sources": {
+        "lcsc": "https://www.lcsc.com/product-detail/C17701180.html",
+        "jlcpcb": "https://jlcpcb.com/partdetail/C17701180",
+        "manufacturer_datasheet": "docs/reference/part-specs/C17701180-MTQH201210S100MBT.pdf"
+      }
+    },
+    "C22769": {
+      "mpn": "0603WAF150KT5E",
+      "manufacturer": "UNI-ROYAL",
+      "spec": "1.5R +/-1% 1/10W 75V 0603 thick-film resistor",
+      "value": "1.5R",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "datasheet": "uni-royal-0603WAF.pdf",
+      "verified": true,
+      "note": "LCSC and JLCPCB list 0603WAF150KT5E as 1.5 ohm +/-1% 0603. Unused after the +3V3_RF shunt damper was removed with the LC filter (#22).",
+      "sources": {
+        "lcsc": "https://www.lcsc.com/product-detail/C22769.html",
+        "jlcpcb": "https://jlcpcb.com/partdetail/C22769",
+        "manufacturer_datasheet": "docs/reference/part-specs/uni-royal-0603WAF.pdf"
       }
     }
   },

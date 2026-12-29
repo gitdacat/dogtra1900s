@@ -293,25 +293,6 @@
         "keep_upright": true
       }
     },
-    "L101": {
-      "x": 13.8,
-      "y": 0.0,
-      "rot": 0.0,
-      "locked": false,
-      "ref": {
-        "layer": "F.Silkscreen",
-        "x": 0.0,
-        "y": -1.55,
-        "rot": 0.0,
-        "width": 1.0,
-        "height": 1.0,
-        "thickness": 0.15,
-        "visible": true,
-        "h_justify": 0,
-        "v_justify": 0,
-        "keep_upright": true
-      }
-    },
     "R101": {
       "x": 9.5,
       "y": 10.0,
@@ -426,17 +407,17 @@
         "keep_upright": true
       }
     },
-    "R107": {
-      "x": 19.0,
-      "y": 4.25,
+    "R108": {
+      "x": 13.8,
+      "y": 0.0,
       "rot": 0.0,
       "locked": false,
       "ref": {
         "layer": "F.Silkscreen",
         "x": 0.0,
-        "y": -1.75,
+        "y": -1.43,
         "rot": 0.0,
-        "width": 0.8,
+        "width": 1.0,
         "height": 1.0,
         "thickness": 0.15,
         "visible": true,
