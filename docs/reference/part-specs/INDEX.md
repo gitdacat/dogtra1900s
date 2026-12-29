@@ -2,7 +2,7 @@
 
 Datasheets for parts used or considered as alternates on the capture boards. The part list comes from the variant BOM CSV files and from [hardware/parts.md](../../../hardware/parts.md).
 
-Most files were taken from the LCSC product datasheet linked to each LCSC number. C1002 has no LCSC retail product page; JLCPCB lists that number as Sunlord GZ1608D601TF, and the stored file is the Sunlord GZ series datasheet.
+Most files were taken from the LCSC product datasheet linked to each LCSC number. C1002 has no LCSC retail product page; JLCPCB lists that number as Sunlord GZ1608D601TF, and the stored file is the Sunlord GZ series datasheet. C281107 is listed by LCSC as MGFL1608F100MT-LF; the stored file is the Microgate MGFL series sheet that lists MGFL1608F100.
 
 Where several LCSC numbers share one manufacturer series document, that PDF is stored once.
 
@@ -14,14 +14,15 @@ The fitted A filter HCCF2-455.000-LTCAUL has a 3-page product specification that
 
 | LCSC | BOM / part name | Manufacturer and model | Use | File |
 | --- | --- | --- | --- | --- |
-| C1002 | 600R@100MHz | Sunlord GZ1608D601TF | fitted A/B | [C1002-GZ1608D601TF.pdf](C1002-GZ1608D601TF.pdf) |
+| C1002 | 600R@100MHz | Sunlord GZ1608D601TF | archived (verified, unused on A/B) | [C1002-GZ1608D601TF.pdf](C1002-GZ1608D601TF.pdf) |
 | C1588 | 1nF | Samsung Electro-Mechanics CL10B102KB8NNNC | fitted A/B | [samsung-CL-MLCC-catalog.pdf](samsung-CL-MLCC-catalog.pdf) |
 | C1647 | 18pF | Samsung Electro-Mechanics CL10C180JB8NNNC | archived (verified, unused on A/B) | [samsung-CL-MLCC-catalog.pdf](samsung-CL-MLCC-catalog.pdf) |
 | C1653 | 22pF | Samsung Electro-Mechanics CL10C220JB8NNNC | fitted A/B | [samsung-CL-MLCC-catalog.pdf](samsung-CL-MLCC-catalog.pdf) |
 | C1656 | 27pF | Samsung Electro-Mechanics CL10C270JB8NNNC | alternate | [samsung-CL-MLCC-catalog.pdf](samsung-CL-MLCC-catalog.pdf) |
 | C1663 | 33pF | Samsung Electro-Mechanics CL10C330JB8NNNC | fitted A/B | [samsung-CL-MLCC-catalog.pdf](samsung-CL-MLCC-catalog.pdf) |
 | C1671 | 47pF | Samsung Electro-Mechanics CL10C470JB8NNNC | fitted A/B (`C705`, `C802`) | [samsung-CL-MLCC-catalog.pdf](samsung-CL-MLCC-catalog.pdf) |
-| C2286 | LED | Hubei KENTO Elec KT-0603R | fitted A/B | [C2286-KT-0603R.pdf](C2286-KT-0603R.pdf) |
+| C2286 | LED | Hubei KENTO Elec KT-0603R | archived (verified, unused on A/B) | [C2286-KT-0603R.pdf](C2286-KT-0603R.pdf) |
+| C281107 | 10uH | microgate MGFL1608F100MT-LF | fitted A/B (`L101`, `L102`) | [C281107-MGFL1608F100MT-LF.pdf](C281107-MGFL1608F100MT-LF.pdf) |
 | C4184 | 20k | UNI-ROYAL 0603WAF2002T5E | fitted A/B | [uni-royal-0603WAF.pdf](uni-royal-0603WAF.pdf) |
 | C7302 | MC3361BPG-S16-R | UTC MC3361BPG-S16-R | fitted A (`U501`) | [C7302-MC3361BPG-S16-R.pdf](C7302-MC3361BPG-S16-R.pdf) |
 | C7864 | SN74LVC74ADR | TI SN74LVC74ADR | fitted B (`U801`) | [C7864-SN74LVC74ADR.pdf](C7864-SN74LVC74ADR.pdf) |
@@ -51,6 +52,7 @@ The fitted A filter HCCF2-455.000-LTCAUL has a 3-page product specification that
 | C57112 | 10nF | FH 0603B103K500NT | fitted A/B | [fh-general-MLCC.pdf](fh-general-MLCC.pdf) |
 | C70582 | 25MHz | YXC Crystal Oscillators X322525MMB4SI | fitted A/B (`Y201`) | [yxc-YSX321SL.pdf](yxc-YSX321SL.pdf) |
 | C82942 | ME6211C33M5G-N | MICRONE ME6211C33M5G-N | fitted A/B (`U101`) | [C82942-ME6211C33M5G-N.pdf](C82942-ME6211C33M5G-N.pdf) |
+| C94869 | LED | LITEON LTST-C190KRKT | fitted A/B (`D101`) | [C94869-LTST-C190KRKT.pdf](C94869-LTST-C190KRKT.pdf) |
 | C109318 | 10R | YAGEO RC0603FR-0710RL | superseded (unused after TX PA removal) | [C109318-RC0603FR-0710RL.pdf](C109318-RC0603FR-0710RL.pdf) |
 | C116490 | MCP6001T-I/OT | MICROCHIP MCP6001T-I/OT | fitted A/B | [C116490-MCP6001T-I-OT.pdf](C116490-MCP6001T-I-OT.pdf) |
 | C124184 | 180pF | FH 0603CG181J500NT | fitted A (`C701`) | [fh-general-MLCC.pdf](fh-general-MLCC.pdf) |

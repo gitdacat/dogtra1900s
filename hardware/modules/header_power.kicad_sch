@@ -841,28 +841,29 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Device:FerriteBead"
+		(symbol "Device:L"
 			(pin_numbers
 				(hide yes)
 			)
 			(pin_names
-				(offset 0)
+				(offset 1.016)
+				(hide yes)
 			)
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "FB"
-				(at -3.81 0.635 90)
+			(property "Reference" "L"
+				(at -1.27 0 90)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
 					(font (size 1.27 1.27))
 				)
 			)
-			(property "Value" "FerriteBead"
-				(at 3.81 0 90)
+			(property "Value" "L"
+				(at 1.905 0 90)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -870,7 +871,7 @@
 				)
 			)
 			(property "Footprint" ""
-				(at -1.778 0 90)
+				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(hide yes)
@@ -887,7 +888,7 @@
 					(font (size 1.27 1.27))
 				)
 			)
-			(property "Description" "Ferrite bead"
+			(property "Description" "Inductor"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -896,7 +897,7 @@
 					(font (size 1.27 1.27))
 				)
 			)
-			(property "ki_keywords" "L ferrite bead inductor filter"
+			(property "ki_keywords" "inductor choke coil reactor magnetic"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -905,7 +906,7 @@
 					(font (size 1.27 1.27))
 				)
 			)
-			(property "ki_fp_filters" "Inductor_* L_* *Ferrite*"
+			(property "ki_fp_filters" "Choke_* *Coil* Inductor_* L_*"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -914,34 +915,49 @@
 					(font (size 1.27 1.27))
 				)
 			)
-			(symbol "FerriteBead_0_1"
-				(polyline
-					(pts (xy -2.7686 0.4064) (xy -1.7018 2.2606) (xy 2.7686 -0.3048) (xy 1.6764 -2.159) (xy -2.7686 0.4064))
+			(symbol "L_0_1"
+				(arc
+					(start 0 2.54)
+					(mid 0.6323 1.905)
+					(end 0 1.27)
 					(stroke (width 0) (type default))
 					(fill
 						(type none)
 					)
 				)
-				(polyline
-					(pts (xy 0 1.27) (xy 0 1.2954))
+				(arc
+					(start 0 1.27)
+					(mid 0.6323 0.635)
+					(end 0 0)
 					(stroke (width 0) (type default))
 					(fill
 						(type none)
 					)
 				)
-				(polyline
-					(pts (xy 0 -1.27) (xy 0 -1.2192))
+				(arc
+					(start 0 0)
+					(mid 0.6323 -0.635)
+					(end 0 -1.27)
+					(stroke (width 0) (type default))
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start 0 -1.27)
+					(mid 0.6323 -1.905)
+					(end 0 -2.54)
 					(stroke (width 0) (type default))
 					(fill
 						(type none)
 					)
 				)
 			)
-			(symbol "FerriteBead_1_1"
+			(symbol "L_1_1"
 				(pin passive line
 					(at 0 3.81 270)
-					(length 2.54)
-					(name ""
+					(length 1.27)
+					(name "1"
 						(effects
 							(font (size 1.27 1.27))
 						)
@@ -954,8 +970,8 @@
 				)
 				(pin passive line
 					(at 0 -3.81 90)
-					(length 2.54)
-					(name ""
+					(length 1.27)
+					(name "2"
 						(effects
 							(font (size 1.27 1.27))
 						)
@@ -969,7 +985,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "dogtra:LED_A1"
+		(symbol "Device:LED"
 			(pin_numbers
 				(hide yes)
 			)
@@ -998,7 +1014,7 @@
 					(font (size 1.27 1.27))
 				)
 			)
-			(property "Footprint" "dogtra:LED_0603_A1"
+			(property "Footprint" ""
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1016,7 +1032,7 @@
 					(font (size 1.27 1.27))
 				)
 			)
-			(property "Description" "Light emitting diode, pin 1 = anode, pin 2 = cathode"
+			(property "Description" "Light emitting diode"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1025,7 +1041,7 @@
 					(font (size 1.27 1.27))
 				)
 			)
-			(property "Sim.Pins" "1=A 2=K"
+			(property "Sim.Pins" "1=K 2=A"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1034,7 +1050,25 @@
 					(font (size 1.27 1.27))
 				)
 			)
-			(symbol "LED_A1_0_1"
+			(property "ki_keywords" "LED diode"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property "ki_fp_filters" "LED* LED_SMD:* LED_THT:*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(symbol "LED_0_1"
 				(polyline
 					(pts (xy -3.048 -0.762) (xy -4.572 -2.286) (xy -3.81 -2.286) (xy -4.572 -2.286) (xy -4.572 -1.524))
 					(stroke (width 0) (type default))
@@ -1071,11 +1105,11 @@
 					)
 				)
 			)
-			(symbol "LED_A1_1_1"
+			(symbol "LED_1_1"
 				(pin passive line
-					(at 3.81 0 180)
+					(at -3.81 0 0)
 					(length 2.54)
-					(name "A"
+					(name "K"
 						(effects
 							(font (size 1.27 1.27))
 						)
@@ -1087,9 +1121,9 @@
 					)
 				)
 				(pin passive line
-					(at -3.81 0 0)
+					(at 3.81 0 180)
 					(length 2.54)
-					(name "K"
+					(name "A"
 						(effects
 							(font (size 1.27 1.27))
 						)
@@ -3831,7 +3865,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:FerriteBead")
+		(lib_id "Device:L")
 		(at 292.1 38.1 0)
 		(unit 1)
 		(body_style 1)
@@ -3841,7 +3875,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "1b073c43-262a-490a-a4d4-b251325df044")
-		(property "Reference" "FB101"
+		(property "Reference" "L101"
 			(at 292.1 31.75 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3849,7 +3883,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "Value" "600R@100MHz"
+		(property "Value" "10uH"
 			(at 292.1 44.45 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3883,7 +3917,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "LCSC" "C1002"
+		(property "LCSC" "C281107"
 			(at 292.1 38.1 0)
 			(hide yes)
 			(show_name no)
@@ -3897,20 +3931,20 @@
 		(instances
 			(project "dogtra-rx-a455"
 				(path "/4dcb9673-2ed4-4d5c-a398-5b6ab6a8c3fc/a4550001-0001-4000-8000-000000000001"
-					(reference "FB101")
+					(reference "L101")
 					(unit 1)
 				)
 			)
 			(project "dogtra-rx-biq"
 				(path "/b1000000-0000-4000-8000-000000000000/biq00001-0001-4000-8000-000000000001"
-					(reference "FB101")
+					(reference "L101")
 					(unit 1)
 				)
 			)
 		)
 	)
 	(symbol
-		(lib_id "Device:FerriteBead")
+		(lib_id "Device:L")
 		(at 355.6 38.1 0)
 		(unit 1)
 		(body_style 1)
@@ -3920,7 +3954,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "53337d03-4380-4031-90bb-282bbd837b66")
-		(property "Reference" "FB102"
+		(property "Reference" "L102"
 			(at 355.6 31.75 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3928,7 +3962,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "Value" "600R@100MHz"
+		(property "Value" "10uH"
 			(at 355.6 44.45 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3962,7 +3996,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "LCSC" "C1002"
+		(property "LCSC" "C281107"
 			(at 355.6 38.1 0)
 			(hide yes)
 			(show_name no)
@@ -3976,20 +4010,20 @@
 		(instances
 			(project "dogtra-rx-a455"
 				(path "/4dcb9673-2ed4-4d5c-a398-5b6ab6a8c3fc/a4550001-0001-4000-8000-000000000001"
-					(reference "FB102")
+					(reference "L102")
 					(unit 1)
 				)
 			)
 			(project "dogtra-rx-biq"
 				(path "/b1000000-0000-4000-8000-000000000000/biq00001-0001-4000-8000-000000000001"
-					(reference "FB102")
+					(reference "L102")
 					(unit 1)
 				)
 			)
 		)
 	)
 	(symbol
-		(lib_id "dogtra:LED_A1")
+		(lib_id "Device:LED")
 		(at 38.1 114.3 0)
 		(unit 1)
 		(body_style 1)
@@ -4015,7 +4049,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "Footprint" "dogtra:LED_0603_A1"
+		(property "Footprint" "LED_SMD:LED_0603_1608Metric"
 			(at 38.1 114.3 0)
 			(hide yes)
 			(show_name no)
@@ -4041,7 +4075,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "LCSC" "C2286"
+		(property "LCSC" "C94869"
 			(at 38.1 114.3 0)
 			(hide yes)
 			(show_name no)

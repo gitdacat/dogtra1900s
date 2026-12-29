@@ -1,20 +1,6 @@
 {
   "version": 1,
   "parts": {
-    "C1002": {
-      "mpn": "GZ1608D601TF",
-      "manufacturer": "Sunlord",
-      "spec": "600R +/-25% @ 100MHz, 0.45R max DCR, 200mA, 0603 ferrite bead",
-      "value": "600R@100MHz",
-      "footprint": "Inductor_SMD:L_0603_1608Metric",
-      "datasheet": "C1002-GZ1608D601TF.pdf",
-      "verified": true,
-      "note": "JLCPCB library lists GZ1608D601TF 600 ohm +/-25% @ 100 MHz, 450 mOhm DCR, 200 mA, 0603. No LCSC retail page. Sunlord GZ series sheet covers GZ1608.",
-      "sources": {
-        "jlcpcb": "https://jlcpcb.com/partdetail/C1002",
-        "manufacturer_datasheet": "docs/reference/part-specs/C1002-GZ1608D601TF.pdf"
-      }
-    },
     "C1588": {
       "mpn": "CL10B102KB8NNNC",
       "manufacturer": "Samsung Electro-Mechanics",
@@ -72,21 +58,19 @@
         "manufacturer_datasheet": "docs/reference/part-specs/samsung-CL-MLCC-catalog.pdf"
       }
     },
-    "C2286": {
-      "mpn": "KT-0603R",
-      "manufacturer": "Hubei KENTO Elec",
-      "spec": "Red LED 615-630nm, Vf 1.8-2.4V @ 20mA, If max 25mA, 0603 (pin 1 = anode, pin 2 = cathode)",
+    "C94869": {
+      "mpn": "LTST-C190KRKT",
+      "manufacturer": "LITEON",
+      "spec": "Red LED 631nm, Vf 1.60-2.40V @ 20mA, If max 25mA, 0603 (cathode marked; JLCPCB pin 1 = cathode, pin 2 = anode)",
       "value": "LED",
-      "footprint": "dogtra:LED_0603_A1",
-      "datasheet": "C2286-KT-0603R.pdf",
-      "datasheet_exact": false,
-      "datasheet_accepted": true,
+      "footprint": "LED_SMD:LED_0603_1608Metric",
+      "datasheet": "C94869-LTST-C190KRKT.pdf",
       "verified": true,
-      "note": "LCSC and JLCPCB list KT-0603R. Part number KT-0603R is accepted as validated. The stored series sheet is titled '(0603-0.6 red)' and does not print KT-0603R; that missing print is settled and should not be reopened. Datasheet drawing marks pin 1 as anode and pin 2 as cathode, with the cathode mark on the cathode end. D101 uses dogtra:LED_A1 and dogtra:LED_0603_A1 so pad 1 is the anode on the right and pad 2 is the cathode on the left, matching the datasheet and the JLCPCB library 0 deg orientation (#122).",
+      "note": "LCSC and JLCPCB list LTST-C190KRKT. Lite-On DS-22-99-0151 package drawing labels the cathode and shows the polarity diode with the cathode on that marked terminal; the tape drawing also labels the cathode. JLCPCB/EasyEDA library for C94869 assigns pin 1 = K and pin 2 = A, with pin 1 on the left at 0 deg. D101 uses Device:LED and LED_SMD:LED_0603_1608Metric so pad 1 is the cathode on GND and pad 2 is the anode on LED_A (#122).",
       "sources": {
-        "lcsc": "https://www.lcsc.com/product-detail/C2286.html",
-        "jlcpcb": "https://jlcpcb.com/partdetail/C2286",
-        "manufacturer_datasheet": "docs/reference/part-specs/C2286-KT-0603R.pdf"
+        "lcsc": "https://www.lcsc.com/product-detail/C94869.html",
+        "jlcpcb": "https://jlcpcb.com/partdetail/C94869",
+        "manufacturer_datasheet": "docs/reference/part-specs/C94869-LTST-C190KRKT.pdf"
       }
     },
     "C4184": {
@@ -644,6 +628,23 @@
         },
         "resolution": "Treat C55862935 as the 3-pin 6.5x6.0 mm filter named on the exact-part datasheet and shown in the LCSC product photo. The LCSC/JLCPCB SMD-4P package field is a catalog error. Board footprint dogtra:CF_LTC455U_3P matches the 3-pin drawing."
       }
+    },
+    "C281107": {
+      "mpn": "MGFL1608F100MT-LF",
+      "manufacturer": "microgate",
+      "spec": "10uH +/-20%, 0.55R +/-30% DCR, 400mA, SRF >=33MHz, 0603 multilayer power inductor",
+      "value": "10uH",
+      "footprint": "Inductor_SMD:L_0603_1608Metric",
+      "datasheet": "C281107-MGFL1608F100MT-LF.pdf",
+      "datasheet_exact": false,
+      "datasheet_accepted": true,
+      "verified": true,
+      "note": "LCSC and JLCPCB list MGFL1608F100MT-LF as 10uH +/-20%, 550 mOhm, 400 mA, SRF 33 MHz, 0603. The stored MGFL series sheet lists MGFL1608F100 at 10.0 uH, 0.55 ohm +/-30% DCR, 400 mA, SRF 33 MHz min, 1608/0603. Fitted as L101/L102 LC filters with the existing 10 uF rail capacitors (#22).",
+      "sources": {
+        "lcsc": "https://www.lcsc.com/product-detail/C281107.html",
+        "jlcpcb": "https://jlcpcb.com/partdetail/C281107",
+        "manufacturer_datasheet": "docs/reference/part-specs/C281107-MGFL1608F100MT-LF.pdf"
+      }
     }
   },
   "archived": {
@@ -692,6 +693,23 @@
         "manufacturer_datasheet": "docs/reference/part-specs/uni-royal-0603WAF.pdf"
       }
     },
+    "C2286": {
+      "mpn": "KT-0603R",
+      "manufacturer": "Hubei KENTO Elec",
+      "spec": "Red LED 615-630nm, Vf 1.8-2.4V @ 20mA, If max 25mA, 0603",
+      "value": "LED",
+      "footprint": "LED_SMD:LED_0603_1608Metric",
+      "datasheet": "C2286-KT-0603R.pdf",
+      "datasheet_exact": false,
+      "datasheet_accepted": true,
+      "verified": true,
+      "note": "LCSC and JLCPCB list KT-0603R. Part number KT-0603R is accepted as validated. The stored series sheet is titled '(0603-0.6 red)' and does not print KT-0603R; that missing print is settled and should not be reopened. Unused after D101 was replaced because C2286 cathode/anode orientation cannot be decided from the available sources (#122).",
+      "sources": {
+        "lcsc": "https://www.lcsc.com/product-detail/C2286.html",
+        "jlcpcb": "https://jlcpcb.com/partdetail/C2286",
+        "manufacturer_datasheet": "docs/reference/part-specs/C2286-KT-0603R.pdf"
+      }
+    },
     "C19191232": {
       "mpn": "HCCF3-10.700-LTCVS3L",
       "manufacturer": "HCI",
@@ -707,6 +725,20 @@
         "lcsc": "https://www.lcsc.com/product-detail/C19191232.html",
         "jlcpcb": "https://jlcpcb.com/partdetail/C19191232",
         "manufacturer_datasheet": "docs/reference/part-specs/C19191232-HCCF3-10.700-LTCVS3L.pdf"
+      }
+    },
+    "C1002": {
+      "mpn": "GZ1608D601TF",
+      "manufacturer": "Sunlord",
+      "spec": "600R +/-25% @ 100MHz, 0.45R max DCR, 200mA, 0603 ferrite bead",
+      "value": "600R@100MHz",
+      "footprint": "Inductor_SMD:L_0603_1608Metric",
+      "datasheet": "C1002-GZ1608D601TF.pdf",
+      "verified": true,
+      "note": "JLCPCB library lists GZ1608D601TF 600 ohm +/-25% @ 100 MHz, 450 mOhm DCR, 200 mA, 0603. No LCSC retail page. Sunlord GZ series sheet covers GZ1608. Unused after FB101/FB102 were replaced by 10 uH LC filters on +3V3_RF and +3V3_A (#22).",
+      "sources": {
+        "jlcpcb": "https://jlcpcb.com/partdetail/C1002",
+        "manufacturer_datasheet": "docs/reference/part-specs/C1002-GZ1608D601TF.pdf"
       }
     }
   },

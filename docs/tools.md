@@ -132,7 +132,7 @@ python3 hardware/tools/check_parts.py check --strict
 python3 hardware/tools/check_parts.py sync
 
 # Inspect spec, use sites, sources, settled conflicts, notes, or blacklist status
-python3 hardware/tools/check_parts.py show C1002
+python3 hardware/tools/check_parts.py show C281107
 python3 hardware/tools/check_parts.py show FL701
 
 # Blacklist a bad, unresolvable, or excessive-tolerance part
