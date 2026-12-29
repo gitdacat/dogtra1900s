@@ -1304,6 +1304,7 @@ let lo_ac_w = v(lo_tr_p1) - 1.4
 meas tran lo_tr_rms rms lo_ac_w from=10.5u to=12u
 meas tran lo_clk0_rms rms i(Vlo_im) from=10.5u to=12u
 
+alter @vlo_tr[pulse] = [ 0 0 0 1n 1n 1n 1 ]
 tran 20u 10m 6m
 meas tran aud_dc avg v(adc_aud_t) from=6m to=10m
 meas tran aud_min min v(adc_aud_t) from=6m to=10m
