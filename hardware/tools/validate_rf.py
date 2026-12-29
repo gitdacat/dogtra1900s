@@ -702,44 +702,43 @@ def audit_variant(manifest: dict[str, Any], vkey: str) -> list[str]:
         jfp = board.FindFootprintByReference(jref)
         if jfp is None:
             continue
-        pad1 = next((p for p in jfp.Pads() if p.GetNetname() == jnet), None)
-        if pad1 is None:
+        j_pads = [p for p in jfp.Pads() if p.GetNetname() == jnet]
+        if not j_pads:
             errors.append(f"[{vkey}] Inline jumper {jref} missing pad on net {jnet} (#29)")
             continue
-        px, py = pcbnew.ToMM(pad1.GetPosition().x), pcbnew.ToMM(pad1.GetPosition().y)
-        dirs: list[float] = []
-        passes_through = False
-        for t in board.GetTracks():
-            if not isinstance(t, pcbnew.PCB_TRACK) or t.GetNetname() != jnet:
-                continue
-            x1, y1 = pcbnew.ToMM(t.GetStart().x), pcbnew.ToMM(t.GetStart().y)
-            x2, y2 = pcbnew.ToMM(t.GetEnd().x), pcbnew.ToMM(t.GetEnd().y)
-            seg_len = math.hypot(x2 - x1, y2 - y1)
-            if seg_len < 0.05:
-                continue
-            d1 = math.hypot(x1 - px, y1 - py)
-            d2 = math.hypot(x2 - px, y2 - py)
-            if d1 <= 0.15:
-                dirs.append(math.atan2(y2 - y1, x2 - x1))
-            elif d2 <= 0.15:
-                dirs.append(math.atan2(y1 - y2, x1 - x2))
-            else:
-                # Check if pad center lies strictly on the interior of the segment
-                proj = ((px - x1) * (x2 - x1) + (py - y1) * (y2 - y1)) / (seg_len ** 2)
-                if 0.05 < proj < 0.95:
-                    perp = abs((px - x1) * (y2 - y1) - (py - y1) * (x2 - x1)) / seg_len
-                    if perp <= 0.15:
-                        passes_through = True
-        # Distinct outgoing ray directions (>= 30 deg apart) confirm inline pass-through rather than a leaf stub
-        distinct_dirs: list[float] = []
-        for ang in dirs:
-            if not any(abs((ang - a + math.pi) % (2 * math.pi) - math.pi) < 0.5 for a in distinct_dirs):
-                distinct_dirs.append(ang)
-        if not passes_through and len(distinct_dirs) < 2:
-            errors.append(
-                f"[{vkey}] Open RF jumper {jref} on {jnet} is routed on a dead-end branch stub "
-                f"(incident distinct directions={len(distinct_dirs)}) (#29)"
-            )
+        for jpad in j_pads:
+            px, py = pcbnew.ToMM(jpad.GetPosition().x), pcbnew.ToMM(jpad.GetPosition().y)
+            dirs: list[float] = []
+            passes_through = False
+            for t in board.GetTracks():
+                if not isinstance(t, pcbnew.PCB_TRACK) or t.GetNetname() != jnet:
+                    continue
+                x1, y1 = pcbnew.ToMM(t.GetStart().x), pcbnew.ToMM(t.GetStart().y)
+                x2, y2 = pcbnew.ToMM(t.GetEnd().x), pcbnew.ToMM(t.GetEnd().y)
+                seg_len = math.hypot(x2 - x1, y2 - y1)
+                if seg_len < 0.05:
+                    continue
+                d1 = math.hypot(x1 - px, y1 - py)
+                d2 = math.hypot(x2 - px, y2 - py)
+                if d1 <= 0.15:
+                    dirs.append(math.atan2(y2 - y1, x2 - x1))
+                elif d2 <= 0.15:
+                    dirs.append(math.atan2(y1 - y2, x1 - x2))
+                else:
+                    # Check if pad center lies strictly on the interior of the segment
+                    proj = ((px - x1) * (x2 - x1) + (py - y1) * (y2 - y1)) / (seg_len ** 2)
+                    if 0.05 < proj < 0.95:
+                        perp = abs((px - x1) * (y2 - y1) - (py - y1) * (x2 - x1)) / seg_len
+                        if perp <= 0.15:
+                            passes_through = True
+            # Require strict collinear deg=2 pass-through (rejecting deg=1 stubs, deg>=3 tees, and bends)
+            collinear_deg2 = len(dirs) == 2 and math.cos(dirs[0] - dirs[1]) <= -0.95
+            clean_pass_through = passes_through and len(dirs) == 0
+            if not (collinear_deg2 or clean_pass_through):
+                errors.append(
+                    f"[{vkey}] Open RF jumper {jref}.{jpad.GetNumber()} on {jnet} is not a collinear deg=2 "
+                    f"pass-through (incident={len(dirs)}, passes_through={passes_through}) (#29)"
+                )
 
     return errors
 
@@ -856,6 +855,7 @@ SPICE_DECK = """\
 .model DBAT54 D(IS=9.7e-8 N=1.01 RS=2.0 CJO=10p VJ=0.39 M=0.36 BV=30 IBV=100u TT=5n)
 .model DESD D(IS=1e-12 N=1.05 RS=1.5)
 .model SWON SW(Ron=6 Roff=10Meg Vt=1.65 Vh=0.05)
+.model SW3157_SH SW(Ron=8 Roff=10Meg Vt=1.65 Vh=0.05)
 
 Vcc vcc 0 DC 3.3
 Vcc_lo vcc_lo 0 DC 3.0
@@ -909,7 +909,7 @@ Rl304s lpf_s2 txs_rf 0.32
 C314s txs_rf 0 100p
 Su301s_tx txs_rf ants_sw txen2 0 SWON
 Su301s_rx rxs_ant ants_sw rxen2 0 SWON
-Su303s_sh rxs_ant 0 txen2 0 SWON
+Su303s_sh rxs_ant 0 txen2 0 SW3157_SH
 Clk_trs ants_sw rxs_ant 1.24p
 Ds_lo 0 ants_sw DESD
 Ds_hi ants_sw vcc DESD
@@ -1207,6 +1207,36 @@ Vpin16_dc pin16_bias 0 DC 1.4
 Rpin16_a rfa_p16 pin16_bias 3.3k
 Cpin16_a rfa_p16 0 2.2p
 
+* 6b. Worst-case MLJ1608WR33JT000 Q_min=15 @ 25 MHz (Rs=3.76R) corners for #14 preselector & #21 LO Pi LPF
+Rsi_loq lo_src lo_rx_q 50
+R508_loq lo_rx_q lo_lpf1_q 330
+C512_loq lo_lpf1_q 0 100p
+L502_loq lo_lpf1_q lo_l502_q 330n
+Rl502_loq lo_l502_q lo_att_q 3.76
+Cp502_loq lo_lpf1_q lo_att_q 0.75p
+C513_loq lo_att_q 0 100p
+R509_loq lo_att_q 0 330
+C505_loq lo_att_q mc_osc1_q 1n
+Rpin1_loq mc_osc1_q pin1_bias 1.5k
+Cpin1_loq mc_osc1_q 0 5p
+
+Rport_aq rfa_src rfa_antq 50
+C311_aq rfa_antq rfa_swq 1n
+Ru301_aq rfa_swq rfa_rxantq 7
+Cu301_aq rfa_rxantq 0 17.3p
+Cu303_aq rfa_rxantq 0 5.2p
+R301_aq rfa_rxantq rfa_rxinq 100
+R501_aq rfa_rxinq 0 100k
+C509_aq rfa_rxinq 0 180p
+C510_aq rfa_rxinq rfa_tankq 220p
+L501_aq rfa_tankq rfa_lq 330n
+Rl501_aq rfa_lq 0 3.76
+Cp501_aq rfa_tankq 0 0.75p
+Cstray_aq rfa_tankq 0 3p
+C511_aq rfa_tankq rfa_p16q 1n
+Rpin16_aq rfa_p16q pin16_bias 3.3k
+Cpin16_aq rfa_p16q 0 2.2p
+
 .control
 op
 let idc_p3 = abs(i(vdc_p3))
@@ -1258,6 +1288,16 @@ meas ac prea_27m_db find vdb(rfa_p16) at=27.195Meg
 meas ac prea_455k_db find vdb(rfa_p16) at=455k
 meas ac prea_1m_db find vdb(rfa_p16) at=1Meg
 meas ac prea_81m_db find vdb(rfa_p16) at=81.585Meg
+meas ac loq_osc1_pk find vm(mc_osc1_q) at=26.74Meg
+meas ac loq_h1_db find vdb(mc_osc1_q) at=26.74Meg
+meas ac loq_h3_db find vdb(mc_osc1_q) at=80.22Meg
+meas ac loq_h5_db find vdb(mc_osc1_q) at=133.7Meg
+meas ac preaq_pk_db max vdb(rfa_p16q) from=15Meg to=40Meg
+meas ac preaq_f0_hz max_at vdb(rfa_p16q) from=15Meg to=40Meg
+meas ac preaq_27m_db find vdb(rfa_p16q) at=27.195Meg
+meas ac preaq_455k_db find vdb(rfa_p16q) at=455k
+meas ac preaq_1m_db find vdb(rfa_p16q) at=1Meg
+meas ac preaq_81m_db find vdb(rfa_p16q) at=81.585Meg
 
 tran 0.2n 12u 10u
 let lo_ac_w = v(lo_tr_p1) - 1.4
@@ -1516,6 +1556,8 @@ def _run_all_spice() -> tuple[dict[str, float], dict[str, float], dict[str, floa
         "lo_osc1_pk", "lo_h1_db", "lo_h3_db", "lo_h5_db", "lo_tr_rms", "lo_clk0_rms",
         "prea_pk_db", "prea_f0_hz", "prea_flo_hz", "prea_fhi_hz",
         "prea_27m_db", "prea_455k_db", "prea_1m_db", "prea_81m_db",
+        "loq_osc1_pk", "loq_h1_db", "loq_h3_db", "loq_h5_db",
+        "preaq_pk_db", "preaq_f0_hz", "preaq_27m_db", "preaq_455k_db", "preaq_1m_db", "preaq_81m_db",
         "aud_dc", "aud_min", "aud_max",
     )
     b_keys = (
@@ -1632,6 +1674,28 @@ def cmd_spice(
         errors.append(
             f"[a455] C-tap preselector spec fail (#14): f0={va['prea_f0_hz']/1e6:.2f} MHz, "
             f"BW={prea_bw/1e6:.2f} MHz, rej 455k/1M/81.6M={prea_rej_455k:.1f}/{prea_rej_1m:.1f}/{prea_rej_81m:.1f} dB"
+        )
+    loq_osc1_rms = va["loq_osc1_pk"] / math.sqrt(2.0)
+    loq_att3_db = va["loq_h1_db"] - va["loq_h3_db"]
+    loq_att5_db = va["loq_h1_db"] - va["loq_h5_db"]
+    preaq_rej_455k = va["preaq_pk_db"] - va["preaq_455k_db"]
+    preaq_rej_1m = va["preaq_pk_db"] - va["preaq_1m_db"]
+    preaq_rej_81m = va["preaq_pk_db"] - va["preaq_81m_db"]
+    preaq_il_delta = va["prea_27m_db"] - va["preaq_27m_db"]
+    if (
+        not (0.15 <= loq_osc1_rms <= 0.35)
+        or loq_att3_db < 22.0
+        or loq_att5_db < 38.0
+        or not (25.5e6 <= va["preaq_f0_hz"] <= 28.0e6)
+        or preaq_rej_455k < 55.0
+        or preaq_rej_1m < 45.0
+        or preaq_rej_81m < 20.0
+        or preaq_il_delta > 2.0
+    ):
+        errors.append(
+            f"[a455] Q_min=15 corner fail: LO={loq_osc1_rms:.3f} Vrms (att3/5={loq_att3_db:.1f}/{loq_att5_db:.1f} dB), "
+            f"preselector f0={va['preaq_f0_hz']/1e6:.2f} MHz, dIL={preaq_il_delta:.2f} dB, "
+            f"rej={preaq_rej_455k:.1f}/{preaq_rej_1m:.1f}/{preaq_rej_81m:.1f} dB"
         )
     if not (0.0 < va["aud_min"] < va["aud_max"] < 2.5):
         errors.append(f"[a455] audio_superhet swing [{va['aud_min']:.3f}, {va['aud_max']:.3f}] V outside (0, 2.5) V")
@@ -1829,6 +1893,22 @@ Lloop ant lr 53.5n
 Rloop lr 0 0.35
 Ctune ant 0 640.0p
 
+* 4b. Variant A LO_RX Pi LPF Si5351A CLK0 average VDDO load current (#21)
+Vlo_b lo_b_s 0 PULSE(0 3.3 0 1n 1n 17.698n 37.397n)
+Vlo_bm lo_b_s lo_b_m 0
+Rsi_b lo_b_m lo_b_rx 50
+R508_b lo_b_rx lo_b_1 330
+C512_b lo_b_1 0 100p
+L502_b lo_b_1 lo_b_l 330n
+Rl502_b lo_b_l lo_b_2 1.61
+Cp502_b lo_b_1 lo_b_2 0.75p
+C513_b lo_b_2 0 100p
+R509_b lo_b_2 0 330
+C505_b lo_b_2 lo_b_p1 1n
+Vpin1_b pin1_b 0 DC 1.4
+Rpin1_b lo_b_p1 pin1_b 1.5k
+Cpin1_b lo_b_p1 0 5p
+
 .control
 set temp = 27
 op
@@ -1851,6 +1931,8 @@ let i_vdd_inst = v(tx_src) * i(Vmeas) / 3.3
 meas tran i_vddo_tx_typ avg i_vdd_inst from=6u to=8u
 meas tran i_tx_drv_rms rms i(Vmeas) from=6u to=8u
 meas tran i_loop_pk max i(Lloop) from=6u to=8u
+let i_lo_vdd = v(lo_b_s) * i(Vlo_bm) / 3.3
+meas tran i_lo_a455_typ avg i_lo_vdd from=6u to=8u
 
 set temp = 70
 op
@@ -1911,7 +1993,7 @@ def cmd_budgets(
     budget_keys = (
         "i_env_typ", "i_q801_typ", "z_rxb_mag", "z_rxb_re", "z_rxb_im",
         "z_rxa_mag", "z_rxa_re", "z_rxa_im", "v_rxa_p16",
-        "i_vddo_tx_typ", "i_tx_drv_rms", "i_loop_pk", "i_env_max", "i_q801_max",
+        "i_vddo_tx_typ", "i_tx_drv_rms", "i_loop_pk", "i_lo_a455_typ", "i_env_max", "i_q801_max",
     )
     b_keys = (
         "bb_lpf_hz", "i_pp", "q_pp",
@@ -1950,9 +2032,10 @@ def cmd_budgets(
     # MC3361BPG-S16-R (C7302 p. 3): 4.0 mA typ (Squelch OFF, pin 12 pulled to +3V3_RF via R503=100k);
     # 9.0 mA conservative max (covers Squelch ON / RX_MUTE LOW 6.0 mA + process margin)
     i_mc3361_typ, i_mc3361_max = 4.00, 9.00
-    # Si5351A CLK0 -> R508 (330R) + Pi LPF (100p/330n/100p) + R509 (330R) average VDDO current on Variant A (#21)
-    # 50% duty square wave into Rsi(50)+R508(330)+C512/L502/R509(330): 3.19 mA typ (ngspice), <=3.85 mA max @ 3.6 V
-    i_lo_att_a455_typ = 3.19
+    # Si5351A CLK0 -> R508 (330R) + Pi LPF (100p/330n/100p) + R509 (330R) average VDDO current on Variant A (#21).
+    # Typ measured directly by ngspice (3.19 mA @ 3.3 V); conservative max @ 3.6 V / -1% R / Rsi=45R weights the
+    # capacitive-short half-cycle upper bound (0.72 * 4.84 mA) and resistive DC tail (0.28 * 2.58 mA) = 4.21 mA max.
+    i_lo_att_a455_typ = bp["i_lo_a455_typ"] * 1e3
     i_lo_att_a455_max = (0.5 * 3.6 / (45.0 + 326.7) * 0.72 + 0.5 * 3.6 / (45.0 + 326.7 + 326.7) * 0.28) * 1e3  # 4.21 mA max
 
     # SN74LVC74ADR (C7864 p. 5 & Sec 6.12 p. 8): Icc static <=10 uA, Cpd=26 pF/FF @ 3.3 V

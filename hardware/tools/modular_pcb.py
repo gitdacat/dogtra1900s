@@ -2660,11 +2660,8 @@ def cmd_sync_schematic(manifest: dict, vkey: str) -> None:
             fld = fp.GetFieldByName(fname)
             if fld is not None:
                 fld.SetText(val)
-                return
-        if hasattr(fp, "SetField"):
-            fp.SetField(fname, val)
 
-    added_fps = 0
+    added_refs: list[str] = []
     updated_fps = 0
     for ref, info in sorted(comps.items(), key=lambda kv: _ref_sort_key(kv[0])):
         fp = board.FindFootprintByReference(ref)
@@ -2692,7 +2689,7 @@ def cmd_sync_schematic(manifest: dict, vkey: str) -> None:
                 parent_grp.RemoveItem(dup)
             board.Add(dup)
             fp = dup
-            added_fps += 1
+            added_refs.append(ref)
         else:
             changed = False
             if fp.GetValue() != info["value"]:
@@ -2733,7 +2730,12 @@ def cmd_sync_schematic(manifest: dict, vkey: str) -> None:
                     pad.SetNet(target_net)
 
     save_board_safely(pcb_path, board)
-    print(f"[{vkey}] Synced schematic netlist: +{added_nets} nets, +{added_fps} footprints, {updated_fps} updated.")
+    print(f"[{vkey}] Synced schematic netlist: +{added_nets} nets, +{len(added_refs)} footprints, {updated_fps} updated.")
+    if added_refs:
+        print(
+            f"[{vkey}] WARNING: cloned footprints {added_refs} sit at template coordinates outside module groups; "
+            "place them or run apply-module before routing/building."
+        )
 
 
 def cmd_apply_inter_rf(manifest: dict, vkey: str, inter_rf_path: Path) -> None:
