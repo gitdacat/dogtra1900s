@@ -6207,203 +6207,6 @@
 			)
 		)
 	)
-	(footprint "LED_SMD:LED_0603_1608Metric"
-		(layer "F.Cu")
-		(uuid "2f789203-441f-4899-a1a1-69f0d815b257")
-		(at 14.5 32)
-		(descr "LED SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf), generated with kicad-footprint-generator")
-		(tags "LED")
-		(property "Reference" "D101"
-			(at 0 -1.75 0)
-			(layer "F.SilkS")
-			(uuid "4cd91624-54d5-459d-8c2e-c0b87c73796b")
-			(effects
-				(font
-					(size 1 0.8)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Value" "LED"
-			(at 0 1.43 0)
-			(layer "F.Fab")
-			(uuid "549bb043-325a-4ac2-8fa7-eea135993693")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "dce54440-26f3-4acc-bdaa-95f1dc06cb95")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "13646120-5cf7-4257-81f8-281be60f72f1")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "LCSC" "C2286"
-			(at 0 0 0)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "e1050156-8dde-4599-8b38-57d5569e1a9e")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(path "/7395e527-5d45-455b-af6e-3764558438c8/2f5b4e20-533c-4147-a692-8c0bf8b45be9")
-		(attr smd)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_line
-			(start -1.485 -0.735)
-			(end -1.485 0.735)
-			(stroke
-				(width 0.15)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "74cd908d-8099-4283-b93c-a0f7dfd2529d")
-		)
-		(fp_line
-			(start -1.485 0.735)
-			(end 0.8 0.735)
-			(stroke
-				(width 0.15)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "06e3c4f9-890c-4252-89b4-eabbb27bc6ec")
-		)
-		(fp_line
-			(start 0.8 -0.735)
-			(end -1.485 -0.735)
-			(stroke
-				(width 0.15)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "0ca79102-0990-4689-a6ae-3df4905029c1")
-		)
-		(fp_rect
-			(start -1.48 -0.73)
-			(end 1.48 0.73)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.CrtYd")
-			(uuid "b7f85a21-ab98-4cf1-8173-c22ed8b9239d")
-		)
-		(fp_line
-			(start -0.8 -0.1)
-			(end -0.8 0.4)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "baa52481-0b32-4e15-8754-0f09ccfc9d49")
-		)
-		(fp_line
-			(start -0.8 0.4)
-			(end 0.8 0.4)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "159d7eba-a2fa-49c4-8ab4-a163f16b6b05")
-		)
-		(fp_line
-			(start -0.5 -0.4)
-			(end -0.8 -0.1)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "631321f6-ce0d-45ff-9f2d-bc62610344f4")
-		)
-		(fp_line
-			(start 0.8 -0.4)
-			(end -0.5 -0.4)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "11e056c9-0a4f-4c69-b0ec-589eb834ac0a")
-		)
-		(fp_line
-			(start 0.8 0.4)
-			(end 0.8 -0.4)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "c7234f3a-7ed0-4938-8935-c8d5222f22fa")
-		)
-		(fp_text user "${REFERENCE}"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(uuid "878e46c6-9ec7-4842-aa5d-352fc3861e14")
-			(effects
-				(font
-					(size 0.4 0.4)
-					(thickness 0.06)
-				)
-			)
-		)
-		(pad "1" smd roundrect
-			(at -0.7875 0)
-			(size 0.875 0.95)
-			(layers "F.Cu" "F.Mask" "F.Paste")
-			(roundrect_rratio 0.25)
-			(net "GND")
-			(uuid "45e605a5-07d3-4a0e-b8d8-a7498baebf35")
-		)
-		(pad "2" smd roundrect
-			(at 0.7875 0)
-			(size 0.875 0.95)
-			(layers "F.Cu" "F.Mask" "F.Paste")
-			(roundrect_rratio 0.25)
-			(net "LED_A")
-			(uuid "b2175fec-0fb9-40be-8b19-bb5d90cafcf1")
-		)
-		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/LED_SMD.3dshapes/LED_0603_1608Metric.step"
-			(offset
-				(xyz 0 0 0)
-			)
-			(scale
-				(xyz 1 1 1)
-			)
-			(rotate
-				(xyz 0 0 0)
-			)
-		)
-	)
 	(footprint "Resistor_SMD:R_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "3210158d-5952-4be6-b697-9c2d2d5e6453")
@@ -10799,6 +10602,203 @@
 		)
 		(embedded_fonts no)
 		(model "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
+	(footprint "dogtra:LED_0603_A1"
+		(layer "F.Cu")
+		(uuid "554eaf99-b1d8-4c8c-ac2c-0902d67a36b6")
+		(at 14.5 32)
+		(descr "0603 LED, pad 1 = anode on the right, pad 2 = cathode on the left. Matches C2286 / KT-0603R pin 1 = anode and the JLCPCB library 0 deg orientation. Cathode silk mark is on the left.")
+		(tags "LED 0603 anode pad 1")
+		(property "Reference" "D101"
+			(at 0 -1.75 0)
+			(layer "F.SilkS")
+			(uuid "5b147def-a1de-4129-8dc1-a512407f4ab0")
+			(effects
+				(font
+					(size 1 0.8)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "LED"
+			(at 0 1.43 0)
+			(layer "F.Fab")
+			(uuid "1a35d457-7564-4099-add2-215948da9914")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "228d044f-bc23-450b-bcbd-6f5fe2ec7cdb")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1a5ee084-6edb-4226-b3a0-54d73cf980bd")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C2286"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "6d821a87-4d9f-46ae-b072-48f7c5862b52")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/7395e527-5d45-455b-af6e-3764558438c8/2f5b4e20-533c-4147-a692-8c0bf8b45be9")
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -1.485 -0.735)
+			(end -1.485 0.735)
+			(stroke
+				(width 0.15)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "c9029b72-7194-4391-b3de-a8a1ba279589")
+		)
+		(fp_line
+			(start -1.485 0.735)
+			(end 0.8 0.735)
+			(stroke
+				(width 0.15)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "c174266c-7049-4100-bcb1-1eb093bc9ba6")
+		)
+		(fp_line
+			(start 0.8 -0.735)
+			(end -1.485 -0.735)
+			(stroke
+				(width 0.15)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "cb64f312-3a77-4a78-8a99-a94c78bf420a")
+		)
+		(fp_rect
+			(start -1.48 -0.73)
+			(end 1.48 0.73)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "0da015c3-3ade-43fb-b442-c40128ac3459")
+		)
+		(fp_line
+			(start -0.8 -0.1)
+			(end -0.8 0.4)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "850b0d8f-3635-4238-adf6-3b0c3e41fbf2")
+		)
+		(fp_line
+			(start -0.8 0.4)
+			(end 0.8 0.4)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "95abc55b-81e4-4fe7-b748-3d901ad1a900")
+		)
+		(fp_line
+			(start -0.5 -0.4)
+			(end -0.8 -0.1)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "610ab45a-b1a9-44e4-9a91-d3e6f95de094")
+		)
+		(fp_line
+			(start 0.8 -0.4)
+			(end -0.5 -0.4)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "fc394158-bfc1-4f6b-ad62-ca98ee59b1fa")
+		)
+		(fp_line
+			(start 0.8 0.4)
+			(end 0.8 -0.4)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "2ff2a270-475f-4c41-9de8-f1bf8c39d7d9")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(uuid "bfa2865b-3d68-4ca3-b5dd-de437c139421")
+			(effects
+				(font
+					(size 0.4 0.4)
+					(thickness 0.06)
+				)
+			)
+		)
+		(pad "1" smd roundrect
+			(at 0.7875 0)
+			(size 0.875 0.95)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.25)
+			(net "LED_A")
+			(pinfunction "A")
+			(uuid "2be5360d-0076-4d5e-8507-3a151b1b487a")
+		)
+		(pad "2" smd roundrect
+			(at -0.7875 0)
+			(size 0.875 0.95)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.25)
+			(net "GND")
+			(pinfunction "K")
+			(uuid "b44bde3c-91ea-4d77-afa2-8d262ea8b37a")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_0603_1608Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -57390,30 +57390,6 @@
 		(uuid "b2a42306-e61f-4ce4-80ac-42a292fd95b6")
 	)
 	(segment
-		(start 15.2875 32)
-		(end 16.0611 32.7736)
-		(width 0.2)
-		(layer "F.Cu")
-		(net "LED_A")
-		(uuid "2103a76c-604d-4c71-a329-cca7e15ed140")
-	)
-	(segment
-		(start 16.0611 32.7736)
-		(end 20.5514 32.7736)
-		(width 0.2)
-		(layer "F.Cu")
-		(net "LED_A")
-		(uuid "98d854c8-331d-4f0a-a576-236d2ec93da1")
-	)
-	(segment
-		(start 20.5514 32.7736)
-		(end 21.325 32)
-		(width 0.2)
-		(layer "F.Cu")
-		(net "LED_A")
-		(uuid "9cb818aa-61be-4ada-bf46-3f2e36360e5f")
-	)
-	(segment
 		(start 35.375 86.8)
 		(end 31.625 86.8)
 		(width 0.25)
@@ -58285,6 +58261,30 @@
 		(layer "F.Cu")
 		(net "TX_RF")
 		(uuid "ded8f006-d002-409a-9f00-75d869fd475a")
+	)
+	(segment
+		(start 15.2875 32)
+		(end 16.0611 32.7736)
+		(width 0.2)
+		(layer "F.Cu")
+		(net "LED_A")
+		(uuid "2103a76c-604d-4c71-a329-cca7e15ed140")
+	)
+	(segment
+		(start 16.0611 32.7736)
+		(end 20.5514 32.7736)
+		(width 0.2)
+		(layer "F.Cu")
+		(net "LED_A")
+		(uuid "98d854c8-331d-4f0a-a576-236d2ec93da1")
+	)
+	(segment
+		(start 20.5514 32.7736)
+		(end 21.325 32)
+		(width 0.2)
+		(layer "F.Cu")
+		(net "LED_A")
+		(uuid "9cb818aa-61be-4ada-bf46-3f2e36360e5f")
 	)
 	(segment
 		(start 54.4 32.45)
@@ -66857,10 +66857,10 @@
 			"1b4da1bc-18f1-4929-be92-6a0b3e4f034b" "1c691802-0227-4e8e-bd85-3dd015d31eb0"
 			"243d9eec-e513-4986-8138-9939fda1900c" "28f6b231-5bf7-4332-87f6-8d22806f6006"
 			"2a5c7842-fb99-4659-9589-4cae0b67fca1" "2d34e6c2-a8a2-4796-a9fd-537559251b7d"
-			"2d539a03-c86f-4e5c-a58d-8624a9141886" "2f789203-441f-4899-a1a1-69f0d815b257"
-			"3457de73-62e0-4512-b5fd-eee7d3fef0a4" "35f277d4-a94d-4d0e-b2b5-55c0911e99ba"
-			"392cdda1-ad13-4cc9-95c1-47f482ca372d" "3cf7631f-9af2-41de-95f0-c078e03a5569"
-			"3e3b3245-adcf-452c-a9eb-96b4904588fa" "44622a12-c849-4548-b5a2-53c01967a093"
+			"2d539a03-c86f-4e5c-a58d-8624a9141886" "3457de73-62e0-4512-b5fd-eee7d3fef0a4"
+			"35f277d4-a94d-4d0e-b2b5-55c0911e99ba" "392cdda1-ad13-4cc9-95c1-47f482ca372d"
+			"3cf7631f-9af2-41de-95f0-c078e03a5569" "3e3b3245-adcf-452c-a9eb-96b4904588fa"
+			"44622a12-c849-4548-b5a2-53c01967a093" "554eaf99-b1d8-4c8c-ac2c-0902d67a36b6"
 			"5b49df42-fe39-4e45-a7f5-3d8d539ab924" "5e1c4245-a9ac-4401-b98a-eb5d7a3bc0ca"
 			"61dc965d-c486-4408-aa15-8cd565183f3d" "652a5287-2bf1-4c16-9112-e76da5a0dd8b"
 			"6a9d92d9-5561-491b-9deb-72a17a526b01" "75b9764b-c453-45bc-85cf-0f40c37c1f50"

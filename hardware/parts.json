@@ -75,14 +75,14 @@
     "C2286": {
       "mpn": "KT-0603R",
       "manufacturer": "Hubei KENTO Elec",
-      "spec": "Red LED 615-630nm, Vf 1.8-2.4V @ 20mA, If max 25mA, 0603 (datasheet pin 1=anode; KiCad pad 1=cathode)",
+      "spec": "Red LED 615-630nm, Vf 1.8-2.4V @ 20mA, If max 25mA, 0603 (pin 1 = anode, pin 2 = cathode)",
       "value": "LED",
-      "footprint": "LED_SMD:LED_0603_1608Metric",
+      "footprint": "dogtra:LED_0603_A1",
       "datasheet": "C2286-KT-0603R.pdf",
       "datasheet_exact": false,
       "datasheet_accepted": true,
       "verified": true,
-      "note": "LCSC and JLCPCB list KT-0603R. Part number KT-0603R is accepted as validated. The stored series sheet is titled '(0603-0.6 red)' and does not print KT-0603R; that missing print is settled and should not be reopened. Datasheet pin 1 is anode; KiCad LED_SMD:LED_0603_1608Metric pad 1 is cathode (#122).",
+      "note": "LCSC and JLCPCB list KT-0603R. Part number KT-0603R is accepted as validated. The stored series sheet is titled '(0603-0.6 red)' and does not print KT-0603R; that missing print is settled and should not be reopened. Datasheet drawing marks pin 1 as anode and pin 2 as cathode, with the cathode mark on the cathode end. D101 uses dogtra:LED_A1 and dogtra:LED_0603_A1 so pad 1 is the anode on the right and pad 2 is the cathode on the left, matching the datasheet and the JLCPCB library 0 deg orientation (#122).",
       "sources": {
         "lcsc": "https://www.lcsc.com/product-detail/C2286.html",
         "jlcpcb": "https://jlcpcb.com/partdetail/C2286",

@@ -969,7 +969,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Device:LED"
+		(symbol "dogtra:LED_A1"
 			(pin_numbers
 				(hide yes)
 			)
@@ -998,7 +998,7 @@
 					(font (size 1.27 1.27))
 				)
 			)
-			(property "Footprint" ""
+			(property "Footprint" "dogtra:LED_0603_A1"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1016,7 +1016,7 @@
 					(font (size 1.27 1.27))
 				)
 			)
-			(property "Description" "Light emitting diode"
+			(property "Description" "Light emitting diode, pin 1 = anode, pin 2 = cathode"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1025,7 +1025,7 @@
 					(font (size 1.27 1.27))
 				)
 			)
-			(property "Sim.Pins" "1=K 2=A"
+			(property "Sim.Pins" "1=A 2=K"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1034,25 +1034,7 @@
 					(font (size 1.27 1.27))
 				)
 			)
-			(property "ki_keywords" "LED diode"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font (size 1.27 1.27))
-				)
-			)
-			(property "ki_fp_filters" "LED* LED_SMD:* LED_THT:*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font (size 1.27 1.27))
-				)
-			)
-			(symbol "LED_0_1"
+			(symbol "LED_A1_0_1"
 				(polyline
 					(pts (xy -3.048 -0.762) (xy -4.572 -2.286) (xy -3.81 -2.286) (xy -4.572 -2.286) (xy -4.572 -1.524))
 					(stroke (width 0) (type default))
@@ -1089,11 +1071,11 @@
 					)
 				)
 			)
-			(symbol "LED_1_1"
+			(symbol "LED_A1_1_1"
 				(pin passive line
-					(at -3.81 0 0)
+					(at 3.81 0 180)
 					(length 2.54)
-					(name "K"
+					(name "A"
 						(effects
 							(font (size 1.27 1.27))
 						)
@@ -1105,9 +1087,9 @@
 					)
 				)
 				(pin passive line
-					(at 3.81 0 180)
+					(at -3.81 0 0)
 					(length 2.54)
-					(name "A"
+					(name "K"
 						(effects
 							(font (size 1.27 1.27))
 						)
@@ -4007,7 +3989,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:LED")
+		(lib_id "dogtra:LED_A1")
 		(at 38.1 114.3 0)
 		(unit 1)
 		(body_style 1)
@@ -4033,7 +4015,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_0603_1608Metric"
+		(property "Footprint" "dogtra:LED_0603_A1"
 			(at 38.1 114.3 0)
 			(hide yes)
 			(show_name no)
