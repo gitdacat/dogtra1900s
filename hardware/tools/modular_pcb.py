@@ -257,7 +257,7 @@ def sync_mounting_hole_keepouts(board: pcbnew.BOARD, radius_mm: float = 2.50) ->
 
 RF_WIDE_ISOLATION_NETS = {
     "ANT", "ANT_SW", "TUNE_A", "TUNE_B", "TUNE_C", "TUNE_D", "TUNE_E",
-    "RX_ANT", "RX_IN", "TX_RF", "TX_LPF1", "TX_SW", "TX_RAW", "TX_DRV",
+    "RX_ANT", "RX_IN", "MC_RF_TANK", "MC_RF_IN", "LO_LPF1", "LO_ATT", "MC_OSC1", "TX_RF", "TX_LPF1", "TX_SW", "TX_RAW", "TX_DRV",
     "MC_OSC2",
     "ENV_BUF_IN", "ENV_BUF_E", "LNA_IN", "LNA_E", "LNA_OUT", "ENV_RF",
     "BUF_IN", "BUF_E", "BUF_OUT", "MIX_RF", "MIX_LO", "MIX_SUM",
@@ -2542,6 +2542,200 @@ def cmd_status(manifest: dict, vkeys: list[str]) -> None:
             print(f"    {grp.GetName():22s}: {fps:2d} footprints, {trs:3d} tracks, {vias:2d} vias, {zones} keepouts, {txts:2d} silk texts")
 
 
+def cmd_sync_schematic(manifest: dict, vkey: str) -> None:
+    """Incrementally sync new footprints, updated values/LCSC, and pad nets from schematic netlist."""
+    _, sch_path, pcb_path, _ = variant_paths(manifest, vkey)
+    with tempfile.TemporaryDirectory() as td:
+        net_path = Path(td) / "sch.net"
+        subprocess.run(
+            [KICAD_CLI, "sch", "export", "netlist", "-o", str(net_path), str(sch_path)],
+            check=True,
+        )
+        root = parse_sexp(net_path.read_text())
+
+    comps_node = _find_child(root, "components")
+    nets_node = _find_child(root, "nets")
+    if comps_node is None or nets_node is None:
+        raise RuntimeError(f"Malformed netlist exported from {sch_path}")
+
+    comps: dict[str, dict[str, str]] = {}
+    for comp in _find_children(comps_node, "comp"):
+        ref_node = _find_child(comp, "ref")
+        if ref_node is None:
+            continue
+        ref = _unq(ref_node[1])
+        val_node = _find_child(comp, "value")
+        fp_node = _find_child(comp, "footprint")
+        sp_node = _find_child(comp, "sheetpath")
+        ts_node = _find_child(comp, "tstamps")
+        sheet_ts = ""
+        if sp_node is not None:
+            sp_ts = _find_child(sp_node, "tstamps")
+            if sp_ts is not None:
+                sheet_ts = _unq(sp_ts[1])
+        sym_ts = _unq(ts_node[1]) if ts_node is not None else ""
+        sheet_clean = sheet_ts.strip("/")
+        sym_clean = sym_ts.strip("/")
+        if sheet_clean and sym_clean:
+            full_path = f"/{sheet_clean}/{sym_clean}"
+        elif sym_clean:
+            full_path = f"/{sym_clean}"
+        else:
+            full_path = ""
+        lcsc = ""
+        desc = ""
+        fields = _find_child(comp, "fields")
+        if fields is not None:
+            for fld in _find_children(fields, "field"):
+                name_node = _find_child(fld, "name")
+                if name_node and len(fld) > 2:
+                    fname = _unq(name_node[1])
+                    if fname == "LCSC":
+                        lcsc = _unq(fld[2])
+                    elif fname == "Description":
+                        desc = _unq(fld[2])
+        for prop in _find_children(comp, "property"):
+            p_name = _find_child(prop, "name")
+            p_val = _find_child(prop, "value")
+            if p_name and p_val and _unq(p_name[1]) == "Description":
+                desc = _unq(p_val[1])
+        fp_str = _unq(fp_node[1]) if fp_node is not None else ""
+        if ref.startswith("#") or not fp_str:
+            continue
+        comps[ref] = {
+            "value": _unq(val_node[1]) if val_node is not None else "",
+            "footprint": fp_str,
+            "path": full_path,
+            "lcsc": lcsc,
+            "description": desc,
+        }
+
+    net_names: set[str] = set()
+    pin_to_net: dict[str, dict[str, str]] = defaultdict(dict)
+    for net_el in _find_children(nets_node, "net"):
+        name_node = _find_child(net_el, "name")
+        if name_node is None:
+            continue
+        nname = _unq(name_node[1])
+        net_names.add(nname)
+        for node in _find_children(net_el, "node"):
+            r_el = _find_child(node, "ref")
+            p_el = _find_child(node, "pin")
+            if r_el is not None and p_el is not None:
+                pin_to_net[_unq(r_el[1])][_unq(p_el[1])] = nname
+
+    board = pcbnew.LoadBoard(str(pcb_path))
+
+    # Ensure all schematic nets exist on the board before binding pads
+    added_nets = 0
+    for nname in sorted(net_names):
+        if board.FindNet(nname) is None:
+            ni = pcbnew.NETINFO_ITEM(board, nname)
+            board.Add(ni)
+            added_nets += 1
+
+    # Index existing footprints by FPID string for exact in-board template cloning
+    templates: dict[str, pcbnew.FOOTPRINT] = {}
+    for fp in board.GetFootprints():
+        fpid = fp.GetFPIDAsString()
+        if fpid and fpid not in templates:
+            templates[fpid] = fp
+
+    # Preserve existing sheet-path prefixes per module so invalid-hex sheet UUIDs never churn existing footprints
+    module_sheet_prefix: dict[str, str] = {}
+    ref_to_module: dict[str, str] = {}
+    for mname in manifest["variants"][vkey]["modules"]:
+        for mref in manifest["modules"][mname]["refs"]:
+            ref_to_module[mref] = mname
+    for fp in board.GetFootprints():
+        mname = ref_to_module.get(fp.GetReference())
+        if mname and mname not in module_sheet_prefix:
+            pstr = fp.GetPath().AsString()
+            parts = [s for s in pstr.split("/") if s]
+            if len(parts) >= 2:
+                module_sheet_prefix[mname] = parts[0]
+
+    def _set_named_field(fp: pcbnew.FOOTPRINT, fname: str, val: str) -> None:
+        if hasattr(fp, "GetFieldByName"):
+            fld = fp.GetFieldByName(fname)
+            if fld is not None:
+                fld.SetText(val)
+                return
+        if hasattr(fp, "SetField"):
+            fp.SetField(fname, val)
+
+    added_fps = 0
+    updated_fps = 0
+    for ref, info in sorted(comps.items(), key=lambda kv: _ref_sort_key(kv[0])):
+        fp = board.FindFootprintByReference(ref)
+        if fp is None:
+            fpid = info["footprint"]
+            tmpl = templates.get(fpid)
+            if tmpl is None:
+                raise RuntimeError(f"[{vkey}] Cannot clone missing footprint '{ref}' ({fpid}): no template on board")
+            dup = pcbnew.Cast_to_FOOTPRINT(tmpl.Duplicate(False))
+            dup.SetParent(board)
+            dup.SetReference(ref)
+            dup.SetValue(info["value"])
+            new_path = info["path"]
+            mname = ref_to_module.get(ref)
+            if mname and mname in module_sheet_prefix and new_path:
+                sym_id = [s for s in new_path.split("/") if s][-1]
+                new_path = f"/{module_sheet_prefix[mname]}/{sym_id}"
+            if new_path:
+                dup.SetPath(pcbnew.KIID_PATH(new_path))
+            if info["lcsc"]:
+                _set_named_field(dup, "LCSC", info["lcsc"])
+            _set_named_field(dup, "Description", info["description"])
+            parent_grp = dup.GetParentGroup()
+            if parent_grp is not None:
+                parent_grp.RemoveItem(dup)
+            board.Add(dup)
+            fp = dup
+            added_fps += 1
+        else:
+            changed = False
+            if fp.GetValue() != info["value"]:
+                fp.SetValue(info["value"])
+                changed = True
+            if info["lcsc"]:
+                cur_fld = fp.GetFieldByName("LCSC") if hasattr(fp, "GetFieldByName") else None
+                cur_txt = cur_fld.GetText() if cur_fld is not None else (
+                    fp.GetFieldText("LCSC") if hasattr(fp, "GetFieldText") else ""
+                )
+                if cur_txt != info["lcsc"]:
+                    _set_named_field(fp, "LCSC", info["lcsc"])
+                    changed = True
+            cur_desc_fld = fp.GetFieldByName("Description") if hasattr(fp, "GetFieldByName") else None
+            cur_desc = cur_desc_fld.GetText() if cur_desc_fld is not None else ""
+            if cur_desc != info["description"]:
+                _set_named_field(fp, "Description", info["description"])
+                changed = True
+            if changed:
+                updated_fps += 1
+
+        # Bind every pad to its schematic net
+        ref_pins = pin_to_net.get(ref, {})
+        zero_net = board.FindNet(0)
+        for pad in fp.Pads():
+            pnum = str(pad.GetNumber())
+            if not pnum:
+                continue
+            target_name = ref_pins.get(pnum)
+            if target_name is None:
+                if pad.GetNetCode() != 0 and zero_net is not None:
+                    pad.SetNet(zero_net)
+            else:
+                target_net = board.FindNet(target_name)
+                if target_net is None:
+                    raise RuntimeError(f"[{vkey}] Net '{target_name}' missing on board for {ref}.{pnum}")
+                if pad.GetNetname() != target_name:
+                    pad.SetNet(target_net)
+
+    save_board_safely(pcb_path, board)
+    print(f"[{vkey}] Synced schematic netlist: +{added_nets} nets, +{added_fps} footprints, {updated_fps} updated.")
+
+
 def cmd_apply_inter_rf(manifest: dict, vkey: str, inter_rf_path: Path) -> None:
     """Apply deliberate locked inter-module RF tracks/vias into mod_rf_locked for one variant."""
     data = json.loads(inter_rf_path.read_text())
@@ -2619,6 +2813,9 @@ def build_parser(vkeys: list[str] | None = None) -> argparse.ArgumentParser:
     p_ext.add_argument("--variant", required=True, choices=v_choices)
     p_ext.add_argument("--module", required=True)
 
+    p_sync = sub.add_parser("sync-schematic", help="Incrementally sync new footprints, values/LCSC, and pad nets from schematic netlist")
+    p_sync.add_argument("--variant", required=True, choices=v_choices)
+
     p_app = sub.add_parser("apply-module", help="Incrementally apply one PCB module to one variant in place")
     p_app.add_argument("--variant", required=True, choices=v_choices)
     p_app.add_argument("--module", required=True)
@@ -2666,6 +2863,8 @@ def main(argv: list[str] | None = None) -> int:
         cmd_lock_rf(manifest, args.variant)
     elif args.command == "extract-module":
         cmd_extract_module(manifest, args.variant, args.module)
+    elif args.command == "sync-schematic":
+        cmd_sync_schematic(manifest, args.variant)
     elif args.command == "apply-module":
         origin = (args.origin[0], args.origin[1]) if args.origin else None
         cmd_apply_module(
