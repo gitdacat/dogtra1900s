@@ -10,6 +10,7 @@ The work stays low budget and low power. JLCPCB is pinned as the primary PCB fab
 
 ## Working rules
 
+- **Requirements governance:** `docs/requirements.md` is the single requirements source of truth. Any edit to `docs/requirements.md` requires **triple confirmation** with the user (three explicit confirmations before editing). Checklists must check directly against `docs/requirements.md` — never create a duplicate `requirements.md` under `hardware/checklists/`, and never treat simulated or measured board results as requirements.
 - Use GitHub milestones and GitHub issues as the trackers.
 - Existing issues can be assigned to milestones without asking. Propose any new issue or checklist before creating it, create it only after approval, and associate every new issue with a milestone.
 - Record issue dependencies only in GitHub's native `blocked-by` metadata (`gh issue edit <n> --add-blocked-by <m>`), never as duplicate or bidirectional text inside issue descriptions. Not every issue has a dependency; add one only when an upstream issue genuinely blocks the work.

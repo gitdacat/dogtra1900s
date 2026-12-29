@@ -20,6 +20,11 @@ See [`INDEX.md`](INDEX.md) for completion order, scoring rules (`pass`/`fail` vs
 
 ## Manual checks
 
+- [ ] **Board outline, stackup, and antenna edge (A, B)** — Each board outline is 75 mm × 100 mm (width × height), or a larger outline within JLCPCB (primary) and PCBWay (backup) fabrication and assembly capability, using the pinned 4-layer 1.6 mm JLCPCB `JLC04161H-7628` stackup in `.kicad_pcb` and analyses (with layer thicknesses exported to `.gbrjob`), and placing the printed 27.195 MHz loop antenna (`antenna_rf`) on an edge that keeps its keepout, shunt tuning capacitors, trimmer capacitor, and external wire-antenna pad usable.
+  - **Why:** Keeps the loop clear of nearby copper while preserving the wire-antenna fallback.
+- [ ] **Module floorplanning and compact RF placement (A, B)** — Floorplanning is tidy, RF placement is compact enough that RF traces stay short, and shared modules (`header_power`, `si5351_clock`, `antenna_rf`, `envelope`) keep the same relative placement across Variants A and B.
+  - **Why:** Long RF runs pick up digital noise and add stray capacitance that detunes 27.195 MHz nodes.
+  - **Criteria:** `pass` if RF blocks sit next to the parts they feed; `fix` if an RF net must detour around unrelated circuitry; `accept-risk` only if a remaining longer run stays over unbroken ground and clear of clocks and I2C.
 - [ ] **Cross-variant designator uniqueness (A, B)** — The same designator is used across variants only for the same part in both function and specification, and in the same shared module (`header_power`, `si5351_clock`, `antenna_rf`, `envelope`).
   - **Variant-only blocks:** `mc3361_core` (`501+`), `audio_superhet` (`601+`), and `if_455` (`701+`) on Variant A (`a455`); `rx_iq_sdr` (`801+`) on Variant B (`biq`).
   - **Why:** Prevents a shared designator from hiding a different part on the other variant.
