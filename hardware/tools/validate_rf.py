@@ -24,7 +24,9 @@ Subcommands:
                       buffer (forward gain & reverse LO isolation), TLV9062
                       baseband I/Q diff amp + anti-alias LPF, and full
                       transient 27.195 MHz RF + 27.190 MHz 0/90 deg I/Q mixer,
-                      JP801/JP802 150R attenuator step, and ADC overdrive clamp.
+                      JP801/JP802 150R attenuator step, and ADC overdrive clamp,
+                   4) +3V3_RF damped LC and +3V3_A RC rail-filter AC peaking
+                      at DC-biased L/C corners.
   budgets        Verify 3.3 V RX/TX power budgets (external ESP32-C3 header &
                  500 mA ME6211 LDO fallback) and 10 m TX (17 dBuV/m Peak) &
                  RX (22 dBuV/m Peak) link-budget margins for Variants A and B.
@@ -1579,6 +1581,55 @@ def _run_all_spice() -> tuple[dict[str, float], dict[str, float], dict[str, floa
     return vals, va, vb
 
 
+def _ac_peak_db(deck: str) -> tuple[float, float]:
+    with tempfile.TemporaryDirectory(prefix="dogtra_rail_") as tmp:
+        path = Path(tmp) / "rail.cir"
+        path.write_text(deck, encoding="utf-8")
+        proc = subprocess.run([NGSPICE_BIN, "-b", str(path)], capture_output=True, text=True, check=True)
+    rows: list[tuple[float, float]] = []
+    for line in (proc.stdout + proc.stderr).splitlines():
+        match = re.match(r"\s*\d+\s+([0-9.eE+-]+)\s+([0-9.eE+-]+)", line)
+        if match:
+            rows.append((float(match.group(1)), float(match.group(2))))
+    if not rows:
+        raise RuntimeError("rail-filter ngspice deck produced no AC samples")
+    freq, gain = max(rows, key=lambda item: item[1])
+    return gain, freq
+
+
+def _check_rail_filters() -> tuple[list[str], dict[str, float]]:
+    """Check +3V3_RF damped LC and +3V3_A RC transfer peaking, including DC-bias corners."""
+    rf_wc = """
+Vin in 0 AC 1
+L1 in n1 12u
+Rdcr n1 out 0.42
+C1 out 0 6u
+Rload out 0 41
+Rd out nd 1.5
+Cd nd 0 15u
+.ac dec 80 100 1e6
+.print ac vdb(out)
+.end
+"""
+    analog_wc = """
+Vin in 0 AC 1
+R1 in out 10
+C1 out 0 6u
+Rload out 0 1236
+.ac dec 80 100 1e6
+.print ac vdb(out)
+.end
+"""
+    rf_db, rf_hz = _ac_peak_db(rf_wc)
+    a_db, a_hz = _ac_peak_db(analog_wc)
+    errors: list[str] = []
+    if rf_db > 1.0:
+        errors.append(f"+3V3_RF rail filter peaks {rf_db:+.2f} dB at {rf_hz:.0f} Hz (> +1.0 dB)")
+    if a_db > 0.2:
+        errors.append(f"+3V3_A rail filter peaks {a_db:+.2f} dB at {a_hz:.0f} Hz (> +0.2 dB)")
+    return errors, {"rf_wc_db": rf_db, "a_wc_db": a_db}
+
+
 def cmd_spice(
     precomputed: tuple[dict[str, float], dict[str, float], dict[str, float]] | None = None,
 ) -> int:
@@ -1756,10 +1807,17 @@ def cmd_spice(
             f"[{vb['vb_clk_min']:.3f}, {vb['vb_clk_max']:.3f}] V, tr(0.8-2.0V)={vb['vb_clk_tr']*1e9:.2f} ns"
         )
 
+    rail_errors, rail_peaks = _check_rail_filters()
+    errors.extend(rail_errors)
+
     if errors:
         for err in errors:
             print(f"FAIL: {err}", file=sys.stderr)
         return 1
+    print(
+        f"SPICE PASS [rails]: +3V3_RF worst peak {rail_peaks['rf_wc_db']:+.2f} dB, "
+        f"+3V3_A worst peak {rail_peaks['a_wc_db']:+.2f} dB."
+    )
     print(
         f"SPICE PASS [shared]: LPF IL={vals['il_27m']:.2f} dB / H3={vals['att_81m']:.1f} dB, "
         f"T/R iso(U301+U303)={vals['iso_shunt_db']:.1f} dB RX_IN / {vals['iso_shunt_p16_db']:.1f} dB U501.16 "
@@ -1982,8 +2040,7 @@ def cmd_budgets(
         "C10426-SN74LVC1G3157DBVR.pdf",
         "C94869-LTST-C190KRKT.pdf",
         "C82942-ME6211C33M5G-N.pdf",
-        "C281107-MGFL1608F100MT-LF.pdf",
-        "C1002-GZ1608D601TF.pdf",
+        "C17701180-MTQH201210S100MBT.pdf",
     )
     errors: list[str] = []
     if not req_path.exists():
@@ -2074,9 +2131,9 @@ def cmd_budgets(
     i_ldo_q_typ, i_ldo_q_max = 0.06, 0.12
     ldo_limit_ma = 500.0
     esp32_hdr_budget_ma = 100.0
-    inductor_limit_ma = 400.0  # MGFL1608F100MT-LF (C281107)
+    inductor_isat_ma = 1000.0  # MTQH201210S100MBT (C17701180) Isat, 30% L drop
 
-    # Assemble per-rail (+3V3 direct, +3V3_RF via L101, +3V3_A via L102) & total 3.3 V currents
+    # Assemble per-rail (+3V3 direct, +3V3_RF via L101, +3V3_A via R106) & total 3.3 V currents
     pwr: dict[str, dict[str, float]] = {
         "a455_rx": {
             "rf_typ": (i_si_core_typ + i_si_iddo_typ + i_lo_att_a455_typ) + i_mc3361_typ + i_env_npn_typ + i_sw_rf_typ,
@@ -2137,9 +2194,14 @@ def cmd_budgets(
                 errors.append(
                     f"[{mk}] Max U101 SOT-23-5 dissipation {d['ldo_pd_max_mw']:.1f} mW too close to 300 mW abs max"
                 )
-            if d["rf_max"] >= 0.5 * inductor_limit_ma or d["a_max"] >= 0.5 * inductor_limit_ma:
+            if d["rf_max"] >= 0.5 * inductor_isat_ma:
                 errors.append(
-                    f"[{mk}] Rail inductor current (+3V3_RF={d['rf_max']:.1f} mA, +3V3_A={d['a_max']:.1f} mA) >= 200 mA"
+                    f"[{mk}] +3V3_RF inductor current {d['rf_max']:.1f} mA >= 500 mA (50% of 1.0 A Isat)"
+                )
+            analog_drop_mv = d["a_max"] * 10.0
+            if analog_drop_mv >= 40.0:
+                errors.append(
+                    f"[{mk}] +3V3_A RC drop {analog_drop_mv:.1f} mV >= 40 mV at {d['a_max']:.2f} mA"
                 )
 
     # --- 2. 10 m TX & RX Link-Budget Verification against docs/requirements.md ---

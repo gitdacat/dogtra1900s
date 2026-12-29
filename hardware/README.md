@@ -83,16 +83,18 @@ The verified 2-variant lineup (replacing the retired 10.7 MHz `variant-b-10m7/` 
 
 The default supply is `J101` 3.3 V through solder jumper `JP101`, bridged from pad 1 to pad 2. `J102` is a separate 5 V input; `ME6211C33M5G-N` `U101` (`500 mA`) makes a local 3.3 V rail from that 5 V. To use the fallback, cut the `JP101` 1–2 trace and bridge pads 2–3. Do not bridge all three pads, and do not connect both 3.3 V sources together.
 
-Header or LDO 3.3 V enters `+3V3`. Inductor `L101` (`400 mA` rated) feeds the RF rail `+3V3_RF`. Inductor `L102` (`400 mA` rated) feeds the analog rail `+3V3_A`. Keep the external MCU and capture-board grounds common.
+Header or LDO 3.3 V enters `+3V3`. Inductor `L101` feeds the RF rail `+3V3_RF`. Resistor `R106` (`10 Ω`) feeds the analog rail `+3V3_A`. Keep the external MCU and capture-board grounds common.
 
-Each rail is an LC pi filter: `C104`/`C105` (`10 µF` + `100 nF`) on `+3V3`, `C106`/`C107` on `+3V3_RF`, and `C109`/`C110` on `+3V3_A`. `MGFL1608F100MT-LF` (`C281107`) is `10 µH` `+/-20%` with `0.55 Ω` `+/-30%` DCR, `400 mA`, and `SRF >= 33 MHz`. With the `10 µF` rail capacitor the LC corner is `15.9 kHz`. At the verified rail currents the worst DC drop at nominal DCR is `44.3 mV` on `+3V3_RF` (`80.5 mA` max) and `1.5 mV` on `+3V3_A` (`2.67 mA` max); at the `+30%` DCR limit those drops are `57.6 mV` and `1.9 mV`. A series resistor large enough to filter the audio band would drop hundreds of millivolts at the RF-rail current. A second 3.3 V LDO fed from the header rail is not usable: `ME6211` dropout is `110–280 mV` at `100 mA`.
+`+3V3_RF` is a damped LC filter: `L101` (`MTQH201210S100MBT`, `C17701180`, `10 µH`, `Isat 1.0 A`, `DCR 600 mΩ` typ / `660 mΩ` max) with `C106`/`C107`, plus shunt damper `R107` (`1.5 Ω`) and `C111` (`22 µF` `25 V`). The damper holds worst-case peaking near `+1 dB` instead of the undamped LC peak. At `80.5 mA` max the DC drop is `48.3 mV` at typical DCR and `53.1 mV` at max DCR.
+
+`+3V3_A` is an RC filter: `R106` (`10 Ω`) with `C109`/`C110`. Analog current is at most `2.67 mA`, so the DC drop is at most `26.7 mV`, and the RC response has no resonant peak. A second 3.3 V LDO fed from the header rail is not usable: `ME6211` dropout is `110–280 mV` at `100 mA`.
 
 Verified 3.3 V current budgets:
 
 | Variant | RX current (typ / max) | TX current (typ / max) | Supply margin |
 | --- | --- | --- | --- |
-| A (`a455`) | `37.1 mA / 63.3 mA` | `38.9 mA / 80.1 mA` | `< 100 mA` `J101` header budget, `< 21%` of `400 mA` `L101`/`L102`, `< 18%` of `500 mA` `ME6211` `U101` |
-| B (`biq`) | `53.7 mA / 86.3 mA` | `38.6 mA / 67.3 mA` | `< 100 mA` `J101` header budget, `< 21%` of `400 mA` `L101`/`L102`, `< 18%` of `500 mA` `ME6211` `U101` |
+| A (`a455`) | `37.1 mA / 63.3 mA` | `38.9 mA / 80.1 mA` | `< 100 mA` `J101` header budget, `< 9%` of `1.0 A` `L101` `Isat`, `< 18%` of `500 mA` `ME6211` `U101` |
+| B (`biq`) | `53.7 mA / 86.3 mA` | `38.6 mA / 67.3 mA` | `< 100 mA` `J101` header budget, `< 9%` of `1.0 A` `L101` `Isat`, `< 18%` of `500 mA` `ME6211` `U101` |
 
 ## Header pinout
 
@@ -210,7 +212,7 @@ Verified in KiCad 10.0.9 (`kicad-cli sch erc` and `kicad-cli pcb drc --severity-
 | B (`biq`) | `variant-b-iq/dogtra-rx-biq` | 0 errors, 6 warnings | 0 violations | 0 | 0 errors |
 
 - The 6 pre-existing ERC warnings on each variant are `lib_symbol_mismatch` on cached root-sheet `Jumper` symbols (`JP101`, `JP301`–`JP305`), kept unchanged to preserve wired pin coordinates.
-- `python3 hardware/tools/check_parts.py check --strict` passes with `43 active parts, 4 archived parts, 17 blacklisted entries, 0 errors, 0 warnings`.
+- `python3 hardware/tools/check_parts.py check --strict` passes with `46 active parts, 7 archived parts, 17 blacklisted entries, 0 errors, 0 warnings`.
 - Reports: `variant-a-455/erc.rpt`, `variant-a-455/drc.rpt`, `variant-b-iq/erc.rpt`, and `variant-b-iq/drc.rpt`.
 
 ## Fabrication files

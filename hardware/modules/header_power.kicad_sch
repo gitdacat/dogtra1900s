@@ -3891,7 +3891,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "Footprint" "Inductor_SMD:L_0603_1608Metric"
+		(property "Footprint" "Inductor_SMD:L_0805_2012Metric"
 			(at 292.1 38.1 0)
 			(hide yes)
 			(show_name no)
@@ -3917,7 +3917,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "LCSC" "C281107"
+		(property "LCSC" "C17701180"
 			(at 292.1 38.1 0)
 			(hide yes)
 			(show_name no)
@@ -3944,7 +3944,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:L")
+		(lib_id "Device:R")
 		(at 355.6 38.1 0)
 		(unit 1)
 		(body_style 1)
@@ -3954,7 +3954,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "53337d03-4380-4031-90bb-282bbd837b66")
-		(property "Reference" "L102"
+		(property "Reference" "R106"
 			(at 355.6 31.75 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3962,7 +3962,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "Value" "10uH"
+		(property "Value" "10R"
 			(at 355.6 44.45 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3970,7 +3970,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "Footprint" "Inductor_SMD:L_0603_1608Metric"
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 355.6 38.1 0)
 			(hide yes)
 			(show_name no)
@@ -3996,7 +3996,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "LCSC" "C281107"
+		(property "LCSC" "C22859"
 			(at 355.6 38.1 0)
 			(hide yes)
 			(show_name no)
@@ -4010,13 +4010,13 @@
 		(instances
 			(project "dogtra-rx-a455"
 				(path "/4dcb9673-2ed4-4d5c-a398-5b6ab6a8c3fc/a4550001-0001-4000-8000-000000000001"
-					(reference "L102")
+					(reference "R106")
 					(unit 1)
 				)
 			)
 			(project "dogtra-rx-biq"
 				(path "/b1000000-0000-4000-8000-000000000000/biq00001-0001-4000-8000-000000000001"
-					(reference "L102")
+					(reference "R106")
 					(unit 1)
 				)
 			)
@@ -6697,6 +6697,246 @@
 	(sheet_instances
 		(path "/"
 			(page "1")
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 393.7 38.1 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "a1b2c3d4-1111-4000-8000-000000000107")
+		(property "Reference" "R107"
+			(at 393.7 31.75 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "1.5R"
+			(at 393.7 44.45 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 393.7 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 393.7 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" ""
+			(at 393.7 38.1 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "LCSC" "C22769"
+			(at 393.7 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "a1b2c3d4-1111-4000-8000-000000000171"))
+		(pin "2" (uuid "a1b2c3d4-1111-4000-8000-000000000172"))
+		(instances
+			(project "dogtra-rx-a455"
+				(path "/4dcb9673-2ed4-4d5c-a398-5b6ab6a8c3fc/a4550001-0001-4000-8000-000000000001"
+					(reference "R107")
+					(unit 1)
+				)
+			)
+			(project "dogtra-rx-biq"
+				(path "/b1000000-0000-4000-8000-000000000000/biq00001-0001-4000-8000-000000000001"
+					(reference "R107")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 419.1 38.1 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "a1b2c3d4-1111-4000-8000-000000000111")
+		(property "Reference" "C111"
+			(at 419.1 31.75 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "22uF"
+			(at 419.1 44.45 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+			(at 419.1 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 419.1 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" ""
+			(at 419.1 38.1 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "LCSC" "C45783"
+			(at 419.1 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "a1b2c3d4-1111-4000-8000-000000000181"))
+		(pin "2" (uuid "a1b2c3d4-1111-4000-8000-000000000182"))
+		(instances
+			(project "dogtra-rx-a455"
+				(path "/4dcb9673-2ed4-4d5c-a398-5b6ab6a8c3fc/a4550001-0001-4000-8000-000000000001"
+					(reference "C111")
+					(unit 1)
+				)
+			)
+			(project "dogtra-rx-biq"
+				(path "/b1000000-0000-4000-8000-000000000000/biq00001-0001-4000-8000-000000000001"
+					(reference "C111")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts (xy 393.7 34.29) (xy 393.7 31.75))
+		(stroke (width 0) (type default))
+		(uuid "a1b2c3d4-1111-4000-8000-000000000201")
+	)
+	(global_label "+3V3_RF"
+		(shape bidirectional)
+		(at 393.7 31.75 90)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "a1b2c3d4-1111-4000-8000-000000000202")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 393.7 31.75 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+	)
+	(wire
+		(pts (xy 393.7 41.91) (xy 393.7 44.45))
+		(stroke (width 0) (type default))
+		(uuid "a1b2c3d4-1111-4000-8000-000000000203")
+	)
+	(wire
+		(pts (xy 393.7 44.45) (xy 419.1 44.45))
+		(stroke (width 0) (type default))
+		(uuid "a1b2c3d4-1111-4000-8000-000000000204")
+	)
+	(wire
+		(pts (xy 419.1 44.45) (xy 419.1 41.91))
+		(stroke (width 0) (type default))
+		(uuid "a1b2c3d4-1111-4000-8000-000000000205")
+	)
+	(global_label "RF_DAMP"
+		(shape bidirectional)
+		(at 406.4 44.45 0)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "a1b2c3d4-1111-4000-8000-000000000206")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 406.4 44.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+	)
+	(wire
+		(pts (xy 419.1 34.29) (xy 419.1 31.75))
+		(stroke (width 0) (type default))
+		(uuid "a1b2c3d4-1111-4000-8000-000000000207")
+	)
+	(global_label "GND"
+		(shape bidirectional)
+		(at 419.1 31.75 90)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "a1b2c3d4-1111-4000-8000-000000000208")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 419.1 31.75 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
 		)
 	)
 )
