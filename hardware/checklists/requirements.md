@@ -2,6 +2,8 @@
 
 See [`INDEX.md`](INDEX.md) for completion order, scoring rules (`pass`/`fail` vs. `pass`/`fix`/`accept-risk`), shared notes, and skill pointers.
 
+This checklist states the **baseline requirements** that the boards must meet or exceed, not the boards' current simulated SPICE performance data (see [`hardware/README.md`](../README.md) and `validate_rf.py` for current simulated values).
+
 - [ ] **Variant coverage and core requirements (A, B)** — Variant A (`variant-a-455/`, stem `dogtra-rx-a455`, 455 kHz `MC3361B` superhet) and Variant B (`variant-b-iq/`, stem `dogtra-rx-biq`, high-gain quadrature I/Q SDR) together cover the intended receive paths in [`hardware/README.md`](../README.md) and meet [`docs/requirements.md`](../../docs/requirements.md):
   - Separate 27.195 MHz RF path, receive-first operation (TX disabled by default), shared-antenna isolation, and 10 m link-budget requirements from [`docs/requirements.md`](../../docs/requirements.md) (`validate_rf.py budgets` passes): at least one variant meets the `17 dBµV/m` Peak at 10 m transmit reference (within FCC 47 CFR §15.227) and the `22 dBµV/m` Peak at 10 m receive reference with margin (receive range may be shorter on other variants).
   - FM/FSK discriminator audio, complex baseband I/Q, and OOK envelope capture outputs (`ADC_AUDIO`, `ADC_Q`, `ADC_SPARE`, `ADC_ENV`) kept within the external 3.3 V ESP32-C3 ADC range.
