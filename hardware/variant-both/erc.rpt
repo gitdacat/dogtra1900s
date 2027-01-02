@@ -1,0 +1,184 @@
+ERC report (2027-01-02T17:29:53, Encoding UTF8)
+Report includes: Errors, Warnings, Exclusions
+
+***** Sheet /
+[same_local_global_label]: Local and global labels have same name
+    ; warning
+    @(190.50 mm, 55.88 mm): Global Label 'TX_EN'
+    @(30.48 mm, 31.75 mm): Label 'TX_EN'
+[lib_symbol_mismatch]: Symbol 'SolderJumper_3_Bridged12' doesn't match copy in library 'Jumper'
+    ; warning
+    @(228.60 mm, 38.10 mm): Symbol JP101 [SolderJumper_3_Bridged12]
+[lib_symbol_mismatch]: Symbol 'GND' doesn't match copy in library 'power'
+    ; warning
+    @(30.48 mm, 59.69 mm): Symbol #PWR03 [GND]
+[lib_symbol_mismatch]: Symbol 'GND' doesn't match copy in library 'power'
+    ; warning
+    @(40.64 mm, 31.75 mm): Symbol #PWR06 [GND]
+[lib_symbol_mismatch]: Symbol 'SW_DIP_x02' doesn't match copy in library 'Switch'
+    ; warning
+    @(50.80 mm, 40.64 mm): Symbol SW901 [SW_DIP_x02]
+[lib_symbol_mismatch]: Symbol '2N7002' doesn't match copy in library 'Transistor_FET'
+    ; warning
+    @(50.80 mm, 71.12 mm): Symbol Q905 [2N7002]
+[lib_symbol_mismatch]: Symbol 'GND' doesn't match copy in library 'power'
+    ; warning
+    @(53.34 mm, 76.20 mm): Symbol #PWR04 [GND]
+[lib_symbol_mismatch]: Symbol '+3V3' doesn't match copy in library 'power'
+    ; warning
+    @(58.42 mm, 38.10 mm): Symbol #PWR01 [+3V3]
+[lib_symbol_mismatch]: Symbol '+3V3' doesn't match copy in library 'power'
+    ; warning
+    @(58.42 mm, 40.64 mm): Symbol #PWR02 [+3V3]
+[lib_symbol_mismatch]: Symbol '+3V3' doesn't match copy in library 'power'
+    ; warning
+    @(66.04 mm, 69.85 mm): Symbol #PWR05 [+3V3]
+[lib_symbol_mismatch]: Symbol '+3V3' doesn't match copy in library 'power'
+    ; warning
+    @(101.60 mm, 21.59 mm): Symbol #PWR08 [+3V3]
+[lib_symbol_mismatch]: Symbol 'GND' doesn't match copy in library 'power'
+    ; warning
+    @(101.60 mm, 39.37 mm): Symbol #PWR07 [GND]
+[lib_symbol_mismatch]: Symbol '+3V3' doesn't match copy in library 'power'
+    ; warning
+    @(101.60 mm, 46.99 mm): Symbol #PWR12 [+3V3]
+[lib_symbol_mismatch]: Symbol 'GND' doesn't match copy in library 'power'
+    ; warning
+    @(101.60 mm, 64.77 mm): Symbol #PWR11 [GND]
+[lib_symbol_mismatch]: Symbol '+3V3' doesn't match copy in library 'power'
+    ; warning
+    @(101.60 mm, 72.39 mm): Symbol #PWR16 [+3V3]
+[lib_symbol_mismatch]: Symbol 'GND' doesn't match copy in library 'power'
+    ; warning
+    @(101.60 mm, 90.17 mm): Symbol #PWR15 [GND]
+[lib_symbol_mismatch]: Symbol '+3V3' doesn't match copy in library 'power'
+    ; warning
+    @(101.60 mm, 97.79 mm): Symbol #PWR20 [+3V3]
+[lib_symbol_mismatch]: Symbol 'GND' doesn't match copy in library 'power'
+    ; warning
+    @(101.60 mm, 115.57 mm): Symbol #PWR19 [GND]
+[lib_symbol_mismatch]: Symbol '+3V3' doesn't match copy in library 'power'
+    ; warning
+    @(101.60 mm, 123.19 mm): Symbol #PWR24 [+3V3]
+[lib_symbol_mismatch]: Symbol 'GND' doesn't match copy in library 'power'
+    ; warning
+    @(101.60 mm, 140.97 mm): Symbol #PWR23 [GND]
+[lib_symbol_mismatch]: Symbol '+3V3' doesn't match copy in library 'power'
+    ; warning
+    @(101.60 mm, 148.59 mm): Symbol #PWR28 [+3V3]
+[lib_symbol_mismatch]: Symbol 'GND' doesn't match copy in library 'power'
+    ; warning
+    @(101.60 mm, 166.37 mm): Symbol #PWR27 [GND]
+[lib_symbol_mismatch]: Symbol '+3V3' doesn't match copy in library 'power'
+    ; warning
+    @(101.60 mm, 173.99 mm): Symbol #PWR32 [+3V3]
+[lib_symbol_mismatch]: Symbol 'GND' doesn't match copy in library 'power'
+    ; warning
+    @(101.60 mm, 191.77 mm): Symbol #PWR31 [GND]
+[lib_symbol_mismatch]: Symbol '+3V3' doesn't match copy in library 'power'
+    ; warning
+    @(119.38 mm, 26.67 mm): Symbol #PWR09 [+3V3]
+[lib_symbol_mismatch]: Symbol 'GND' doesn't match copy in library 'power'
+    ; warning
+    @(119.38 mm, 34.29 mm): Symbol #PWR10 [GND]
+[lib_symbol_mismatch]: Symbol '+3V3' doesn't match copy in library 'power'
+    ; warning
+    @(119.38 mm, 52.07 mm): Symbol #PWR13 [+3V3]
+[lib_symbol_mismatch]: Symbol 'GND' doesn't match copy in library 'power'
+    ; warning
+    @(119.38 mm, 59.69 mm): Symbol #PWR14 [GND]
+[lib_symbol_mismatch]: Symbol '+3V3' doesn't match copy in library 'power'
+    ; warning
+    @(119.38 mm, 77.47 mm): Symbol #PWR17 [+3V3]
+[lib_symbol_mismatch]: Symbol 'GND' doesn't match copy in library 'power'
+    ; warning
+    @(119.38 mm, 85.09 mm): Symbol #PWR18 [GND]
+[lib_symbol_mismatch]: Symbol '+3V3' doesn't match copy in library 'power'
+    ; warning
+    @(119.38 mm, 102.87 mm): Symbol #PWR21 [+3V3]
+[lib_symbol_mismatch]: Symbol 'GND' doesn't match copy in library 'power'
+    ; warning
+    @(119.38 mm, 110.49 mm): Symbol #PWR22 [GND]
+[lib_symbol_mismatch]: Symbol '+3V3' doesn't match copy in library 'power'
+    ; warning
+    @(119.38 mm, 128.27 mm): Symbol #PWR25 [+3V3]
+[lib_symbol_mismatch]: Symbol 'GND' doesn't match copy in library 'power'
+    ; warning
+    @(119.38 mm, 135.89 mm): Symbol #PWR26 [GND]
+[lib_symbol_mismatch]: Symbol '+3V3' doesn't match copy in library 'power'
+    ; warning
+    @(119.38 mm, 153.67 mm): Symbol #PWR29 [+3V3]
+[lib_symbol_mismatch]: Symbol 'GND' doesn't match copy in library 'power'
+    ; warning
+    @(119.38 mm, 161.29 mm): Symbol #PWR30 [GND]
+[lib_symbol_mismatch]: Symbol '+3V3' doesn't match copy in library 'power'
+    ; warning
+    @(119.38 mm, 179.07 mm): Symbol #PWR33 [+3V3]
+[lib_symbol_mismatch]: Symbol 'GND' doesn't match copy in library 'power'
+    ; warning
+    @(119.38 mm, 186.69 mm): Symbol #PWR34 [GND]
+[lib_symbol_mismatch]: Symbol 'AO3401A' doesn't match copy in library 'Transistor_FET'
+    ; warning
+    @(160.02 mm, 40.64 mm): Symbol Q901 [AO3401A]
+[lib_symbol_mismatch]: Symbol 'AO3401A' doesn't match copy in library 'Transistor_FET'
+    ; warning
+    @(160.02 mm, 66.04 mm): Symbol Q902 [AO3401A]
+[lib_symbol_mismatch]: Symbol 'AO3401A' doesn't match copy in library 'Transistor_FET'
+    ; warning
+    @(160.02 mm, 91.44 mm): Symbol Q903 [AO3401A]
+[lib_symbol_mismatch]: Symbol 'AO3401A' doesn't match copy in library 'Transistor_FET'
+    ; warning
+    @(160.02 mm, 116.84 mm): Symbol Q904 [AO3401A]
+[lib_symbol_mismatch]: Symbol 'PWR_FLAG' doesn't match copy in library 'power'
+    ; warning
+    @(190.50 mm, 40.64 mm): Symbol #FLG01 [PWR_FLAG]
+[lib_symbol_mismatch]: Symbol 'PWR_FLAG' doesn't match copy in library 'power'
+    ; warning
+    @(190.50 mm, 53.34 mm): Symbol #FLG02 [PWR_FLAG]
+[lib_symbol_mismatch]: Symbol 'PWR_FLAG' doesn't match copy in library 'power'
+    ; warning
+    @(190.50 mm, 66.04 mm): Symbol #FLG03 [PWR_FLAG]
+[lib_symbol_mismatch]: Symbol 'PWR_FLAG' doesn't match copy in library 'power'
+    ; warning
+    @(190.50 mm, 78.74 mm): Symbol #FLG04 [PWR_FLAG]
+[lib_symbol_mismatch]: Symbol 'SolderJumper_2_Open' doesn't match copy in library 'Jumper'
+    ; warning
+    @(38.10 mm, 152.40 mm): Symbol JP301 [SolderJumper_2_Open]
+[lib_symbol_mismatch]: Symbol 'SolderJumper_2_Open' doesn't match copy in library 'Jumper'
+    ; warning
+    @(38.10 mm, 190.50 mm): Symbol JP304 [SolderJumper_2_Open]
+[lib_symbol_mismatch]: Symbol 'SolderJumper_2_Open' doesn't match copy in library 'Jumper'
+    ; warning
+    @(101.60 mm, 152.40 mm): Symbol JP302 [SolderJumper_2_Open]
+[lib_symbol_mismatch]: Symbol 'SolderJumper_2_Open' doesn't match copy in library 'Jumper'
+    ; warning
+    @(101.60 mm, 190.50 mm): Symbol JP305 [SolderJumper_2_Open]
+[lib_symbol_mismatch]: Symbol 'SolderJumper_2_Open' doesn't match copy in library 'Jumper'
+    ; warning
+    @(165.10 mm, 152.40 mm): Symbol JP303 [SolderJumper_2_Open]
+
+***** Sheet /Header and Power/
+
+***** Sheet /Si5351 Clock and TX Switches/
+
+***** Sheet /Antenna Loop, Switches, and Tuning/
+
+***** Sheet /MC3361 Superhet Core/
+
+***** Sheet /455 kHz IF Filter and Discriminator/
+
+***** Sheet /Superhet Audio Conditioning/
+
+***** Sheet /Envelope Detector/
+
+***** Sheet /Quadrature I/Q SDR Receiver/
+
+***** Sheet /Receive Path Select/
+
+ ** ERC messages: 51  Errors 0  Warnings 51
+
+ ** Ignored checks:
+    - Global label only appears once in the schematic
+    - Four connection points are joined together
+    - SPICE model issue
+    - Assigned footprint doesn't match footprint filters

@@ -1,0 +1,735 @@
+** Drc report for dogtra-rx-both.kicad_pcb **
+** Created on 2027-01-02T17:29:59 **
+** Report includes: Errors, Warnings, Exclusions **
+
+** Found 299 DRC violations **
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0832 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.1436 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.1311 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.1481 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0038 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.1436 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.1040 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0227 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0934 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0244 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.1383 mm)
+    Rule: board setup constraints silk; warning
+    @(64.0000 mm, 95.9700 mm): Reference field of R905
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0206 mm)
+    Rule: board setup constraints silk; warning
+    @(63.7627 mm, 96.8775 mm): Segment of R905 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.1383 mm)
+    Rule: board setup constraints silk; warning
+    @(64.0000 mm, 95.9700 mm): Reference field of R905
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0206 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.1383 mm)
+    Rule: board setup constraints silk; warning
+    @(64.0000 mm, 95.9700 mm): Reference field of R905
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0375 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0428 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0295 mm)
+    Rule: board setup constraints silk; warning
+    @(63.7627 mm, 97.9225 mm): Segment of R905 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; warning
+    @(64.0000 mm, 95.9700 mm): Reference field of R905
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.1383 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; warning
+    @(64.0000 mm, 95.9700 mm): Reference field of R905
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0668 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.1410 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.1434 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0295 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.1383 mm)
+    Rule: board setup constraints silk; warning
+    @(68.0000 mm, 93.7700 mm): Reference field of R902
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.1396 mm)
+    Rule: board setup constraints silk; warning
+    @(68.0000 mm, 93.7700 mm): Reference field of R902
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.1383 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0244 mm)
+    Rule: board setup constraints silk; warning
+    @(67.7627 mm, 94.6775 mm): Segment of R902 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0206 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; warning
+    @(68.0000 mm, 95.9700 mm): Reference field of R906
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.1131 mm)
+    Rule: board setup constraints silk; warning
+    @(68.0000 mm, 95.9700 mm): Reference field of R906
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.1383 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.1383 mm)
+    Rule: board setup constraints silk; warning
+    @(68.0000 mm, 95.9700 mm): Reference field of R906
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0375 mm)
+    Rule: board setup constraints silk; warning
+    @(67.7627 mm, 95.7225 mm): Segment of R902 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0674 mm)
+    Rule: board setup constraints silk; warning
+    @(68.0000 mm, 95.9700 mm): Reference field of R906
+    @(67.7627 mm, 95.7225 mm): Segment of R902 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.1383 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0244 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0206 mm)
+    Rule: board setup constraints silk; warning
+    @(67.7627 mm, 96.8775 mm): Segment of R906 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0674 mm)
+    Rule: board setup constraints silk; warning
+    @(64.0000 mm, 95.9700 mm): Reference field of R905
+    @(63.7627 mm, 95.7225 mm): Segment of R901 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.1383 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0206 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0206 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0244 mm)
+    Rule: board setup constraints silk; warning
+    @(63.7627 mm, 94.6775 mm): Segment of R901 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0915 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; warning
+    @(98.8000 mm, 95.1000 mm): Reference field of Q904
+    @(99.5600 mm, 94.7600 mm): Segment of Q903 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.1476 mm)
+    Rule: board setup constraints silk; warning
+    @(98.8000 mm, 95.1000 mm): Reference field of Q904
+    @(98.0400 mm, 94.7600 mm): Segment of Q903 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; warning
+    @(98.8000 mm, 95.1000 mm): Reference field of Q904
+    @(99.5600 mm, 93.7600 mm): Segment of Q903 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.1445 mm)
+    Rule: board setup constraints silk; warning
+    @(99.5600 mm, 98.0600 mm): Segment of Q904 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.1001 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0061 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0463 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0729 mm)
+    Rule: board setup constraints silk; warning
+    @(98.0400 mm, 97.8900 mm): Segment of Q904 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.1314 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0639 mm)
+    Rule: board setup constraints silk; warning
+    @(97.5000 mm, 92.8200 mm): Polygon of Q903 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; warning
+    @(98.0400 mm, 93.5900 mm): Segment of Q903 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; warning
+    @(99.5600 mm, 93.7600 mm): Segment of Q903 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; warning
+    @(99.5600 mm, 91.6400 mm): Segment of Q903 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.1001 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.1422 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0055 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0987 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0582 mm)
+    Rule: board setup constraints silk; warning
+    @(40.0000 mm, 97.2000 mm): PCB text 'both-fitted RX paths' on F.Silkscreen
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.1383 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.1385 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.1383 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.1412 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.1436 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.1491 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.1464 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.1229 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0925 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0584 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.1383 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0920 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0456 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0779 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.1466 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.1382 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0739 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0288 mm)
+    Rule: board setup constraints silk; warning
+    @(40.0000 mm, 97.2000 mm): PCB text 'both-fitted RX paths' on F.Silkscreen
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0718 mm)
+    Rule: board setup constraints silk; warning
+    @(40.0000 mm, 97.2000 mm): PCB text 'both-fitted RX paths' on F.Silkscreen
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0886 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.1012 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.1466 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0711 mm)
+    Rule: board setup constraints silk; warning
+    @(30.8594 mm, 89.4900 mm): Segment of C907 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; warning
+    @(30.8594 mm, 90.5100 mm): Segment of C907 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0538 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0749 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0793 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; warning
+    @(30.8594 mm, 90.5100 mm): Segment of C907 on F.Silkscreen
+    @(31.0000 mm, 91.0500 mm): Reference field of TP106
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.1351 mm)
+    Rule: board setup constraints silk; warning
+    @(31.0000 mm, 91.0500 mm): Reference field of TP106
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.1021 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; warning
+    @(78.0000 mm, 95.9700 mm): Reference field of R907
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0874 mm)
+    Rule: board setup constraints silk; warning
+    @(78.0000 mm, 95.9700 mm): Reference field of R907
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0200 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; warning
+    @(78.0000 mm, 95.9700 mm): Reference field of R907
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0295 mm)
+    Rule: board setup constraints silk; warning
+    @(77.7627 mm, 95.7225 mm): Segment of R903 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.1164 mm)
+    Rule: board setup constraints silk; warning
+    @(77.7627 mm, 94.6775 mm): Segment of R903 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.1345 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.1383 mm)
+    Rule: board setup constraints silk; warning
+    @(78.0000 mm, 93.7700 mm): Reference field of R903
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.1383 mm)
+    Rule: board setup constraints silk; warning
+    @(78.0000 mm, 93.7700 mm): Reference field of R903
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; warning
+    @(78.0000 mm, 95.9700 mm): Reference field of R907
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; warning
+    @(77.7627 mm, 95.7225 mm): Segment of R903 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0206 mm)
+    Rule: board setup constraints silk; warning
+    @(77.7627 mm, 94.6775 mm): Segment of R903 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.1382 mm)
+    Rule: board setup constraints silk; warning
+    @(77.7627 mm, 94.6775 mm): Segment of R903 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.1383 mm)
+    Rule: board setup constraints silk; warning
+    @(78.0000 mm, 93.7700 mm): Reference field of R903
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.1163 mm)
+    Rule: board setup constraints silk; warning
+    @(78.0000 mm, 95.9700 mm): Reference field of R907
+    @(77.7627 mm, 95.7225 mm): Segment of R903 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0062 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.1383 mm)
+    Rule: board setup constraints silk; warning
+    @(78.0000 mm, 95.9700 mm): Reference field of R907
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.1383 mm)
+    Rule: board setup constraints silk; warning
+    @(78.0000 mm, 95.9700 mm): Reference field of R907
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0206 mm)
+    Rule: board setup constraints silk; warning
+    @(77.7627 mm, 96.8775 mm): Segment of R907 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.1383 mm)
+    Rule: board setup constraints silk; warning
+    @(78.0000 mm, 95.9700 mm): Reference field of R907
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0244 mm)
+    Rule: board setup constraints silk; warning
+    @(77.7627 mm, 96.8775 mm): Segment of R907 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0206 mm)
+    Rule: board setup constraints silk; warning
+    @(77.7627 mm, 96.8775 mm): Segment of R907 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0816 mm)
+    Rule: board setup constraints silk; warning
+    @(78.0000 mm, 95.9700 mm): Reference field of R907
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; warning
+    @(77.7627 mm, 95.7225 mm): Segment of R903 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0865 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0295 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; warning
+    @(77.7627 mm, 97.9225 mm): Segment of R907 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0540 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.1383 mm)
+    Rule: board setup constraints silk; warning
+    @(82.0000 mm, 93.7700 mm): Reference field of R904
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0244 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.1383 mm)
+    Rule: board setup constraints silk; warning
+    @(82.0000 mm, 93.7700 mm): Reference field of R904
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.1492 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.1383 mm)
+    Rule: board setup constraints silk; warning
+    @(82.0000 mm, 93.7700 mm): Reference field of R904
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0206 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0079 mm)
+    Rule: board setup constraints silk; warning
+    @(81.7627 mm, 95.7225 mm): Segment of R904 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0409 mm)
+    Rule: board setup constraints silk; warning
+    @(81.7627 mm, 95.7225 mm): Segment of R904 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; warning
+    @(81.7627 mm, 95.7225 mm): Segment of R904 on F.Silkscreen
+    @(82.0000 mm, 95.9700 mm): Reference field of R908
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.1383 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.1383 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.1383 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0206 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.1383 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0832 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0295 mm)
+    Rule: board setup constraints silk; warning
+    @(81.7627 mm, 95.7225 mm): Segment of R904 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0244 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0409 mm)
+    Rule: board setup constraints silk; warning
+    @(81.7627 mm, 97.9225 mm): Segment of R908 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0295 mm)
+    Rule: board setup constraints silk; warning
+    @(81.7627 mm, 97.9225 mm): Segment of R908 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0206 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.1007 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.1094 mm)
+    Rule: board setup constraints silk; warning
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(40.0000 mm, 97.2000 mm): PCB text 'both-fitted RX paths' on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(12.6000 mm, 91.0500 mm): Reference field of TP102
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(21.8000 mm, 91.0500 mm): Reference field of TP104
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(64.0000 mm, 95.9700 mm): Reference field of R905
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(68.0000 mm, 95.9700 mm): Reference field of R906
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(26.4000 mm, 91.0500 mm): Reference field of TP105
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(26.5000 mm, 93.8000 mm): Reference field of U903
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(17.2000 mm, 91.0500 mm): Reference field of TP103
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(31.0000 mm, 91.0500 mm): Reference field of TP106
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(17.5000 mm, 93.8000 mm): Reference field of U902
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(8.0000 mm, 91.0500 mm): Reference field of TP101
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(82.0000 mm, 95.9700 mm): Reference field of R908
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(8.5000 mm, 93.8000 mm): Reference field of U901
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(35.5000 mm, 93.8000 mm): Reference field of U904
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(78.0000 mm, 95.9700 mm): Reference field of R907
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+[text_thickness]: Text thickness out of range (board setup constraints silk text thickness min thickness 0.1500 mm; actual 0.1200 mm)
+    Rule: board setup constraints silk text thickness; warning
+    @(92.3100 mm, 4.3000 mm): Footprint text of SW901 (ON)
+[text_height]: Text height out of range (board setup constraints silk text height min height 1.0000 mm; actual 0.8000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(92.3100 mm, 4.3000 mm): Footprint text of SW901 (ON)
+[silk_edge_clearance]: Silkscreen clipped by board edge (board setup constraints silk clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; warning
+    @(0.0000 mm, 100.0000 mm): Segment on Edge.Cuts
+[silk_edge_clearance]: Silkscreen clipped by board edge (board setup constraints silk clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; warning
+    @(0.0000 mm, 100.0000 mm): Segment on Edge.Cuts
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(40.6783 mm, 97.8820 mm): Track [/Receive Path Select/PATH_SEL] on F.Cu, length 0.5469 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(67.8268 mm, 94.6993 mm): Track [/Receive Path Select/PATH_SEL] on F.Cu, length 0.6550 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(32.7417 mm, 96.9846 mm): Track [/Receive Path Select/PATH_SEL] on F.Cu, length 1.0396 mm
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; warning
+    @(85.0000 mm, 92.2500 mm): Via [/Receive Path Select/PATH_SEL] on F.Cu - B.Cu
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(65.7764 mm, 85.0129 mm): Track [+3V3_A_B] on B.Cu, length 1.6595 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(94.3590 mm, 97.8215 mm): Track [+3V3_RF_B] on F.Cu, length 0.1110 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(89.0000 mm, 96.5000 mm): Track [/Receive Path Select/PATH_SEL_N] on F.Cu, length 12.2500 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(76.0000 mm, 97.0000 mm): Track [/Receive Path Select/PATH_SEL_N] on GND2, length 0.5000 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(91.4000 mm, 97.2000 mm): Track [+3V3_RF] on F.Cu, length 1.2500 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(91.7500 mm, 98.5000 mm): Track [+3V3_RF] on GND2, length 0.7500 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(39.2291 mm, 91.9896 mm): Track [TX_EN_HDR] on F.Cu, length 28.7355 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(87.8429 mm, 94.0607 mm): Track [+3V3_RF_A] on F.Cu, length 0.8198 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(82.0000 mm, 20.7000 mm): Track [RX_IN_B] on F.Cu, length 2.0000 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(77.0322 mm, 95.7867 mm): Track [+3V3_A_A] on B.Cu, length 15.1379 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(82.0000 mm, 33.8000 mm): Track [ENV_SRC_A] on F.Cu, length 2.6000 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(82.0000 mm, 31.2000 mm): Track [ENV_SRC_B] on F.Cu, length 2.6000 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(82.0000 mm, 32.5000 mm): Track [ENV_SRC] on F.Cu, length 3.4000 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(82.0000 mm, 23.3000 mm): Track [RX_IN_A] on F.Cu, length 1.0000 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(75.1750 mm, 95.2594 mm): Track [+3V3_A] on B.Cu, length 7.8370 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(31.4700 mm, 83.3700 mm): Track [+3V3_A] on B.Cu, length 0.7700 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(97.0000 mm, 98.5000 mm): Track [+3V3_A] on GND2, length 0.7500 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(82.0000 mm, 14.7000 mm): Track [LO_RX_B] on F.Cu, length 3.8000 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(92.3250 mm, 22.0000 mm): Track [RX_IN] on F.Cu, length 10.3250 mm
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; warning
+    @(82.0000 mm, 17.6000 mm): Via [LO_RX_A] on F.Cu - B.Cu
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(84.0000 mm, 15.5000 mm): Track [LO_RX] on F.Cu, length 2.0000 mm
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Footprint has no courtyard defined
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - PTH inside courtyard
+    - NPTH inside courtyard
+    - Footprint component type doesn't match footprint pads
+
+** End of Report **
