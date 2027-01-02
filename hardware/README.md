@@ -83,14 +83,18 @@ The verified 2-variant lineup (replacing the retired 10.7 MHz `variant-b-10m7/` 
 
 The default supply is `J101` 3.3 V through solder jumper `JP101`, bridged from pad 1 to pad 2. `J102` is a separate 5 V input; `ME6211C33M5G-N` `U101` (`500 mA`) makes a local 3.3 V rail from that 5 V. To use the fallback, cut the `JP101` 1–2 trace and bridge pads 2–3. Do not bridge all three pads, and do not connect both 3.3 V sources together.
 
-Header or LDO 3.3 V enters `+3V3`. Ferrite `FB101` (`200 mA` rated) feeds the RF rail `+3V3_RF`. Ferrite `FB102` (`200 mA` rated) feeds the analog rail `+3V3_A`. Keep the external MCU and capture-board grounds common.
+Header or LDO 3.3 V enters `+3V3`. Resistor `R108` (`1 Ω`) feeds the RF rail `+3V3_RF`. Resistor `R106` (`10 Ω`) feeds the analog rail `+3V3_A`. Keep the external MCU and capture-board grounds common.
+
+Both rails use RC filters so low-frequency noise is attenuated without an LC peak. `+3V3_RF` uses `R108` with `C106`/`C107` and bulk capacitor `C111` (`22 µF` `25 V`). At `80.5 mA` max the DC drop is `81.3 mV`. Worst-case attenuation is `-4.8 dB` at `10 kHz`. `+3V3_A` uses `R106` with `C109`/`C110`. Analog current is at most `2.67 mA`, so the DC drop is at most `26.7 mV`, and worst-case attenuation is `-11.8 dB` at `10 kHz`.
+
+A `10 Ω` series resistor on `+3V3_RF` would drop hundreds of millivolts at the RF-rail current, so that rail uses `1 Ω`. The analog rail can use `10 Ω` because its current is only a few milliamps. A second 3.3 V LDO fed from the header rail is not usable: `ME6211` dropout is `110–280 mV` at `100 mA`. `J102` plus `U101` remains the clean 3.3 V fallback when the host 3.3 V rail is noisy. A lower-voltage LDO from the 3.3 V header would break 3.3 V I/O compatibility.
 
 Verified 3.3 V current budgets:
 
 | Variant | RX current (typ / max) | TX current (typ / max) | Supply margin |
 | --- | --- | --- | --- |
-| A (`a455`) | `37.2 mA / 63.3 mA` | `39.1 mA / 80.1 mA` | `< 100 mA` `J101` header budget, `< 41%` of `200 mA` `FB101`/`FB102`, `< 18%` of `500 mA` `ME6211` `U101` |
-| B (`biq`) | `53.8 mA / 86.3 mA` | `38.8 mA / 67.3 mA` | `< 100 mA` `J101` header budget, `< 41%` of `200 mA` `FB101`/`FB102`, `< 18%` of `500 mA` `ME6211` `U101` |
+| A (`a455`) | `37.1 mA / 63.3 mA` | `38.9 mA / 80.1 mA` | `< 100 mA` `J101` header budget, `+3V3_RF` RC drop `< 82 mV`, `< 18%` of `500 mA` `ME6211` `U101` |
+| B (`biq`) | `53.7 mA / 86.3 mA` | `38.6 mA / 67.3 mA` | `< 100 mA` `J101` header budget, `+3V3_RF` RC drop `< 82 mV`, `< 18%` of `500 mA` `ME6211` `U101` |
 
 ## Header pinout
 
@@ -137,7 +141,7 @@ Background design notes (Si5351A I2C timing, LO/IF planning, antenna sizing) are
 - Printed 27 MHz 1-turn `ANT`-to-`GND` loop (`AE301`, `28 × 18 mm` centerline / `29 × 19 mm` outer copper, `1.0 mm` 1 oz trace with `R = 2.5 mm` rounded corners, `498.63 mm²` centerline area, `87.71 mm` centerline perimeter) with rounded/mitered `ANT` bends and 4-layer ground/routing keepouts; hiding the `AE301` reference-designator silkscreen label (`visible: false`) is an intentional design choice for this non-placed printed copper feature. Grover/Paul flat-strip inductance scaled for `R = 2.5 mm` corners gives free-space `L_0 ≈ 67.4 nH` (`C_res ≈ 509 pF` at `27.195 MHz`), or `L_eff ≈ 54–61 nH` (`C_res ≈ 565–636 pF`) with `10–20%` eddy-current reduction from surrounding ground pours.
 - Pre-assembled tuning bank: trimmer `CV301` (`8–40 pF`, `JZ400HV`, `C3273268`), fixed `C302` (`330 pF`), and five pre-assembled 0603 C0G capacitors (`C303` `22 pF`, `C304` `33 pF`, `C305` `220 pF`, `C309` `68 pF`, `C310` `100 pF`) selectable via open solder jumpers `JP301`–`JP305` routed strictly inline along `ANT` with zero open-branch stubs (`~0.38 pF` residual pad capacitance per open jumper on `JLC04161H-7628`, `~1.9 pF` total, absorbed by `CV301`; `338–813 pF` total, zero loose-part soldering), resonating `42.1–101.3 nH` at `27.195 MHz` with `+10 pF` minimum step overlap.
 - Through-hole wire-antenna pad `J301` (`WIRE_PAD`, `2.2 mm` pad / `1.0 mm` PTH drill) paired with an adjacent `1.6 mm` NPTH strain-relief anchor hole for multi-metre `λ/4` wire reception.
-- Test pads (`TP101`–`TP109` for `3V3`, `GND`, `SDA`, `SCL`, `AUDIO`, `ENV`, `TXEN`, `FSK`, `MUTE`, plus `TP301` `TUNE` on `ANT`) and 3.3 V power LED `D101`.
+- Test pads (`TP101`–`TP109` for `3V3`, `GND`, `SDA`, `SCL`, `AUDIO`, `ENV`, `TXEN`, `FSK`, `MUTE`, plus `TP301` `TUNE` on `ANT`) and 3.3 V power LED `D101` (`C94869` `LTST-C190KRKT`, pad 1 cathode on `GND`, pad 2 anode on `LED_A`, cathode silk mark on the cathode pad).
 
 ## Variant receive architectures and verified budgets
 
@@ -208,7 +212,7 @@ Verified in KiCad 10.0.9 (`kicad-cli sch erc` and `kicad-cli pcb drc --severity-
 | B (`biq`) | `variant-b-iq/dogtra-rx-biq` | 0 errors, 6 warnings | 0 violations | 0 | 0 errors |
 
 - The 6 pre-existing ERC warnings on each variant are `lib_symbol_mismatch` on cached root-sheet `Jumper` symbols (`JP101`, `JP301`–`JP305`), kept unchanged to preserve wired pin coordinates.
-- `python3 hardware/tools/check_parts.py check --strict` passes with `43 active parts, 4 archived parts, 17 blacklisted entries, 0 errors, 0 warnings`.
+- `python3 hardware/tools/check_parts.py check` reports `45` active parts, `9` archived parts, `17` blacklisted entries, `0` errors, and `1` warning for archived `C281107`, whose summary series sheet is not marked accepted. `check --strict` still reports that unused-part warning and does not fail on it.
 - Reports: `variant-a-455/erc.rpt`, `variant-a-455/drc.rpt`, `variant-b-iq/erc.rpt`, and `variant-b-iq/drc.rpt`.
 
 ## Fabrication files

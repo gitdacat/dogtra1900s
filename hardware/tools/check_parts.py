@@ -847,7 +847,7 @@ def render_parts_md(registry: dict[str, Any], all_vkeys: list[str], sch_all: dic
     lines.extend(
         [
             "",
-            "### Archived verified parts (unused on current A / B boards, preserved for reuse)",
+            "### Archived verified parts (unused on current A / B boards, kept as records)",
             "",
             "| LCSC | MPN | Spec | Footprint | Datasheet | Verified | Sources / Conflict / Note |",
             "| --- | --- | --- | --- | --- | --- | --- |",
@@ -934,7 +934,10 @@ def cmd_check(args: argparse.Namespace) -> int:
 
     errors = [d for d in diags if d.severity == "error"]
     warnings = [d for d in diags if d.severity == "warning"]
-    failed = bool(errors) or (args.strict and bool(warnings))
+    # Archived parts are unused records. Their warnings stay visible, but they
+    # do not fail the strict pre-order gate. Errors on archived parts still fail.
+    blocking_warnings = [d for d in warnings if d.token not in archived]
+    failed = bool(errors) or (args.strict and bool(blocking_warnings))
     if args.json:
         print(
             json.dumps(

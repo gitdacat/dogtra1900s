@@ -841,28 +841,29 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Device:FerriteBead"
+		(symbol "Device:L"
 			(pin_numbers
 				(hide yes)
 			)
 			(pin_names
-				(offset 0)
+				(offset 1.016)
+				(hide yes)
 			)
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "FB"
-				(at -3.81 0.635 90)
+			(property "Reference" "L"
+				(at -1.27 0 90)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
 					(font (size 1.27 1.27))
 				)
 			)
-			(property "Value" "FerriteBead"
-				(at 3.81 0 90)
+			(property "Value" "L"
+				(at 1.905 0 90)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -870,7 +871,7 @@
 				)
 			)
 			(property "Footprint" ""
-				(at -1.778 0 90)
+				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(hide yes)
@@ -887,7 +888,7 @@
 					(font (size 1.27 1.27))
 				)
 			)
-			(property "Description" "Ferrite bead"
+			(property "Description" "Inductor"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -896,7 +897,7 @@
 					(font (size 1.27 1.27))
 				)
 			)
-			(property "ki_keywords" "L ferrite bead inductor filter"
+			(property "ki_keywords" "inductor choke coil reactor magnetic"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -905,7 +906,7 @@
 					(font (size 1.27 1.27))
 				)
 			)
-			(property "ki_fp_filters" "Inductor_* L_* *Ferrite*"
+			(property "ki_fp_filters" "Choke_* *Coil* Inductor_* L_*"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -914,34 +915,49 @@
 					(font (size 1.27 1.27))
 				)
 			)
-			(symbol "FerriteBead_0_1"
-				(polyline
-					(pts (xy -2.7686 0.4064) (xy -1.7018 2.2606) (xy 2.7686 -0.3048) (xy 1.6764 -2.159) (xy -2.7686 0.4064))
+			(symbol "L_0_1"
+				(arc
+					(start 0 2.54)
+					(mid 0.6323 1.905)
+					(end 0 1.27)
 					(stroke (width 0) (type default))
 					(fill
 						(type none)
 					)
 				)
-				(polyline
-					(pts (xy 0 1.27) (xy 0 1.2954))
+				(arc
+					(start 0 1.27)
+					(mid 0.6323 0.635)
+					(end 0 0)
 					(stroke (width 0) (type default))
 					(fill
 						(type none)
 					)
 				)
-				(polyline
-					(pts (xy 0 -1.27) (xy 0 -1.2192))
+				(arc
+					(start 0 0)
+					(mid 0.6323 -0.635)
+					(end 0 -1.27)
+					(stroke (width 0) (type default))
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start 0 -1.27)
+					(mid 0.6323 -1.905)
+					(end 0 -2.54)
 					(stroke (width 0) (type default))
 					(fill
 						(type none)
 					)
 				)
 			)
-			(symbol "FerriteBead_1_1"
+			(symbol "L_1_1"
 				(pin passive line
 					(at 0 3.81 270)
-					(length 2.54)
-					(name ""
+					(length 1.27)
+					(name "1"
 						(effects
 							(font (size 1.27 1.27))
 						)
@@ -954,8 +970,8 @@
 				)
 				(pin passive line
 					(at 0 -3.81 90)
-					(length 2.54)
-					(name ""
+					(length 1.27)
+					(name "2"
 						(effects
 							(font (size 1.27 1.27))
 						)
@@ -3849,7 +3865,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:FerriteBead")
+		(lib_id "Device:R")
 		(at 292.1 38.1 0)
 		(unit 1)
 		(body_style 1)
@@ -3859,7 +3875,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "1b073c43-262a-490a-a4d4-b251325df044")
-		(property "Reference" "FB101"
+		(property "Reference" "R108"
 			(at 292.1 31.75 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3867,7 +3883,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "Value" "600R@100MHz"
+		(property "Value" "1R"
 			(at 292.1 44.45 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3875,7 +3891,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "Footprint" "Inductor_SMD:L_0603_1608Metric"
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 292.1 38.1 0)
 			(hide yes)
 			(show_name no)
@@ -3901,7 +3917,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "LCSC" "C1002"
+		(property "LCSC" "C22936"
 			(at 292.1 38.1 0)
 			(hide yes)
 			(show_name no)
@@ -3915,20 +3931,20 @@
 		(instances
 			(project "dogtra-rx-a455"
 				(path "/4dcb9673-2ed4-4d5c-a398-5b6ab6a8c3fc/a4550001-0001-4000-8000-000000000001"
-					(reference "FB101")
+					(reference "R108")
 					(unit 1)
 				)
 			)
 			(project "dogtra-rx-biq"
 				(path "/b1000000-0000-4000-8000-000000000000/biq00001-0001-4000-8000-000000000001"
-					(reference "FB101")
+					(reference "R108")
 					(unit 1)
 				)
 			)
 		)
 	)
 	(symbol
-		(lib_id "Device:FerriteBead")
+		(lib_id "Device:R")
 		(at 355.6 38.1 0)
 		(unit 1)
 		(body_style 1)
@@ -3938,7 +3954,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "53337d03-4380-4031-90bb-282bbd837b66")
-		(property "Reference" "FB102"
+		(property "Reference" "R106"
 			(at 355.6 31.75 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3946,7 +3962,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "Value" "600R@100MHz"
+		(property "Value" "10R"
 			(at 355.6 44.45 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3954,7 +3970,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "Footprint" "Inductor_SMD:L_0603_1608Metric"
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 355.6 38.1 0)
 			(hide yes)
 			(show_name no)
@@ -3980,7 +3996,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "LCSC" "C1002"
+		(property "LCSC" "C22859"
 			(at 355.6 38.1 0)
 			(hide yes)
 			(show_name no)
@@ -3994,13 +4010,13 @@
 		(instances
 			(project "dogtra-rx-a455"
 				(path "/4dcb9673-2ed4-4d5c-a398-5b6ab6a8c3fc/a4550001-0001-4000-8000-000000000001"
-					(reference "FB102")
+					(reference "R106")
 					(unit 1)
 				)
 			)
 			(project "dogtra-rx-biq"
 				(path "/b1000000-0000-4000-8000-000000000000/biq00001-0001-4000-8000-000000000001"
-					(reference "FB102")
+					(reference "R106")
 					(unit 1)
 				)
 			)
@@ -4059,7 +4075,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "LCSC" "C2286"
+		(property "LCSC" "C94869"
 			(at 38.1 114.3 0)
 			(hide yes)
 			(show_name no)
@@ -6681,6 +6697,133 @@
 	(sheet_instances
 		(path "/"
 			(page "1")
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 419.1 38.1 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "a1b2c3d4-1111-4000-8000-000000000111")
+		(property "Reference" "C111"
+			(at 419.1 31.75 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "22uF"
+			(at 419.1 44.45 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+			(at 419.1 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 419.1 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" ""
+			(at 419.1 38.1 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "LCSC" "C45783"
+			(at 419.1 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "a1b2c3d4-1111-4000-8000-000000000181"))
+		(pin "2" (uuid "a1b2c3d4-1111-4000-8000-000000000182"))
+		(instances
+			(project "dogtra-rx-a455"
+				(path "/4dcb9673-2ed4-4d5c-a398-5b6ab6a8c3fc/a4550001-0001-4000-8000-000000000001"
+					(reference "C111")
+					(unit 1)
+				)
+			)
+			(project "dogtra-rx-biq"
+				(path "/b1000000-0000-4000-8000-000000000000/biq00001-0001-4000-8000-000000000001"
+					(reference "C111")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts (xy 419.1 44.45) (xy 419.1 41.91))
+		(stroke (width 0) (type default))
+		(uuid "a1b2c3d4-1111-4000-8000-000000000205")
+	)
+	(global_label "+3V3_RF"
+		(shape bidirectional)
+		(at 419.1 44.45 270)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right)
+		)
+		(uuid "a1b2c3d4-1111-4000-8000-000000000206")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 419.1 44.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+	)
+	(wire
+		(pts (xy 419.1 34.29) (xy 419.1 31.75))
+		(stroke (width 0) (type default))
+		(uuid "a1b2c3d4-1111-4000-8000-000000000207")
+	)
+	(global_label "GND"
+		(shape bidirectional)
+		(at 419.1 31.75 90)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "a1b2c3d4-1111-4000-8000-000000000208")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 419.1 31.75 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
 		)
 	)
 )
