@@ -4,7 +4,8 @@
   "pcb_group": "mod_rx_iq_sdr",
   "shared": false,
   "variants": [
-    "biq"
+    "biq",
+    "both"
   ],
   "footprints": {
     "C801": {

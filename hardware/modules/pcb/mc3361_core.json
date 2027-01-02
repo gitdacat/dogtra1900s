@@ -4,7 +4,8 @@
   "pcb_group": "mod_mc3361_core",
   "shared": false,
   "variants": [
-    "a455"
+    "a455",
+    "both"
   ],
   "footprints": {
     "C501": {

@@ -1,6 +1,6 @@
 # Capture-board checklists
 
-Work through these checklists on Variants A (`variant-a-455/`, stem `dogtra-rx-a455`) and B (`variant-b-iq/`, stem `dogtra-rx-biq`) before placing the single capture-board order.
+Work through these checklists on Variants A (`variant-a-455/`, stem `dogtra-rx-a455`), B (`variant-b-iq/`, stem `dogtra-rx-biq`), and the both-fitted board (`variant-both/`, stem `dogtra-rx-both`) before placing the single capture-board order.
 
 > **Review gate:** Do not place an order from these checklists alone. Passing ERC or DRC is not a substitute for the board review.
 
@@ -20,9 +20,10 @@ Work through these checklists on Variants A (`variant-a-455/`, stem `dogtra-rx-a
 
 - **Scoring:** Numeric rules are `pass` / `fail`. Judgment checks record `pass`, `fix`, or `accept-risk` against the stated rationale and criteria.
 - **Naming:** Checks refer to modules and component roles rather than board-specific reference labels. Module names follow [`hardware/modules/manifest.json`](../modules/manifest.json), and net names are architectural signal names.
-- **Variant scope:** Checks apply to Variants A and B unless marked otherwise.
-  - The `MC3361B` superhet core, 455 kHz ceramic IF filter / AC-coupled bypass, `470 µH` quadrature tank (`MIX_OUT`, `LIM_IN`, `QUAD`), and superhet audio conditioning (`mc3361_core`, `if_455`, `audio_superhet`) are **Variant A (`a455`) only**.
-  - The 27.195 MHz LC preselector, unilateral RF buffer, divide-by-4 quadrature LO, differential commutating I/Q mixers, and complex baseband amplifier/clamp chain (`rx_iq_sdr`) are **Variant B (`biq`) only**.
+- **Variant scope:** Checks apply to Variants A and B and to the both-fitted board unless marked otherwise.
+  - The `MC3361B` superhet core, 455 kHz ceramic IF filter / AC-coupled bypass, `470 µH` quadrature tank (`MIX_OUT`, `LIM_IN`, `QUAD`), and superhet audio conditioning (`mc3361_core`, `if_455`, `audio_superhet`) are on **Variant A (`a455`)** and on the **both-fitted** board.
+  - The 27.195 MHz LC preselector, unilateral RF buffer, divide-by-4 quadrature LO, differential commutating I/Q mixers, and complex baseband amplifier/clamp chain (`rx_iq_sdr`) are on **Variant B (`biq`)** and on the **both-fitted** board.
+  - The both-fitted board selects one receive path with a DIP switch. The default is the 455 kHz superhet path. Confirm the unused path is unpowered, the host matches the selected path, and no DIP position can short supplies or fight a driven output.
 
 ## Change-to-re-check trigger map
 

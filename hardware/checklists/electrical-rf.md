@@ -4,6 +4,11 @@ See [`INDEX.md`](INDEX.md) for completion order, scoring rules (`pass`/`fail` vs
 
 ## Power and host interface
 
+- [ ] **Both-fitted path and transmit-enable DIP selection (both)** — Confirm the both-fitted board keeps the same 12-pin host header, selects the receive path and transmit enable with DIP switches, defaults to the 455 kHz superhet path and header GPIO transmit control, and unpowers the unused receive path. There is no path-select strap; the host must match the selected path.
+  - **Check:** Confirm one DIP pole selects the path and the other selects transmit enable. Confirm a wrong DIP position cannot short two supplies, cannot connect two driven outputs together, and cannot drive transmit enable against the header GPIO without current limiting. Confirm the unused path rails are switched off.
+  - **Why:** A forced switch setting must not damage the board, and an unpowered unused path must not stay connected to the active receive signals.
+
+
 - [ ] **External ESP32-C3 interface and 3.3 V power budget (A, B)** — Confirm both boards keep the identical 3.3 V external ESP32-C3 header pinout in `header_power` with no onboard MCU or USB-C ([`docs/requirements.md`](../../docs/requirements.md), [`hardware/README.md`](../README.md)), and verify 3.3 V current margins (`validate_rf.py budgets`).
   - **Check:** Confirm Variant A (`a455`) draws `37.1 mA typ / 63.3 mA max` in RX and `38.9 mA typ / 80.1 mA max` in TX, and Variant B (`biq`) draws `53.7 mA typ / 86.3 mA max` in RX and `38.6 mA typ / 67.3 mA max` in TX — both `< 100 mA` external 3.3 V header budget, `+3V3_RF` RC drop `< 82 mV`, and `< 18%` of the `500 mA` `ME6211` LDO fallback.
   - **Record:** Exact board model and revision, exposed 3.3 V GPIO/ADC pinout, physical header layout, and host 3.3 V regulator current margin.

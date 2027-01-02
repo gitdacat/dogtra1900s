@@ -917,6 +917,78 @@
 			)
 		)
 	)
+	(wire
+		(pts (xy 335.28 45.72) (xy 327.66 45.72))
+		(stroke (width 0) (type default))
+		(uuid "3c8b9bfc-ae91-46b9-bc9f-30a1bfe2f441")
+	)
+	(global_label "+3V3_RF"
+		(shape bidirectional)
+		(at 327.66 45.72 180)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right)
+		)
+		(uuid "f1f4fb29-21ec-410a-a6d6-f5943b48ba1a")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 327.66 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+	)
+	(wire
+		(pts (xy 30.48 172.72) (xy 22.86 172.72))
+		(stroke (width 0) (type default))
+		(uuid "197ecaca-10fa-483c-8264-4ea867aa18f1")
+	)
+	(global_label "+3V3_RF"
+		(shape bidirectional)
+		(at 22.86 172.72 180)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right)
+		)
+		(uuid "303a4ae7-f1d0-48b2-a344-941ac116f9fe")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 22.86 172.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+	)
+	(wire
+		(pts (xy 132.08 182.88) (xy 124.46 182.88))
+		(stroke (width 0) (type default))
+		(uuid "93afb21c-6379-481b-8de8-886cc6b69a7c")
+	)
+	(global_label "+3V3_A"
+		(shape bidirectional)
+		(at 124.46 182.88 180)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right)
+		)
+		(uuid "085a25f7-7bed-4ba7-979d-8f35380b4e2e")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 124.46 182.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+	)
 	(sheet
 		(at 30.48 35.56)
 		(size 50.8 55.88)
@@ -1265,6 +1337,14 @@
 			)
 			(uuid "9e28e0bf-f02a-5728-8cdd-97eca6d6ab89")
 		)
+		(pin "+3V3_RF" bidirectional
+			(at 335.28 45.72 180)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left)
+			)
+			(uuid "a235a926-402b-40cd-a05d-0abdc39df630")
+		)
 		(instances
 			(project "dogtra-rx-a455"
 				(path "/4dcb9673-2ed4-4d5c-a398-5b6ab6a8c3fc"
@@ -1323,6 +1403,14 @@
 				(justify right)
 			)
 			(uuid "ed9bdafe-ee71-585b-b5f2-6d82fd7d0819")
+		)
+		(pin "+3V3_RF" bidirectional
+			(at 30.48 172.72 180)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left)
+			)
+			(uuid "91add4ea-b5f2-4073-a2d4-9ece0e96e5de")
 		)
 		(instances
 			(project "dogtra-rx-a455"
@@ -1398,6 +1486,14 @@
 				(justify right)
 			)
 			(uuid "3724038f-b002-515b-a58a-1d89811207c7")
+		)
+		(pin "+3V3_A" bidirectional
+			(at 132.08 182.88 180)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left)
+			)
+			(uuid "2f0bf20f-3a94-4a08-86e3-e168d31b3256")
 		)
 		(instances
 			(project "dogtra-rx-a455"

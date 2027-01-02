@@ -62,7 +62,13 @@
     "MIX_QN",
     "LO_I",
     "LO_Q",
-    "LO_QB"
+    "LO_QB",
+    "RX_IN_A",
+    "RX_IN_B",
+    "LO_RX_A",
+    "LO_RX_B",
+    "ENV_SRC_A",
+    "ENV_SRC_B"
   ],
   "inter_module_rf_nets": [
     "LO_RX",
@@ -71,7 +77,13 @@
     "MIX_OUT",
     "LIM_IN",
     "QUAD",
-    "ENV_SRC"
+    "ENV_SRC",
+    "RX_IN_A",
+    "RX_IN_B",
+    "LO_RX_A",
+    "LO_RX_B",
+    "ENV_SRC_A",
+    "ENV_SRC_B"
   ],
   "variants": {
     "a455": {
@@ -171,6 +183,77 @@
         "rx_iq_sdr": "biq00001-0001-4000-8000-000000000004",
         "envelope": "biq00001-0001-4000-8000-000000000005"
       }
+    },
+    "both": {
+      "folder": "variant-both",
+      "stem": "dogtra-rx-both",
+      "title": "dogtra-rx-both both-fitted receive paths",
+      "board_title": "both-fitted RX paths",
+      "board_title_pos": [
+        40.0,
+        97.2
+      ],
+      "root_uuid": "c1360000-0000-4000-8000-000000000136",
+      "modules": [
+        "header_power",
+        "si5351_clock",
+        "antenna_rf",
+        "mc3361_core",
+        "if_455",
+        "audio_superhet",
+        "rx_iq_sdr",
+        "envelope",
+        "path_select"
+      ],
+      "module_origins": {
+        "header_power": [
+          5.0,
+          12.0
+        ],
+        "si5351_clock": [
+          35.0,
+          15.5
+        ],
+        "antenna_rf": [
+          97.0,
+          75.5
+        ],
+        "mc3361_core": [
+          41.5,
+          42.0
+        ],
+        "if_455": [
+          30.5,
+          37.0
+        ],
+        "audio_superhet": [
+          35.5,
+          74.5
+        ],
+        "rx_iq_sdr": [
+          64.0,
+          42.0
+        ],
+        "envelope": [
+          15.5,
+          69.0
+        ],
+        "path_select": [
+          80.0,
+          48.0
+        ]
+      },
+      "sheet_uuids": {
+        "header_power": "c1360001-0001-4000-8000-000000000001",
+        "si5351_clock": "c1360001-0001-4000-8000-000000000002",
+        "antenna_rf": "c1360001-0001-4000-8000-000000000003",
+        "mc3361_core": "c1360001-0001-4000-8000-000000000004",
+        "if_455": "c1360001-0001-4000-8000-000000000005",
+        "audio_superhet": "c1360001-0001-4000-8000-000000000006",
+        "envelope": "c1360001-0001-4000-8000-000000000007",
+        "rx_iq_sdr": "c1360001-0001-4000-8000-000000000008",
+        "path_select": "c1360001-0001-4000-8000-000000000009"
+      }
     }
   },
   "modules": {
@@ -179,7 +262,8 @@
       "shared": true,
       "variants": [
         "a455",
-        "biq"
+        "biq",
+        "both"
       ],
       "sch_file": "modules/header_power.kicad_sch",
       "pcb_group": "mod_header_power",
@@ -237,7 +321,8 @@
       "shared": true,
       "variants": [
         "a455",
-        "biq"
+        "biq",
+        "both"
       ],
       "sch_file": "modules/si5351_clock.kicad_sch",
       "pcb_group": "mod_si5351_clock",
@@ -275,7 +360,8 @@
       "shared": true,
       "variants": [
         "a455",
-        "biq"
+        "biq",
+        "both"
       ],
       "sch_file": "modules/antenna_rf.kicad_sch",
       "pcb_group": "mod_antenna_rf",
@@ -332,7 +418,8 @@
       "shared": true,
       "variants": [
         "a455",
-        "biq"
+        "biq",
+        "both"
       ],
       "sch_file": "modules/envelope.kicad_sch",
       "pcb_group": "mod_envelope",
@@ -380,7 +467,8 @@
       "title": "MC3361 Superhet Core",
       "shared": false,
       "variants": [
-        "a455"
+        "a455",
+        "both"
       ],
       "sch_file": "modules/mc3361_core.kicad_sch",
       "pcb_group": "mod_mc3361_core",
@@ -429,14 +517,16 @@
         "AUDIO_RAW",
         "AUDIO_FILT",
         "RX_MUTE",
-        "ENV_SRC"
+        "ENV_SRC",
+        "+3V3_RF"
       ]
     },
     "audio_superhet": {
       "title": "Superhet Audio Conditioning",
       "shared": false,
       "variants": [
-        "a455"
+        "a455",
+        "both"
       ],
       "sch_file": "modules/audio_superhet.kicad_sch",
       "pcb_group": "mod_audio_superhet",
@@ -463,14 +553,16 @@
         "AUDIO_RAW",
         "ADC_AUDIO",
         "ADC_SPARE",
-        "ADC_Q"
+        "ADC_Q",
+        "+3V3_A"
       ]
     },
     "if_455": {
       "title": "455 kHz IF Filter and Discriminator",
       "shared": false,
       "variants": [
-        "a455"
+        "a455",
+        "both"
       ],
       "sch_file": "variant-a-455/if_455.kicad_sch",
       "pcb_group": "mod_if_455",
@@ -510,14 +602,16 @@
       "ports": [
         "MIX_OUT",
         "LIM_IN",
-        "QUAD"
+        "QUAD",
+        "+3V3_RF"
       ]
     },
     "rx_iq_sdr": {
       "title": "Quadrature I/Q SDR Receiver",
       "shared": false,
       "variants": [
-        "biq"
+        "biq",
+        "both"
       ],
       "sch_file": "variant-b-iq/rx_iq_sdr.kicad_sch",
       "pcb_group": "mod_rx_iq_sdr",
@@ -608,7 +702,88 @@
         "ENV_SRC",
         "ADC_AUDIO",
         "ADC_Q",
-        "ADC_SPARE"
+        "ADC_SPARE",
+        "+3V3_RF",
+        "+3V3_A"
+      ]
+    },
+    "path_select": {
+      "title": "Receive Path Select",
+      "shared": false,
+      "variants": [
+        "both"
+      ],
+      "sch_file": "modules/path_select.kicad_sch",
+      "pcb_group": "mod_path_select",
+      "pcb_def": "modules/pcb/path_select.json",
+      "refs": [
+        "SW901",
+        "U901",
+        "U902",
+        "U903",
+        "U904",
+        "U905",
+        "U906",
+        "U907",
+        "Q901",
+        "Q902",
+        "Q903",
+        "Q904",
+        "Q905",
+        "R901",
+        "R902",
+        "R903",
+        "R904",
+        "R905",
+        "R906",
+        "R907",
+        "R908",
+        "C901",
+        "C902",
+        "C903",
+        "C904",
+        "C905",
+        "C906",
+        "C907"
+      ],
+      "internal_rf_nets": [
+        "RX_IN_A",
+        "RX_IN_B",
+        "LO_RX_A",
+        "LO_RX_B",
+        "ENV_SRC_A",
+        "ENV_SRC_B"
+      ],
+      "ports": [
+        "RX_IN",
+        "RX_IN_A",
+        "RX_IN_B",
+        "LO_RX",
+        "LO_RX_A",
+        "LO_RX_B",
+        "ENV_SRC",
+        "ENV_SRC_A",
+        "ENV_SRC_B",
+        "ADC_AUDIO",
+        "ADC_AUDIO_A",
+        "ADC_AUDIO_B",
+        "ADC_Q",
+        "ADC_Q_A",
+        "ADC_Q_B",
+        "ADC_SPARE",
+        "ADC_SPARE_A",
+        "ADC_SPARE_B",
+        "RX_MUTE",
+        "RX_MUTE_A",
+        "RX_MUTE_B",
+        "+3V3_RF",
+        "+3V3_RF_A",
+        "+3V3_RF_B",
+        "+3V3_A",
+        "+3V3_A_A",
+        "+3V3_A_B",
+        "TX_EN_HDR",
+        "TX_EN"
       ]
     }
   }

@@ -387,10 +387,14 @@ def audit_variant(manifest: dict[str, Any], vkey: str) -> list[str]:
     jumpers = [
         "JP101", "JP301", "JP302", "JP303", "JP304", "JP305", "JP401",
     ]
-    if vkey == "a455":
+    if vkey in ("a455", "both"):
         jumpers.extend(["JP501", "JP502", "JP701", "JP702", "JP703", "JP704", "JP705", "JP706"])
-    elif vkey == "biq":
+    if vkey in ("biq", "both"):
         jumpers.extend(["JP801", "JP802"])
+    if vkey == "both":
+        sw = board.FindFootprintByReference("SW901")
+        if sw is None:
+            errors.append(f"[{vkey}] Missing path and TX_EN DIP switch SW901")
 
     for jref in jumpers:
         jfp = board.FindFootprintByReference(jref)
@@ -414,7 +418,7 @@ def audit_variant(manifest: dict[str, Any], vkey: str) -> list[str]:
         "U401", "L401", "U302", "C306", "C307", "C308", "L302", "R303", "R302",
         "C203", "C204", "R405", "R502", "R507",
     ]
-    if vkey == "a455":
+    if vkey in ("a455", "both"):
         removed_refs.append("FL702")
     for removed in removed_refs:
         if board.FindFootprintByReference(removed) is not None:
@@ -477,25 +481,27 @@ def audit_variant(manifest: dict[str, Any], vkey: str) -> list[str]:
         if got_c315 != {"+3V3_RF", "GND"}:
             errors.append(f"[{vkey}] C315 pad nets expected {{'+3V3_RF', 'GND'}}, got {got_c315}")
 
-    if vkey == "a455":
+    if vkey in ("a455", "both"):
+        rx_in = "RX_IN_A" if vkey == "both" else "RX_IN"
+        lo_rx = "LO_RX_A" if vkey == "both" else "LO_RX"
         l701 = board.FindFootprintByReference("L701")
         if l701 is None:
-            errors.append("[a455] Missing quadrature tank inductor L701")
+            errors.append(f"[{vkey}] Missing quadrature tank inductor L701")
         else:
             if l701.GetValue() != "470uH":
-                errors.append(f"[a455] L701 expected value '470uH', got {l701.GetValue()!r}")
+                errors.append(f"[{vkey}] L701 expected value '470uH', got {l701.GetValue()!r}")
             fpid_str = l701.GetFPIDAsString()
             if fpid_str not in ("Inductor_SMD:L_TDK_NLV32_3.2x2.5mm", "L_TDK_NLV32_3.2x2.5mm"):
-                errors.append(f"[a455] L701 expected footprint L_TDK_NLV32_3.2x2.5mm, got {fpid_str!r}")
+                errors.append(f"[{vkey}] L701 expected footprint L_TDK_NLV32_3.2x2.5mm, got {fpid_str!r}")
 
         # #14 C-tap 27.195 MHz preselector + pin-16 DC block & #21 3rd-order LO Pi LPF
         a455_rf_expected = {
-            "R501": ("100k", {"RX_IN", "GND"}),
-            "C509": ("180pF", {"RX_IN", "GND"}),
-            "C510": ("220pF", {"RX_IN", "MC_RF_TANK"}),
+            "R501": ("100k", {rx_in, "GND"}),
+            "C509": ("180pF", {rx_in, "GND"}),
+            "C510": ("220pF", {rx_in, "MC_RF_TANK"}),
             "L501": ("330nH", {"MC_RF_TANK", "GND"}),
             "C511": ("1nF C0G", {"MC_RF_TANK", "MC_RF_IN"}),
-            "R508": ("330R", {"LO_RX", "LO_LPF1"}),
+            "R508": ("330R", {lo_rx, "LO_LPF1"}),
             "C512": ("100pF", {"LO_LPF1", "GND"}),
             "L502": ("330nH", {"LO_LPF1", "LO_ATT"}),
             "C513": ("100pF", {"LO_ATT", "GND"}),
@@ -505,19 +511,19 @@ def audit_variant(manifest: dict[str, Any], vkey: str) -> list[str]:
         for ref, (exp_val, exp_nets) in a455_rf_expected.items():
             fp = board.FindFootprintByReference(ref)
             if fp is None:
-                errors.append(f"[a455] Missing RF/LO filter component {ref} (#14/#21)")
+                errors.append(f"[{vkey}] Missing RF/LO filter component {ref} (#14/#21)")
             else:
                 if fp.GetValue() != exp_val:
-                    errors.append(f"[a455] {ref} expected value {exp_val!r}, got {fp.GetValue()!r}")
+                    errors.append(f"[{vkey}] {ref} expected value {exp_val!r}, got {fp.GetValue()!r}")
                 got_nets = {p.GetNetname() for p in fp.Pads()}
                 if got_nets != exp_nets:
-                    errors.append(f"[a455] {ref} pad nets expected {exp_nets}, got {got_nets}")
+                    errors.append(f"[{vkey}] {ref} pad nets expected {exp_nets}, got {got_nets}")
         u501 = board.FindFootprintByReference("U501")
         if u501 is not None:
             p16 = next((p for p in u501.Pads() if p.GetName() == "16"), None)
             if p16 is None or p16.GetNetname() != "MC_RF_IN":
                 errors.append(
-                    f"[a455] U501 pin 16 must connect to AC-coupled MC_RF_IN, got {p16.GetNetname() if p16 else None!r}"
+                    f"[{vkey}] U501 pin 16 must connect to AC-coupled MC_RF_IN, got {p16.GetNetname() if p16 else None!r}"
                 )
         l501 = board.FindFootprintByReference("L501")
         l502 = board.FindFootprintByReference("L502")
@@ -525,7 +531,7 @@ def audit_variant(manifest: dict[str, Any], vkey: str) -> list[str]:
             ang_diff = abs((l501.GetOrientationDegrees() - l502.GetOrientationDegrees()) % 180.0 - 90.0)
             if ang_diff > 1.0:
                 errors.append(
-                    f"[a455] Unshielded inductors L501 ({l501.GetOrientationDegrees()}°) and "
+                    f"[{vkey}] Unshielded inductors L501 ({l501.GetOrientationDegrees()}°) and "
                     f"L502 ({l502.GetOrientationDegrees()}°) must be orthogonal (90° apart)"
                 )
             sep_mm = math.hypot(
@@ -533,8 +539,10 @@ def audit_variant(manifest: dict[str, Any], vkey: str) -> list[str]:
                 pcbnew.ToMM(l501.GetPosition().y - l502.GetPosition().y),
             )
             if sep_mm < 8.0:
-                errors.append(f"[a455] L501/L502 center separation {sep_mm:.2f} mm < 8.0 mm LO-to-RF spacing minimum")
-    elif vkey == "biq":
+                errors.append(f"[{vkey}] L501/L502 center separation {sep_mm:.2f} mm < 8.0 mm LO-to-RF spacing minimum")
+    if vkey in ("biq", "both"):
+        rx_in_b = "RX_IN_B" if vkey == "both" else "RX_IN"
+        env_src_b = "ENV_SRC_B" if vkey == "both" else "ENV_SRC"
         biq_expected_values = {
             "L801": "330nH",
             "C801": "100pF",
@@ -559,9 +567,9 @@ def audit_variant(manifest: dict[str, Any], vkey: str) -> list[str]:
             if q801_nets != exp_q801:
                 errors.append(f"[biq] Q801 pad nets expected {exp_q801}, got {q801_nets}")
         for ref, exp_set in (
-            ("L801", {"RX_IN", "GND"}),
-            ("C801", {"RX_IN", "GND"}),
-            ("C804", {"RX_IN", "ENV_SRC"}),
+            ("L801", {rx_in_b, "GND"}),
+            ("C801", {rx_in_b, "GND"}),
+            ("C804", {rx_in_b, env_src_b}),
         ):
             fp = board.FindFootprintByReference(ref)
             if fp is not None:
@@ -700,6 +708,8 @@ def audit_variant(manifest: dict[str, Any], vkey: str) -> list[str]:
     ]
     if vkey == "a455":
         inline_jumpers.append(("JP501", "RX_IN"))
+    elif vkey == "both":
+        inline_jumpers.append(("JP501", "RX_IN_A"))
     for jref, jnet in inline_jumpers:
         jfp = board.FindFootprintByReference(jref)
         if jfp is None:
@@ -747,7 +757,7 @@ def audit_variant(manifest: dict[str, Any], vkey: str) -> list[str]:
 
 def cmd_audit(manifest: dict[str, Any], vkeys: list[str]) -> int:
     errors = _check_tuning_bank_coverage()
-    if "a455" in vkeys:
+    if "a455" in vkeys or "both" in vkeys:
         qt_errors, _ = _check_quad_tank_coverage()
         errors.extend(qt_errors)
     for vkey in vkeys:
@@ -804,10 +814,16 @@ def cmd_keepout_proof(manifest: dict[str, Any], vkeys: list[str]) -> int:
 
             # Inject rogue F.Cu + B.Cu tracks inside the loop keepout and confirm KiCad flags both
             board = pcbnew.LoadBoard(str(pcb_copy))
-            for layer, netname, y_mm in ((pcbnew.F_Cu, "I2C_SCL", 75.0), (pcbnew.B_Cu, "ADC_SPARE", 77.0)):
+            loop = board.FindFootprintByReference("AE301")
+            if loop is None:
+                errors.append(f"[{vkey}] Missing AE301 for keepout-proof")
+                continue
+            loop_x = pcbnew.ToMM(loop.GetPosition().x)
+            loop_y = pcbnew.ToMM(loop.GetPosition().y)
+            for layer, netname, y_off in ((pcbnew.F_Cu, "I2C_SCL", -0.5), (pcbnew.B_Cu, "ADC_SPARE", 1.5)):
                 tr = pcbnew.PCB_TRACK(board)
-                tr.SetStart(pcbnew.VECTOR2I(pcbnew.FromMM(58.0), pcbnew.FromMM(y_mm)))
-                tr.SetEnd(pcbnew.VECTOR2I(pcbnew.FromMM(66.0), pcbnew.FromMM(y_mm)))
+                tr.SetStart(pcbnew.VECTOR2I(pcbnew.FromMM(loop_x - 4.0), pcbnew.FromMM(loop_y + y_off)))
+                tr.SetEnd(pcbnew.VECTOR2I(pcbnew.FromMM(loop_x + 4.0), pcbnew.FromMM(loop_y + y_off)))
                 tr.SetWidth(pcbnew.FromMM(0.2))
                 tr.SetLayer(layer)
                 tr.SetNet(board.FindNet(netname))
@@ -2094,7 +2110,7 @@ def cmd_budgets(
         print(f"FAIL: {exc}", file=sys.stderr)
         return 1
 
-    check_vkeys = vkeys if vkeys is not None else ["a455", "biq"]
+    check_vkeys = vkeys if vkeys is not None else ["a455", "biq", "both"]
 
     # --- 1. 3.3 V Power Budgets (derived from part-specs datasheets + SPICE operating points) ---
     f_rf_hz = 27.195e6
@@ -2199,7 +2215,13 @@ def cmd_budgets(
     if bp["i_tx_drv_rms"] * 1e3 >= 8.0:
         errors.append(f"Si5351A TX driver tuned RMS current {bp['i_tx_drv_rms']*1e3:.2f} mA >= 8.0 mA limit")
 
+    budget_keys = []
     for vkey in check_vkeys:
+        if vkey == "both":
+            budget_keys.extend(["a455", "biq"])
+        else:
+            budget_keys.append(vkey)
+    for vkey in budget_keys:
         for mode in ("rx", "tx"):
             mk = f"{vkey}_{mode}"
             d = pwr[mk]
@@ -2353,7 +2375,7 @@ def cmd_budgets(
     rx_b_qwave_3m_margin_db = 20.0 * math.log10(v_rxb_qwave_3m_wc / v_sens_b_rms)
     rx_b_qwave_10m_1900s_margin_db = 20.0 * math.log10(v_rxb_qwave_10m_1900s / v_sens_b_rms)
 
-    if "a455" in check_vkeys:
+    if "a455" in check_vkeys or "both" in check_vkeys:
         if rx_a_qwave_10m_margin_db < 6.0:
             errors.append(
                 f"[a455] 10 m 22 dBuV/m RX via J301 quarter-wave fallback margin {rx_a_qwave_10m_margin_db:+.2f} dB < +6.0 dB"
@@ -2362,7 +2384,7 @@ def cmd_budgets(
             errors.append(
                 f"[a455] 0.50 m bench capture margin on AE301 printed loop {rx_a_loop_05m_margin_db:+.2f} dB < +6.0 dB"
             )
-    if "biq" in check_vkeys:
+    if "biq" in check_vkeys or "both" in check_vkeys:
         if rx_b_loop_025m_margin_db < 6.0 or rx_b_loop_05m_1900s_margin_db < 6.0:
             errors.append(
                 f"[biq] AE301 bench capture margin too low: {rx_b_loop_025m_margin_db:+.2f} dB (0.25m ARC) / "

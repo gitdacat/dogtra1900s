@@ -677,6 +677,54 @@
 			)
 		)
 	)
+	(wire
+		(pts (xy 30.48 147.32) (xy 22.86 147.32))
+		(stroke (width 0) (type default))
+		(uuid "cbe1bdfe-ee57-4916-834c-43f345ee9cbe")
+	)
+	(global_label "+3V3_RF"
+		(shape bidirectional)
+		(at 22.86 147.32 180)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right)
+		)
+		(uuid "3b1c1be3-bb47-4105-9d3f-d710fa2c14f0")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 22.86 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+	)
+	(wire
+		(pts (xy 30.48 152.40) (xy 22.86 152.40))
+		(stroke (width 0) (type default))
+		(uuid "9b10eec0-ddd4-478e-8f0e-b77aa5fd533d")
+	)
+	(global_label "+3V3_A"
+		(shape bidirectional)
+		(at 22.86 152.40 180)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right)
+		)
+		(uuid "3265da62-d16a-479b-a8b0-3cade380d1b6")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 22.86 152.40 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+	)
 	(sheet
 		(at 30.48 35.56)
 		(size 50.8 55.88)
@@ -1008,6 +1056,22 @@
 				(justify right)
 			)
 			(uuid "cc5c3866-3da3-5b2b-b86b-7dab89d2fe35")
+		)
+		(pin "+3V3_RF" bidirectional
+			(at 30.48 147.32 180)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left)
+			)
+			(uuid "d4d017de-53f7-451d-883e-8ed2a9f32ab4")
+		)
+		(pin "+3V3_A" bidirectional
+			(at 30.48 152.40 180)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left)
+			)
+			(uuid "5c476359-50b4-41ec-92e6-6b531f409218")
 		)
 		(instances
 			(project "dogtra-rx-biq"

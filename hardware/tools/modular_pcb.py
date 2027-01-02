@@ -257,7 +257,7 @@ def sync_mounting_hole_keepouts(board: pcbnew.BOARD, radius_mm: float = 2.50) ->
 
 RF_WIDE_ISOLATION_NETS = {
     "ANT", "ANT_SW", "TUNE_A", "TUNE_B", "TUNE_C", "TUNE_D", "TUNE_E",
-    "RX_ANT", "RX_IN", "MC_RF_TANK", "MC_RF_IN", "LO_LPF1", "LO_ATT", "MC_OSC1", "TX_RF", "TX_LPF1", "TX_SW", "TX_RAW", "TX_DRV",
+    "RX_ANT", "RX_IN", "RX_IN_A", "RX_IN_B", "MC_RF_TANK", "MC_RF_IN", "LO_LPF1", "LO_ATT", "MC_OSC1", "TX_RF", "TX_LPF1", "TX_SW", "TX_RAW", "TX_DRV",
     "MC_OSC2",
     "ENV_BUF_IN", "ENV_BUF_E", "LNA_IN", "LNA_E", "LNA_OUT", "ENV_RF",
     "BUF_IN", "BUF_E", "BUF_OUT", "MIX_RF", "MIX_LO", "MIX_SUM",
@@ -265,7 +265,7 @@ RF_WIDE_ISOLATION_NETS = {
 }
 ANALOG_IF_ISOLATION_NETS = {
     "ADC_AUDIO", "ADC_SPARE", "ADC_Q", "AUDIO_RAW", "AUDIO_FILT", "AUDIO_AC",
-    "AUDIO_BIAS", "ADC_ENV", "ENV_SRC", "ENV_RAW", "ENV_AMP", "LIM_IN",
+    "AUDIO_BIAS", "ADC_ENV", "ENV_SRC", "ENV_SRC_A", "ENV_SRC_B", "ENV_RAW", "ENV_AMP", "LIM_IN",
     "MIX_OUT", "QUAD",
     "MIX_IP", "MIX_IN", "MIX_QP", "MIX_QN", "IQ_I_OUT", "IQ_Q_OUT",
     "VREF_IQ", "IQ_IP_AC", "IQ_IN_AC", "IQ_QP_AC", "IQ_QN_AC",
@@ -376,15 +376,28 @@ def _inject_dsn_isolation_rules(dsn_text: str) -> str:
     )
     # Add 0.80 mm perimeter wire keepout strips on F.Cu/B.Cu inside (structure ...)
     # so unlocked traces stay well inside the 0.60 mm-inset inner ground planes.
+    # Specctra DSN uses 0.001 mm units with Y increasing upward from the bottom edge.
+    width_um = 75000
+    height_um = 100000
+    bbox_match = re.search(
+        r"\(boundary\s+\(path pcb 0\s+([0-9.\-]+)\s+([0-9.\-]+)\s+([0-9.\-]+)\s+([0-9.\-]+)\s+([0-9.\-]+)\s+([0-9.\-]+)\s+([0-9.\-]+)\s+([0-9.\-]+)",
+        dsn_text,
+    )
+    if bbox_match:
+        xs = [float(bbox_match.group(i)) for i in (1, 3, 5, 7)]
+        ys = [float(bbox_match.group(i)) for i in (2, 4, 6, 8)]
+        width_um = int(round(max(xs) - min(xs)))
+        height_um = int(round(max(ys) - min(ys)))
+    inset_um = 800
     edge_strips = (
-        '    (keepout "" (polygon F.Cu 0 0 0 800 0 800 -100000 0 -100000 0 0))\n'
-        '    (keepout "" (polygon B.Cu 0 0 0 800 0 800 -100000 0 -100000 0 0))\n'
-        '    (keepout "" (polygon F.Cu 0 74200 0 75000 0 75000 -100000 74200 -100000 74200 0))\n'
-        '    (keepout "" (polygon B.Cu 0 74200 0 75000 0 75000 -100000 74200 -100000 74200 0))\n'
-        '    (keepout "" (polygon F.Cu 0 0 0 75000 0 75000 -800 0 -800 0 0))\n'
-        '    (keepout "" (polygon B.Cu 0 0 0 75000 0 75000 -800 0 -800 0 0))\n'
-        '    (keepout "" (polygon F.Cu 0 0 -99200 75000 -99200 75000 -100000 0 -100000 0 -99200))\n'
-        '    (keepout "" (polygon B.Cu 0 0 -99200 75000 -99200 75000 -100000 0 -100000 0 -99200))\n'
+        f'    (keepout "" (polygon F.Cu 0 0 0 {inset_um} 0 {inset_um} -{height_um} 0 -{height_um} 0 0))\n'
+        f'    (keepout "" (polygon B.Cu 0 0 0 {inset_um} 0 {inset_um} -{height_um} 0 -{height_um} 0 0))\n'
+        f'    (keepout "" (polygon F.Cu 0 {width_um - inset_um} 0 {width_um} 0 {width_um} -{height_um} {width_um - inset_um} -{height_um} {width_um - inset_um} 0))\n'
+        f'    (keepout "" (polygon B.Cu 0 {width_um - inset_um} 0 {width_um} 0 {width_um} -{height_um} {width_um - inset_um} -{height_um} {width_um - inset_um} 0))\n'
+        f'    (keepout "" (polygon F.Cu 0 0 0 {width_um} 0 {width_um} -{inset_um} 0 -{inset_um} 0 0))\n'
+        f'    (keepout "" (polygon B.Cu 0 0 0 {width_um} 0 {width_um} -{inset_um} 0 -{inset_um} 0 0))\n'
+        f'    (keepout "" (polygon F.Cu 0 0 -{height_um - inset_um} {width_um} -{height_um - inset_um} {width_um} -{height_um} 0 -{height_um} 0 -{height_um - inset_um}))\n'
+        f'    (keepout "" (polygon B.Cu 0 0 -{height_um - inset_um} {width_um} -{height_um - inset_um} {width_um} -{height_um} 0 -{height_um} 0 -{height_um - inset_um}))\n'
     )
     anchor = '    (via "Via[0-3]_600:300_um")'
     if anchor in out:
@@ -1993,6 +2006,66 @@ def _compare_module_data(expected: dict, actual: dict, tol: float = 0.005) -> li
     return diffs
 
 
+BOTH_MODULE_NET_ALIASES = {
+    "mc3361_core": {
+        "+3V3_RF": "+3V3_RF_A",
+        "+3V3_A": "+3V3_A_A",
+        "RX_IN": "RX_IN_A",
+        "LO_RX": "LO_RX_A",
+        "ENV_SRC": "ENV_SRC_A",
+        "ADC_AUDIO": "ADC_AUDIO_A",
+        "ADC_Q": "ADC_Q_A",
+        "ADC_SPARE": "ADC_SPARE_A",
+        "RX_MUTE": "RX_MUTE_A",
+    },
+    "if_455": {
+        "+3V3_RF": "+3V3_RF_A",
+        "+3V3_A": "+3V3_A_A",
+        "RX_IN": "RX_IN_A",
+        "LO_RX": "LO_RX_A",
+        "ENV_SRC": "ENV_SRC_A",
+        "ADC_AUDIO": "ADC_AUDIO_A",
+        "ADC_Q": "ADC_Q_A",
+        "ADC_SPARE": "ADC_SPARE_A",
+        "RX_MUTE": "RX_MUTE_A",
+    },
+    "audio_superhet": {
+        "+3V3_RF": "+3V3_RF_A",
+        "+3V3_A": "+3V3_A_A",
+        "RX_IN": "RX_IN_A",
+        "LO_RX": "LO_RX_A",
+        "ENV_SRC": "ENV_SRC_A",
+        "ADC_AUDIO": "ADC_AUDIO_A",
+        "ADC_Q": "ADC_Q_A",
+        "ADC_SPARE": "ADC_SPARE_A",
+        "RX_MUTE": "RX_MUTE_A",
+    },
+    "rx_iq_sdr": {
+        "+3V3_RF": "+3V3_RF_B",
+        "+3V3_A": "+3V3_A_B",
+        "RX_IN": "RX_IN_B",
+        "LO_RX": "LO_RX_B",
+        "ENV_SRC": "ENV_SRC_B",
+        "ADC_AUDIO": "ADC_AUDIO_B",
+        "ADC_Q": "ADC_Q_B",
+        "ADC_SPARE": "ADC_SPARE_B",
+        "RX_MUTE": "RX_MUTE_B",
+    },
+}
+
+
+def _alias_module_nets(module_data: dict, aliases: dict[str, str]) -> dict:
+    """Rewrite module-definition net names for the both-fitted path-select aliases."""
+    if not aliases:
+        return module_data
+    aliased = json.loads(json.dumps(module_data))
+    for track in aliased.get("locked_tracks", []):
+        track["net"] = aliases.get(track["net"], track["net"])
+    for via in aliased.get("locked_vias", []):
+        via["net"] = aliases.get(via["net"], via["net"])
+    return aliased
+
+
 def cmd_verify_modules(manifest: dict, vkeys: list[str]) -> None:
     """Verify every variant's PCB_GROUPs match hardware/modules/pcb/*.json and all RF copper is locked."""
     all_rf_nets = set(manifest["locked_rf_nets"])
@@ -2025,6 +2098,8 @@ def cmd_verify_modules(manifest: dict, vkeys: list[str]) -> None:
             ox, oy = vcfg["module_origins"][mname]
             errors.extend(_check_module_silkscreen_invariants(board, grp, vkey, mname))
             actual = _serialize_group(board, grp, ox, oy)
+            if vkey == "both":
+                expected = _alias_module_nets(expected, BOTH_MODULE_NET_ALIASES.get(mname, {}))
             for diff in _compare_module_data(expected, actual):
                 errors.append(f"[{vkey}:{mname}] {diff}")
 

@@ -5,7 +5,8 @@
   "shared": true,
   "variants": [
     "a455",
-    "biq"
+    "biq",
+    "both"
   ],
   "footprints": {
     "C101": {

@@ -656,7 +656,7 @@
 			)
 		)
 	)
-	(global_label "+3V3_A"
+	(hierarchical_label "+3V3_A"
 		(shape bidirectional)
 		(at 165.1 31.75 90)
 		(fields_autoplaced yes)
@@ -665,15 +665,6 @@
 			(justify left)
 		)
 		(uuid "c1cdb42b-c403-4933-b23a-d4d59a9fa11b")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 165.1 31.75 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
 	)
 	(global_label "AUDIO_BIAS"
 		(shape bidirectional)
@@ -790,7 +781,7 @@
 		)
 		(uuid "75a3379b-da0a-4f31-9b9f-56dc6db6a673")
 	)
-	(global_label "+3V3_A"
+	(hierarchical_label "+3V3_A"
 		(shape bidirectional)
 		(at 35.56 66.04 90)
 		(fields_autoplaced yes)
@@ -799,15 +790,6 @@
 			(justify left)
 		)
 		(uuid "b365acd2-6b30-42a8-b0ff-f89b72cde6d6")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 35.56 66.04 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
 	)
 	(global_label "AUDIO_BIAS"
 		(shape bidirectional)
@@ -847,7 +829,7 @@
 			)
 		)
 	)
-	(global_label "+3V3_A"
+	(hierarchical_label "+3V3_A"
 		(shape bidirectional)
 		(at 101.6 69.85 90)
 		(fields_autoplaced yes)
@@ -856,15 +838,6 @@
 			(justify left)
 		)
 		(uuid "386552d9-a3d5-430f-97cf-99d2405a390e")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 101.6 69.85 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
 	)
 	(global_label "SPARE_AC"
 		(shape bidirectional)
@@ -924,7 +897,7 @@
 		)
 		(uuid "b10113a2-5dc5-47da-b8ae-66ca84e23bb1")
 	)
-	(global_label "+3V3_A"
+	(hierarchical_label "+3V3_A"
 		(shape bidirectional)
 		(at 292.1 69.85 90)
 		(fields_autoplaced yes)
@@ -933,15 +906,6 @@
 			(justify left)
 		)
 		(uuid "1fe1298b-69d7-40e7-9290-930d2325fc3f")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 292.1 69.85 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
 	)
 	(hierarchical_label "ADC_SPARE"
 		(shape bidirectional)
@@ -1011,7 +975,7 @@
 		)
 		(uuid "4ca90e28-6144-4eef-8140-6304193889a0")
 	)
-	(global_label "+3V3_A"
+	(hierarchical_label "+3V3_A"
 		(shape bidirectional)
 		(at 165.1 107.95 90)
 		(fields_autoplaced yes)
@@ -1020,15 +984,6 @@
 			(justify left)
 		)
 		(uuid "66993acd-2066-4f09-93f4-6b2871817f1c")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 165.1 107.95 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
 	)
 	(hierarchical_label "ADC_Q"
 		(shape bidirectional)
@@ -1140,6 +1095,12 @@
 					(unit 1)
 				)
 			)
+			(project "dogtra-rx-both"
+				(path "/c1360000-0000-4000-8000-000000000136/c1360001-0001-4000-8000-000000000006"
+					(reference "C601")
+					(unit 1)
+				)
+			)
 		)
 	)
 	(symbol
@@ -1209,6 +1170,12 @@
 		(instances
 			(project "dogtra-rx-a455"
 				(path "/4dcb9673-2ed4-4d5c-a398-5b6ab6a8c3fc/a4550001-0001-4000-8000-000000000006"
+					(reference "R601")
+					(unit 1)
+				)
+			)
+			(project "dogtra-rx-both"
+				(path "/c1360000-0000-4000-8000-000000000136/c1360001-0001-4000-8000-000000000006"
 					(reference "R601")
 					(unit 1)
 				)
@@ -1286,6 +1253,12 @@
 					(unit 1)
 				)
 			)
+			(project "dogtra-rx-both"
+				(path "/c1360000-0000-4000-8000-000000000136/c1360001-0001-4000-8000-000000000006"
+					(reference "R602")
+					(unit 1)
+				)
+			)
 		)
 	)
 	(symbol
@@ -1359,6 +1332,12 @@
 					(unit 1)
 				)
 			)
+			(project "dogtra-rx-both"
+				(path "/c1360000-0000-4000-8000-000000000136/c1360001-0001-4000-8000-000000000006"
+					(reference "R603")
+					(unit 1)
+				)
+			)
 		)
 	)
 	(symbol
@@ -1428,6 +1407,12 @@
 		(instances
 			(project "dogtra-rx-a455"
 				(path "/4dcb9673-2ed4-4d5c-a398-5b6ab6a8c3fc/a4550001-0001-4000-8000-000000000006"
+					(reference "C602")
+					(unit 1)
+				)
+			)
+			(project "dogtra-rx-both"
+				(path "/c1360000-0000-4000-8000-000000000136/c1360001-0001-4000-8000-000000000006"
 					(reference "C602")
 					(unit 1)
 				)
@@ -1508,6 +1493,12 @@
 					(unit 1)
 				)
 			)
+			(project "dogtra-rx-both"
+				(path "/c1360000-0000-4000-8000-000000000136/c1360001-0001-4000-8000-000000000006"
+					(reference "U601")
+					(unit 1)
+				)
+			)
 		)
 	)
 	(symbol
@@ -1577,6 +1568,12 @@
 		(instances
 			(project "dogtra-rx-a455"
 				(path "/4dcb9673-2ed4-4d5c-a398-5b6ab6a8c3fc/a4550001-0001-4000-8000-000000000006"
+					(reference "C603")
+					(unit 1)
+				)
+			)
+			(project "dogtra-rx-both"
+				(path "/c1360000-0000-4000-8000-000000000136/c1360001-0001-4000-8000-000000000006"
 					(reference "C603")
 					(unit 1)
 				)
@@ -1654,6 +1651,12 @@
 					(unit 1)
 				)
 			)
+			(project "dogtra-rx-both"
+				(path "/c1360000-0000-4000-8000-000000000136/c1360001-0001-4000-8000-000000000006"
+					(reference "C604")
+					(unit 1)
+				)
+			)
 		)
 	)
 	(symbol
@@ -1723,6 +1726,12 @@
 		(instances
 			(project "dogtra-rx-a455"
 				(path "/4dcb9673-2ed4-4d5c-a398-5b6ab6a8c3fc/a4550001-0001-4000-8000-000000000006"
+					(reference "R604")
+					(unit 1)
+				)
+			)
+			(project "dogtra-rx-both"
+				(path "/c1360000-0000-4000-8000-000000000136/c1360001-0001-4000-8000-000000000006"
 					(reference "R604")
 					(unit 1)
 				)
@@ -1800,6 +1809,12 @@
 					(unit 1)
 				)
 			)
+			(project "dogtra-rx-both"
+				(path "/c1360000-0000-4000-8000-000000000136/c1360001-0001-4000-8000-000000000006"
+					(reference "R607")
+					(unit 1)
+				)
+			)
 		)
 	)
 	(symbol
@@ -1869,6 +1884,12 @@
 		(instances
 			(project "dogtra-rx-a455"
 				(path "/4dcb9673-2ed4-4d5c-a398-5b6ab6a8c3fc/a4550001-0001-4000-8000-000000000006"
+					(reference "R608")
+					(unit 1)
+				)
+			)
+			(project "dogtra-rx-both"
+				(path "/c1360000-0000-4000-8000-000000000136/c1360001-0001-4000-8000-000000000006"
 					(reference "R608")
 					(unit 1)
 				)
@@ -1946,6 +1967,12 @@
 					(unit 1)
 				)
 			)
+			(project "dogtra-rx-both"
+				(path "/c1360000-0000-4000-8000-000000000136/c1360001-0001-4000-8000-000000000006"
+					(reference "C605")
+					(unit 1)
+				)
+			)
 		)
 	)
 	(symbol
@@ -2019,6 +2046,12 @@
 					(unit 1)
 				)
 			)
+			(project "dogtra-rx-both"
+				(path "/c1360000-0000-4000-8000-000000000136/c1360001-0001-4000-8000-000000000006"
+					(reference "R605")
+					(unit 1)
+				)
+			)
 		)
 	)
 	(symbol
@@ -2088,6 +2121,12 @@
 		(instances
 			(project "dogtra-rx-a455"
 				(path "/4dcb9673-2ed4-4d5c-a398-5b6ab6a8c3fc/a4550001-0001-4000-8000-000000000006"
+					(reference "R606")
+					(unit 1)
+				)
+			)
+			(project "dogtra-rx-both"
+				(path "/c1360000-0000-4000-8000-000000000136/c1360001-0001-4000-8000-000000000006"
 					(reference "R606")
 					(unit 1)
 				)
