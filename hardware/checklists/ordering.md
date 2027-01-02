@@ -5,7 +5,7 @@ See [`INDEX.md`](INDEX.md) for completion order, scoring rules (`pass`/`fail` vs
 - **Primary vendor:** **JLCPCB** (`JLC04161H-7628` 4-layer 1.6 mm stackup, LCSC BOM + KiCad CPL).
 - **Backup vendor:** **PCBWay** (only if JLCPCB cannot fulfill the order; update `.kicad_pcb` stackup from `JLC04161H-7628` to PCBWay's regular 4-layer 1.6 mm 1 oz inner stackup, re-export `.gbrjob`, and prepare an MPN-based turnkey BOM before checkout).
 
-- [ ] **Live stock, pricing, and lead time (A, B)** — Check every fitted part across Variants A (`variant-a-455/`) and B (`variant-b-iq/`) before checkout, rechecking the 455 kHz ceramic filter, `470 µH` quadrature inductor, through-hole headers, antenna trimmer capacitor, `10 µH` inductors on `+3V3_RF` and `+3V3_A`, and quadrature I/Q logic and op-amps against [`hardware/parts.md`](../parts.md) and `python3 hardware/tools/check_parts.py check --strict`.
+- [ ] **Live stock, pricing, and lead time (A, B)** — Check every fitted part across Variants A (`variant-a-455/`) and B (`variant-b-iq/`) before checkout against [`hardware/parts.md`](../parts.md) and `python3 hardware/tools/check_parts.py check --strict`.
   - **Why:** An out-of-stock fitted part stops the single order.
 - [ ] **Footprint and pin-1 preview (A, B)** — Preview every placed part in the fabricator assembly viewer.
   - **Why:** A rotated IC, diode, or LED will not work after assembly.
