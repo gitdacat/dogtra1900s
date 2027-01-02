@@ -3615,6 +3615,12 @@
 					(unit 1)
 				)
 			)
+			(project "dogtra-rx-both"
+				(path "/c1360000-0000-4000-8000-000000000136/c1360001-0001-4000-8000-000000000001"
+					(reference "J101")
+					(unit 1)
+				)
+			)
 			(project "dogtra-rx-biq"
 				(path "/b1000000-0000-4000-8000-000000000000/biq00001-0001-4000-8000-000000000001"
 					(reference "J101")
@@ -3690,6 +3696,12 @@
 		(instances
 			(project "dogtra-rx-a455"
 				(path "/4dcb9673-2ed4-4d5c-a398-5b6ab6a8c3fc/a4550001-0001-4000-8000-000000000001"
+					(reference "J102")
+					(unit 1)
+				)
+			)
+			(project "dogtra-rx-both"
+				(path "/c1360000-0000-4000-8000-000000000136/c1360001-0001-4000-8000-000000000001"
 					(reference "J102")
 					(unit 1)
 				)
@@ -3776,6 +3788,12 @@
 					(unit 1)
 				)
 			)
+			(project "dogtra-rx-both"
+				(path "/c1360000-0000-4000-8000-000000000136/c1360001-0001-4000-8000-000000000001"
+					(reference "U101")
+					(unit 1)
+				)
+			)
 			(project "dogtra-rx-biq"
 				(path "/b1000000-0000-4000-8000-000000000000/biq00001-0001-4000-8000-000000000001"
 					(reference "U101")
@@ -3852,6 +3870,12 @@
 		(instances
 			(project "dogtra-rx-a455"
 				(path "/4dcb9673-2ed4-4d5c-a398-5b6ab6a8c3fc/a4550001-0001-4000-8000-000000000001"
+					(reference "JP101")
+					(unit 1)
+				)
+			)
+			(project "dogtra-rx-both"
+				(path "/c1360000-0000-4000-8000-000000000136/c1360001-0001-4000-8000-000000000001"
 					(reference "JP101")
 					(unit 1)
 				)
@@ -3935,6 +3959,12 @@
 					(unit 1)
 				)
 			)
+			(project "dogtra-rx-both"
+				(path "/c1360000-0000-4000-8000-000000000136/c1360001-0001-4000-8000-000000000001"
+					(reference "R108")
+					(unit 1)
+				)
+			)
 			(project "dogtra-rx-biq"
 				(path "/b1000000-0000-4000-8000-000000000000/biq00001-0001-4000-8000-000000000001"
 					(reference "R108")
@@ -4010,6 +4040,12 @@
 		(instances
 			(project "dogtra-rx-a455"
 				(path "/4dcb9673-2ed4-4d5c-a398-5b6ab6a8c3fc/a4550001-0001-4000-8000-000000000001"
+					(reference "R106")
+					(unit 1)
+				)
+			)
+			(project "dogtra-rx-both"
+				(path "/c1360000-0000-4000-8000-000000000136/c1360001-0001-4000-8000-000000000001"
 					(reference "R106")
 					(unit 1)
 				)
@@ -4093,6 +4129,12 @@
 					(unit 1)
 				)
 			)
+			(project "dogtra-rx-both"
+				(path "/c1360000-0000-4000-8000-000000000136/c1360001-0001-4000-8000-000000000001"
+					(reference "D101")
+					(unit 1)
+				)
+			)
 			(project "dogtra-rx-biq"
 				(path "/b1000000-0000-4000-8000-000000000000/biq00001-0001-4000-8000-000000000001"
 					(reference "D101")
@@ -4168,6 +4210,12 @@
 		(instances
 			(project "dogtra-rx-a455"
 				(path "/4dcb9673-2ed4-4d5c-a398-5b6ab6a8c3fc/a4550001-0001-4000-8000-000000000001"
+					(reference "C101")
+					(unit 1)
+				)
+			)
+			(project "dogtra-rx-both"
+				(path "/c1360000-0000-4000-8000-000000000136/c1360001-0001-4000-8000-000000000001"
 					(reference "C101")
 					(unit 1)
 				)
@@ -4251,6 +4299,12 @@
 					(unit 1)
 				)
 			)
+			(project "dogtra-rx-both"
+				(path "/c1360000-0000-4000-8000-000000000136/c1360001-0001-4000-8000-000000000001"
+					(reference "C102")
+					(unit 1)
+				)
+			)
 			(project "dogtra-rx-biq"
 				(path "/b1000000-0000-4000-8000-000000000000/biq00001-0001-4000-8000-000000000001"
 					(reference "C102")
@@ -4326,6 +4380,12 @@
 		(instances
 			(project "dogtra-rx-a455"
 				(path "/4dcb9673-2ed4-4d5c-a398-5b6ab6a8c3fc/a4550001-0001-4000-8000-000000000001"
+					(reference "C103")
+					(unit 1)
+				)
+			)
+			(project "dogtra-rx-both"
+				(path "/c1360000-0000-4000-8000-000000000136/c1360001-0001-4000-8000-000000000001"
 					(reference "C103")
 					(unit 1)
 				)
@@ -4409,6 +4469,12 @@
 					(unit 1)
 				)
 			)
+			(project "dogtra-rx-both"
+				(path "/c1360000-0000-4000-8000-000000000136/c1360001-0001-4000-8000-000000000001"
+					(reference "C104")
+					(unit 1)
+				)
+			)
 			(project "dogtra-rx-biq"
 				(path "/b1000000-0000-4000-8000-000000000000/biq00001-0001-4000-8000-000000000001"
 					(reference "C104")
@@ -4484,6 +4550,12 @@
 		(instances
 			(project "dogtra-rx-a455"
 				(path "/4dcb9673-2ed4-4d5c-a398-5b6ab6a8c3fc/a4550001-0001-4000-8000-000000000001"
+					(reference "C105")
+					(unit 1)
+				)
+			)
+			(project "dogtra-rx-both"
+				(path "/c1360000-0000-4000-8000-000000000136/c1360001-0001-4000-8000-000000000001"
 					(reference "C105")
 					(unit 1)
 				)
@@ -4567,6 +4639,12 @@
 					(unit 1)
 				)
 			)
+			(project "dogtra-rx-both"
+				(path "/c1360000-0000-4000-8000-000000000136/c1360001-0001-4000-8000-000000000001"
+					(reference "C106")
+					(unit 1)
+				)
+			)
 			(project "dogtra-rx-biq"
 				(path "/b1000000-0000-4000-8000-000000000000/biq00001-0001-4000-8000-000000000001"
 					(reference "C106")
@@ -4642,6 +4720,12 @@
 		(instances
 			(project "dogtra-rx-a455"
 				(path "/4dcb9673-2ed4-4d5c-a398-5b6ab6a8c3fc/a4550001-0001-4000-8000-000000000001"
+					(reference "C107")
+					(unit 1)
+				)
+			)
+			(project "dogtra-rx-both"
+				(path "/c1360000-0000-4000-8000-000000000136/c1360001-0001-4000-8000-000000000001"
 					(reference "C107")
 					(unit 1)
 				)
@@ -4725,6 +4809,12 @@
 					(unit 1)
 				)
 			)
+			(project "dogtra-rx-both"
+				(path "/c1360000-0000-4000-8000-000000000136/c1360001-0001-4000-8000-000000000001"
+					(reference "C108")
+					(unit 1)
+				)
+			)
 			(project "dogtra-rx-biq"
 				(path "/b1000000-0000-4000-8000-000000000000/biq00001-0001-4000-8000-000000000001"
 					(reference "C108")
@@ -4800,6 +4890,12 @@
 		(instances
 			(project "dogtra-rx-a455"
 				(path "/4dcb9673-2ed4-4d5c-a398-5b6ab6a8c3fc/a4550001-0001-4000-8000-000000000001"
+					(reference "C109")
+					(unit 1)
+				)
+			)
+			(project "dogtra-rx-both"
+				(path "/c1360000-0000-4000-8000-000000000136/c1360001-0001-4000-8000-000000000001"
 					(reference "C109")
 					(unit 1)
 				)
@@ -4883,6 +4979,12 @@
 					(unit 1)
 				)
 			)
+			(project "dogtra-rx-both"
+				(path "/c1360000-0000-4000-8000-000000000136/c1360001-0001-4000-8000-000000000001"
+					(reference "C110")
+					(unit 1)
+				)
+			)
 			(project "dogtra-rx-biq"
 				(path "/b1000000-0000-4000-8000-000000000000/biq00001-0001-4000-8000-000000000001"
 					(reference "C110")
@@ -4958,6 +5060,12 @@
 		(instances
 			(project "dogtra-rx-a455"
 				(path "/4dcb9673-2ed4-4d5c-a398-5b6ab6a8c3fc/a4550001-0001-4000-8000-000000000001"
+					(reference "R101")
+					(unit 1)
+				)
+			)
+			(project "dogtra-rx-both"
+				(path "/c1360000-0000-4000-8000-000000000136/c1360001-0001-4000-8000-000000000001"
 					(reference "R101")
 					(unit 1)
 				)
@@ -5041,6 +5149,12 @@
 					(unit 1)
 				)
 			)
+			(project "dogtra-rx-both"
+				(path "/c1360000-0000-4000-8000-000000000136/c1360001-0001-4000-8000-000000000001"
+					(reference "R102")
+					(unit 1)
+				)
+			)
 			(project "dogtra-rx-biq"
 				(path "/b1000000-0000-4000-8000-000000000000/biq00001-0001-4000-8000-000000000001"
 					(reference "R102")
@@ -5116,6 +5230,12 @@
 		(instances
 			(project "dogtra-rx-a455"
 				(path "/4dcb9673-2ed4-4d5c-a398-5b6ab6a8c3fc/a4550001-0001-4000-8000-000000000001"
+					(reference "R103")
+					(unit 1)
+				)
+			)
+			(project "dogtra-rx-both"
+				(path "/c1360000-0000-4000-8000-000000000136/c1360001-0001-4000-8000-000000000001"
 					(reference "R103")
 					(unit 1)
 				)
@@ -5199,6 +5319,12 @@
 					(unit 1)
 				)
 			)
+			(project "dogtra-rx-both"
+				(path "/c1360000-0000-4000-8000-000000000136/c1360001-0001-4000-8000-000000000001"
+					(reference "R104")
+					(unit 1)
+				)
+			)
 			(project "dogtra-rx-biq"
 				(path "/b1000000-0000-4000-8000-000000000000/biq00001-0001-4000-8000-000000000001"
 					(reference "R104")
@@ -5274,6 +5400,12 @@
 		(instances
 			(project "dogtra-rx-a455"
 				(path "/4dcb9673-2ed4-4d5c-a398-5b6ab6a8c3fc/a4550001-0001-4000-8000-000000000001"
+					(reference "R105")
+					(unit 1)
+				)
+			)
+			(project "dogtra-rx-both"
+				(path "/c1360000-0000-4000-8000-000000000136/c1360001-0001-4000-8000-000000000001"
 					(reference "R105")
 					(unit 1)
 				)
@@ -5356,6 +5488,12 @@
 					(unit 1)
 				)
 			)
+			(project "dogtra-rx-both"
+				(path "/c1360000-0000-4000-8000-000000000136/c1360001-0001-4000-8000-000000000001"
+					(reference "TP101")
+					(unit 1)
+				)
+			)
 			(project "dogtra-rx-biq"
 				(path "/b1000000-0000-4000-8000-000000000000/biq00001-0001-4000-8000-000000000001"
 					(reference "TP101")
@@ -5430,6 +5568,12 @@
 		(instances
 			(project "dogtra-rx-a455"
 				(path "/4dcb9673-2ed4-4d5c-a398-5b6ab6a8c3fc/a4550001-0001-4000-8000-000000000001"
+					(reference "TP102")
+					(unit 1)
+				)
+			)
+			(project "dogtra-rx-both"
+				(path "/c1360000-0000-4000-8000-000000000136/c1360001-0001-4000-8000-000000000001"
 					(reference "TP102")
 					(unit 1)
 				)
@@ -5512,6 +5656,12 @@
 					(unit 1)
 				)
 			)
+			(project "dogtra-rx-both"
+				(path "/c1360000-0000-4000-8000-000000000136/c1360001-0001-4000-8000-000000000001"
+					(reference "TP103")
+					(unit 1)
+				)
+			)
 			(project "dogtra-rx-biq"
 				(path "/b1000000-0000-4000-8000-000000000000/biq00001-0001-4000-8000-000000000001"
 					(reference "TP103")
@@ -5586,6 +5736,12 @@
 		(instances
 			(project "dogtra-rx-a455"
 				(path "/4dcb9673-2ed4-4d5c-a398-5b6ab6a8c3fc/a4550001-0001-4000-8000-000000000001"
+					(reference "TP104")
+					(unit 1)
+				)
+			)
+			(project "dogtra-rx-both"
+				(path "/c1360000-0000-4000-8000-000000000136/c1360001-0001-4000-8000-000000000001"
 					(reference "TP104")
 					(unit 1)
 				)
@@ -5668,6 +5824,12 @@
 					(unit 1)
 				)
 			)
+			(project "dogtra-rx-both"
+				(path "/c1360000-0000-4000-8000-000000000136/c1360001-0001-4000-8000-000000000001"
+					(reference "TP105")
+					(unit 1)
+				)
+			)
 			(project "dogtra-rx-biq"
 				(path "/b1000000-0000-4000-8000-000000000000/biq00001-0001-4000-8000-000000000001"
 					(reference "TP105")
@@ -5742,6 +5904,12 @@
 		(instances
 			(project "dogtra-rx-a455"
 				(path "/4dcb9673-2ed4-4d5c-a398-5b6ab6a8c3fc/a4550001-0001-4000-8000-000000000001"
+					(reference "TP106")
+					(unit 1)
+				)
+			)
+			(project "dogtra-rx-both"
+				(path "/c1360000-0000-4000-8000-000000000136/c1360001-0001-4000-8000-000000000001"
 					(reference "TP106")
 					(unit 1)
 				)
@@ -5824,6 +5992,12 @@
 					(unit 1)
 				)
 			)
+			(project "dogtra-rx-both"
+				(path "/c1360000-0000-4000-8000-000000000136/c1360001-0001-4000-8000-000000000001"
+					(reference "TP107")
+					(unit 1)
+				)
+			)
 			(project "dogtra-rx-biq"
 				(path "/b1000000-0000-4000-8000-000000000000/biq00001-0001-4000-8000-000000000001"
 					(reference "TP107")
@@ -5898,6 +6072,12 @@
 		(instances
 			(project "dogtra-rx-a455"
 				(path "/4dcb9673-2ed4-4d5c-a398-5b6ab6a8c3fc/a4550001-0001-4000-8000-000000000001"
+					(reference "TP108")
+					(unit 1)
+				)
+			)
+			(project "dogtra-rx-both"
+				(path "/c1360000-0000-4000-8000-000000000136/c1360001-0001-4000-8000-000000000001"
 					(reference "TP108")
 					(unit 1)
 				)
@@ -5980,6 +6160,12 @@
 					(unit 1)
 				)
 			)
+			(project "dogtra-rx-both"
+				(path "/c1360000-0000-4000-8000-000000000136/c1360001-0001-4000-8000-000000000001"
+					(reference "TP109")
+					(unit 1)
+				)
+			)
 			(project "dogtra-rx-biq"
 				(path "/b1000000-0000-4000-8000-000000000000/biq00001-0001-4000-8000-000000000001"
 					(reference "TP109")
@@ -6050,6 +6236,12 @@
 					(unit 1)
 				)
 			)
+			(project "dogtra-rx-both"
+				(path "/c1360000-0000-4000-8000-000000000136/c1360001-0001-4000-8000-000000000001"
+					(reference "#PWR002")
+					(unit 1)
+				)
+			)
 			(project "dogtra-rx-biq"
 				(path "/b1000000-0000-4000-8000-000000000000/biq00001-0001-4000-8000-000000000001"
 					(reference "#PWR002")
@@ -6116,6 +6308,12 @@
 		(instances
 			(project "dogtra-rx-a455"
 				(path "/4dcb9673-2ed4-4d5c-a398-5b6ab6a8c3fc/a4550001-0001-4000-8000-000000000001"
+					(reference "#PWR003")
+					(unit 1)
+				)
+			)
+			(project "dogtra-rx-both"
+				(path "/c1360000-0000-4000-8000-000000000136/c1360001-0001-4000-8000-000000000001"
 					(reference "#PWR003")
 					(unit 1)
 				)
@@ -6191,6 +6389,12 @@
 					(unit 1)
 				)
 			)
+			(project "dogtra-rx-both"
+				(path "/c1360000-0000-4000-8000-000000000136/c1360001-0001-4000-8000-000000000001"
+					(reference "#FLG02")
+					(unit 1)
+				)
+			)
 			(project "dogtra-rx-biq"
 				(path "/b1000000-0000-4000-8000-000000000000/biq00001-0001-4000-8000-000000000001"
 					(reference "#FLG02")
@@ -6261,6 +6465,12 @@
 					(unit 1)
 				)
 			)
+			(project "dogtra-rx-both"
+				(path "/c1360000-0000-4000-8000-000000000136/c1360001-0001-4000-8000-000000000001"
+					(reference "#PWR004")
+					(unit 1)
+				)
+			)
 			(project "dogtra-rx-biq"
 				(path "/b1000000-0000-4000-8000-000000000000/biq00001-0001-4000-8000-000000000001"
 					(reference "#PWR004")
@@ -6327,6 +6537,12 @@
 		(instances
 			(project "dogtra-rx-a455"
 				(path "/4dcb9673-2ed4-4d5c-a398-5b6ab6a8c3fc/a4550001-0001-4000-8000-000000000001"
+					(reference "#PWR001")
+					(unit 1)
+				)
+			)
+			(project "dogtra-rx-both"
+				(path "/c1360000-0000-4000-8000-000000000136/c1360001-0001-4000-8000-000000000001"
 					(reference "#PWR001")
 					(unit 1)
 				)
@@ -6402,6 +6618,12 @@
 					(unit 1)
 				)
 			)
+			(project "dogtra-rx-both"
+				(path "/c1360000-0000-4000-8000-000000000136/c1360001-0001-4000-8000-000000000001"
+					(reference "#FLG04")
+					(unit 1)
+				)
+			)
 			(project "dogtra-rx-biq"
 				(path "/b1000000-0000-4000-8000-000000000000/biq00001-0001-4000-8000-000000000001"
 					(reference "#FLG04")
@@ -6469,6 +6691,12 @@
 		(instances
 			(project "dogtra-rx-a455"
 				(path "/4dcb9673-2ed4-4d5c-a398-5b6ab6a8c3fc/a4550001-0001-4000-8000-000000000001"
+					(reference "#FLG03")
+					(unit 1)
+				)
+			)
+			(project "dogtra-rx-both"
+				(path "/c1360000-0000-4000-8000-000000000136/c1360001-0001-4000-8000-000000000001"
 					(reference "#FLG03")
 					(unit 1)
 				)
@@ -6544,6 +6772,12 @@
 					(unit 1)
 				)
 			)
+			(project "dogtra-rx-both"
+				(path "/c1360000-0000-4000-8000-000000000136/c1360001-0001-4000-8000-000000000001"
+					(reference "#FLG01")
+					(unit 1)
+				)
+			)
 			(project "dogtra-rx-biq"
 				(path "/b1000000-0000-4000-8000-000000000000/biq00001-0001-4000-8000-000000000001"
 					(reference "#FLG01")
@@ -6615,6 +6849,12 @@
 					(unit 1)
 				)
 			)
+			(project "dogtra-rx-both"
+				(path "/c1360000-0000-4000-8000-000000000136/c1360001-0001-4000-8000-000000000001"
+					(reference "#FLG11")
+					(unit 1)
+				)
+			)
 			(project "dogtra-rx-biq"
 				(path "/b1000000-0000-4000-8000-000000000000/biq00001-0001-4000-8000-000000000001"
 					(reference "#FLG11")
@@ -6682,6 +6922,12 @@
 		(instances
 			(project "dogtra-rx-a455"
 				(path "/4dcb9673-2ed4-4d5c-a398-5b6ab6a8c3fc/a4550001-0001-4000-8000-000000000001"
+					(reference "#FLG10")
+					(unit 1)
+				)
+			)
+			(project "dogtra-rx-both"
+				(path "/c1360000-0000-4000-8000-000000000136/c1360001-0001-4000-8000-000000000001"
 					(reference "#FLG10")
 					(unit 1)
 				)
@@ -6766,6 +7012,12 @@
 		(instances
 			(project "dogtra-rx-a455"
 				(path "/4dcb9673-2ed4-4d5c-a398-5b6ab6a8c3fc/a4550001-0001-4000-8000-000000000001"
+					(reference "C111")
+					(unit 1)
+				)
+			)
+			(project "dogtra-rx-both"
+				(path "/c1360000-0000-4000-8000-000000000136/c1360001-0001-4000-8000-000000000001"
 					(reference "C111")
 					(unit 1)
 				)

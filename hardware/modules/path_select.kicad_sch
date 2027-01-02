@@ -1,0 +1,1628 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "c1360002-0002-4000-8000-000000000136")
+	(paper "A3")
+	(title_block
+		(title "Receive Path Select")
+		(date "2027-01-02")
+		(rev "A")
+		(company "dogtra1900s")
+	)
+	(lib_symbols
+		(symbol "Jumper:SolderJumper_3_Bridged12"
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom no)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "JP"
+				(at -2.54 -2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property "Value" "SolderJumper_3_Bridged12"
+				(at 0 2.794 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property "Description" "3-pole Solder Jumper, pins 1+2 closed/bridged"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property "ki_keywords" "Solder Jumper SPDT"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property "ki_fp_filters" "SolderJumper*Bridged12*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(symbol "SolderJumper_3_Bridged12_0_1"
+				(polyline
+					(pts (xy -2.54 0) (xy -2.032 0))
+					(stroke (width 0) (type default))
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts (xy -1.016 1.016) (xy -1.016 -1.016))
+					(stroke (width 0) (type default))
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.016 0.508)
+					(end -0.508 -0.508)
+					(stroke (width 0) (type default))
+					(fill
+						(type outline)
+					)
+				)
+				(arc
+					(start -1.016 -1.016)
+					(mid -2.0276 0)
+					(end -1.016 1.016)
+					(stroke (width 0) (type default))
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start -1.016 -1.016)
+					(mid -2.0276 0)
+					(end -1.016 1.016)
+					(stroke (width 0) (type default))
+					(fill
+						(type outline)
+					)
+				)
+				(rectangle
+					(start -0.508 1.016)
+					(end 0.508 -1.016)
+					(stroke (width 0) (type default))
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts (xy 0 -1.27) (xy 0 -1.016))
+					(stroke (width 0) (type default))
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start 1.016 1.016)
+					(mid 2.0276 0)
+					(end 1.016 -1.016)
+					(stroke (width 0) (type default))
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start 1.016 1.016)
+					(mid 2.0276 0)
+					(end 1.016 -1.016)
+					(stroke (width 0) (type default))
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts (xy 1.016 1.016) (xy 1.016 -1.016))
+					(stroke (width 0) (type default))
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts (xy 2.54 0) (xy 2.032 0))
+					(stroke (width 0) (type default))
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "SolderJumper_3_Bridged12_1_1"
+				(pin passive line
+					(at -5.08 0 0)
+					(length 2.54)
+					(name "A"
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+					(number "1"
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 2.54)
+					(name "C"
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+					(number "2"
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+				)
+				(pin passive line
+					(at 5.08 0 180)
+					(length 2.54)
+					(name "B"
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+					(number "3"
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "power:PWR_FLAG"
+			(power global)
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "#FLG"
+				(at 0 1.905 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property "Value" "PWR_FLAG"
+				(at 0 3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property "Description" "Special symbol for telling ERC where power comes from"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property "ki_keywords" "flag power"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(symbol "PWR_FLAG_0_0"
+				(pin power_out line
+					(at 0 0 90)
+					(length 0)
+					(name ""
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+					(number "1"
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+				)
+			)
+			(symbol "PWR_FLAG_0_1"
+				(polyline
+					(pts (xy 0 0) (xy 0 1.27) (xy -1.016 1.905) (xy 0 2.54) (xy 1.016 1.905) (xy 0 1.27))
+					(stroke (width 0) (type default))
+					(fill
+						(type none)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+	)
+	(text "Default: bridge pads 1-2 on every jumper to select the 455 kHz superhet path. Cut 1-2 and bridge 2-3 on every jumper to select the quadrature I/Q path. Never bridge all three pads. Move every path jumper together."
+		(exclude_from_sim no)
+		(at 25.40 15.24 0)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left bottom)
+		)
+		(uuid "5b8ce50d-d10b-40f2-af31-99c7a55a6b45")
+	)
+	(wire
+		(pts (xy 83.82 30.48) (xy 76.20 30.48))
+		(stroke (width 0) (type default))
+		(uuid "2111fa82-ab1c-48bd-ba8f-91e6c876987e")
+	)
+	(wire
+		(pts (xy 88.90 34.29) (xy 88.90 40.64))
+		(stroke (width 0) (type default))
+		(uuid "f1529ce0-861e-41da-be1f-7993790e3b28")
+	)
+	(wire
+		(pts (xy 93.98 30.48) (xy 101.60 30.48))
+		(stroke (width 0) (type default))
+		(uuid "a6a552b5-2ee3-40e0-943f-d996764756e8")
+	)
+	(wire
+		(pts (xy 83.82 50.80) (xy 76.20 50.80))
+		(stroke (width 0) (type default))
+		(uuid "3fb57396-5455-4df0-8d29-fea1d275ee8f")
+	)
+	(wire
+		(pts (xy 88.90 54.61) (xy 88.90 60.96))
+		(stroke (width 0) (type default))
+		(uuid "203b228b-c8f1-4c34-82ef-69b277349c7a")
+	)
+	(wire
+		(pts (xy 93.98 50.80) (xy 101.60 50.80))
+		(stroke (width 0) (type default))
+		(uuid "f7f86bd3-f1ec-4200-a29b-0d1c7ee1c43f")
+	)
+	(wire
+		(pts (xy 83.82 71.12) (xy 76.20 71.12))
+		(stroke (width 0) (type default))
+		(uuid "78e3a7b1-05c2-4f8c-b63b-2235e7a581c8")
+	)
+	(wire
+		(pts (xy 88.90 74.93) (xy 88.90 81.28))
+		(stroke (width 0) (type default))
+		(uuid "a5309bbf-fb28-4c01-bb91-47b3555e2a6f")
+	)
+	(wire
+		(pts (xy 93.98 71.12) (xy 101.60 71.12))
+		(stroke (width 0) (type default))
+		(uuid "9e2b3ea9-97d2-49e4-845c-4b7db872eecd")
+	)
+	(wire
+		(pts (xy 83.82 91.44) (xy 76.20 91.44))
+		(stroke (width 0) (type default))
+		(uuid "ab10faeb-18de-47e7-9a1d-fb06aef495fc")
+	)
+	(wire
+		(pts (xy 88.90 95.25) (xy 88.90 101.60))
+		(stroke (width 0) (type default))
+		(uuid "1253b2f2-68e8-473e-a9c6-347a6d6c234a")
+	)
+	(wire
+		(pts (xy 93.98 91.44) (xy 101.60 91.44))
+		(stroke (width 0) (type default))
+		(uuid "55ee267b-5f8b-4a90-9678-9c3ec6266d62")
+	)
+	(wire
+		(pts (xy 83.82 111.76) (xy 76.20 111.76))
+		(stroke (width 0) (type default))
+		(uuid "f2329fa9-adbe-4817-a8b9-d98e7f4e59bf")
+	)
+	(wire
+		(pts (xy 88.90 115.57) (xy 88.90 121.92))
+		(stroke (width 0) (type default))
+		(uuid "d59ba5bd-c73c-4939-b196-32953ab2789d")
+	)
+	(wire
+		(pts (xy 93.98 111.76) (xy 101.60 111.76))
+		(stroke (width 0) (type default))
+		(uuid "705598d9-bd58-4b55-a9c9-2904b82ca5f2")
+	)
+	(wire
+		(pts (xy 83.82 132.08) (xy 76.20 132.08))
+		(stroke (width 0) (type default))
+		(uuid "262ff27e-09fc-409c-bbe1-028edda05f62")
+	)
+	(wire
+		(pts (xy 88.90 135.89) (xy 88.90 142.24))
+		(stroke (width 0) (type default))
+		(uuid "a1ef1c4d-7ba4-4119-99db-8fefc53a2c0c")
+	)
+	(wire
+		(pts (xy 93.98 132.08) (xy 101.60 132.08))
+		(stroke (width 0) (type default))
+		(uuid "ffee4c67-1aad-43e9-beb8-fca6cd32b636")
+	)
+	(wire
+		(pts (xy 83.82 152.40) (xy 76.20 152.40))
+		(stroke (width 0) (type default))
+		(uuid "06f85f5c-3182-4087-b133-a6d354aaf194")
+	)
+	(wire
+		(pts (xy 88.90 156.21) (xy 88.90 162.56))
+		(stroke (width 0) (type default))
+		(uuid "7e70c8f5-7521-4847-9341-474b16a408e6")
+	)
+	(wire
+		(pts (xy 93.98 152.40) (xy 101.60 152.40))
+		(stroke (width 0) (type default))
+		(uuid "0e69ef1c-fefa-4ff6-88da-44fc25b7080a")
+	)
+	(wire
+		(pts (xy 83.82 172.72) (xy 76.20 172.72))
+		(stroke (width 0) (type default))
+		(uuid "b11b26a3-f87c-43ef-b4c3-fea228ebf6db")
+	)
+	(wire
+		(pts (xy 88.90 176.53) (xy 88.90 182.88))
+		(stroke (width 0) (type default))
+		(uuid "456bc814-cd98-448d-8443-df39cff7d165")
+	)
+	(wire
+		(pts (xy 93.98 172.72) (xy 101.60 172.72))
+		(stroke (width 0) (type default))
+		(uuid "c97b2ac9-2b6a-440c-a1a5-73e62a1a8371")
+	)
+	(wire
+		(pts (xy 83.82 193.04) (xy 76.20 193.04))
+		(stroke (width 0) (type default))
+		(uuid "5bb54c47-addf-4253-963c-6d8cc275e359")
+	)
+	(wire
+		(pts (xy 88.90 196.85) (xy 88.90 203.20))
+		(stroke (width 0) (type default))
+		(uuid "1eaf6ba0-4378-43ff-8200-2ea0341ee064")
+	)
+	(wire
+		(pts (xy 93.98 193.04) (xy 101.60 193.04))
+		(stroke (width 0) (type default))
+		(uuid "1dcd6235-b1c6-4a3a-a071-a9310e68b156")
+	)
+	(hierarchical_label "RX_IN_A"
+		(shape bidirectional)
+		(at 76.20 30.48 180)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right)
+		)
+		(uuid "d9b0c189-07fd-4722-b619-72702cf19dc9")
+	)
+	(hierarchical_label "RX_IN"
+		(shape bidirectional)
+		(at 88.90 40.64 90)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "9bb55a68-a658-41a8-a2ba-1afb5e4866d8")
+	)
+	(hierarchical_label "RX_IN_B"
+		(shape bidirectional)
+		(at 101.60 30.48 0)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "4392a450-0c34-41e4-9e91-a8d3cde250ba")
+	)
+	(hierarchical_label "LO_RX_A"
+		(shape bidirectional)
+		(at 76.20 50.80 180)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right)
+		)
+		(uuid "feaa836d-fae3-43ff-97ae-ad0748a4b59a")
+	)
+	(hierarchical_label "LO_RX"
+		(shape bidirectional)
+		(at 88.90 60.96 90)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "64f81115-d033-4e9b-873b-c094f3bf9e04")
+	)
+	(hierarchical_label "LO_RX_B"
+		(shape bidirectional)
+		(at 101.60 50.80 0)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "12ba39b2-4998-42bd-b585-98741ff52078")
+	)
+	(hierarchical_label "ENV_SRC_A"
+		(shape bidirectional)
+		(at 76.20 71.12 180)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right)
+		)
+		(uuid "fb27f180-17cd-465b-92eb-3c1dcb0b32bd")
+	)
+	(hierarchical_label "ENV_SRC"
+		(shape bidirectional)
+		(at 88.90 81.28 90)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "4586324a-21a4-4cf7-b866-ab0a4b2225d9")
+	)
+	(hierarchical_label "ENV_SRC_B"
+		(shape bidirectional)
+		(at 101.60 71.12 0)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "54881c79-cbda-4907-a764-a14f84dea17e")
+	)
+	(hierarchical_label "ADC_AUDIO_A"
+		(shape bidirectional)
+		(at 76.20 91.44 180)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right)
+		)
+		(uuid "e443f749-e024-4ead-8ce3-c040ec911a36")
+	)
+	(hierarchical_label "ADC_AUDIO"
+		(shape bidirectional)
+		(at 88.90 101.60 90)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "b89daa48-9fa6-438a-a885-f3c8d7069053")
+	)
+	(hierarchical_label "ADC_AUDIO_B"
+		(shape bidirectional)
+		(at 101.60 91.44 0)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "6800a2a6-7dc9-4810-b982-2cdabdda9192")
+	)
+	(hierarchical_label "ADC_Q_A"
+		(shape bidirectional)
+		(at 76.20 111.76 180)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right)
+		)
+		(uuid "cd4ab073-4682-41e0-8687-513298ab57fe")
+	)
+	(hierarchical_label "ADC_Q"
+		(shape bidirectional)
+		(at 88.90 121.92 90)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "e751a8a2-c430-4043-8310-75957e2e3ed2")
+	)
+	(hierarchical_label "ADC_Q_B"
+		(shape bidirectional)
+		(at 101.60 111.76 0)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "468fe492-f8b8-4c0f-a5d8-6976ade25d23")
+	)
+	(hierarchical_label "ADC_SPARE_A"
+		(shape bidirectional)
+		(at 76.20 132.08 180)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right)
+		)
+		(uuid "8f013f1f-f6cc-4d49-ade0-f2d7dbee3c6c")
+	)
+	(hierarchical_label "ADC_SPARE"
+		(shape bidirectional)
+		(at 88.90 142.24 90)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "56846343-63fc-4c1f-8462-6e5b77484f89")
+	)
+	(hierarchical_label "ADC_SPARE_B"
+		(shape bidirectional)
+		(at 101.60 132.08 0)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "1ba3ea80-dd37-475c-9be9-e806f17959e8")
+	)
+	(hierarchical_label "RX_MUTE_A"
+		(shape bidirectional)
+		(at 76.20 152.40 180)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right)
+		)
+		(uuid "ebe52454-9104-43fa-bf87-a1c670912273")
+	)
+	(hierarchical_label "RX_MUTE"
+		(shape bidirectional)
+		(at 88.90 162.56 90)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "c420d6f9-a6f7-406b-b4d4-385e2fceecb5")
+	)
+	(hierarchical_label "RX_MUTE_B"
+		(shape bidirectional)
+		(at 101.60 152.40 0)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "4e10bae3-cf4b-43dc-96a5-ee2621685ef1")
+	)
+	(hierarchical_label "+3V3_RF_A"
+		(shape bidirectional)
+		(at 76.20 172.72 180)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right)
+		)
+		(uuid "1374dd56-a4c3-4836-8ff0-016ec832f62a")
+	)
+	(hierarchical_label "+3V3_RF"
+		(shape bidirectional)
+		(at 88.90 182.88 90)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "740df3be-d234-41ca-9d9a-4a39da353b77")
+	)
+	(hierarchical_label "+3V3_RF_B"
+		(shape bidirectional)
+		(at 101.60 172.72 0)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "8340c924-c1f4-4cd0-84ea-664c3f182ddb")
+	)
+	(hierarchical_label "+3V3_A_A"
+		(shape bidirectional)
+		(at 76.20 193.04 180)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right)
+		)
+		(uuid "044af45e-9415-415f-93e9-815d897b486f")
+	)
+	(hierarchical_label "+3V3_A"
+		(shape bidirectional)
+		(at 88.90 203.20 90)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "0b9e2622-7fe0-4523-a5dd-bfc76a96ddaa")
+	)
+	(hierarchical_label "+3V3_A_B"
+		(shape bidirectional)
+		(at 101.60 193.04 0)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "f348eba7-a77e-43a8-8770-c9afffc909c5")
+	)
+	(hierarchical_label "+3V3_RF_A"
+		(shape bidirectional)
+		(at 160.02 172.72 90)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "5108ab0a-7d3c-4197-95c4-198741dd9567")
+	)
+	(hierarchical_label "+3V3_RF_B"
+		(shape bidirectional)
+		(at 175.26 172.72 90)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "ad770f78-0ef0-4ba1-a3df-b8bc54001cdc")
+	)
+	(hierarchical_label "+3V3_A_A"
+		(shape bidirectional)
+		(at 160.02 193.04 90)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "a0317588-9b7a-4fbb-9af7-fb5b0f71fb63")
+	)
+	(hierarchical_label "+3V3_A_B"
+		(shape bidirectional)
+		(at 175.26 193.04 90)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "efcd5dca-d988-4895-b46c-bd48760c9e19")
+	)
+	(symbol
+		(lib_id "Jumper:SolderJumper_3_Bridged12")
+		(at 88.90 30.48 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "d442977f-6e69-4c2d-9a6e-b0f5ceec18e2")
+		(property "Reference" "JP901"
+			(at 88.90 24.13 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "RX PATH"
+			(at 88.90 36.83 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" "Jumper:SolderJumper-3_P1.3mm_Bridged12_Pad1.0x1.5mm"
+			(at 88.90 30.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 88.90 30.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" "Path select solder jumper, default bridged 1-2 for superhet path"
+			(at 88.90 30.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "90786471-180c-4062-9521-9b2f9795e484"))
+		(pin "2" (uuid "b3407fd9-7493-46d2-9bef-8317c8bf23f7"))
+		(pin "3" (uuid "d87ebea3-6a73-414b-af95-d905d5b7bcc7"))
+		(instances
+			(project "dogtra-rx-both"
+				(path "/c1360000-0000-4000-8000-000000000136/c1360001-0001-4000-8000-000000000009"
+					(reference "JP901")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Jumper:SolderJumper_3_Bridged12")
+		(at 88.90 50.80 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "81ce9085-a10f-4fa9-ac19-3e804dca2517")
+		(property "Reference" "JP902"
+			(at 88.90 44.45 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "LO PATH"
+			(at 88.90 57.15 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" "Jumper:SolderJumper-3_P1.3mm_Bridged12_Pad1.0x1.5mm"
+			(at 88.90 50.80 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 88.90 50.80 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" "Path select solder jumper, default bridged 1-2 for superhet path"
+			(at 88.90 50.80 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "b36bd064-4cc7-4c1f-93c0-bba523803fa5"))
+		(pin "2" (uuid "c4989ea5-c8ab-4b71-a009-8e0641242580"))
+		(pin "3" (uuid "15797853-f3bc-4a26-bf54-3138e06f39e5"))
+		(instances
+			(project "dogtra-rx-both"
+				(path "/c1360000-0000-4000-8000-000000000136/c1360001-0001-4000-8000-000000000009"
+					(reference "JP902")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Jumper:SolderJumper_3_Bridged12")
+		(at 88.90 71.12 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "16ba2ac4-d60c-4fcc-9ed4-d0c6637c8060")
+		(property "Reference" "JP903"
+			(at 88.90 64.77 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "ENV PATH"
+			(at 88.90 77.47 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" "Jumper:SolderJumper-3_P1.3mm_Bridged12_Pad1.0x1.5mm"
+			(at 88.90 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 88.90 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" "Path select solder jumper, default bridged 1-2 for superhet path"
+			(at 88.90 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "f30cc230-7916-4993-b791-5458ed868280"))
+		(pin "2" (uuid "799ce98e-6d25-4833-9355-c7f073da8f5e"))
+		(pin "3" (uuid "c0ac6b92-cc75-4eb9-8bcc-986be0a71b38"))
+		(instances
+			(project "dogtra-rx-both"
+				(path "/c1360000-0000-4000-8000-000000000136/c1360001-0001-4000-8000-000000000009"
+					(reference "JP903")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Jumper:SolderJumper_3_Bridged12")
+		(at 88.90 91.44 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "5f2c5ec7-9480-4c87-bb6d-2d312954e3af")
+		(property "Reference" "JP904"
+			(at 88.90 85.09 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "AUDIO PATH"
+			(at 88.90 97.79 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" "Jumper:SolderJumper-3_P1.3mm_Bridged12_Pad1.0x1.5mm"
+			(at 88.90 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 88.90 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" "Path select solder jumper, default bridged 1-2 for superhet path"
+			(at 88.90 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "903cb86a-1138-43a0-869f-d41c9bde56b4"))
+		(pin "2" (uuid "03904a68-ee6f-4983-a29c-c23b827b35d6"))
+		(pin "3" (uuid "f7487026-6730-4172-a30e-ffc210476800"))
+		(instances
+			(project "dogtra-rx-both"
+				(path "/c1360000-0000-4000-8000-000000000136/c1360001-0001-4000-8000-000000000009"
+					(reference "JP904")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Jumper:SolderJumper_3_Bridged12")
+		(at 88.90 111.76 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "51bd2666-fd1d-49d9-ad9b-f2f1fcc17009")
+		(property "Reference" "JP905"
+			(at 88.90 105.41 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "Q PATH"
+			(at 88.90 118.11 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" "Jumper:SolderJumper-3_P1.3mm_Bridged12_Pad1.0x1.5mm"
+			(at 88.90 111.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 88.90 111.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" "Path select solder jumper, default bridged 1-2 for superhet path"
+			(at 88.90 111.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "fac50f65-e172-49a4-8ce8-28dc4177837f"))
+		(pin "2" (uuid "ce95c3e0-6d3b-4835-919e-cf7e3bab20c7"))
+		(pin "3" (uuid "45d80677-eb88-4f3c-ad1b-5424250006a2"))
+		(instances
+			(project "dogtra-rx-both"
+				(path "/c1360000-0000-4000-8000-000000000136/c1360001-0001-4000-8000-000000000009"
+					(reference "JP905")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Jumper:SolderJumper_3_Bridged12")
+		(at 88.90 132.08 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "bb93018d-cfdd-40b2-a43c-31b1cd90cac9")
+		(property "Reference" "JP906"
+			(at 88.90 125.73 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "SPARE PATH"
+			(at 88.90 138.43 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" "Jumper:SolderJumper-3_P1.3mm_Bridged12_Pad1.0x1.5mm"
+			(at 88.90 132.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 88.90 132.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" "Path select solder jumper, default bridged 1-2 for superhet path"
+			(at 88.90 132.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "4d224742-4cb5-4f27-bac3-402e34d48301"))
+		(pin "2" (uuid "59a95a1e-2580-4bb9-a1e8-6980f39c5af8"))
+		(pin "3" (uuid "0bd0670a-4419-4a07-8ed3-62985006164c"))
+		(instances
+			(project "dogtra-rx-both"
+				(path "/c1360000-0000-4000-8000-000000000136/c1360001-0001-4000-8000-000000000009"
+					(reference "JP906")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Jumper:SolderJumper_3_Bridged12")
+		(at 88.90 152.40 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "c166e356-8231-4597-bd32-6fa352560295")
+		(property "Reference" "JP907"
+			(at 88.90 146.05 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "MUTE PATH"
+			(at 88.90 158.75 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" "Jumper:SolderJumper-3_P1.3mm_Bridged12_Pad1.0x1.5mm"
+			(at 88.90 152.40 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 88.90 152.40 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" "Path select solder jumper, default bridged 1-2 for superhet path"
+			(at 88.90 152.40 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "8c8ad6e1-ab96-45da-b2f9-ee15a5fa9455"))
+		(pin "2" (uuid "2f926b46-08b7-46fd-a53f-36e3ded6dfbb"))
+		(pin "3" (uuid "837dd1ab-3ec8-4b74-9f47-588e59df782c"))
+		(instances
+			(project "dogtra-rx-both"
+				(path "/c1360000-0000-4000-8000-000000000136/c1360001-0001-4000-8000-000000000009"
+					(reference "JP907")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Jumper:SolderJumper_3_Bridged12")
+		(at 88.90 172.72 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "1bc8ca1a-e821-4927-9bc7-a84e4c498ee3")
+		(property "Reference" "JP908"
+			(at 88.90 166.37 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "RF PWR"
+			(at 88.90 179.07 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" "Jumper:SolderJumper-3_P1.3mm_Bridged12_Pad1.0x1.5mm"
+			(at 88.90 172.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 88.90 172.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" "Path select solder jumper, default bridged 1-2 for superhet path"
+			(at 88.90 172.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "de6e10f4-e2f0-4cd2-ae32-6e1b7a0a65d2"))
+		(pin "2" (uuid "07be58da-5a0f-43ab-b049-048e1b270324"))
+		(pin "3" (uuid "1895e82f-0c66-42b0-a48d-327534455a42"))
+		(instances
+			(project "dogtra-rx-both"
+				(path "/c1360000-0000-4000-8000-000000000136/c1360001-0001-4000-8000-000000000009"
+					(reference "JP908")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Jumper:SolderJumper_3_Bridged12")
+		(at 88.90 193.04 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "f8fa84ff-54ff-43f4-83d9-296894e12234")
+		(property "Reference" "JP909"
+			(at 88.90 186.69 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "A PWR"
+			(at 88.90 199.39 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" "Jumper:SolderJumper-3_P1.3mm_Bridged12_Pad1.0x1.5mm"
+			(at 88.90 193.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 88.90 193.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" "Path select solder jumper, default bridged 1-2 for superhet path"
+			(at 88.90 193.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "814fe6f8-f3c5-49fb-8761-908079bd1a42"))
+		(pin "2" (uuid "faca5cf0-e703-4d00-bf89-0a4c35ec4196"))
+		(pin "3" (uuid "f1abc160-d051-4fc3-8a53-4abf1da1b104"))
+		(instances
+			(project "dogtra-rx-both"
+				(path "/c1360000-0000-4000-8000-000000000136/c1360001-0001-4000-8000-000000000009"
+					(reference "JP909")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 160.02 172.72 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "0ee8e432-51cf-450d-8d95-c6cb04b24f16")
+		(property "Reference" "#FLG901"
+			(at 160.02 170.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 160.02 175.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" ""
+			(at 160.02 172.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 160.02 172.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" ""
+			(at 160.02 172.72 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "423873cd-d6cf-4a2b-b7cb-cd06bf72773d"))
+		(instances
+			(project "dogtra-rx-both"
+				(path "/c1360000-0000-4000-8000-000000000136/c1360001-0001-4000-8000-000000000009"
+					(reference "#FLG901")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 175.26 172.72 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "0d176b04-466e-45d7-a5ad-d1db0c5d606b")
+		(property "Reference" "#FLG902"
+			(at 175.26 170.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 175.26 175.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" ""
+			(at 175.26 172.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 175.26 172.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" ""
+			(at 175.26 172.72 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "d239f5e9-6b22-41b0-9098-df2ba85f3b01"))
+		(instances
+			(project "dogtra-rx-both"
+				(path "/c1360000-0000-4000-8000-000000000136/c1360001-0001-4000-8000-000000000009"
+					(reference "#FLG902")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 160.02 193.04 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "75429a8b-fd57-430d-8a9e-e378cd2e28f1")
+		(property "Reference" "#FLG903"
+			(at 160.02 190.50 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 160.02 195.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" ""
+			(at 160.02 193.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 160.02 193.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" ""
+			(at 160.02 193.04 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "8951927d-ba74-4912-b90d-855ac031bf47"))
+		(instances
+			(project "dogtra-rx-both"
+				(path "/c1360000-0000-4000-8000-000000000136/c1360001-0001-4000-8000-000000000009"
+					(reference "#FLG903")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 175.26 193.04 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "2ee2da70-81e7-4564-8548-b85a1b43d58a")
+		(property "Reference" "#FLG904"
+			(at 175.26 190.50 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 175.26 195.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" ""
+			(at 175.26 193.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 175.26 193.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" ""
+			(at 175.26 193.04 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "538db667-c318-4e2a-8309-90352ceded77"))
+		(instances
+			(project "dogtra-rx-both"
+				(path "/c1360000-0000-4000-8000-000000000136/c1360001-0001-4000-8000-000000000009"
+					(reference "#FLG904")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+)
