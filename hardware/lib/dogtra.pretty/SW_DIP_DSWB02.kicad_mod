@@ -63,16 +63,6 @@
 		)
 		(layer "F.SilkS")
 	)
-	(fp_text user "ON"
-		(at 3.81 -0.70 0)
-		(layer "F.SilkS")
-		(effects
-			(font
-				(size 0.80 0.80)
-				(thickness 0.12)
-			)
-		)
-	)
 	(pad "1" thru_hole rect
 		(at 0 0)
 		(size 1.70 1.70)

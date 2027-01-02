@@ -49098,17 +49098,6 @@
 			(layer "F.Fab")
 			(uuid "85861723-44e6-4597-9538-30cafb45f517")
 		)
-		(fp_text user "ON"
-			(at 3.81 -0.7 0)
-			(layer "F.SilkS")
-			(uuid "2c7d9e3c-92ad-4827-b918-b83e835e09e5")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-			)
-		)
 		(pad "1" thru_hole rect
 			(at 0 0)
 			(size 1.7 1.7)
