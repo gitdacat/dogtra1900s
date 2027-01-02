@@ -466,7 +466,7 @@
 			)
 		)
 	)
-	(global_label "TX_EN"
+	(global_label "TX_EN_HDR"
 		(shape bidirectional)
 		(at 88.90 55.88 0)
 		(fields_autoplaced yes)
@@ -2527,7 +2527,7 @@
 	)
 	(sheet
 		(at 30.48 220.98)
-		(size 63.50 147.32)
+		(size 63.50 157.48)
 		(fields_autoplaced yes)
 		(stroke (width 0.1524) (type solid))
 		(fill
@@ -2768,6 +2768,22 @@
 			)
 			(uuid "9dd007fa-81d7-46fd-9c60-c651fac5dedf")
 		)
+		(pin "TX_EN_HDR" bidirectional
+			(at 93.98 363.22 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify right)
+			)
+			(uuid "c1360001-0001-4000-8000-0000000000a1")
+		)
+		(pin "TX_EN" bidirectional
+			(at 93.98 368.30 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify right)
+			)
+			(uuid "c1360001-0001-4000-8000-0000000000a2")
+		)
 		(instances
 			(project "dogtra-rx-both"
 				(path "/c1360000-0000-4000-8000-000000000136"
@@ -2775,6 +2791,55 @@
 				)
 			)
 		)
+	)
+
+	(global_label "TX_EN_HDR"
+		(shape bidirectional)
+		(at 101.60 363.22 0)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "c1360001-0001-4000-8000-0000000000b1")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 101.60 363.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+	)
+	(wire
+		(pts (xy 93.98 363.22) (xy 101.60 363.22))
+		(stroke (width 0) (type default))
+		(uuid "c1360001-0001-4000-8000-0000000000b2")
+	)
+	(global_label "TX_EN"
+		(shape bidirectional)
+		(at 101.60 368.30 0)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "c1360001-0001-4000-8000-0000000000b3")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 101.60 368.30 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+	)
+	(wire
+		(pts (xy 93.98 368.30) (xy 101.60 368.30))
+		(stroke (width 0) (type default))
+		(uuid "c1360001-0001-4000-8000-0000000000b4")
 	)
 	(sheet_instances
 		(path "/"

@@ -58,6 +58,23 @@
         "manufacturer_datasheet": "docs/reference/part-specs/samsung-CL-MLCC-catalog.pdf"
       }
     },
+    "C99421": {
+      "mpn": "DSWB02LHGET",
+      "manufacturer": "YE",
+      "spec": "2-position SPST DIP switch, 2.54 mm pitch, 24 V, 25 mA, through-hole",
+      "value": "DSWB02LHGET",
+      "footprint": "dogtra:SW_DIP_DSWB02",
+      "datasheet": "C99421-DSWB02LHGET.pdf",
+      "datasheet_exact": false,
+      "datasheet_accepted": true,
+      "verified": true,
+      "note": "Stored Kingtek DSWB series sheet lists DSWB02LHGET. LCSC lists the manufacturer as YE.",
+      "sources": {
+        "lcsc": "https://www.lcsc.com/product-detail/C99421.html",
+        "jlcpcb": "https://jlcpcb.com/partdetail/C99421",
+        "manufacturer_datasheet": "docs/reference/part-specs/C99421-DSWB02LHGET.pdf"
+      }
+    },
     "C94869": {
       "mpn": "LTST-C190KRKT",
       "manufacturer": "LITEON",
@@ -101,6 +118,20 @@
         "manufacturer_datasheet": "docs/reference/part-specs/C7302-MC3361BPG-S16-R.pdf"
       }
     },
+    "C8545": {
+      "mpn": "2N7002",
+      "manufacturer": "Jiangsu Changjing Electronics Technology",
+      "spec": "N-channel MOSFET, 60V, 115mA, SOT-23 (1=G, 2=S, 3=D)",
+      "value": "2N7002",
+      "footprint": "Package_TO_SOT_SMD:SOT-23",
+      "datasheet": "C8545-2N7002.pdf",
+      "verified": true,
+      "sources": {
+        "lcsc": "https://www.lcsc.com/product-detail/C8545.html",
+        "jlcpcb": "https://jlcpcb.com/partdetail/C8545",
+        "manufacturer_datasheet": "docs/reference/part-specs/C8545-2N7002.pdf"
+      }
+    },
     "C7864": {
       "mpn": "SN74LVC74ADR",
       "manufacturer": "Texas Instruments",
@@ -142,6 +173,20 @@
         "lcsc": "https://www.lcsc.com/product-detail/C14663.html",
         "jlcpcb": "https://jlcpcb.com/partdetail/C14663",
         "manufacturer_datasheet": "docs/reference/part-specs/C14663-CC0603KRX7R9BB104.pdf"
+      }
+    },
+    "C15127": {
+      "mpn": "AO3401A",
+      "manufacturer": "AOS",
+      "spec": "P-channel MOSFET, -30V, SOT-23 (1=G, 2=S, 3=D)",
+      "value": "AO3401A",
+      "footprint": "Package_TO_SOT_SMD:SOT-23",
+      "datasheet": "C15127-AO3401A.pdf",
+      "verified": true,
+      "sources": {
+        "lcsc": "https://www.lcsc.com/product-detail/C15127.html",
+        "jlcpcb": "https://jlcpcb.com/partdetail/C15127",
+        "manufacturer_datasheet": "docs/reference/part-specs/C15127-AO3401A.pdf"
       }
     },
     "C14858": {

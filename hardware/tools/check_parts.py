@@ -50,7 +50,7 @@ CONFLICT_SOURCE_BASES = VALID_SOURCES | {"manufacturer"}
 
 LCSC_RE = re.compile(r"^C[0-9]+$")
 NON_PART_REF_PREFIXES = ("TP", "AE", "H", "#")
-VARIANT_LABELS = {"a455": "A", "biq": "B"}
+VARIANT_LABELS = {"a455": "A", "biq": "B", "both": "both-fitted"}
 RETIRED_VARIANT_LABELS = {"b107": "B (retired 10.7 MHz)", "cdc": "C (deleted)"}
 ALL_VARIANT_LABELS = {**VARIANT_LABELS, **RETIRED_VARIANT_LABELS}
 

@@ -27,7 +27,10 @@ The fitted A filter HCCF2-455.000-LTCAUL has a 3-page product specification that
 | C7302 | MC3361BPG-S16-R | UTC MC3361BPG-S16-R | fitted A (`U501`) | [C7302-MC3361BPG-S16-R.pdf](C7302-MC3361BPG-S16-R.pdf) |
 | C7864 | SN74LVC74ADR | TI SN74LVC74ADR | fitted B (`U801`) | [C7864-SN74LVC74ADR.pdf](C7864-SN74LVC74ADR.pdf) |
 | C9006 | alternate 25 MHz crystal, 12 pF | YXC Crystal Oscillators X322525MOB4SI | alternate | [yxc-YSX321SL.pdf](yxc-YSX321SL.pdf) |
-| C10426 | SN74LVC1G3157 | TI SN74LVC1G3157DBVR | fitted A/B | [C10426-SN74LVC1G3157DBVR.pdf](C10426-SN74LVC1G3157DBVR.pdf) |
+| C10426 | SN74LVC1G3157 | TI SN74LVC1G3157DBVR | fitted A/B and both-fitted | [C10426-SN74LVC1G3157DBVR.pdf](C10426-SN74LVC1G3157DBVR.pdf) |
+| C8545 | 2N7002 | Jiangsu Changjing Electronics Technology 2N7002 | fitted both-fitted | [C8545-2N7002.pdf](C8545-2N7002.pdf) |
+| C15127 | AO3401A | AOS AO3401A | fitted both-fitted | [C15127-AO3401A.pdf](C15127-AO3401A.pdf) |
+| C99421 | DSWB02LHGET | YE / Kingtek DSWB series | fitted both-fitted | [C99421-DSWB02LHGET.pdf](C99421-DSWB02LHGET.pdf) |
 | C14663 | 100nF | YAGEO CC0603KRX7R9BB104 | fitted A/B | [C14663-CC0603KRX7R9BB104.pdf](C14663-CC0603KRX7R9BB104.pdf) |
 | C14858 | 100pF | Samsung Electro-Mechanics CL10C101JB8NNNC | fitted A/B | [samsung-CL-MLCC-catalog.pdf](samsung-CL-MLCC-catalog.pdf) |
 | C15849 | 1uF | Samsung Electro-Mechanics CL10A105KB8NNNC | fitted A/B | [samsung-CL-MLCC-catalog.pdf](samsung-CL-MLCC-catalog.pdf) |
