@@ -6,7 +6,7 @@ This file documents the part verification workflow, key part selections, alterna
 
 ## Part verification, conflict resolution, and blacklisting workflow
 
-[`hardware/parts.json`](parts.json) is the design-scoped single source of truth for every purchased part used across Variants A (`a455`) and B (`biq`), archived verified parts preserved for reuse, and all blacklisted parts. [`hardware/tools/check_parts.py`](tools/check_parts.py) validates schematics, PCB footprints, BOM CSVs, and local datasheets read-only (keeping KiCad files free of duplicated status/note properties) and generates the tables below.
+[`hardware/parts.json`](parts.json) is the design-scoped single source of truth for every purchased part used across Variants A (`a455`) and B (`biq`), archived verified parts kept as unused records, and all blacklisted parts. [`hardware/tools/check_parts.py`](tools/check_parts.py) validates schematics, PCB footprints, BOM CSVs, and local datasheets read-only (keeping KiCad files free of duplicated status/note properties) and generates the tables below.
 
 ### Verification rules
 
@@ -105,7 +105,7 @@ Generated from [`hardware/parts.json`](parts.json) and the variant schematics by
 | `C27985187` | `HC-PZ254-11.5L-1x2PZ` | 1x2 2.54mm vertical THT pin header, 3A, PA6T, 1.02mm recommended drill | A/B: `J102` | [C27985187-HC-PZ254-11.5L-1x2PZ.pdf](../docs/reference/part-specs/C27985187-HC-PZ254-11.5L-1x2PZ.pdf) | `yes` | Sources: lcsc (https://www.lcsc.com/product-detail/C27985187.html), jlcpcb (https://jlcpcb.com/partdetail/C27985187), manufacturer_datasheet (docs/reference/part-specs/C27985187-HC-PZ254-11.5L-1x2PZ.pdf) |
 | `C55862935` | `HCCF2-455.000-LTCAUL` | 455+/-2kHz ceramic IF filter, >=+/-17.5kHz @ 6dB, <=5.0dB IL, 1.5kR, 6.5x6.0x4.0mm 3-pin SMD (1=IN, 2=OUT, 3=GND) | A: `FL701` | [C55862935-HCCF2-455.000-LTCAUL.pdf](../docs/reference/part-specs/C55862935-HCCF2-455.000-LTCAUL.pdf) | `yes` | Sources: lcsc (https://www.lcsc.com/product-detail/C55862935.html), jlcpcb (https://jlcpcb.com/partdetail/C55862935), manufacturer_datasheet (docs/reference/part-specs/C55862935-HCCF2-455.000-LTCAUL.pdf) \| Conflict resolved: Treat C55862935 as the 3-pin 6.5x6.0 mm filter named on the exact-part datasheet and shown in the LCSC product photo. The LCSC/JLCPCB SMD-4P package field is a catalog error. Board footprint dogtra:CF_LTC455U_3P matches the 3-pin drawing. \| Conflict sources: lcsc: Catalog package field SMD-4P, 6.5x6mm; product photo of C55862935 shows three terminals.; jlcpcb: Catalog package field SMD-4P, 6.5x6mm.; manufacturer_datasheet: HCCF2-455.000-LTCAUL drawing shows 3 pins (1 input, 2 output, 3 ground) and size 6.5x6.0x4.0 mm. \| Exact-part datasheet names HCCF2-455.000-LTCAUL. Catalog SMD-4P field conflicts with the 3-pin drawing and photo; conflict recorded and resolved. |
 
-### Archived verified parts (unused on current A / B boards, preserved for reuse)
+### Archived verified parts (unused on current A / B boards, kept as records)
 
 | LCSC | MPN | Spec | Footprint | Datasheet | Verified | Sources / Conflict / Note |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -189,7 +189,7 @@ Non-BOM alternate parts evaluated during design for potential post-measurement b
 
 ## Retired, archived, and blacklisted parts
 
-All rejected, out-of-stock, voltage-incompatible, footprint-mismatched, and conflict-blocked parts are enforced in the [Blacklisted parts](#blacklisted-parts) table above, while verified parts removed from active schematics remain in [Archived verified parts](#archived-verified-parts-unused-on-current-a--b-boards-preserved-for-reuse):
+All rejected, out-of-stock, voltage-incompatible, footprint-mismatched, and conflict-blocked parts are enforced in the [Blacklisted parts](#blacklisted-parts) table above, while verified parts removed from active schematics remain in [Archived verified parts](#archived-verified-parts-unused-on-current-a--b-boards-kept-as-records):
 
 - **Added active parts (`a455` / `biq` rework):** `C295109` (`TDK NLV32T-471J-EF` `470 µH +/-5%` on Variant A `L701`), `C7864` (`SN74LVC74ADR` on Variant B `U801`), and `C398355` (`TLV9062IDR` on Variant B `U804`).
 - **Archived verified parts (`9` entries, unused on current A/B):** `C1002` (`GZ1608D601TF` `600 Ohm @ 100 MHz` ferrite, former `FB101`/`FB102`), `C1647` (`18 pF C0G`, former DNP `C203`/`C204` crystal caps), `C21189` (`0 Ohm`, former `R506` link and DNP bypasses; `R506` is now `1 kOhm` `C21190` and bypasses are bare-copper solder jumpers), `C22769` (`1.5 Ohm`, former `R107` damper), `C2286` (`KT-0603R`, former `D101` LED), `C22843` (`1.5 kOhm`, former Variant A `R701`/`R702` replaced by AC-coupled `10 kOhm`), `C281107` (`MGFL1608F100MT-LF`, former 0603 rail inductors), `C17701180` (`MTQH201210S100MBT`, former `L101`), and `C19191232` (`HCCF3-10.700-LTCVS3L`, retired 10.7 MHz Variant B `FL801`).
@@ -197,7 +197,7 @@ All rejected, out-of-stock, voltage-incompatible, footprint-mismatched, and conf
 
 ## Availability notes
 
-Checked 27–29 Dec 2026 against LCSC and JLCPCB public pages and manufacturer datasheets. `python3 hardware/tools/check_parts.py check` reports `45` active parts, `9` archived parts, `17` blacklisted entries, `0` errors, and `1` warning: archived `C281107` is backed only by a summary series sheet and is not marked accepted. `check --strict` fails on that warning. PCBWay has no independent LCSC catalog; PCBWay turnkey assembly sources by MPN, so orderability follows the verified MPN/LCSC listings.
+Checked 27–29 Dec 2026 against LCSC and JLCPCB public pages and manufacturer datasheets. `python3 hardware/tools/check_parts.py check` reports `45` active parts, `9` archived parts, `17` blacklisted entries, `0` errors, and `1` warning: archived `C281107` is backed only by a summary series sheet and is not marked accepted. `check --strict` still reports that unused-part warning and does not fail on it. PCBWay has no independent LCSC catalog; PCBWay turnkey assembly sources by MPN, so orderability follows the verified MPN/LCSC listings.
 
 - **JLCPCB assembly stock present when checked:** All `45` active registry parts across Variants A and B (including `C1588`, `C15849`, `C7302`, `C7864`, `C22936`, `C295109`, `C398355`, `C504891`, `C94869`, and `C55862935`). LCSC retail stock for `C1588` and `C15849` was 0 while JLCPCB assembly stock was present; Variant A filter `C55862935` stock is not treated as a blocking issue.
 - **Out of stock when checked (blacklisted or non-BOM):** `C125363` (`TZB4R500AB10R00`, replaced by `C3273268`), `C127028` (`UA31136G-P16-R`), `C6585890` (`LTC455BW`), `C729172` (`SA636`).
@@ -205,7 +205,7 @@ Checked 27–29 Dec 2026 against LCSC and JLCPCB public pages and manufacturer d
 
 ## Settled BOM vs LCSC catalog discrepancies
 
-All `43` active parts have zero unresolved source conflicts and zero DNP discrepancies:
+All `45` active parts have zero unresolved source conflicts and zero DNP discrepancies:
 
 - **Earlier value/LCSC fixes:** `C305` (`220 pF` 0603 C0G -> `C27675`), `C505` (`68 pF` 0603 C0G -> `C28262`), and `C701` (`180 pF` 0603 C0G -> `C124184`).
 - **Settled catalog conflict — `C55862935` (`FL701` on A):** LCSC/JLCPCB package fields state `SMD-4P, 6.5x6mm`, whereas the exact-part datasheet (`HCCF2-455.000-LTCAUL`) and product photo show a 3-pin `6.5 × 6.0 × 4.0 mm` body matching `dogtra:CF_LTC455U_3P`.

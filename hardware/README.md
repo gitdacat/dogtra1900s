@@ -212,7 +212,7 @@ Verified in KiCad 10.0.9 (`kicad-cli sch erc` and `kicad-cli pcb drc --severity-
 | B (`biq`) | `variant-b-iq/dogtra-rx-biq` | 0 errors, 6 warnings | 0 violations | 0 | 0 errors |
 
 - The 6 pre-existing ERC warnings on each variant are `lib_symbol_mismatch` on cached root-sheet `Jumper` symbols (`JP101`, `JP301`–`JP305`), kept unchanged to preserve wired pin coordinates.
-- `python3 hardware/tools/check_parts.py check` reports `45` active parts, `9` archived parts, `17` blacklisted entries, `0` errors, and `1` warning for archived `C281107`, whose summary series sheet is not marked accepted. `check --strict` fails on that warning.
+- `python3 hardware/tools/check_parts.py check` reports `45` active parts, `9` archived parts, `17` blacklisted entries, `0` errors, and `1` warning for archived `C281107`, whose summary series sheet is not marked accepted. `check --strict` still reports that unused-part warning and does not fail on it.
 - Reports: `variant-a-455/erc.rpt`, `variant-a-455/drc.rpt`, `variant-b-iq/erc.rpt`, and `variant-b-iq/drc.rpt`.
 
 ## Fabrication files
